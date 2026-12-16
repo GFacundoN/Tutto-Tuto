@@ -183,6 +183,8 @@ for (const { id: cursoId, logo, estado } of indice) {
   if (estado === 'proximamente') continue;
   const curso = leerJson(join(raiz, cursoId, 'curso.json'));
   if (!curso) continue;
+  // El logo de curso.json lo usa la barra superior: la ruta es relativa a contenido/, como en cursos.json.
+  if (curso.logo && !existsSync(join(raiz, curso.logo))) error(cursoId, `el logo de curso.json "${curso.logo}" no existe en contenido/`);
   if (curso.baseSql) {
     const rutaBase = join(raiz, cursoId, curso.baseSql);
     if (existsSync(rutaBase)) basesSql.set(cursoId, readFileSync(rutaBase, 'utf8'));
@@ -228,8 +230,13 @@ if (revisionesSql.length) {
         const prep = (await ejecutarScript(db, ej.preparacion)).find((x) => x.error);
         if (prep) error(r.donde, `la preparación falla: ${prep.error}`);
       }
-      const sol = (await ejecutarScript(db, ej.solucion)).find((x) => x.error);
-      if (sol) error(r.donde, `la solución falla: ${sol.error}`);
+      // Un error en la solución es un descuido, salvo que la propia solución se recupere después
+      // (un ROLLBACK TO SAVEPOINT más adelante, como en los ejercicios de savepoints).
+      const pasos = await ejecutarScript(db, ej.solucion);
+      const i = pasos.findIndex((x) => x.error);
+      if (i >= 0 && !pasos.slice(i + 1).some((x) => /^rollback\s+to\b/i.test(x.sentencia))) {
+        error(r.donde, `la solución falla: ${pasos[i].error}`);
+      }
       for (const c of ej.comprobaciones) {
         const [res] = await ejecutarScript(db, c.consulta);
         if (res?.error) error(r.donde, `la comprobación "${c.mensaje}" falla: ${res.error}`);
