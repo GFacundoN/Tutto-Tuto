@@ -1,0 +1,80 @@
+<figure class="consola">
+  <figcaption>
+    <span>{{ titulo() }}</span>
+    <span class="acciones no-imprimir">
+      @if (codigo() !== original()) {
+        <button type="button" class="secundario" (click)="restaurar()">Volver al original</button>
+      }
+      <button type="button" class="ejecutar" (click)="ejecutar()" [disabled]="ejecutando()">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <path d="M4 3l9 5-9 5z" />
+        </svg>
+        {{ ejecutando() ? 'Ejecutando…' : 'Ejecutar' }}
+      </button>
+    </span>
+  </figcaption>
+  <textarea
+    class="editor"
+    [value]="codigo()"
+    (input)="codigo.set($any($event.target).value)"
+    (keydown)="alTeclear($event)"
+    [rows]="lineas(codigo())"
+    [attr.aria-label]="'Editor de SQL: ' + titulo() + '. Control+Enter ejecuta.'"
+    spellcheck="false"
+    autocapitalize="off"
+    autocomplete="off"
+  ></textarea>
+
+  <!-- aria-live: el lector de pantalla avisa cuando aparece el resultado. -->
+  <div class="salida" aria-live="polite">
+    @if (falloCarga()) {
+      <p class="error">
+        No se pudo cargar PostgreSQL en el navegador. Revisá la conexión y probá de nuevo.
+      </p>
+    } @else if (ejecutando() && !resultados()) {
+      <p class="nota-carga">La primera vez se descarga PostgreSQL (unos segundos)…</p>
+    }
+    @if (resultados(); as rs) {
+      @for (r of rs; track $index) {
+        @for (aviso of r.avisos; track $index) {
+          <p class="aviso">NOTICE: {{ aviso }}</p>
+        }
+        @if (r.error) {
+          <p class="error"><strong>ERROR:</strong> {{ r.error }}</p>
+        } @else if (r.columnas) {
+          <div class="tabla-scroll">
+            <table>
+              <thead>
+                <tr>
+                  @for (c of r.columnas; track $index) {
+                    <th scope="col">{{ c }}</th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (fila of r.filas!.slice(0, 50); track $index) {
+                  <tr>
+                    @for (valor of fila; track $index) {
+                      <td [class.nulo]="valor === null">{{ valor ?? 'NULL' }}</td>
+                    }
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <p class="pie">
+            ({{ r.filas!.length }} {{ r.filas!.length === 1 ? 'fila' : 'filas'
+            }}{{ r.filas!.length > 50 ? ', se muestran 50' : '' }})
+          </p>
+        } @else {
+          <p class="comando">
+            {{ r.comando
+            }}{{ r.cantidad !== undefined && r.comando !== 'CALL' ? ' ' + r.cantidad : '' }}
+          </p>
+        }
+      } @empty {
+        <p class="comando">No había ninguna sentencia para ejecutar.</p>
+      }
+    }
+  </div>
+</figure>

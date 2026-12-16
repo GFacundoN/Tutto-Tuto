@@ -11,7 +11,12 @@
       <p [innerHTML]="bloque.md | textoMd"></p>
     }
     @case ('codigo') {
-      <app-codigo-copiable [codigo]="bloque.codigo" [archivo]="bloque.archivo" [lenguaje]="bloque.lenguaje" />
+      @if (bloque.ejecutable) {
+        <!-- SQL que se ejecuta de verdad en PostgreSQL, dentro del navegador. -->
+        <app-consola-sql [codigo]="bloque.codigo" [titulo]="bloque.archivo ?? 'ejemplo.sql'" [previos]="previos()[$index]" />
+      } @else {
+        <app-codigo-copiable [codigo]="bloque.codigo" [archivo]="bloque.archivo" [lenguaje]="bloque.lenguaje" />
+      }
     }
     @case ('comando') {
       <app-codigo-copiable [codigo]="bloque.comando" lenguaje="terminal" [salida]="bloque.salida" />
@@ -33,7 +38,7 @@
     }
     @case ('nota') {
       <aside class="nota" [class]="'nota nota-' + bloque.variante">
-        <strong>{{ tituloNota[bloque.variante] }}</strong>
+        <strong>{{ tituloNota()[bloque.variante] }}</strong>
         <p [innerHTML]="bloque.md | textoMd"></p>
       </aside>
     }

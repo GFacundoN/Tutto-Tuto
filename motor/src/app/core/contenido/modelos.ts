@@ -31,6 +31,13 @@ export interface Curso extends CursoResumen {
   referencia: SeccionReferencia[];
   /** JSON con los archivos base del proyecto StackBlitz (ruta relativa a la carpeta del curso). */
   plantillaProyecto?: string;
+  /**
+   * Cursos de SQL: script (relativo a la carpeta del curso) que crea las tablas y datos de ejemplo.
+   * Cada bloque ejecutable y cada ejercicio de SQL arranca de una base recién cargada con él.
+   */
+  baseSql?: string;
+  /** Título de las notas de comparación ("Si venís de Java"). Si falta: "Si venís de React". */
+  tituloComparacion?: string;
   /** Cómo se practica en cada camino (texto de la pantalla de bienvenida). Si falta, se usa el de Angular. */
   caminos?: { navegador: string; local: string };
 }
@@ -70,7 +77,16 @@ export interface Leccion {
 
 export type Bloque = (
   | { tipo: 'texto'; md: string }
-  | { tipo: 'codigo'; lenguaje: string; codigo: string; archivo?: string }
+  | {
+      tipo: 'codigo';
+      lenguaje: string;
+      codigo: string;
+      archivo?: string;
+      /** Solo SQL: el bloque se puede ejecutar (y editar) contra PostgreSQL en el navegador. */
+      ejecutable?: boolean;
+      /** El ejemplo muestra un error a propósito (el validador lo acepta). */
+      conErrores?: boolean;
+    }
   | { tipo: 'nota'; variante: 'version' | 'error-comun' | 'comparacion' | 'dato'; md: string }
   | { tipo: 'lista'; items: string[]; ordenada?: boolean }
   | { tipo: 'comando'; comando: string; salida?: string }
@@ -178,7 +194,24 @@ export interface PasoTerminal {
   salida?: string;
 }
 
-export type Ejercicio = EjercicioCompletar | EjercicioOrdenar | EjercicioProyecto | EjercicioTerminal;
+/**
+ * SQL que se ejecuta de verdad (PostgreSQL en el navegador, con PGlite). Se corrige comparando
+ * resultados: cada comprobación es una consulta que tiene que devolver lo mismo que con la solución.
+ */
+export interface EjercicioSql extends EjercicioBase {
+  tipo: 'sql';
+  /** SQL que corre antes, sobre la base del curso (tablas o datos propios del ejercicio). */
+  preparacion?: string;
+  /** Lo que aparece escrito en el editor al empezar. */
+  inicial: string;
+  solucion: string;
+  /** Consultas cuyo resultado tiene que coincidir con el de la solución (puede estar vacío si compararSalida). */
+  comprobaciones: { consulta: string; mensaje: string }[];
+  /** Ejercicios de SELECT: se compara además lo que devuelve la última consulta del script. */
+  compararSalida?: boolean;
+}
+
+export type Ejercicio = EjercicioCompletar | EjercicioOrdenar | EjercicioProyecto | EjercicioTerminal | EjercicioSql;
 
 export interface Verificacion {
   archivo: string;

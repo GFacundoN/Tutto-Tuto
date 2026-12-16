@@ -1,0 +1,105 @@
+.consola {
+  margin: 0 0 1em;
+  border-radius: var(--radio-chico);
+  overflow: hidden;
+  background: var(--codigo-fondo);
+  color: var(--codigo-tinta);
+}
+figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 14px;
+  background: color-mix(in oklab, var(--codigo-fondo) 85%, white);
+  font: 0.85rem var(--fuente-codigo);
+}
+.acciones {
+  display: flex;
+  gap: 6px;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font: 600 0.85rem var(--fuente-texto);
+  cursor: pointer;
+}
+.ejecutar {
+  border: 0;
+  background: #34d399;
+  color: #052e1c;
+}
+.ejecutar path {
+  fill: currentColor;
+}
+.ejecutar:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.secundario {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+}
+.editor {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 0;
+  resize: vertical;
+  background: transparent;
+  color: inherit;
+  font: 0.9rem/1.6 var(--fuente-codigo);
+  tab-size: 2;
+}
+.editor:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: -2px;
+}
+.salida:not(:empty) {
+  padding: 4px 14px 12px;
+  border-top: 1px dashed color-mix(in oklab, var(--codigo-tinta) 30%, transparent);
+  font: 0.85rem/1.5 var(--fuente-codigo);
+}
+.salida p {
+  margin: 8px 0 0;
+}
+.comando,
+.pie,
+.nota-carga {
+  color: color-mix(in oklab, var(--codigo-tinta) 70%, transparent);
+}
+.error {
+  color: #fca5a5;
+}
+.aviso {
+  color: #fcd34d;
+}
+.tabla-scroll {
+  margin-top: 8px;
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  font: inherit;
+}
+th,
+td {
+  padding: 4px 12px;
+  border: 1px solid color-mix(in oklab, var(--codigo-tinta) 22%, transparent);
+  text-align: left;
+  white-space: nowrap;
+}
+th {
+  color: #93c5fd;
+  font-weight: 600;
+}
+.nulo {
+  color: color-mix(in oklab, var(--codigo-tinta) 50%, transparent);
+  font-style: italic;
+}
