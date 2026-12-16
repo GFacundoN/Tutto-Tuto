@@ -1,0 +1,69 @@
+{
+  "id": "tablas-y-filas",
+  "titulo": "Tablas, filas y columnas",
+  "minutos": 9,
+  "objetivo": "entender qué guarda una base de datos relacional y leer una tabla completa.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Detrás de casi cualquier app hay una **base de datos relacional**: los datos viven en **tablas**, como planillas. Cada **fila** es una cosa (un cliente, un pedido) y cada **columna** es un dato de esa cosa (el nombre, la fecha)." },
+    { "tipo": "texto", "md": "Para hablar con la base se usa **SQL**: un lenguaje donde decís *qué* querés y la base resuelve *cómo* buscarlo. En este curso usamos **PostgreSQL**, que es gratuito, muy usado en empresas y respeta el estándar." },
+    { "tipo": "nota", "variante": "dato", "md": "Los ejemplos de este curso corren en un **PostgreSQL de verdad dentro del navegador**. Tocá **Ejecutar**, cambiá lo que quieras y volvé a ejecutar: cada vez arranca de la base de práctica limpia, así que no rompés nada." },
+    { "tipo": "texto", "md": "La base de práctica es **Mercadito**, una tienda chica. Mirá los clientes:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select * from clientes;", "ejecutable": true },
+    { "tipo": "lista", "items": [ "`select` pide datos y `*` significa \"todas las columnas\".", "`from clientes` dice de qué tabla.", "El `;` cierra la sentencia. Podés escribir en minúsculas o mayúsculas: a SQL le da igual." ] },
+    { "tipo": "texto", "md": "Fijate en la columna `id`: es la **clave primaria**, un número que identifica cada fila y no se repite. Eva tiene `ciudad` en `NULL`: así se escribe en SQL \"no hay dato\" (no es lo mismo que un texto vacío)." },
+    { "tipo": "texto", "md": "Ahora los pedidos:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select * from pedidos;", "ejecutable": true },
+    { "tipo": "texto", "md": "La columna `cliente_id` no guarda el nombre del cliente, guarda **su id**. Así se **relacionan** las tablas: el pedido 1 y el 3 son de la clienta 1, Ana. Por eso se dicen bases *relacionales*. Más adelante vas a unir tablas con `JOIN`." },
+    { "tipo": "lista", "items": [ "`clientes`: quién compra.", "`productos`: qué se vende, con precio y stock.", "`pedidos`: cada compra, con su estado y su total.", "`pedido_items`: qué productos lleva cada pedido y cuántos." ] }
+  ],
+  "recursos": {
+    "video": { "id": "6JBsoPOwPew", "titulo": "Aprende SQL desde cero: qué es SQL y cómo se organiza una base", "canal": "freeCodeCamp Español", "inicio": 202, "fin": 1217, "idioma": "es" },
+    "docs": [
+      { "titulo": "postgresql.org: Conceptos (tutorial oficial)", "url": "https://www.postgresql.org/docs/current/tutorial-concepts.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "sql",
+    "enunciado": "Mostrá **todas las columnas** de la tabla `productos`.",
+    "inicial": "-- Escribí tu consulta acá abajo y tocá Ejecutar para probarla.\n",
+    "solucion": "select * from productos;",
+    "comprobaciones": [],
+    "compararSalida": true,
+    "pistas": [
+      "Es igual que el ejemplo de clientes, cambiando el nombre de la tabla.",
+      "`select * from productos;`"
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Abrí `psql` como dice la Instalación y escribí la consulta. Terminala con `;` y apretá Enter." }
+      ],
+      "resultadoEsperado": "Ves los 8 productos, con su precio y su stock."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "En una tabla de clientes, ¿qué es una fila?",
+      "opciones": [
+        { "texto": "Un cliente con todos sus datos.", "correcta": true, "explicacion": "Cada fila es una cosa; cada columna, un dato de esa cosa." },
+        { "texto": "Un dato de todos los clientes, como el nombre.", "correcta": false, "explicacion": "Eso es una columna." },
+        { "texto": "La tabla entera.", "correcta": false, "explicacion": "La tabla tiene muchas filas." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué significa NULL en la ciudad de Eva?",
+      "opciones": [
+        { "texto": "Que no hay dato cargado.", "correcta": true, "explicacion": "NULL es \"sin valor\", distinto de un texto vacío." },
+        { "texto": "Que la ciudad se llama \"NULL\".", "correcta": false, "explicacion": "Es un valor especial, no un texto." },
+        { "texto": "Que hubo un error.", "correcta": false, "explicacion": "Es un valor válido." }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo sabe la base de quién es cada pedido?",
+      "opciones": [
+        { "texto": "Por el orden de las filas.", "correcta": false, "explicacion": "El orden no significa nada en una tabla." },
+        { "texto": "Por cliente_id, que guarda el id del cliente.", "correcta": true, "explicacion": "Las tablas se relacionan por sus ids." },
+        { "texto": "Por el nombre del cliente escrito en el pedido.", "correcta": false, "explicacion": "Se guarda el id, no el nombre." }
+      ]
+    }
+  ]
+}

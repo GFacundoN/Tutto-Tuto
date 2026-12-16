@@ -1,0 +1,82 @@
+{
+  "id": "errores-en-plpgsql",
+  "titulo": "Errores en PL/pgSQL: lanzarlos y atraparlos",
+  "minutos": 12,
+  "objetivo": "lanzar errores claros con RAISE y atrapar los esperables con un bloque EXCEPTION.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Un buen error dice **qué** pasó y **qué** hacer. `raise exception` acepta un mensaje y, con `using`, más datos: un código propio, un detalle y una sugerencia." },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "do $$\ndeclare\n  v_stock int;\nbegin\n  select stock into v_stock from productos where id = 4;\n  if v_stock = 0 then\n    raise exception 'Sin stock de Bombilla de acero'\n      using errcode = 'P0001',\n            detail = 'Stock actual: 0',\n            hint = 'Reponé con call reponer(4, n) antes de vender.';\n  end if;\nend;\n$$;", "ejecutable": true, "conErrores": true },
+    { "tipo": "lista", "items": [ "`do $$ ... $$` corre un bloque de PL/pgSQL una sola vez, sin crear una función. Sirve para probar.", "El `errcode` es el que recibe la app (en Java, `SQLException.getSQLState()`), así que conviene usar códigos fijos para errores de negocio." ] },
+    { "tipo": "texto", "md": "Para **atrapar** un error se agrega `exception` al final del bloque. Si algo falla entre `begin` y `exception`, se deshace lo de ese bloque y se ejecuta el manejador que corresponda:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "create function registrar_cliente(p_nombre text, p_email text)\nreturns text\nlanguage plpgsql\nas $$\nbegin\n  insert into clientes (nombre, email) values (p_nombre, p_email);\n  return 'creado';\nexception\n  when unique_violation then\n    return 'ese email ya existe';\nend;\n$$;\n\nselect registrar_cliente('Gabi Torres', 'gabi@mail.com');\nselect registrar_cliente('Otra Ana', 'ana@mail.com');", "ejecutable": true },
+    { "tipo": "lista", "items": [ "`unique_violation`, `check_violation`, `foreign_key_violation`, `not_null_violation`, `no_data_found`... cada error de PostgreSQL tiene nombre y código (`23505` es el de `unique_violation`).", "`when others` atrapa cualquiera. Dentro del manejador, `sqlerrm` es el mensaje y `sqlstate` el código." ] },
+    { "tipo": "texto", "md": "Atrapar todo y seguir como si nada esconde bugs. Si atrapás para registrar el error, volvé a lanzarlo con `raise` a secas:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "do $$\nbegin\n  update productos set precio = -1 where id = 1;\nexception\n  when others then\n    raise notice 'Falló con código % y mensaje: %', sqlstate, sqlerrm;\n    raise;\nend;\n$$;", "ejecutable": true, "conErrores": true },
+    { "tipo": "nota", "variante": "dato", "md": "Un bloque con `exception` abre un savepoint cada vez que se ejecuta, y eso tiene un costo. Usalo para errores que esperás y sabés manejar, no envolviendo todo por las dudas." },
+    { "tipo": "nota", "variante": "comparacion", "md": "Spring traduce el `sqlstate` a excepciones propias: un `23505` llega como `DuplicateKeyException` y un `23503` como `DataIntegrityViolationException`. Atraparlos en la base o en Java es una decisión de diseño: si la regla es de negocio y la usan varias apps, que la base devuelva un error claro.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "video": { "id": "-BPLFT9wZOg", "titulo": "Ciclos, excepciones y funciones en PL/pgSQL (2024)", "canal": "Programando con Coderdiaz", "inicio": 0, "fin": 1975, "idioma": "es" },
+    "docs": [
+      { "titulo": "postgresql.org: Errores y mensajes (RAISE)", "url": "https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html" },
+      { "titulo": "postgresql.org: Atrapar errores (EXCEPTION)", "url": "https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-ERROR-TRAPPING" },
+      { "titulo": "postgresql.org: Códigos de error", "url": "https://www.postgresql.org/docs/current/errcodes-appendix.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "sql",
+    "enunciado": "La función `cambiar_precio(p_producto int, p_precio numeric)` actualiza el precio. Hacé que devuelva `'precio inválido'` cuando el `check (precio > 0)` rechaza el valor, en vez de cortar con un error. Si todo sale bien, que devuelva `'actualizado'`.",
+    "inicial": "create function cambiar_precio(p_producto int, p_precio numeric)\nreturns text\nlanguage plpgsql\nas $$\nbegin\n  update productos set precio = p_precio where id = p_producto;\n  return 'actualizado';\nend;\n$$;",
+    "solucion": "create function cambiar_precio(p_producto int, p_precio numeric)\nreturns text\nlanguage plpgsql\nas $$\nbegin\n  update productos set precio = p_precio where id = p_producto;\n  return 'actualizado';\nexception\n  when check_violation then\n    return 'precio inválido';\nend;\n$$;",
+    "comprobaciones": [
+      {
+        "consulta": "select cambiar_precio(1, 5000)",
+        "mensaje": "Un precio válido devuelve \"actualizado\"."
+      },
+      {
+        "consulta": "select cambiar_precio(2, 0)",
+        "mensaje": "Un precio de 0 devuelve \"precio inválido\" sin cortar."
+      },
+      {
+        "consulta": "select id, precio from productos where id in (1, 2) order by id",
+        "mensaje": "Los precios quedaron bien: la Yerba cambió y el Café no."
+      }
+    ],
+    "pistas": [
+      "Agregá un bloque `exception` antes del `end;` final.",
+      "`exception when check_violation then return 'precio inválido';`"
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Probala en `psql` con `select cambiar_precio(2, 0);` antes y después de agregar el bloque `exception`." }
+      ],
+      "resultadoEsperado": "Antes da `ERROR: new row for relation \"productos\" violates check constraint`; después devuelve `precio inválido`."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué hace `raise;` a secas dentro de un manejador de exception?",
+      "opciones": [
+        { "texto": "Muestra un notice.", "correcta": false, "explicacion": "Eso es raise notice." },
+        { "texto": "Vuelve a lanzar el mismo error que se atrapó.", "correcta": true, "explicacion": "Sirve para registrar algo y no esconder el error." },
+        { "texto": "Termina la función sin error.", "correcta": false, "explicacion": "Lanza el error de nuevo." }
+      ]
+    },
+    {
+      "pregunta": "Dentro de un bloque con exception, un insert falla. ¿Qué pasa con lo que hizo el bloque?",
+      "opciones": [
+        { "texto": "Se deshace lo del bloque y corre el manejador.", "correcta": true, "explicacion": "Es un savepoint automático." },
+        { "texto": "Queda guardado hasta el error.", "correcta": false, "explicacion": "Se deshace." },
+        { "texto": "Se deshace toda la transacción.", "correcta": false, "explicacion": "Solo el bloque." }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué conviene un errcode fijo en los errores de negocio?",
+      "opciones": [
+        { "texto": "Porque la app puede decidir qué hacer según el código, sin leer el texto.", "correcta": true, "explicacion": "El texto puede cambiar; el código no." },
+        { "texto": "Porque sin errcode el error no se lanza.", "correcta": false, "explicacion": "Se lanza igual, con P0001." },
+        { "texto": "Porque PostgreSQL lo exige.", "correcta": false, "explicacion": "Es opcional." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "filtrar-y-ordenar",
+  "titulo": "Filtrar con WHERE y ordenar",
+  "minutos": 11,
+  "objetivo": "quedarte solo con las filas que cumplen una condición, ordenarlas y limitar cuántas ves.",
+  "explicacion": [
+    { "tipo": "texto", "md": "`where` filtra filas: solo pasan las que cumplen la condición." },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select nombre, precio\nfrom productos\nwhere categoria = 'Bazar' and precio < 10000;", "ejecutable": true },
+    { "tipo": "lista", "items": [ "Comparaciones: `=`, `<>` (distinto), `<`, `<=`, `>`, `>=`.", "Se combinan con `and`, `or` y `not`. Si mezclás `and` con `or`, usá paréntesis: `and` se evalúa primero." ] },
+    { "tipo": "texto", "md": "Hay atajos para condiciones comunes:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select nombre, categoria, precio\nfrom productos\nwhere categoria in ('Almacén', 'Golosinas')\n  and precio between 4000 and 6000;", "ejecutable": true },
+    { "tipo": "texto", "md": "Para buscar texto, `like` usa `%` como \"cualquier cosa\". `ilike` es lo mismo pero sin distinguir mayúsculas (es propio de PostgreSQL):" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select nombre from productos where nombre ilike '%de%';", "ejecutable": true },
+    { "tipo": "texto", "md": "`NULL` es especial: no es igual a nada, ni siquiera a otro `NULL`. Por eso `ciudad = null` nunca da verdadero. Se pregunta con `is null` o `is not null`:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select nombre from clientes where ciudad is null;", "ejecutable": true },
+    { "tipo": "nota", "variante": "error-comun", "md": "`where ciudad = null` no da error: devuelve **cero filas** sin avisar. Es uno de los bugs más silenciosos de SQL. Siempre `is null`." },
+    { "tipo": "texto", "md": "Para ordenar, `order by`. Por defecto es de menor a mayor (`asc`); `desc` invierte. `limit` corta el resultado:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select nombre, precio\nfrom productos\norder by precio desc\nlimit 3;", "ejecutable": true },
+    { "tipo": "lista", "items": [ "Sin `order by`, la base devuelve las filas **en el orden que le resulte cómodo**, que puede cambiar. Si el orden te importa, pedilo siempre.", "Podés ordenar por varias columnas: `order by categoria, precio desc`." ] },
+    { "tipo": "nota", "variante": "comparacion", "md": "`where` es el `filter` y `order by` el `sorted` de un stream, pero ejecutados en la base: con un índice, ni siquiera tiene que leer las filas que no pasan. Un `findAll()` seguido de un filtro en Java trae toda la tabla para tirar casi todo.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "video": { "id": "6JBsoPOwPew", "titulo": "Aprende SQL desde cero: WHERE y ORDER BY", "canal": "freeCodeCamp Español", "inicio": 6480, "fin": 6984, "idioma": "es" },
+    "docs": [
+      { "titulo": "postgresql.org: WHERE", "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-WHERE" },
+      { "titulo": "postgresql.org: Operadores de comparación", "url": "https://www.postgresql.org/docs/current/functions-comparison.html" },
+      { "titulo": "postgresql.org: LIKE e ILIKE", "url": "https://www.postgresql.org/docs/current/functions-matching.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "sql",
+    "enunciado": "Mostrá `nombre` y `precio` de los productos de la categoría `Bazar` que **tengan stock**, del más caro al más barato.",
+    "inicial": "select nombre, precio\nfrom productos;",
+    "solucion": "select nombre, precio\nfrom productos\nwhere categoria = 'Bazar' and stock > 0\norder by precio desc;",
+    "comprobaciones": [],
+    "compararSalida": true,
+    "pistas": [
+      "Son dos condiciones unidas con `and`: la categoría y que el stock sea mayor que 0.",
+      "Para \"del más caro al más barato\" el orden es `order by precio desc`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Corré la consulta en `psql` y después probala sin `and stock > 0`: tiene que aparecer la Bombilla." }
+      ],
+      "resultadoEsperado": "Ves Termo, Mate y Taza, en ese orden."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Cómo buscás los clientes sin ciudad cargada?",
+      "opciones": [
+        { "texto": "where ciudad = ''", "correcta": false, "explicacion": "Eso busca un texto vacío, que no es lo mismo que NULL." },
+        { "texto": "where ciudad is null", "correcta": true, "explicacion": "NULL se compara con is null." },
+        { "texto": "where ciudad = null", "correcta": false, "explicacion": "Nunca da verdadero: devuelve cero filas." }
+      ]
+    },
+    {
+      "pregunta": "Una consulta sin order by, ¿en qué orden devuelve las filas?",
+      "opciones": [
+        { "texto": "En el que le resulte cómodo a la base; puede cambiar.", "correcta": true, "explicacion": "Si te importa el orden, pedilo con order by." },
+        { "texto": "Siempre por id.", "correcta": false, "explicacion": "No está garantizado." },
+        { "texto": "En el orden en que se insertaron.", "correcta": false, "explicacion": "Tampoco está garantizado." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué devuelve `where nombre ilike '%café%'`?",
+      "opciones": [
+        { "texto": "Da error en PostgreSQL.", "correcta": false, "explicacion": "ilike es propio de PostgreSQL." },
+        { "texto": "Los nombres que contienen \"café\", sin importar mayúsculas.", "correcta": true, "explicacion": "ilike ignora mayúsculas y % es cualquier texto." },
+        { "texto": "Solo los que se llaman exactamente \"café\".", "correcta": false, "explicacion": "Los % permiten texto antes y después." }
+      ]
+    }
+  ]
+}

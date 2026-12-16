@@ -1,0 +1,68 @@
+{
+  "id": "joins",
+  "titulo": "Unir tablas con JOIN",
+  "minutos": 13,
+  "objetivo": "combinar datos de varias tablas con INNER JOIN y LEFT JOIN, y saber cuál usar.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Un pedido guarda `cliente_id`, no el nombre. Para ver los dos juntos, unís las tablas por esa columna con `join`:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select p.id, c.nombre, p.fecha, p.total\nfrom pedidos p\njoin clientes c on c.id = p.cliente_id\norder by p.id;", "ejecutable": true },
+    { "tipo": "lista", "items": [ "`pedidos p` le da un apodo corto a la tabla; después escribís `p.total` en vez de `pedidos.total`.", "`on c.id = p.cliente_id` dice cómo se emparejan las filas.", "`join` a secas es un **INNER JOIN**: solo aparecen las filas que tienen pareja en las dos tablas." ] },
+    { "tipo": "texto", "md": "Eva no tiene pedidos, así que no aparece. Si querés **todos** los clientes, tengan o no pedidos, usás `left join`: conserva todas las filas de la tabla de la izquierda y completa con `NULL` lo que no tiene pareja." },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select c.nombre, p.id as pedido, p.total\nfrom clientes c\nleft join pedidos p on p.cliente_id = c.id\norder by c.nombre;", "ejecutable": true },
+    { "tipo": "texto", "md": "Podés unir más de dos tablas. Este es el detalle de cada pedido:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select p.id as pedido, c.nombre as cliente, pr.nombre as producto, i.cantidad\nfrom pedidos p\njoin clientes c on c.id = p.cliente_id\njoin pedido_items i on i.pedido_id = p.id\njoin productos pr on pr.id = i.producto_id\norder by p.id, pr.nombre;", "ejecutable": true },
+    { "tipo": "nota", "variante": "error-comun", "md": "Con `left join` y `count`, contá una columna de la tabla de la derecha: `count(p.id)`. Si usás `count(*)`, Eva aparece con 1 pedido, porque su fila con NULL también cuenta." },
+    { "tipo": "nota", "variante": "comparacion", "md": "Esto es lo que genera Hibernate cuando navegás `pedido.getCliente()`. Si recorrés una lista de pedidos y en cada uno pedís el cliente, se hace una consulta por pedido (el famoso **N+1**). Un `join fetch` en JPQL lo resuelve con un solo JOIN como este.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "video": { "id": "6JBsoPOwPew", "titulo": "Aprende SQL desde cero: LEFT JOIN, RIGHT JOIN y tres tablas", "canal": "freeCodeCamp Español", "inicio": 8846, "fin": 9370, "idioma": "es" },
+    "docs": [
+      { "titulo": "postgresql.org: Uniones entre tablas (tutorial)", "url": "https://www.postgresql.org/docs/current/tutorial-join.html" },
+      { "titulo": "postgresql.org: Tipos de JOIN", "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "sql",
+    "enunciado": "Mostrá el `nombre` de **cada** cliente y cuántos pedidos tiene (`pedidos`), incluyendo a los que no tienen ninguno (con 0).",
+    "inicial": "select c.nombre, count(*) as pedidos\nfrom clientes c\njoin pedidos p on p.cliente_id = c.id\ngroup by c.id, c.nombre;",
+    "solucion": "select c.nombre, count(p.id) as pedidos\nfrom clientes c\nleft join pedidos p on p.cliente_id = c.id\ngroup by c.id, c.nombre;",
+    "comprobaciones": [],
+    "compararSalida": true,
+    "pistas": [
+      "Con `join` Eva desaparece porque no tiene pedidos. ¿Qué tipo de join conserva todas las filas de clientes?",
+      "Además, contá `p.id` y no `*`, para que los clientes sin pedidos den 0."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Corré las dos versiones en `psql` (la inicial y la tuya) y compará qué pasa con Eva." }
+      ],
+      "resultadoEsperado": "Ana tiene 2 pedidos; Bruno, Carla y Diego 1; Eva 0."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué hace un JOIN a secas (INNER JOIN)?",
+      "opciones": [
+        { "texto": "Devuelve todas las filas de la izquierda.", "correcta": false, "explicacion": "Eso es LEFT JOIN." },
+        { "texto": "Devuelve solo las filas que tienen pareja en las dos tablas.", "correcta": true, "explicacion": "Las que no tienen pareja quedan afuera." },
+        { "texto": "Devuelve todas las filas de las dos tablas.", "correcta": false, "explicacion": "Eso es FULL JOIN." }
+      ]
+    },
+    {
+      "pregunta": "Querés listar todos los productos con sus ventas, incluso los que nunca se vendieron. ¿Qué usás?",
+      "opciones": [
+        { "texto": "productos JOIN pedido_items", "correcta": false, "explicacion": "Los que no se vendieron desaparecen." },
+        { "texto": "pedido_items LEFT JOIN productos", "correcta": false, "explicacion": "Conserva los items, no todos los productos." },
+        { "texto": "productos LEFT JOIN pedido_items", "correcta": true, "explicacion": "Conserva todos los productos." }
+      ]
+    },
+    {
+      "pregunta": "Con LEFT JOIN, ¿por qué count(*) da 1 a un cliente sin pedidos?",
+      "opciones": [
+        { "texto": "Porque su fila, con NULL en las columnas del pedido, también se cuenta.", "correcta": true, "explicacion": "count(p.id) ignora ese NULL y da 0." },
+        { "texto": "Porque hay un error en los datos.", "correcta": false, "explicacion": "Los datos están bien." },
+        { "texto": "Porque LEFT JOIN inventa un pedido.", "correcta": false, "explicacion": "Solo completa con NULL." }
+      ]
+    }
+  ]
+}

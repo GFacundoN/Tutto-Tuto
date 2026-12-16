@@ -1,0 +1,95 @@
+{
+  "id": "triggers-en-el-equipo",
+  "titulo": "Triggers en un proyecto real: cuándo sí y cuándo no",
+  "minutos": 14,
+  "objetivo": "mantener datos derivados con un trigger, conocer sus costos y llevar funciones y triggers a un proyecto Spring con migraciones.",
+  "explicacion": [
+    { "tipo": "texto", "md": "El uso más común de un trigger en una app real: mantener un dato **derivado** siempre al día. En Mercadito, cada item que se agrega a un pedido tiene que descontar stock. Si eso vive en la base, ningún camino se lo saltea:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "create function descontar_stock()\nreturns trigger\nlanguage plpgsql\nas $$\nbegin\n  update productos set stock = stock - new.cantidad where id = new.producto_id;\n  return null;\nend;\n$$;\n\ncreate trigger pedido_items_descontar_stock\nafter insert on pedido_items\nfor each row\nexecute function descontar_stock();\n\ninsert into pedidos (cliente_id) values (5);\ninsert into pedido_items (pedido_id, producto_id, cantidad, precio_unitario) values (6, 7, 4, 3900);\nselect nombre, stock from productos where id = 7;", "ejecutable": true },
+    { "tipo": "texto", "md": "El Dulce de leche bajó de 25 a 21. Y si no alcanza, el `check (stock >= 0)` de productos hace fallar el `update` del trigger, y con él el `insert` del item:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "insert into pedido_items (pedido_id, producto_id, cantidad, precio_unitario) values (6, 8, 5, 6100);\nselect count(*) as items_del_pedido_6 from pedido_items where pedido_id = 6;", "ejecutable": true, "conErrores": true },
+    { "tipo": "texto", "md": "**Cuándo un trigger es buena idea:**" },
+    { "tipo": "lista", "items": [ "Auditoría e historial: tiene que pasar **siempre**, venga el cambio de donde venga.", "Datos derivados simples que tienen que estar al día (stock, totales, una fecha de modificación).", "Reglas que cruzan filas o tablas y que un `check` no puede expresar." ] },
+    { "tipo": "texto", "md": "**Cuándo no:**" },
+    { "tipo": "lista", "items": [ "**Lógica de negocio escondida.** Quien lee el código Java no ve que un `insert` también cambia otra tabla. Si un trigger hace algo sorprendente, alguien va a perder una tarde.", "**Cascadas**: un trigger que actualiza una tabla que tiene otro trigger que actualiza otra... Difícil de seguir y de depurar.", "**Cargas masivas**: un trigger por fila corre una vez por fila. Importar un millón de filas son un millón de ejecuciones.", "Cosas que salen de la base: mandar un mail o llamar a una API desde un trigger es mala idea (y si la transacción hace rollback, el mail ya salió)." ] },
+    { "tipo": "nota", "variante": "dato", "md": "Regla práctica del equipo: si la regla protege la **integridad de los datos**, va en la base (restricción o trigger). Si es un **proceso de negocio** que puede cambiar (descuentos, avisos, flujos), va en la app, donde se lee y se testea." },
+    { "tipo": "texto", "md": "**En un proyecto Spring Boot**, las funciones, procedimientos y triggers son código, y van en el repositorio como **migraciones**. Con Flyway:" },
+    { "tipo": "codigo", "lenguaje": "text", "codigo": "src/main/resources/db/migration/\n├── V1__tablas.sql\n├── V2__indices.sql\n├── V3__trigger_descontar_stock.sql\n└── R__funciones.sql" },
+    { "tipo": "lista", "items": [ "Los `V` (versionadas) corren **una vez**, en orden, y Flyway anota cuáles ya aplicó. Nunca se edita una que ya corrió: se agrega otra.", "Los `R` (repetibles) se vuelven a aplicar cada vez que cambia su contenido. Son ideales para funciones con `create or replace function`." ] },
+    { "tipo": "texto", "md": "Y desde el servicio, todo lo que hace un método `@Transactional` (incluido lo que disparen los triggers) está en la misma transacción:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Service\npublic class PedidoService {\n  private final JdbcTemplate jdbc;\n\n  public PedidoService(JdbcTemplate jdbc) {\n    this.jdbc = jdbc;\n  }\n\n  @Transactional\n  public void agregarItem(int pedidoId, int productoId, int cantidad, BigDecimal precio) {\n    // El trigger descuenta el stock en la misma transacción. Si no alcanza, el check falla,\n    // la base lanza un error y Spring hace rollback de todo el método.\n    jdbc.update(\n        \"insert into pedido_items (pedido_id, producto_id, cantidad, precio_unitario) values (?, ?, ?, ?)\",\n        pedidoId, productoId, cantidad, precio);\n  }\n}"
+    },
+    { "tipo": "nota", "variante": "error-comun", "md": "Si usás JPA, Hibernate no sabe que un trigger cambió otra tabla: la entidad `Producto` que ya tenías cargada en memoria sigue mostrando el stock viejo. Volvé a leerla (`entityManager.refresh(producto)`) si la necesitás después." }
+  ],
+  "recursos": {
+    "video": { "id": "-fYjhcbPIro", "titulo": "Transacciones en SQL y Spring Boot: @Transactional y rollbackFor (2025)", "canal": "Gabriel Chaldu", "inicio": 0, "fin": 1063, "idioma": "es" },
+    "docs": [
+      { "titulo": "postgresql.org: Visión general del comportamiento de los triggers", "url": "https://www.postgresql.org/docs/current/trigger-definition.html" },
+      { "titulo": "Spring Framework: Gestión declarativa de transacciones", "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative.html" },
+      { "titulo": "Flyway: Migraciones versionadas y repetibles", "url": "https://documentation.red-gate.com/fd/migrations-271585107.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "sql",
+    "enunciado": "Hacé que el `total` de cada pedido se mantenga solo: un trigger **after insert** sobre `pedido_items` que sume `cantidad * precio_unitario` al total del pedido. La función se tiene que llamar `sumar_al_total`.",
+    "inicial": "create function sumar_al_total()\nreturns trigger\nlanguage plpgsql\nas $$\nbegin\n  -- sumá al total del pedido new.pedido_id\n  return null;\nend;\n$$;",
+    "solucion": "create function sumar_al_total()\nreturns trigger\nlanguage plpgsql\nas $$\nbegin\n  update pedidos\n  set total = total + new.cantidad * new.precio_unitario\n  where id = new.pedido_id;\n  return null;\nend;\n$$;\n\ncreate trigger pedido_items_sumar_total\nafter insert on pedido_items\nfor each row\nexecute function sumar_al_total();",
+    "comprobaciones": [
+      {
+        "consulta": "insert into pedidos (cliente_id) values (5) returning id, total",
+        "mensaje": "Se crea un pedido nuevo para Eva."
+      },
+      {
+        "consulta": "insert into pedido_items (pedido_id, producto_id, cantidad, precio_unitario) values (6, 1, 2, 4500), (6, 6, 1, 5400)",
+        "mensaje": "Se le agregan dos items."
+      },
+      {
+        "consulta": "select total from pedidos where id = 6",
+        "mensaje": "El total del pedido 6 es la suma de sus items."
+      },
+      {
+        "consulta": "select id, total from pedidos where id < 6 order by id",
+        "mensaje": "Los demás pedidos no cambiaron."
+      }
+    ],
+    "pistas": [
+      "Adentro de la función: `update pedidos set total = total + new.cantidad * new.precio_unitario where id = new.pedido_id;`",
+      "Y falta el trigger: `create trigger ... after insert on pedido_items for each row execute function sumar_al_total();`"
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Creá el trigger en `psql`, agregá un item a un pedido y mirá su total con `select id, total from pedidos;`." }
+      ],
+      "resultadoEsperado": "El pedido 6 queda con total 14400.00 (2 × 4500 + 5400)."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Cuál de estos es un buen uso de un trigger?",
+      "opciones": [
+        { "texto": "Calcular un descuento que marketing cambia cada mes.", "correcta": false, "explicacion": "Es lógica de negocio que cambia: va en la app." },
+        { "texto": "Registrar en una tabla de auditoría cada cambio de precio.", "correcta": true, "explicacion": "Tiene que pasar siempre, venga de donde venga." },
+        { "texto": "Mandar un mail de bienvenida al insertar un cliente.", "correcta": false, "explicacion": "Si la transacción hace rollback, el mail ya salió." }
+      ]
+    },
+    {
+      "pregunta": "En Flyway, ¿qué hacés si una migración V3 que ya corrió tenía un error?",
+      "opciones": [
+        { "texto": "Editás V3 y volvés a desplegar.", "correcta": false, "explicacion": "Flyway detecta el cambio y falla la validación." },
+        { "texto": "Borrás la tabla de historial de Flyway.", "correcta": false, "explicacion": "Perdés el registro de qué se aplicó." },
+        { "texto": "Agregás una V4 que lo corrige.", "correcta": true, "explicacion": "Las versionadas ya aplicadas no se editan." }
+      ]
+    },
+    {
+      "pregunta": "Un trigger cambió el stock y tu código Java tenía la entidad Producto cargada. ¿Qué ve?",
+      "opciones": [
+        { "texto": "Un error.", "correcta": false, "explicacion": "No hay error: ve un dato desactualizado." },
+        { "texto": "El stock viejo, hasta que la vuelva a leer.", "correcta": true, "explicacion": "Hibernate no sabe lo que hizo el trigger." },
+        { "texto": "El stock nuevo, automáticamente.", "correcta": false, "explicacion": "Hibernate no se entera." }
+      ]
+    }
+  ]
+}

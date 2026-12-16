@@ -1,0 +1,81 @@
+{
+  "id": "modificar-datos",
+  "titulo": "Insertar, actualizar y borrar",
+  "minutos": 12,
+  "objetivo": "cambiar datos con INSERT, UPDATE y DELETE, ver qué cambió con RETURNING y no romper nada sin querer.",
+  "explicacion": [
+    { "tipo": "texto", "md": "`insert` agrega filas. Nombrá siempre las columnas: así el orden de la tabla no importa, y las que no nombrás toman su valor por defecto (el `id`, por ejemplo, lo pone la base)." },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "insert into clientes (nombre, email, ciudad)\nvalues ('Facundo Rey', 'facu@mail.com', 'Salta')\nreturning id, nombre;", "ejecutable": true },
+    { "tipo": "texto", "md": "`returning` te devuelve las filas que se tocaron. Es la forma de saber el `id` que asignó la base, en la misma sentencia." },
+    { "tipo": "texto", "md": "`update` cambia filas existentes. El `where` dice **cuáles**:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "update productos\nset precio = precio * 1.10, stock = stock + 5\nwhere id = 3\nreturning nombre, precio, stock;", "ejecutable": true },
+    { "tipo": "texto", "md": "`delete` las borra:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "delete from pedidos\nwhere estado = 'cancelado'\nreturning id;", "ejecutable": true },
+    { "tipo": "texto", "md": "El pedido 4 tenía items: se borraron solos porque `pedido_items` se creó con `on delete cascade`. Sin eso, PostgreSQL no te deja borrar un pedido con items (lo vas a ver en la lección de restricciones)." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Un `update` o un `delete` **sin where** afecta a **toda la tabla**. Antes de correrlo, escribí primero el `select` con el mismo `where`, mirá las filas, y recién ahí cambiá `select` por `update`. Y si es una base importante, hacelo dentro de una transacción (lo ves el Día 4)." },
+    { "tipo": "texto", "md": "PostgreSQL tiene además el **upsert**: insertar, o actualizar si ya existe. Se apoya en una restricción única, como la del email:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "insert into clientes (nombre, email, ciudad)\nvalues ('Ana Gómez', 'ana@mail.com', 'Villa María')\non conflict (email) do update set ciudad = excluded.ciudad\nreturning id, nombre, ciudad;", "ejecutable": true },
+    { "tipo": "texto", "md": "`excluded` son los valores que intentaste insertar. Ana ya existía, así que solo se actualizó su ciudad." },
+    { "tipo": "nota", "variante": "comparacion", "md": "`repository.save(entidad)` hace un INSERT o un UPDATE según si la entidad tiene id. Un `@Modifying @Query(\"update ...\")` de Spring Data te deja hacer actualizaciones masivas como estas, sin cargar cada entidad en memoria.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "video": { "id": "6JBsoPOwPew", "titulo": "Aprende SQL desde cero: UPDATE y DELETE", "canal": "freeCodeCamp Español", "inicio": 5580, "fin": 6220, "idioma": "es" },
+    "docs": [
+      { "titulo": "postgresql.org: INSERT", "url": "https://www.postgresql.org/docs/current/sql-insert.html" },
+      { "titulo": "postgresql.org: UPDATE", "url": "https://www.postgresql.org/docs/current/sql-update.html" },
+      { "titulo": "postgresql.org: Devolver datos de filas modificadas (RETURNING)", "url": "https://www.postgresql.org/docs/current/dml-returning.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "sql",
+    "enunciado": "Aumentá un 10% el precio de **todos** los productos de `Bazar`, y registrá a la clienta `Lucía Sosa`, email `lucia@mail.com`, de `Salta`.",
+    "inicial": "update productos\nset precio = precio * 1.10;",
+    "solucion": "update productos\nset precio = precio * 1.10\nwhere categoria = 'Bazar';\n\ninsert into clientes (nombre, email, ciudad)\nvalues ('Lucía Sosa', 'lucia@mail.com', 'Salta');",
+    "comprobaciones": [
+      {
+        "consulta": "select id, precio from productos order by id",
+        "mensaje": "Los precios de Bazar subieron 10% y los demás quedaron igual."
+      },
+      {
+        "consulta": "select nombre, email, ciudad from clientes order by id",
+        "mensaje": "Lucía está cargada con su email y su ciudad."
+      }
+    ],
+    "pistas": [
+      "El `update` inicial no tiene `where`: está subiendo los precios de todo. Limitalo a la categoría Bazar.",
+      "Para Lucía: `insert into clientes (nombre, email, ciudad) values (...)`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Antes del `update`, corré `select id, nombre, precio from productos where categoria = 'Bazar';` para ver qué filas vas a tocar." }
+      ],
+      "resultadoEsperado": "El Mate pasa a 10450.00, el Termo a 30800.00, y Lucía aparece con id 6."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué pasa con `delete from pedidos;` sin where?",
+      "opciones": [
+        { "texto": "No hace nada.", "correcta": false, "explicacion": "Borra todo." },
+        { "texto": "Borra todos los pedidos.", "correcta": true, "explicacion": "Sin where, afecta a toda la tabla." },
+        { "texto": "Da error por falta de where.", "correcta": false, "explicacion": "PostgreSQL lo ejecuta igual." }
+      ]
+    },
+    {
+      "pregunta": "¿Para qué sirve returning?",
+      "opciones": [
+        { "texto": "Para repetir la sentencia.", "correcta": false, "explicacion": "No hace eso." },
+        { "texto": "Para ver las filas que se insertaron, cambiaron o borraron, en la misma sentencia.", "correcta": true, "explicacion": "Por ejemplo, el id asignado." },
+        { "texto": "Para deshacer el cambio.", "correcta": false, "explicacion": "Para eso está ROLLBACK." }
+      ]
+    },
+    {
+      "pregunta": "En un upsert, ¿qué es excluded?",
+      "opciones": [
+        { "texto": "La fila que ya existía.", "correcta": false, "explicacion": "Esa es la de la tabla." },
+        { "texto": "Una tabla de filas borradas.", "correcta": false, "explicacion": "No existe esa tabla." },
+        { "texto": "La fila que intentaste insertar y chocó con una existente.", "correcta": true, "explicacion": "Con eso decidís qué actualizar." }
+      ]
+    }
+  ]
+}

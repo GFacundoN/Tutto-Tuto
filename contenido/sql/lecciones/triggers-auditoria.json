@@ -1,0 +1,85 @@
+{
+  "id": "triggers-auditoria",
+  "titulo": "Triggers AFTER: auditar cada cambio",
+  "minutos": 13,
+  "objetivo": "registrar quién cambió qué y cuándo con un trigger after, usando old, new y TG_OP.",
+  "explicacion": [
+    { "tipo": "texto", "md": "\"¿Quién bajó el precio del Termo?\" Sin un registro, nadie sabe. Un trigger **after** se dispara cuando el cambio ya se hizo y es ideal para dejar constancia en otra tabla." },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "create table auditoria (\n  id bigint generated always as identity primary key,\n  tabla text not null,\n  operacion text not null,\n  antes jsonb,\n  despues jsonb,\n  usuario text not null default current_user,\n  cuando timestamptz not null default now()\n);\n\ncreate function auditar()\nreturns trigger\nlanguage plpgsql\nas $$\nbegin\n  insert into auditoria (tabla, operacion, antes, despues)\n  values (\n    tg_table_name,\n    tg_op,\n    case when tg_op in ('UPDATE', 'DELETE') then to_jsonb(old) end,\n    case when tg_op in ('INSERT', 'UPDATE') then to_jsonb(new) end\n  );\n  return null;\nend;\n$$;\n\ncreate trigger productos_auditar\nafter insert or update or delete on productos\nfor each row\nexecute function auditar();\n\nupdate productos set precio = 26000 where id = 5;\ndelete from productos where id = 4;\n\nselect operacion, antes ->> 'nombre' as producto, antes ->> 'precio' as antes, despues ->> 'precio' as despues, usuario\nfrom auditoria order by id;", "ejecutable": true },
+    { "tipo": "lista", "items": [ "`tg_op` dice qué operación disparó el trigger (`INSERT`, `UPDATE` o `DELETE`) y `tg_table_name`, en qué tabla. Así **una sola función** sirve para auditar cualquier tabla.", "`to_jsonb(old)` convierte la fila entera en JSON: si mañana la tabla tiene otra columna, la auditoría la incluye sola.", "`->>` saca un campo del JSON como texto.", "En un trigger after, el valor que devolvés se ignora: se suele devolver `null`.", "El registro de auditoría está en la **misma transacción** que el cambio: si el cambio se deshace, la auditoría también. Nunca queda auditado algo que no pasó." ] },
+    { "tipo": "texto", "md": "Un trigger puede ser **por fila** o **por sentencia**. `for each statement` corre una sola vez aunque el `update` toque mil filas; sirve, por ejemplo, para contar operaciones:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "create function avisar_cambio_masivo()\nreturns trigger\nlanguage plpgsql\nas $$\nbegin\n  raise notice 'Se ejecutó un % sobre %', tg_op, tg_table_name;\n  return null;\nend;\n$$;\n\ncreate trigger productos_por_sentencia\nafter update on productos\nfor each statement\nexecute function avisar_cambio_masivo();\n\nupdate productos set precio = precio * 1.05 where categoria = 'Almacén';", "ejecutable": true },
+    { "tipo": "texto", "md": "Un solo aviso, aunque el `update` cambió tres productos. Y como el trigger de auditoría de arriba es por fila, ese mismo `update` dejó tres registros en `auditoria`." },
+    { "tipo": "nota", "variante": "dato", "md": "`current_user` en la base suele ser el usuario de la conexión de la app, el mismo para todos. Para saber qué **persona** hizo el cambio, la app tiene que contárselo a la base, por ejemplo con `set local app.usuario = 'ana'` en la transacción y `current_setting('app.usuario', true)` en el trigger." },
+    { "tipo": "nota", "variante": "comparacion", "md": "Hibernate Envers hace algo parecido desde Java (`@Audited`). La diferencia es la de siempre: el trigger también audita lo que no pasa por Hibernate, como un `update` a mano en producción.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "video": { "id": "bDHXCrIvjOc", "titulo": "PostgreSQL: procedimientos, funciones avanzadas, SQL dinámico y triggers (2026)", "canal": "El Ingeniero de Datos", "inicio": 0, "fin": 1097, "idioma": "es" },
+    "docs": [
+      { "titulo": "postgresql.org: Funciones de trigger en PL/pgSQL", "url": "https://www.postgresql.org/docs/current/plpgsql-trigger.html" },
+      { "titulo": "postgresql.org: Ejemplo de auditoría con triggers", "url": "https://www.postgresql.org/docs/current/plpgsql-trigger.html#PLPGSQL-TRIGGER-AUDIT-EXAMPLE" },
+      { "titulo": "postgresql.org: Funciones de JSON", "url": "https://www.postgresql.org/docs/current/functions-json.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "sql",
+    "enunciado": "Ya existe la tabla `historial_precios`. Creá la función `registrar_precio` y un trigger **after update** sobre `productos` que guarde `producto_id`, `precio_anterior` y `precio_nuevo` **solo cuando el precio cambia de verdad** (un update que deja el mismo precio, o que cambia otra columna, no se registra).",
+    "preparacion": "create table historial_precios (\n  id int generated always as identity primary key,\n  producto_id int not null,\n  precio_anterior numeric(10, 2) not null,\n  precio_nuevo numeric(10, 2) not null,\n  cambiado timestamptz not null default now()\n);",
+    "inicial": "create function registrar_precio()\nreturns trigger\nlanguage plpgsql\nas $$\nbegin\n  insert into historial_precios (producto_id, precio_anterior, precio_nuevo)\n  values (new.id, new.precio, new.precio);\n  return null;\nend;\n$$;\n\ncreate trigger productos_historial\nafter update on productos\nfor each row\nexecute function registrar_precio();",
+    "solucion": "create function registrar_precio()\nreturns trigger\nlanguage plpgsql\nas $$\nbegin\n  insert into historial_precios (producto_id, precio_anterior, precio_nuevo)\n  values (new.id, old.precio, new.precio);\n  return null;\nend;\n$$;\n\ncreate trigger productos_historial\nafter update of precio on productos\nfor each row\nwhen (old.precio is distinct from new.precio)\nexecute function registrar_precio();",
+    "comprobaciones": [
+      {
+        "consulta": "update productos set precio = 5000 where id = 1",
+        "mensaje": "Cambio de precio de la Yerba."
+      },
+      {
+        "consulta": "update productos set stock = 50 where id = 2",
+        "mensaje": "Cambio de stock del Café (no cambia el precio)."
+      },
+      {
+        "consulta": "update productos set precio = precio where id = 3",
+        "mensaje": "Update del Mate con el mismo precio."
+      },
+      {
+        "consulta": "select producto_id, precio_anterior, precio_nuevo from historial_precios order by id",
+        "mensaje": "El historial tiene un solo registro, con el precio anterior y el nuevo de la Yerba."
+      }
+    ],
+    "pistas": [
+      "El precio anterior está en `old`, no en `new`.",
+      "Para registrar solo cuando cambia: `when (old.precio is distinct from new.precio)` en el `create trigger`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "En `psql`, después de crear el trigger, corré los tres updates de las comprobaciones y mirá `select * from historial_precios;`." }
+      ],
+      "resultadoEsperado": "Una sola fila: producto 1, de 4500.00 a 5000.00."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Por qué la auditoría usa un trigger after y no before?",
+      "opciones": [
+        { "texto": "Porque before no puede hacer insert en otra tabla.", "correcta": false, "explicacion": "Puede, pero no es su propósito." },
+        { "texto": "Porque after es más rápido.", "correcta": false, "explicacion": "No es por velocidad." },
+        { "texto": "Porque registra el cambio cuando ya se hizo, sin modificar la fila.", "correcta": true, "explicacion": "Un before es para corregir o validar la fila." }
+      ]
+    },
+    {
+      "pregunta": "Si la transacción que cambió el precio hace rollback, ¿qué pasa con el registro de auditoría?",
+      "opciones": [
+        { "texto": "Queda marcado como deshecho.", "correcta": false, "explicacion": "Simplemente no existe." },
+        { "texto": "Se deshace también: está en la misma transacción.", "correcta": true, "explicacion": "Nunca queda auditado algo que no pasó." },
+        { "texto": "Queda guardado.", "correcta": false, "explicacion": "Se deshace junto con el cambio." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué diferencia hay entre for each row y for each statement?",
+      "opciones": [
+        { "texto": "Por fila corre una vez por cada fila afectada; por sentencia, una sola vez.", "correcta": true, "explicacion": "Un update de mil filas dispara mil o uno." },
+        { "texto": "Ninguna.", "correcta": false, "explicacion": "Cambia cuántas veces se ejecuta." },
+        { "texto": "for each statement no existe en PostgreSQL.", "correcta": false, "explicacion": "Existe." }
+      ]
+    }
+  ]
+}

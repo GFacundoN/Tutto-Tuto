@@ -1,0 +1,78 @@
+{
+  "id": "triggers-before",
+  "titulo": "Triggers BEFORE: corregir y validar antes de guardar",
+  "minutos": 13,
+  "objetivo": "escribir un trigger que se dispara antes de cada insert o update para normalizar o rechazar datos.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Un **trigger** es código que la base ejecuta **sola** cuando pasa algo en una tabla: un `insert`, un `update` o un `delete`. No lo llama nadie: se dispara." },
+    { "tipo": "texto", "md": "Se arma en dos partes: una **función de trigger** (qué hacer) y el **trigger** (cuándo hacerlo). Este normaliza los emails de los clientes:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "create function normalizar_email()\nreturns trigger\nlanguage plpgsql\nas $$\nbegin\n  new.email := lower(trim(new.email));\n  return new;\nend;\n$$;\n\ncreate trigger clientes_normalizar_email\nbefore insert or update of email on clientes\nfor each row\nexecute function normalizar_email();\n\ninsert into clientes (nombre, email) values ('Hernán Ríos', '  Hernan.Rios@MAIL.com ')\nreturning nombre, email;", "ejecutable": true },
+    { "tipo": "lista", "items": [ "`returns trigger`: es una función especial, solo para triggers.", "`new` es la fila que se va a guardar. En un trigger **before** la podés modificar, y lo que devolvés con `return new` es lo que se guarda.", "`before insert or update of email`: se dispara antes de insertar, o antes de actualizar **la columna email**.", "`for each row`: corre una vez por cada fila afectada." ] },
+    { "tipo": "texto", "md": "Si un trigger before devuelve `null`, la fila **no se guarda**, sin error. Y si lanza una excepción, la sentencia entera falla. Así se valida una regla que un `check` no puede expresar, porque mira otra fila o compara con el valor anterior:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "create function controlar_suba_de_precio()\nreturns trigger\nlanguage plpgsql\nas $$\nbegin\n  if new.precio > old.precio * 1.5 then\n    raise exception 'El precio de % no puede subir más de 50%% de una vez (de % a %)',\n      old.nombre, old.precio, new.precio;\n  end if;\n  return new;\nend;\n$$;\n\ncreate trigger productos_controlar_suba\nbefore update of precio on productos\nfor each row\nexecute function controlar_suba_de_precio();\n\nupdate productos set precio = 4900 where id = 1;\nupdate productos set precio = 90000 where id = 5;", "ejecutable": true, "conErrores": true },
+    { "tipo": "lista", "items": [ "`old` es la fila **como estaba** antes del cambio. Existe en `update` y `delete`; en `insert` no hay fila vieja.", "`%%` escribe un `%` literal en el mensaje.", "La Yerba sube un 9%, pasa. El Termo quiere subir más del 200%, y se rechaza." ] },
+    { "tipo": "texto", "md": "Con `when` el trigger ni siquiera se ejecuta si la condición no se cumple, que es más eficiente que preguntar adentro:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "create function marcar_sin_stock()\nreturns trigger\nlanguage plpgsql\nas $$\nbegin\n  raise notice '% se quedó sin stock', new.nombre;\n  return new;\nend;\n$$;\n\ncreate trigger productos_sin_stock\nbefore update of stock on productos\nfor each row\nwhen (new.stock = 0 and old.stock > 0)\nexecute function marcar_sin_stock();\n\nupdate productos set stock = 0 where id = 8;", "ejecutable": true },
+    { "tipo": "nota", "variante": "error-comun", "md": "Un trigger before que se olvida del `return new` (o devuelve `null`) hace que los insert y update **no guarden nada y no avisen**. Si \"la base no guarda\", revisá los triggers." },
+    { "tipo": "nota", "variante": "comparacion", "md": "Es parecido a un `@PrePersist` / `@PreUpdate` de JPA, con una diferencia importante: el trigger corre **siempre**, venga el cambio de tu app, de un script o de otra app. El `@PrePersist` solo si pasa por Hibernate.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "video": { "id": "Jpl2d_ce8-4", "titulo": "TRIGGERS: introducción y ejercicios resueltos en PL/pgSQL (2020)", "canal": "Juaramir", "inicio": 0, "fin": 942, "idioma": "es" },
+    "docs": [
+      { "titulo": "postgresql.org: CREATE TRIGGER", "url": "https://www.postgresql.org/docs/current/sql-createtrigger.html" },
+      { "titulo": "postgresql.org: Funciones de trigger en PL/pgSQL", "url": "https://www.postgresql.org/docs/current/plpgsql-trigger.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "sql",
+    "enunciado": "Creá un trigger `before insert or update` sobre `productos` que guarde el `nombre` **sin espacios** al principio ni al final y la `categoria` con la primera letra en mayúscula (`initcap`). La función se tiene que llamar `normalizar_producto`.",
+    "inicial": "create function normalizar_producto()\nreturns trigger\nlanguage plpgsql\nas $$\nbegin\n  new.nombre := trim(new.nombre);\nend;\n$$;",
+    "solucion": "create function normalizar_producto()\nreturns trigger\nlanguage plpgsql\nas $$\nbegin\n  new.nombre := trim(new.nombre);\n  new.categoria := initcap(new.categoria);\n  return new;\nend;\n$$;\n\ncreate trigger productos_normalizar\nbefore insert or update on productos\nfor each row\nexecute function normalizar_producto();",
+    "comprobaciones": [
+      {
+        "consulta": "insert into productos (nombre, categoria, precio, stock) values ('  Pava eléctrica  ', 'bazar', 52000, 2) returning nombre, categoria",
+        "mensaje": "Un producto nuevo se guarda normalizado."
+      },
+      {
+        "consulta": "update productos set categoria = 'golosinas', nombre = ' Alfajores x 12 ' where id = 6 returning nombre, categoria",
+        "mensaje": "Al editar uno existente también se normaliza."
+      }
+    ],
+    "pistas": [
+      "A la función le falta normalizar la categoría y el `return new;`. Y falta crear el trigger.",
+      "`create trigger productos_normalizar before insert or update on productos for each row execute function normalizar_producto();`"
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Creá el trigger en `psql` y mirá con `\\d productos`: abajo de todo aparece en la lista de triggers." }
+      ],
+      "resultadoEsperado": "El insert devuelve `Pava eléctrica` y `Bazar`, sin los espacios."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "En un trigger before, ¿qué pasa si la función devuelve null?",
+      "opciones": [
+        { "texto": "Da error.", "correcta": false, "explicacion": "No da error: es silencioso." },
+        { "texto": "La fila no se guarda, sin error.", "correcta": true, "explicacion": "Por eso es clave el return new." },
+        { "texto": "Se guarda la fila sin cambios.", "correcta": false, "explicacion": "No se guarda." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué es old en un trigger de update?",
+      "opciones": [
+        { "texto": "El valor por defecto de la columna.", "correcta": false, "explicacion": "No tiene que ver." },
+        { "texto": "La fila como estaba antes del cambio.", "correcta": true, "explicacion": "new es como va a quedar." },
+        { "texto": "La fila más vieja de la tabla.", "correcta": false, "explicacion": "Es la misma fila, antes del cambio." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué ventaja tiene un trigger sobre un @PrePersist de JPA?",
+      "opciones": [
+        { "texto": "Es más rápido de escribir.", "correcta": false, "explicacion": "No es esa la diferencia." },
+        { "texto": "Corre siempre, venga el cambio de donde venga.", "correcta": true, "explicacion": "@PrePersist solo corre si el cambio pasa por Hibernate." },
+        { "texto": "Es más fácil de testear.", "correcta": false, "explicacion": "Suele ser al revés." }
+      ]
+    }
+  ]
+}

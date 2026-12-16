@@ -1,0 +1,74 @@
+{
+  "id": "funciones",
+  "titulo": "Funciones en SQL y en PL/pgSQL",
+  "minutos": 13,
+  "objetivo": "escribir funciones que guardan una regla en la base y se usan dentro de cualquier consulta.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Una **función** recibe parámetros, devuelve un valor y se usa dentro de una consulta, como `upper()` o `round()`. Las más simples se escriben en SQL puro:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "create function precio_con_iva(precio numeric)\nreturns numeric\nlanguage sql\nimmutable\nreturn round(precio * 1.21, 2);\n\nselect nombre, precio, precio_con_iva(precio) from productos;", "ejecutable": true },
+    { "tipo": "lista", "items": [ "`returns numeric`: el tipo que devuelve.", "`immutable`: con los mismos parámetros devuelve siempre lo mismo (no lee tablas). Le permite a PostgreSQL optimizar. Si lee tablas, es `stable`; si cambia datos, `volatile` (el valor por defecto)." ] },
+    { "tipo": "texto", "md": "Cuando hace falta lógica (variables, `if`, bucles), se usa **PL/pgSQL**, el lenguaje procedural de PostgreSQL. El cuerpo va entre `$$`:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "create function estado_stock(p_producto int)\nreturns text\nlanguage plpgsql\nstable\nas $$\ndeclare\n  v_stock int;\nbegin\n  select stock into v_stock from productos where id = p_producto;\n\n  if v_stock is null then\n    return 'no existe';\n  elsif v_stock = 0 then\n    return 'agotado';\n  elsif v_stock < 5 then\n    return 'quedan pocos';\n  else\n    return 'disponible';\n  end if;\nend;\n$$;\n\nselect nombre, stock, estado_stock(id) from productos order by id;", "ejecutable": true },
+    { "tipo": "lista", "items": [ "`declare` define variables; `select ... into` guarda el resultado de una consulta en una variable.", "Si el `select` no encuentra filas, la variable queda en `NULL`.", "Usá un prefijo como `p_` en los parámetros y `v_` en las variables, para no confundirlos con columnas que se llamen igual." ] },
+    { "tipo": "texto", "md": "Una función también puede devolver una **tabla** entera, y se usa en el `from` como si fuera una:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "create function productos_de(p_categoria text)\nreturns table (nombre text, precio numeric)\nlanguage sql\nstable\nas $$\n  select p.nombre, p.precio from productos p where p.categoria = p_categoria order by p.precio;\n$$;\n\nselect * from productos_de('Almacén');", "ejecutable": true },
+    { "tipo": "nota", "variante": "dato", "md": "Para cambiar una función existente usás `create or replace function`. Si cambiás los tipos de los parámetros, en cambio, es otra función: hay que borrar la vieja con `drop function`." },
+    { "tipo": "nota", "variante": "comparacion", "md": "Es como un método estático que vive en la base. Spring Data JPA puede llamarla dentro de JPQL con `function('estado_stock', p.id)` o en una `@Query(nativeQuery = true)`.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "video": { "id": "Kd1S9E1U6Bc", "titulo": "Introducción a PL/pgSQL, usos e implementaciones (2024)", "canal": "Programando con Coderdiaz", "inicio": 0, "fin": 2590, "idioma": "es" },
+    "docs": [
+      { "titulo": "postgresql.org: CREATE FUNCTION", "url": "https://www.postgresql.org/docs/current/sql-createfunction.html" },
+      { "titulo": "postgresql.org: PL/pgSQL", "url": "https://www.postgresql.org/docs/current/plpgsql-overview.html" },
+      { "titulo": "postgresql.org: Estructuras de control de PL/pgSQL", "url": "https://www.postgresql.org/docs/current/plpgsql-control-structures.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "sql",
+    "enunciado": "Creá la función `total_cliente(p_cliente int)` que devuelva cuánto gastó un cliente: la suma del `total` de sus pedidos **que no estén cancelados**. Si no tiene ninguno, tiene que devolver `0` (no `NULL`).",
+    "inicial": "create function total_cliente(p_cliente int)\nreturns numeric\nlanguage sql\nstable\nas $$\n  select sum(total) from pedidos where cliente_id = p_cliente;\n$$;",
+    "solucion": "create function total_cliente(p_cliente int)\nreturns numeric\nlanguage sql\nstable\nas $$\n  select coalesce(sum(total), 0)\n  from pedidos\n  where cliente_id = p_cliente and estado <> 'cancelado';\n$$;",
+    "comprobaciones": [
+      {
+        "consulta": "select id, total_cliente(id) from clientes order by id",
+        "mensaje": "Cada cliente tiene el total correcto, con 0 si no gastó nada."
+      }
+    ],
+    "pistas": [
+      "Faltan dos cosas: excluir los pedidos cancelados y que un cliente sin pedidos dé 0.",
+      "`coalesce(sum(total), 0)` devuelve 0 cuando la suma da NULL, y el `where` necesita `and estado <> 'cancelado'`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Creá la función en `psql`, probala con `select nombre, total_cliente(id) from clientes;` y mirala con `\\df total_cliente`." }
+      ],
+      "resultadoEsperado": "Ana gastó 32400, Bruno 28000, Carla 0 (su pedido está cancelado), Diego 16200 y Eva 0."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Cuándo una función es immutable?",
+      "opciones": [
+        { "texto": "Cuando con los mismos parámetros siempre devuelve lo mismo y no lee tablas.", "correcta": true, "explicacion": "Como precio_con_iva." },
+        { "texto": "Cuando no recibe parámetros.", "correcta": false, "explicacion": "No tiene que ver con los parámetros." },
+        { "texto": "Cuando no se puede borrar.", "correcta": false, "explicacion": "Se puede borrar igual." }
+      ]
+    },
+    {
+      "pregunta": "En PL/pgSQL, un `select stock into v_stock` no encuentra filas. ¿Qué queda en v_stock?",
+      "opciones": [
+        { "texto": "Da error.", "correcta": false, "explicacion": "Solo da error si usás into strict." },
+        { "texto": "NULL", "correcta": true, "explicacion": "No da error: la variable queda sin valor." },
+        { "texto": "0", "correcta": false, "explicacion": "NULL no es lo mismo que 0." }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué el ejercicio usa coalesce(sum(total), 0)?",
+      "opciones": [
+        { "texto": "Para redondear el total.", "correcta": false, "explicacion": "Para eso está round." },
+        { "texto": "Porque sum de ninguna fila da NULL, y queremos 0.", "correcta": true, "explicacion": "coalesce devuelve el primer valor no nulo." },
+        { "texto": "Porque sum no funciona con numeric.", "correcta": false, "explicacion": "Funciona." }
+      ]
+    }
+  ]
+}

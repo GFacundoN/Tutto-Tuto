@@ -1,0 +1,84 @@
+{
+  "id": "tablas-y-restricciones",
+  "titulo": "Crear tablas que se defienden solas",
+  "minutos": 13,
+  "objetivo": "crear tablas con tipos, clave primaria, claves foráneas y restricciones que rechazan datos inválidos.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Una tabla bien hecha **no deja guardar datos inválidos**, venga de donde venga el `insert`: tu app, un script, otra app. Así se ve una tabla de envíos para Mercadito:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "create table envios (\n  id int generated always as identity primary key,\n  pedido_id int not null references pedidos (id),\n  empresa text not null,\n  costo numeric(10, 2) not null check (costo >= 0),\n  codigo_seguimiento text unique,\n  entregado boolean not null default false,\n  creado timestamptz not null default now()\n);\n\ninsert into envios (pedido_id, empresa, costo) values (1, 'Correo', 3500)\nreturning id, entregado;", "ejecutable": true },
+    { "tipo": "lista", "items": [ "**Tipos**: `int`, `numeric(10, 2)` (plata: nunca `float`, que redondea mal), `text`, `boolean`, `date` y `timestamptz` (fecha y hora con zona horaria).", "`generated always as identity`: la base numera sola. Es la forma estándar y moderna; `serial`, que usa la base de práctica, es la forma vieja y vas a verla mucho.", "`primary key`: única y no nula. Cada tabla debería tener una.", "`references pedidos (id)`: **clave foránea**. No te deja poner un `pedido_id` que no exista.", "`not null`, `check (...)`, `unique` y `default`: reglas por columna." ] },
+    { "tipo": "texto", "md": "Probá romperla. Cada `insert` de acá abajo falla por una regla distinta:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "insert into envios (pedido_id, empresa, costo) values (99, 'Correo', 3500);\ninsert into envios (pedido_id, empresa, costo) values (1, 'Correo', -10);\ninsert into envios (pedido_id, costo) values (1, 3500);", "ejecutable": true, "conErrores": true },
+    { "tipo": "texto", "md": "Leé cada mensaje: dicen qué regla se rompió y con qué nombre (`envios_costo_check`, por ejemplo)." },
+    { "tipo": "texto", "md": "La clave foránea también protege al revés: no podés borrar un pedido que tiene un envío, porque el envío quedaría apuntando a la nada." },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "delete from pedidos where id = 1;", "ejecutable": true, "conErrores": true },
+    { "tipo": "texto", "md": "Si querés que se borren juntos, se declara `references pedidos (id) on delete cascade`, como hace `pedido_items`. Elegí a propósito: con cascade, un `delete` puede llevarse mucho más de lo que pensabas." },
+    { "tipo": "texto", "md": "Para cambiar una tabla que ya existe se usa `alter table`:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "alter table envios add column notas text;\nalter table envios alter column empresa set default 'Correo';", "ejecutable": true },
+    { "tipo": "nota", "variante": "comparacion", "md": "Las anotaciones de JPA (`@Column(nullable = false)`, `@ManyToOne`) solo generan estas reglas si dejás que Hibernate cree las tablas. En producción las tablas las crea una migración (Flyway o Liquibase), y las restricciones de la base son la última línea de defensa: valen aunque alguien se saltee tu `@Valid`.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "video": { "id": "6JBsoPOwPew", "titulo": "Aprende SQL desde cero: restricciones y claves foráneas", "canal": "freeCodeCamp Español", "inicio": 2944, "fin": 4082, "idioma": "es" },
+    "docs": [
+      { "titulo": "postgresql.org: Restricciones", "url": "https://www.postgresql.org/docs/current/ddl-constraints.html" },
+      { "titulo": "postgresql.org: Columnas identity", "url": "https://www.postgresql.org/docs/current/ddl-identity-columns.html" },
+      { "titulo": "postgresql.org: Tipos de datos", "url": "https://www.postgresql.org/docs/current/datatype.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "sql",
+    "enunciado": "Creá la tabla `resenas` con: `id` (int identity, clave primaria), `producto_id` (int, obligatorio, que apunte a `productos`), `estrellas` (int, obligatorio, solo de 1 a 5), `comentario` (text, opcional) y `creada` (date, obligatoria, con `current_date` por defecto). En ese orden.",
+    "inicial": "create table resenas (\n  id int generated always as identity primary key,\n  producto_id int,\n  estrellas int,\n  comentario text\n);",
+    "solucion": "create table resenas (\n  id int generated always as identity primary key,\n  producto_id int not null references productos (id),\n  estrellas int not null check (estrellas between 1 and 5),\n  comentario text,\n  creada date not null default current_date\n);",
+    "comprobaciones": [
+      {
+        "consulta": "select column_name, data_type, is_nullable, column_default from information_schema.columns where table_name = 'resenas' order by ordinal_position",
+        "mensaje": "Las columnas tienen el tipo, la obligatoriedad y el valor por defecto pedidos."
+      },
+      {
+        "consulta": "select count(*) from information_schema.referential_constraints r join information_schema.key_column_usage k on k.constraint_name = r.constraint_name where k.table_name = 'resenas' and k.column_name = 'producto_id'",
+        "mensaje": "producto_id es una clave foránea a productos."
+      },
+      {
+        "consulta": "select count(*) from pg_constraint where conrelid = 'resenas'::regclass and contype = 'c' and pg_get_constraintdef(oid) ~ 'estrellas'",
+        "mensaje": "Las estrellas fuera de 1 a 5 se rechazan."
+      }
+    ],
+    "pistas": [
+      "A `producto_id` le faltan `not null` y `references productos (id)`.",
+      "Para las estrellas: `not null check (estrellas between 1 and 5)`. Y falta la columna `creada date not null default current_date`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Creá la tabla en `psql` y mirala con `\\d resenas`: lista las columnas y, abajo, cada restricción con su nombre." }
+      ],
+      "resultadoEsperado": "`\\d resenas` muestra la clave primaria, el check de estrellas y la clave foránea a productos."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué tipo usás para guardar precios?",
+      "opciones": [
+        { "texto": "numeric", "correcta": true, "explicacion": "Guarda decimales exactos." },
+        { "texto": "float", "correcta": false, "explicacion": "Redondea en binario: 0.1 + 0.2 no da 0.3 exacto." },
+        { "texto": "text", "correcta": false, "explicacion": "No podrías sumar ni comparar como números." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué hace `references pedidos (id)` en envios?",
+      "opciones": [
+        { "texto": "Copia los datos del pedido en el envío.", "correcta": false, "explicacion": "Solo guarda el id." },
+        { "texto": "Crea la tabla pedidos.", "correcta": false, "explicacion": "La tabla tiene que existir antes." },
+        { "texto": "No deja cargar un envío de un pedido inexistente, ni borrar un pedido con envíos.", "correcta": true, "explicacion": "Es una clave foránea." }
+      ]
+    },
+    {
+      "pregunta": "Si tu app ya valida con @Valid, ¿para qué poner check en la base?",
+      "opciones": [
+        { "texto": "No hace falta.", "correcta": false, "explicacion": "Cualquier insert por fuera de la app se saltearía la validación." },
+        { "texto": "Para que la app ande más rápido.", "correcta": false, "explicacion": "No es por velocidad." },
+        { "texto": "Porque la base recibe datos de otros lados también: scripts, otras apps, migraciones.", "correcta": true, "explicacion": "Es la última línea de defensa." }
+      ]
+    }
+  ]
+}

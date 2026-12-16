@@ -1,0 +1,69 @@
+{
+  "id": "agrupar",
+  "titulo": "Resumir con GROUP BY y HAVING",
+  "minutos": 12,
+  "objetivo": "contar, sumar y promediar por grupo, y filtrar los grupos con HAVING.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Las **funciones de agregación** convierten muchas filas en un solo valor: `count`, `sum`, `avg`, `min` y `max`." },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select count(*) as productos,\n       sum(stock) as unidades,\n       round(avg(precio), 2) as precio_promedio,\n       max(precio) as el_mas_caro\nfrom productos;", "ejecutable": true },
+    { "tipo": "texto", "md": "Con `group by` el resumen se hace **por grupo**: una fila de resultado por cada valor distinto." },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select categoria, count(*) as productos, sum(stock) as unidades\nfrom productos\ngroup by categoria\norder by categoria;", "ejecutable": true },
+    { "tipo": "lista", "items": [ "Cada columna del `select` tiene que estar en el `group by` o dentro de una función de agregación. Si no, PostgreSQL no sabe qué valor mostrar y da error.", "`count(*)` cuenta filas; `count(ciudad)` cuenta solo las que **no** tienen NULL en esa columna." ] },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select categoria, nombre, count(*)\nfrom productos\ngroup by categoria;", "ejecutable": true, "conErrores": true },
+    { "tipo": "texto", "md": "Ese error es a propósito: `nombre` no está agrupado, y en una categoría hay varios nombres." },
+    { "tipo": "texto", "md": "Para filtrar **grupos** se usa `having`. La diferencia con `where`: `where` filtra filas **antes** de agrupar; `having` filtra los grupos **después**, y por eso puede usar `count`, `sum`, etc." },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select estado, count(*) as pedidos, sum(total) as facturado\nfrom pedidos\nwhere estado <> 'cancelado'\ngroup by estado\nhaving sum(total) > 20000;", "ejecutable": true },
+    { "tipo": "nota", "variante": "comparacion", "md": "Es el `Collectors.groupingBy(..., counting())` de Java, pero sin traer las filas a la app. En JPA lo escribís igual en JPQL: `select p.categoria, count(p) from Producto p group by p.categoria`.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "video": { "id": "6JBsoPOwPew", "titulo": "Aprende SQL desde cero: GROUP BY y HAVING", "canal": "freeCodeCamp Español", "inicio": 9828, "fin": 10510, "idioma": "es" },
+    "docs": [
+      { "titulo": "postgresql.org: Funciones de agregación (tutorial)", "url": "https://www.postgresql.org/docs/current/tutorial-agg.html" },
+      { "titulo": "postgresql.org: GROUP BY y HAVING", "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUP" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "sql",
+    "enunciado": "Por cada categoría, mostrá la `categoria`, la cantidad de productos (`productos`) y el stock total (`unidades`), pero **solo** de las categorías que tienen más de un producto.",
+    "inicial": "select categoria, count(*) as productos\nfrom productos;",
+    "solucion": "select categoria, count(*) as productos, sum(stock) as unidades\nfrom productos\ngroup by categoria\nhaving count(*) > 1;",
+    "comprobaciones": [],
+    "compararSalida": true,
+    "pistas": [
+      "Te falta el `group by categoria` y la suma del stock.",
+      "\"Más de un producto\" se pregunta sobre el grupo: `having count(*) > 1`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Corré la consulta y después cambiá `having` por `where count(*) > 1`: vas a ver el error que explica por qué existe `having`." }
+      ],
+      "resultadoEsperado": "Ves Almacén con 3 productos y 77 unidades, y Bazar con 4 y 16. Golosinas no aparece."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué diferencia hay entre where y having?",
+      "opciones": [
+        { "texto": "Son lo mismo.", "correcta": false, "explicacion": "where no puede usar funciones de agregación." },
+        { "texto": "having va antes de group by.", "correcta": false, "explicacion": "Va después." },
+        { "texto": "where filtra filas antes de agrupar; having filtra grupos después.", "correcta": true, "explicacion": "Por eso having puede usar count, sum, etc." }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué da error `select categoria, nombre, count(*) ... group by categoria`?",
+      "opciones": [
+        { "texto": "nombre no está agrupado y cada categoría tiene varios nombres.", "correcta": true, "explicacion": "Toda columna va en el group by o en una agregación." },
+        { "texto": "Porque count(*) no se puede combinar con columnas.", "correcta": false, "explicacion": "Sí se puede, si están agrupadas." },
+        { "texto": "Porque falta un order by.", "correcta": false, "explicacion": "El orden no tiene que ver." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué cuenta count(ciudad) en la tabla de clientes?",
+      "opciones": [
+        { "texto": "Todos los clientes.", "correcta": false, "explicacion": "Eso es count(*)." },
+        { "texto": "Las ciudades distintas.", "correcta": false, "explicacion": "Eso es count(distinct ciudad)." },
+        { "texto": "Los clientes que tienen ciudad (no NULL).", "correcta": true, "explicacion": "count de una columna ignora los NULL." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "procedimientos",
+  "titulo": "Procedimientos almacenados con CALL",
+  "minutos": 14,
+  "objetivo": "escribir procedimientos que hacen una operación completa, llamarlos con CALL y saber en qué se diferencian de una función.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Un **procedimiento** es como una función que no devuelve un valor: está para **hacer** algo, como registrar una venta completa. Se ejecuta con `call`." },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "create procedure reponer(p_producto int, p_cantidad int)\nlanguage plpgsql\nas $$\nbegin\n  if p_cantidad <= 0 then\n    raise exception 'La cantidad a reponer tiene que ser positiva (llegó %)', p_cantidad;\n  end if;\n\n  update productos set stock = stock + p_cantidad where id = p_producto;\n  raise notice 'Repuestas % unidades del producto %', p_cantidad, p_producto;\nend;\n$$;\n\ncall reponer(4, 20);\nselect nombre, stock from productos where id = 4;", "ejecutable": true },
+    { "tipo": "lista", "items": [ "`raise notice` muestra un mensaje (lo ves en amarillo). `%` se reemplaza por los valores que siguen, en orden.", "`raise exception` corta todo con un error." ] },
+    { "tipo": "texto", "md": "Lo potente es juntar varios pasos en una sola operación. Este procedimiento registra una venta: pedido, item, stock y total. Como el `call` es **una sola sentencia**, si algo falla adentro se deshace entero, sin que tengas que escribir `begin`:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "create procedure vender(p_cliente int, p_producto int, p_cantidad int, inout p_pedido int default null)\nlanguage plpgsql\nas $$\ndeclare\n  v_precio numeric;\nbegin\n  select precio into strict v_precio from productos where id = p_producto;\n\n  insert into pedidos (cliente_id, estado) values (p_cliente, 'pagado')\n  returning id into p_pedido;\n\n  insert into pedido_items (pedido_id, producto_id, cantidad, precio_unitario)\n  values (p_pedido, p_producto, p_cantidad, v_precio);\n\n  update productos set stock = stock - p_cantidad where id = p_producto;\n  update pedidos set total = v_precio * p_cantidad where id = p_pedido;\nend;\n$$;\n\ncall vender(5, 6, 2);", "ejecutable": true },
+    { "tipo": "lista", "items": [ "`inout p_pedido`: un parámetro de ida y vuelta. Así un procedimiento devuelve datos: el `call` te muestra el id del pedido creado.", "`into strict` da error si no encuentra exactamente una fila (un producto que no existe)." ] },
+    { "tipo": "texto", "md": "Ahora una venta que no se puede hacer: la Taza tiene 3 de stock y pedimos 10." },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "call vender(5, 8, 10);\nselect count(*) as pedidos from pedidos;\nselect stock from productos where id = 8;", "ejecutable": true, "conErrores": true },
+    { "tipo": "texto", "md": "El `update` del stock rompe el `check`, y **todo** el procedimiento se deshace: no quedó un pedido huérfano. Siguen los 6 pedidos de antes (los 5 de la base y la venta del ejemplo anterior) y la Taza mantiene sus 3 unidades." },
+    { "tipo": "texto", "md": "La diferencia clave con una función: un procedimiento llamado fuera de una transacción puede hacer **`commit`** adentro. Sirve para procesos largos que confirman de a partes:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "create procedure cerrar_pendientes()\nlanguage plpgsql\nas $$\ndeclare\n  v_pedido record;\nbegin\n  for v_pedido in select id from pedidos where estado = 'pendiente' order by id loop\n    update pedidos set estado = 'cancelado' where id = v_pedido.id;\n    commit;\n    raise notice 'Pedido % cancelado y confirmado', v_pedido.id;\n  end loop;\nend;\n$$;\n\ncall cerrar_pendientes();", "ejecutable": true },
+    { "tipo": "lista", "items": [ "Cada `commit` confirma lo hecho hasta ahí. Si el proceso se corta en la mitad, lo ya confirmado queda.", "Si hacés `call` **dentro** de un `begin`, el `commit` interno da error: la transacción es de quien la abrió." ] },
+    { "tipo": "nota", "variante": "dato", "md": "Resumen: la **función** devuelve un valor y se usa dentro de un `select`; el **procedimiento** se ejecuta con `call`, devuelve datos solo con parámetros `inout` y es el único que puede hacer `commit` o `rollback` adentro." },
+    { "tipo": "nota", "variante": "comparacion", "md": "Desde Spring lo llamás con `jdbcTemplate.update(\"call reponer(?, ?)\", 4, 20)`, o con `@Procedure` en un repositorio de Spring Data JPA. Si el método tiene `@Transactional`, el `call` corre dentro de esa transacción y no puede hacer `commit` adentro.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "video": { "id": "g-qrebOaAm0", "titulo": "Aprende fácilmente el uso de procedimientos almacenados en PostgreSQL (2021)", "canal": "Instructor Alejandro Guzman", "inicio": 0, "fin": 865, "idioma": "es" },
+    "docs": [
+      { "titulo": "postgresql.org: CREATE PROCEDURE", "url": "https://www.postgresql.org/docs/current/sql-createprocedure.html" },
+      { "titulo": "postgresql.org: CALL", "url": "https://www.postgresql.org/docs/current/sql-call.html" },
+      { "titulo": "postgresql.org: Manejo de transacciones en PL/pgSQL", "url": "https://www.postgresql.org/docs/current/plpgsql-transactions.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "sql",
+    "enunciado": "Creá el procedimiento `cancelar_pedido(p_pedido int)`: tiene que pasar el pedido a `cancelado` y **devolver al stock** las unidades de sus items. Si el pedido ya está `enviado` o `cancelado`, tiene que dar un error con `raise exception` y no cambiar nada.",
+    "inicial": "create procedure cancelar_pedido(p_pedido int)\nlanguage plpgsql\nas $$\nbegin\n  update pedidos set estado = 'cancelado' where id = p_pedido;\nend;\n$$;",
+    "solucion": "create procedure cancelar_pedido(p_pedido int)\nlanguage plpgsql\nas $$\ndeclare\n  v_estado text;\nbegin\n  select estado into strict v_estado from pedidos where id = p_pedido;\n\n  if v_estado in ('enviado', 'cancelado') then\n    raise exception 'El pedido % no se puede cancelar: está %', p_pedido, v_estado;\n  end if;\n\n  update productos pr\n  set stock = pr.stock + i.cantidad\n  from pedido_items i\n  where i.pedido_id = p_pedido and i.producto_id = pr.id;\n\n  update pedidos set estado = 'cancelado' where id = p_pedido;\nend;\n$$;",
+    "comprobaciones": [
+      {
+        "consulta": "call cancelar_pedido(3)",
+        "mensaje": "Cancelar el pedido 3 funciona."
+      },
+      {
+        "consulta": "select estado from pedidos where id = 3",
+        "mensaje": "El pedido 3 quedó cancelado."
+      },
+      {
+        "consulta": "select stock from productos where id = 1",
+        "mensaje": "La Yerba recuperó las 3 unidades del pedido 3."
+      },
+      {
+        "consulta": "do $$ begin call cancelar_pedido(1); raise exception 'no dio error'; exception when others then if sqlerrm = 'no dio error' then raise; end if; end $$",
+        "mensaje": "Intentar cancelar el pedido 1 (enviado) da error."
+      },
+      {
+        "consulta": "select estado from pedidos where id = 1",
+        "mensaje": "El pedido 1 sigue enviado."
+      }
+    ],
+    "pistas": [
+      "Antes de cancelar, leé el estado del pedido con `select estado into ...` y cortá con `raise exception` si es `enviado` o `cancelado`.",
+      "Para devolver el stock: `update productos pr set stock = pr.stock + i.cantidad from pedido_items i where i.pedido_id = p_pedido and i.producto_id = pr.id;`"
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Probalo en `psql` con `call cancelar_pedido(3);` y después con `call cancelar_pedido(1);`: el segundo tiene que mostrar tu mensaje de error." }
+      ],
+      "resultadoEsperado": "El pedido 3 queda cancelado, la Yerba vuelve a 43 y el pedido 1 da error y sigue enviado."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué puede hacer un procedimiento que una función no?",
+      "opciones": [
+        { "texto": "Hacer commit o rollback adentro, si se lo llama fuera de una transacción.", "correcta": true, "explicacion": "Por eso sirve para procesos largos." },
+        { "texto": "Recibir parámetros.", "correcta": false, "explicacion": "Las funciones también reciben." },
+        { "texto": "Leer tablas.", "correcta": false, "explicacion": "Las funciones también leen." }
+      ]
+    },
+    {
+      "pregunta": "Un `call` falla en el tercer paso de cinco. ¿Qué queda guardado?",
+      "opciones": [
+        { "texto": "Los dos primeros pasos.", "correcta": false, "explicacion": "Se deshacen también." },
+        { "texto": "Depende de si hay begin.", "correcta": false, "explicacion": "Sin begin, el call es su propia transacción." },
+        { "texto": "Nada: el call es una sola sentencia y se deshace entero.", "correcta": true, "explicacion": "Salvo que el procedimiento haya hecho commit antes." }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo devuelve datos un procedimiento?",
+      "opciones": [
+        { "texto": "Con parámetros inout (u out).", "correcta": true, "explicacion": "El call los muestra al terminar." },
+        { "texto": "Con return.", "correcta": false, "explicacion": "return en un procedimiento solo termina, sin valor." },
+        { "texto": "No puede devolver nada.", "correcta": false, "explicacion": "Puede, con parámetros inout." }
+      ]
+    }
+  ]
+}

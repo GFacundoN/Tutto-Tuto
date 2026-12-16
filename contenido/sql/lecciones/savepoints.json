@@ -1,0 +1,71 @@
+{
+  "id": "savepoints",
+  "titulo": "Savepoints: volver a un punto intermedio",
+  "minutos": 10,
+  "objetivo": "marcar puntos dentro de una transacción para deshacer solo una parte, incluso después de un error.",
+  "explicacion": [
+    { "tipo": "texto", "md": "A veces no querés todo o nada, sino **todo menos esta parte**. Un `savepoint` marca un punto dentro de la transacción al que podés volver sin perder lo anterior." },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "begin;\n\nupdate productos set precio = 4800 where id = 1;\nsavepoint antes_del_cafe;\n\nupdate productos set precio = 1 where id = 2;\nrollback to savepoint antes_del_cafe;\n\ncommit;\n\nselect id, nombre, precio from productos where id in (1, 2);", "ejecutable": true },
+    { "tipo": "texto", "md": "La Yerba quedó en 4800; el precio de 1 del Café se deshizo." },
+    { "tipo": "texto", "md": "El uso más importante: **recuperarte de un error** sin perder la transacción entera. Después de un error, `rollback to savepoint` saca a la transacción del estado abortado:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "begin;\n\ninsert into productos (nombre, categoria, precio, stock) values ('Pava eléctrica', 'Bazar', 52000, 4);\n\nsavepoint intento;\ninsert into productos (nombre, categoria, precio, stock) values ('Producto roto', 'Bazar', 0, 1);\nrollback to savepoint intento;\n\ninsert into productos (nombre, categoria, precio, stock) values ('Yerba 500 g', 'Almacén', 2500, 20);\n\ncommit;\n\nselect nombre, precio from productos where id > 8;", "ejecutable": true, "conErrores": true },
+    { "tipo": "lista", "items": [ "El segundo `insert` falla por `check (precio > 0)`.", "`rollback to savepoint intento` deshace solo desde el savepoint y la transacción sigue viva.", "Se guardan la Pava y la Yerba de 500 g.", "`release savepoint nombre` borra la marca cuando ya no la necesitás (lo hecho se mantiene)." ] },
+    { "tipo": "nota", "variante": "dato", "md": "Así funciona por dentro `\\set ON_ERROR_ROLLBACK on` de `psql`, y el bloque `exception` de PL/pgSQL que vas a ver el Día 5: cada uno abre un savepoint por vos." },
+    { "tipo": "nota", "variante": "comparacion", "md": "En Spring, `@Transactional(propagation = Propagation.NESTED)` usa savepoints: si el método anidado falla, se deshace solo su parte. No confundir con `REQUIRES_NEW`, que abre otra transacción aparte, con otra conexión.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "video": { "id": "4-5SVRkMWq8", "titulo": "COMMIT, ROLLBACK y SAVEPOINT (2026)", "canal": "Code&ScriptLab", "inicio": 0, "fin": 490, "idioma": "es" },
+    "docs": [
+      { "titulo": "postgresql.org: SAVEPOINT", "url": "https://www.postgresql.org/docs/current/sql-savepoint.html" },
+      { "titulo": "postgresql.org: ROLLBACK TO SAVEPOINT", "url": "https://www.postgresql.org/docs/current/sql-rollback-to.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "sql",
+    "enunciado": "El script carga tres productos nuevos, pero el segundo tiene precio 0 y hace fallar todo. Agregá un **savepoint** antes del segundo y volvé a él después, para que se guarden el primero y el tercero.",
+    "inicial": "begin;\n\ninsert into productos (nombre, categoria, precio, stock) values ('Azucarera', 'Bazar', 7300, 6);\ninsert into productos (nombre, categoria, precio, stock) values ('Regalo sorpresa', 'Bazar', 0, 1);\ninsert into productos (nombre, categoria, precio, stock) values ('Galletitas', 'Golosinas', 1900, 40);\n\ncommit;",
+    "solucion": "begin;\n\ninsert into productos (nombre, categoria, precio, stock) values ('Azucarera', 'Bazar', 7300, 6);\nsavepoint antes_del_regalo;\ninsert into productos (nombre, categoria, precio, stock) values ('Regalo sorpresa', 'Bazar', 0, 1);\nrollback to savepoint antes_del_regalo;\ninsert into productos (nombre, categoria, precio, stock) values ('Galletitas', 'Golosinas', 1900, 40);\n\ncommit;",
+    "comprobaciones": [
+      {
+        "consulta": "select nombre from productos where id > 8 order by nombre",
+        "mensaje": "Se guardaron la Azucarera y las Galletitas, y el regalo no."
+      }
+    ],
+    "pistas": [
+      "Sin savepoint, el error aborta la transacción y el `commit` termina en rollback: no se guarda ninguno.",
+      "`savepoint antes_del_regalo;` antes del insert que falla y `rollback to savepoint antes_del_regalo;` después."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Corré el script inicial en `psql` y mirá que el `commit` responde `ROLLBACK`. Después corré el tuyo y compará." }
+      ],
+      "resultadoEsperado": "`select nombre from productos where id > 8;` devuelve Azucarera y Galletitas."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué deshace `rollback to savepoint x`?",
+      "opciones": [
+        { "texto": "Toda la transacción.", "correcta": false, "explicacion": "Eso es rollback a secas." },
+        { "texto": "Solo la última sentencia.", "correcta": false, "explicacion": "Deshace todo desde la marca." },
+        { "texto": "Solo lo que pasó después del savepoint x.", "correcta": true, "explicacion": "Lo anterior se mantiene y la transacción sigue." }
+      ]
+    },
+    {
+      "pregunta": "Después de un error en una transacción, ¿cómo seguís sin perder lo anterior?",
+      "opciones": [
+        { "texto": "Con commit.", "correcta": false, "explicacion": "Un commit de una transacción abortada hace rollback." },
+        { "texto": "Repitiendo la sentencia.", "correcta": false, "explicacion": "La transacción rechaza todo hasta que vuelvas a un savepoint o la cierres." },
+        { "texto": "Con rollback to savepoint, si marcaste uno antes del error.", "correcta": true, "explicacion": "Saca a la transacción del estado abortado." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué hace release savepoint?",
+      "opciones": [
+        { "texto": "Borra la marca y mantiene lo hecho.", "correcta": true, "explicacion": "Ya no podés volver a ese punto." },
+        { "texto": "Deshace hasta la marca.", "correcta": false, "explicacion": "Eso es rollback to savepoint." },
+        { "texto": "Confirma la transacción.", "correcta": false, "explicacion": "Para eso está commit." }
+      ]
+    }
+  ]
+}

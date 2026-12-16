@@ -1,0 +1,78 @@
+{
+  "id": "aislamiento",
+  "titulo": "Dos personas tocando lo mismo: aislamiento y bloqueos",
+  "minutos": 14,
+  "objetivo": "entender qué ve cada transacción cuando hay otras corriendo y evitar que dos ventas se pisen el stock.",
+  "explicacion": [
+    { "tipo": "texto", "md": "En producción tu app atiende a muchas personas a la vez, y cada pedido corre en su propia transacción. Queda el Mate con **1** de stock y dos personas compran al mismo tiempo. Si la app hace esto:" },
+    { "tipo": "lista", "ordenada": true, "items": [ "Leer el stock: `select stock from productos where id = 3` → 1.", "En Java: \"hay stock, sigo\".", "Guardar el nuevo stock: `update productos set stock = 0 where id = 3`." ] },
+    { "tipo": "texto", "md": "...las dos transacciones leen 1, las dos venden, y vendiste dos mates que no tenés. Se llama **actualización perdida** (*lost update*) y no da ningún error: simplemente pasa." },
+    { "tipo": "texto", "md": "Hay tres formas de evitarlo, de la más simple a la más estricta." },
+    { "tipo": "texto", "md": "**1. Que la base haga la cuenta.** Una sola sentencia que lee y escribe a la vez, con la condición adentro:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "update productos\nset stock = stock - 1\nwhere id = 3 and stock >= 1\nreturning stock;", "ejecutable": true },
+    { "tipo": "texto", "md": "Si dos la corren a la vez, la segunda **espera** a que la primera termine y después evalúa el `where` con el stock nuevo. Si te devuelve 0 filas, no había stock. Es la opción que más conviene cuando alcanza." },
+    { "tipo": "texto", "md": "**2. Bloquear la fila al leerla** con `for update`. Cualquier otra transacción que quiera la misma fila espera hasta tu `commit`:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "begin;\nselect stock from productos where id = 3 for update;\n-- acá la app decide con el stock que leyó: nadie lo puede cambiar mientras tanto\nupdate productos set stock = stock - 1 where id = 3;\ncommit;", "ejecutable": true },
+    { "tipo": "texto", "md": "**3. Subir el nivel de aislamiento.** El aislamiento define qué ve tu transacción de lo que hacen las demás:" },
+    { "tipo": "lista", "items": [ "`read committed` (el que usa PostgreSQL por defecto): cada sentencia ve lo confirmado **hasta ese momento**. Si leés dos veces, podés ver valores distintos.", "`repeatable read`: toda la transacción ve una **foto** tomada al empezar. Si otra transacción cambió una fila que vos también querés cambiar, la tuya falla con un error de serialización.", "`serializable`: el más estricto. Garantiza que el resultado es el mismo que si las transacciones hubieran corrido una detrás de otra; si no puede, cancela una." ] },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "show transaction_isolation;\n\nbegin isolation level repeatable read;\nshow transaction_isolation;\nselect sum(stock) as stock_total from productos;\ncommit;", "ejecutable": true },
+    { "tipo": "nota", "variante": "dato", "md": "Con `repeatable read` y `serializable`, la app tiene que estar preparada para **reintentar** la transacción cuando falla con el código `40001` (*serialization_failure*). No es un bug: es la base avisándote que hubo un choque." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Este editor tiene una sola conexión, así que acá no podés ver dos transacciones peleando. Para verlo de verdad, hacé el ejercicio en tu PC con dos terminales de `psql` (está en el paso local)." },
+    { "tipo": "nota", "variante": "comparacion", "md": "`@Transactional(isolation = Isolation.REPEATABLE_READ)` cambia el nivel; `@Lock(LockModeType.PESSIMISTIC_WRITE)` en un método de Spring Data genera el `select ... for update`. Y `@Version` en la entidad es el **bloqueo optimista**: no bloquea, y si alguien cambió la fila antes que vos, tu update falla.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "video": { "id": "dHYSDCSMWJM", "titulo": "Transacciones en PostgreSQL desde cero: COMMIT, ROLLBACK y concurrencia (2026)", "canal": "Juan Francisco Reyes", "inicio": 0, "fin": 1534, "idioma": "es" },
+    "docs": [
+      { "titulo": "postgresql.org: Aislamiento de transacciones", "url": "https://www.postgresql.org/docs/current/transaction-iso.html" },
+      { "titulo": "postgresql.org: Bloqueos explícitos (FOR UPDATE)", "url": "https://www.postgresql.org/docs/current/explicit-locking.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "ordenar",
+    "enunciado": "Ordená la transacción que vende un Mate de forma segura con un bloqueo explícito: nadie puede tocar el stock entre que lo leés y lo descontás.",
+    "lenguaje": "sql",
+    "lineas": [
+      "begin;",
+      "select stock from productos where id = 3 for update;",
+      "update productos set stock = stock - 1 where id = 3;",
+      "insert into pedido_items (pedido_id, producto_id, cantidad, precio_unitario) values (3, 3, 1, 9500);",
+      "commit;"
+    ],
+    "pistas": [
+      "El bloqueo se toma al leer, así que el `select ... for update` va antes que el `update`.",
+      "Todo va entre `begin` y `commit`; el item se agrega después de descontar el stock."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Abrí dos `psql`. En los dos escribí `begin;` y `select stock from productos where id = 3 for update;`. El segundo se queda esperando. Hacé el `update` y el `commit` en el primero: recién ahí el segundo te muestra el stock nuevo." }
+      ],
+      "resultadoEsperado": "El segundo `psql` se queda colgado hasta el `commit` del primero, y después muestra 4."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "Dos transacciones leen stock 1, las dos venden y guardan 0. ¿Cómo se llama el problema?",
+      "opciones": [
+        { "texto": "Deadlock.", "correcta": false, "explicacion": "En un deadlock las dos se bloquean y una falla." },
+        { "texto": "Rollback.", "correcta": false, "explicacion": "No hubo rollback: se guardaron las dos." },
+        { "texto": "Actualización perdida (lost update).", "correcta": true, "explicacion": "Una venta pisa a la otra sin error." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué hace `select ... for update`?",
+      "opciones": [
+        { "texto": "Bloquea las filas leídas hasta el commit, para que nadie las cambie mientras tanto.", "correcta": true, "explicacion": "Las demás transacciones esperan." },
+        { "texto": "Actualiza las filas.", "correcta": false, "explicacion": "Solo las lee y las bloquea." },
+        { "texto": "Lee sin bloquear nada.", "correcta": false, "explicacion": "Eso es un select normal." }
+      ]
+    },
+    {
+      "pregunta": "Con repeatable read, una transacción falla con el código 40001. ¿Qué hace la app?",
+      "opciones": [
+        { "texto": "Reintenta la transacción desde el principio.", "correcta": true, "explicacion": "Es el comportamiento esperado de ese nivel." },
+        { "texto": "Lo ignora y hace commit.", "correcta": false, "explicacion": "La transacción ya está fallada." },
+        { "texto": "Baja a read uncommitted.", "correcta": false, "explicacion": "PostgreSQL lo trata igual que read committed, y no resuelve el choque." }
+      ]
+    }
+  ]
+}

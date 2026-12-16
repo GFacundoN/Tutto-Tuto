@@ -1,0 +1,71 @@
+{
+  "id": "primera-consulta",
+  "titulo": "Tu primera consulta: elegir columnas y calcular",
+  "minutos": 10,
+  "objetivo": "pedir solo las columnas que necesitás, calcular valores nuevos y ponerles nombre.",
+  "explicacion": [
+    { "tipo": "texto", "md": "`select *` sirve para mirar, pero en una app casi siempre pedís **columnas concretas**: viaja menos información y, si mañana se agrega una columna, tu consulta no cambia." },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select nombre, precio from productos;", "ejecutable": true },
+    { "tipo": "texto", "md": "En la lista del `select` también podés **calcular**. Por ejemplo, el precio con IVA:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select nombre, precio, precio * 1.21 as precio_con_iva\nfrom productos;", "ejecutable": true },
+    { "tipo": "lista", "items": [ "`as precio_con_iva` le pone nombre a la columna calculada (un **alias**). Sin alias, PostgreSQL la llama `?column?`.", "El cálculo no cambia la tabla: es solo lo que te devuelve esta consulta.", "Una consulta puede ocupar varias líneas: lo que la termina es el `;`." ] },
+    { "tipo": "texto", "md": "Algunas funciones que vas a usar seguido:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select upper(nombre) as nombre,\n       round(precio * 1.21, 2) as con_iva,\n       nombre || ' (' || categoria || ')' as etiqueta\nfrom productos;", "ejecutable": true },
+    { "tipo": "lista", "items": [ "`upper()` pasa a mayúsculas, `round(valor, 2)` redondea a 2 decimales.", "`||` une textos." ] },
+    { "tipo": "texto", "md": "Y `distinct` saca las filas repetidas del resultado:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select distinct categoria from productos;", "ejecutable": true },
+    { "tipo": "nota", "variante": "comparacion", "md": "Es como un `map` sobre una lista: cada fila de la tabla se transforma en una fila del resultado. La diferencia es que lo hace la base, al lado de los datos, sin traer todo a la app.", "soloVersiones": [ "semana" ] },
+    { "tipo": "nota", "variante": "error-comun", "md": "Los textos van entre comillas **simples** ('Bazar'). Las comillas dobles son para nombres de columnas o tablas: `\"Bazar\"` busca una columna que se llama así y da error." }
+  ],
+  "recursos": {
+    "video": { "id": "6JBsoPOwPew", "titulo": "Aprende SQL desde cero: SELECT, WHERE, ORDER BY y alias", "canal": "freeCodeCamp Español", "inicio": 6436, "fin": 7161, "idioma": "es" },
+    "docs": [
+      { "titulo": "postgresql.org: Consultar una tabla", "url": "https://www.postgresql.org/docs/current/tutorial-select.html" },
+      { "titulo": "postgresql.org: Listas de SELECT", "url": "https://www.postgresql.org/docs/current/queries-select-lists.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "sql",
+    "enunciado": "Mostrá el `nombre` y el `stock` de cada producto, y una columna `valor_stock` con el precio multiplicado por el stock (cuánta plata hay en góndola de ese producto).",
+    "inicial": "select nombre\nfrom productos;",
+    "solucion": "select nombre, stock, precio * stock as valor_stock\nfrom productos;",
+    "comprobaciones": [],
+    "compararSalida": true,
+    "pistas": [
+      "Agregá las columnas separadas por coma después de `nombre`.",
+      "El cálculo es `precio * stock` y el nombre se lo das con `as valor_stock`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Corré la consulta en `psql`. Si la línea es larga, `psql` la parte; con `\\x` alternás a una vista vertical." }
+      ],
+      "resultadoEsperado": "Ves 8 filas; la Bombilla tiene valor 0 porque no tiene stock."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Por qué conviene pedir columnas concretas en vez de *?",
+      "opciones": [
+        { "texto": "Porque * no funciona en PostgreSQL.", "correcta": false, "explicacion": "Funciona; solo no conviene en código." },
+        { "texto": "Porque * ordena distinto.", "correcta": false, "explicacion": "No tiene que ver con el orden." },
+        { "texto": "Viaja menos información y la consulta no cambia si se agregan columnas.", "correcta": true, "explicacion": "Es la práctica habitual en código de una app." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué hace `precio * 1.21 as con_iva`?",
+      "opciones": [
+        { "texto": "Actualiza el precio en la tabla.", "correcta": false, "explicacion": "Para eso está UPDATE." },
+        { "texto": "Crea una columna nueva en la tabla.", "correcta": false, "explicacion": "Para eso está ALTER TABLE." },
+        { "texto": "Calcula una columna nueva en el resultado, sin tocar la tabla.", "correcta": true, "explicacion": "La tabla no cambia." }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo se escribe el texto Bazar en SQL?",
+      "opciones": [
+        { "texto": "Bazar", "correcta": false, "explicacion": "Sin comillas, SQL lo toma como nombre de columna." },
+        { "texto": "'Bazar'", "correcta": true, "explicacion": "Comillas simples para textos." },
+        { "texto": "\"Bazar\"", "correcta": false, "explicacion": "Las dobles son para nombres de columnas o tablas." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "transacciones",
+  "titulo": "Transacciones: todo o nada",
+  "minutos": 13,
+  "objetivo": "agrupar varios cambios en una transacción para que se guarden todos juntos o ninguno.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Registrar una venta en Mercadito son **cuatro** cambios: crear el pedido, agregar sus items, descontar el stock y guardar el total. Si la app se cae entre el segundo y el tercero, queda un pedido con items pero con el stock sin descontar. Un dato a medias es peor que ningún dato." },
+    { "tipo": "texto", "md": "Una **transacción** agrupa cambios: o se guardan **todos** (`commit`) o **ninguno** (`rollback`)." },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "begin;\n\ninsert into pedidos (cliente_id, estado) values (5, 'pagado');\ninsert into pedido_items (pedido_id, producto_id, cantidad, precio_unitario)\nvalues (6, 3, 2, 9500);\nupdate productos set stock = stock - 2 where id = 3;\nupdate pedidos set total = 19000 where id = 6;\n\ncommit;\n\nselect id, cliente_id, estado, total from pedidos where id = 6;\nselect nombre, stock from productos where id = 3;", "ejecutable": true },
+    { "tipo": "texto", "md": "Entre `begin` y `commit`, los cambios son **provisorios**: solo los ve tu sesión. Recién con `commit` quedan guardados y los ven los demás." },
+    { "tipo": "texto", "md": "Con `rollback` te arrepentís de todo lo que hiciste desde el `begin`:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "begin;\ndelete from pedido_items;\nselect count(*) as items_dentro_de_la_transaccion from pedido_items;\nrollback;\n\nselect count(*) as items_despues_del_rollback from pedido_items;", "ejecutable": true },
+    { "tipo": "texto", "md": "Y si algo **falla** en el medio, PostgreSQL marca la transacción como abortada: rechaza todo lo que sigue hasta que la cierres. Acá el Termo tiene 8 de stock y queremos descontar 10:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "begin;\nupdate productos set stock = stock - 1 where id = 1;\nupdate productos set stock = stock - 10 where id = 5;\nupdate productos set stock = stock - 1 where id = 6;\ncommit;\n\nselect id, nombre, stock from productos where id in (1, 5, 6);", "ejecutable": true, "conErrores": true },
+    { "tipo": "lista", "items": [ "El segundo `update` rompe el `check (stock >= 0)`.", "El tercero ni se intenta: `current transaction is aborted`.", "El `commit` de una transacción abortada hace en realidad un **rollback** (PostgreSQL responde `ROLLBACK`). La Yerba y los Alfajores no cambiaron. Todo o nada." ] },
+    { "tipo": "nota", "variante": "dato", "md": "Sin `begin`, cada sentencia es su propia transacción y se confirma sola (**autocommit**). Por eso un `update` suelto en `psql` queda guardado al instante." },
+    { "tipo": "nota", "variante": "comparacion", "md": "Esto es exactamente lo que hace `@Transactional` en Spring: abre la transacción al entrar al método, hace `commit` si termina bien y `rollback` si sale una `RuntimeException`. Ojo: por defecto **no** hace rollback con excepciones chequeadas (para eso está `rollbackFor`).", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "video": { "id": "ARyMXSUrj7I", "titulo": "COMMIT y ROLLBACK en SQL: qué pasa si falla una transferencia (2026)", "canal": "Kiko Palomares", "inicio": 0, "fin": 658, "idioma": "es" },
+    "docs": [
+      { "titulo": "postgresql.org: Transacciones (tutorial)", "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html" },
+      { "titulo": "postgresql.org: BEGIN", "url": "https://www.postgresql.org/docs/current/sql-begin.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "sql",
+    "enunciado": "Registrá en **una transacción** el pedido de Eva (cliente 5): un `Termo 1 L` (producto 5) a 28000. Creá el pedido con estado `pagado`, su item, descontá 1 del stock del termo y guardá el total del pedido. El código inicial lo empieza pero no lo termina.",
+    "inicial": "begin;\n\ninsert into pedidos (cliente_id, estado) values (5, 'pagado');\ninsert into pedido_items (pedido_id, producto_id, cantidad, precio_unitario)\nvalues (6, 5, 1, 28000);",
+    "solucion": "begin;\n\ninsert into pedidos (cliente_id, estado) values (5, 'pagado');\ninsert into pedido_items (pedido_id, producto_id, cantidad, precio_unitario)\nvalues (6, 5, 1, 28000);\nupdate productos set stock = stock - 1 where id = 5;\nupdate pedidos set total = 28000 where id = 6;\n\ncommit;",
+    "comprobaciones": [
+      {
+        "consulta": "select id, cliente_id, estado, total from pedidos order by id",
+        "mensaje": "El pedido 6 es de Eva, está pagado y tiene el total correcto."
+      },
+      {
+        "consulta": "select pedido_id, producto_id, cantidad from pedido_items where pedido_id = 6",
+        "mensaje": "El pedido tiene su item."
+      },
+      {
+        "consulta": "select stock from productos where id = 5",
+        "mensaje": "Al termo le queda una unidad menos."
+      }
+    ],
+    "pistas": [
+      "Faltan dos cambios: descontar el stock y guardar el total. ¿Y qué falta al final para que se guarde algo?",
+      "Sin `commit`, al terminar la sesión la transacción se deshace sola: el corrector ve la base como si no hubieras hecho nada."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Abrí **dos** terminales con `psql`. En la primera corré tu transacción sin el `commit` y en la segunda `select * from pedidos;`: el pedido 6 no aparece hasta que hacés `commit` en la primera." }
+      ],
+      "resultadoEsperado": "Con el commit, el termo queda con 7 de stock y el pedido 6 con total 28000."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "Una transacción tiene tres updates y el segundo falla. ¿Qué queda guardado?",
+      "opciones": [
+        { "texto": "Nada.", "correcta": true, "explicacion": "La transacción queda abortada y termina en rollback." },
+        { "texto": "Solo el primero.", "correcta": false, "explicacion": "El primero se deshace también." },
+        { "texto": "El primero y el tercero.", "correcta": false, "explicacion": "El tercero ni se ejecuta." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué pasa con un update suelto, sin begin, en psql?",
+      "opciones": [
+        { "texto": "Queda pendiente hasta hacer commit.", "correcta": false, "explicacion": "Solo si abriste un begin." },
+        { "texto": "Se deshace al cerrar psql.", "correcta": false, "explicacion": "Ya quedó guardado." },
+        { "texto": "Se confirma solo al terminar (autocommit).", "correcta": true, "explicacion": "Cada sentencia es su propia transacción." }
+      ]
+    },
+    {
+      "pregunta": "En Spring, ¿qué hace @Transactional si el método tira una RuntimeException?",
+      "opciones": [
+        { "texto": "Commit de lo que alcanzó a hacer.", "correcta": false, "explicacion": "Eso dejaría datos a medias." },
+        { "texto": "Nada: hay que llamar a rollback a mano.", "correcta": false, "explicacion": "Spring lo hace solo." },
+        { "texto": "Rollback de todo lo que hizo el método.", "correcta": true, "explicacion": "Es el mismo todo o nada." }
+      ]
+    }
+  ]
+}

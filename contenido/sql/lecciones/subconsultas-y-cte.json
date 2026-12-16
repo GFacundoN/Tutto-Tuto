@@ -1,0 +1,70 @@
+{
+  "id": "subconsultas-y-cte",
+  "titulo": "Subconsultas y WITH",
+  "minutos": 12,
+  "objetivo": "usar el resultado de una consulta dentro de otra, con subconsultas, EXISTS y CTE.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Una **subconsulta** es un `select` entre paréntesis adentro de otro. La más simple devuelve un solo valor:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select nombre, precio\nfrom productos\nwhere precio > (select avg(precio) from productos);", "ejecutable": true },
+    { "tipo": "texto", "md": "Con `in` la subconsulta devuelve una lista. Estos son los clientes que tienen algún pedido pagado:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select nombre\nfrom clientes\nwhere id in (select cliente_id from pedidos where estado = 'pagado');", "ejecutable": true },
+    { "tipo": "texto", "md": "`exists` pregunta \"¿hay al menos una fila?\". Es la forma más clara de buscar lo que **no** tiene algo. Los productos que nunca se vendieron:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select nombre\nfrom productos pr\nwhere not exists (\n  select 1 from pedido_items i where i.producto_id = pr.id\n);", "ejecutable": true },
+    { "tipo": "lista", "items": [ "La subconsulta usa `pr.id` de la consulta de afuera: se llama **correlacionada**.", "`select 1` es costumbre: a `exists` solo le importa si hay filas, no qué columnas." ] },
+    { "tipo": "nota", "variante": "error-comun", "md": "`not in` con una subconsulta que puede devolver NULL no devuelve nada, por cómo SQL compara con NULL. Para \"lo que no tiene\", preferí `not exists`." },
+    { "tipo": "texto", "md": "Cuando la consulta crece, `with` (una **CTE**) te deja ponerle nombre a un paso intermedio y leerla de arriba hacia abajo:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "with ventas as (\n  select i.producto_id, sum(i.cantidad * i.precio_unitario) as vendido\n  from pedido_items i\n  join pedidos p on p.id = i.pedido_id\n  where p.estado <> 'cancelado'\n  group by i.producto_id\n)\nselect pr.nombre, v.vendido\nfrom ventas v\njoin productos pr on pr.id = v.producto_id\norder by v.vendido desc;", "ejecutable": true },
+    { "tipo": "texto", "md": "La CTE `ventas` se usa como si fuera una tabla. Podés encadenar varias separadas por coma." }
+  ],
+  "recursos": {
+    "video": { "id": "6JBsoPOwPew", "titulo": "Aprende SQL desde cero: subconsultas", "canal": "freeCodeCamp Español", "inicio": 9370, "fin": 9828, "idioma": "es" },
+    "docs": [
+      { "titulo": "postgresql.org: Expresiones con subconsultas", "url": "https://www.postgresql.org/docs/current/functions-subquery.html" },
+      { "titulo": "postgresql.org: Consultas WITH (CTE)", "url": "https://www.postgresql.org/docs/current/queries-with.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "sql",
+    "enunciado": "Mostrá el `nombre` y el `email` de los clientes que **no** tienen ningún pedido.",
+    "inicial": "select nombre, email\nfrom clientes;",
+    "solucion": "select nombre, email\nfrom clientes c\nwhere not exists (\n  select 1 from pedidos p where p.cliente_id = c.id\n);",
+    "comprobaciones": [],
+    "compararSalida": true,
+    "pistas": [
+      "Es el mismo patrón que \"productos que nunca se vendieron\", pero con clientes y pedidos.",
+      "`where not exists (select 1 from pedidos p where p.cliente_id = c.id)`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Resolvelo con `not exists` y después con `left join ... where p.id is null`. Las dos devuelven lo mismo." }
+      ],
+      "resultadoEsperado": "Solo aparece Eva."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué devuelve `where precio > (select avg(precio) from productos)`?",
+      "opciones": [
+        { "texto": "El precio promedio.", "correcta": false, "explicacion": "Eso lo hace la subconsulta sola." },
+        { "texto": "Da error porque hay un select adentro de otro.", "correcta": false, "explicacion": "Las subconsultas son SQL normal." },
+        { "texto": "Los productos más caros que el promedio.", "correcta": true, "explicacion": "La subconsulta calcula un solo valor y se compara con cada fila." }
+      ]
+    },
+    {
+      "pregunta": "Para buscar clientes sin pedidos, ¿por qué conviene not exists antes que not in?",
+      "opciones": [
+        { "texto": "Porque not exists es más corto.", "correcta": false, "explicacion": "No es por eso." },
+        { "texto": "Porque not in con un NULL en la lista no devuelve nada.", "correcta": true, "explicacion": "not exists no tiene ese problema." },
+        { "texto": "Porque not in no existe en PostgreSQL.", "correcta": false, "explicacion": "Existe." }
+      ]
+    },
+    {
+      "pregunta": "¿Para qué sirve WITH?",
+      "opciones": [
+        { "texto": "Para ponerle nombre a un paso intermedio y usarlo como una tabla.", "correcta": true, "explicacion": "Ordena las consultas largas." },
+        { "texto": "Para crear una tabla permanente.", "correcta": false, "explicacion": "Solo existe durante esa consulta." },
+        { "texto": "Para filtrar grupos.", "correcta": false, "explicacion": "Eso es having." }
+      ]
+    }
+  ]
+}

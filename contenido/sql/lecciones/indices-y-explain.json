@@ -1,0 +1,80 @@
+{
+  "id": "indices-y-explain",
+  "titulo": "Índices y el plan de ejecución",
+  "minutos": 13,
+  "objetivo": "ver con EXPLAIN cómo busca PostgreSQL y crear el índice que hace falta, sin crear de más.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Con 8 productos cualquier consulta es instantánea. Con un millón de filas, buscar un email sin índice obliga a leer **toda** la tabla. Armemos una tabla grande para verlo (`generate_series` genera números, acá 50.000):" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "create table visitas (\n  id int generated always as identity primary key,\n  email text not null,\n  pagina text not null\n);\n\ninsert into visitas (email, pagina)\nselect 'persona' || n || '@mail.com', '/producto/' || (n % 8 + 1)\nfrom generate_series(1, 50000) as n;\n\nanalyze visitas;\n\nexplain analyze\nselect * from visitas where email = 'persona777@mail.com';", "ejecutable": true },
+    { "tipo": "texto", "md": "`explain` muestra el **plan**: cómo piensa buscar la base. Con `analyze` además la ejecuta y mide." },
+    { "tipo": "lista", "items": [ "`Seq Scan`: recorre la tabla entera, fila por fila.", "`Rows Removed by Filter`: cuántas filas leyó para tirarlas.", "`Execution Time`: el tiempo real." ] },
+    { "tipo": "texto", "md": "Ahora creamos un índice sobre `email` y repetimos la misma consulta:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "create index visitas_email_idx on visitas (email);\n\nexplain analyze\nselect * from visitas where email = 'persona777@mail.com';", "ejecutable": true },
+    { "tipo": "texto", "md": "Pasa a `Index Scan`: va directo a la fila, como el índice de un libro. El tiempo baja mucho." },
+    { "tipo": "texto", "md": "Cuándo vale la pena un índice:" },
+    { "tipo": "lista", "items": [ "Columnas que usás mucho en `where`, en `join` (las claves foráneas, como `pedidos.cliente_id`) y en `order by`.", "La clave primaria y las columnas `unique` **ya tienen** índice: PostgreSQL lo crea solo.", "Las claves foráneas **no** tienen índice automático. Es lo primero que conviene revisar." ] },
+    { "tipo": "texto", "md": "Y cuándo no:" },
+    { "tipo": "lista", "items": [ "Cada índice ocupa espacio y hace más lento cada `insert` y `update`, porque también hay que actualizarlo.", "En tablas chicas, o si la consulta trae gran parte de la tabla, PostgreSQL decide leerla entera aunque haya índice. Lo decide el planificador según las estadísticas (para eso está `analyze`)." ] },
+    { "tipo": "nota", "variante": "dato", "md": "El plan cambia con la cantidad de datos. Un `explain` contra tu base local de 10 filas no te dice nada de producción: probalo con un volumen parecido." },
+    { "tipo": "nota", "variante": "comparacion", "md": "Con `spring.jpa.show-sql=true` ves las consultas que genera Hibernate. Copiá la lenta, ponele `explain analyze` adelante en `psql`, y ahí sabés si le falta un índice. El índice se agrega en una migración, no a mano.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "video": { "id": "hCNII1vgYdU", "titulo": "EXPLAIN ANALYZE en PostgreSQL: filas estimadas, filas reales y plan de ejecución (2026)", "canal": "Kiko Palomares", "inicio": 200, "fin": 628, "idioma": "es" },
+    "docs": [
+      { "titulo": "postgresql.org: Índices", "url": "https://www.postgresql.org/docs/current/indexes.html" },
+      { "titulo": "postgresql.org: Usar EXPLAIN", "url": "https://www.postgresql.org/docs/current/using-explain.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "sql",
+    "enunciado": "Creá los índices que les faltan a las claves foráneas de los pedidos: uno sobre `pedidos (cliente_id)` y otro sobre `pedido_items (producto_id)`.",
+    "inicial": "-- pedido_items ya tiene índice por (pedido_id, producto_id) gracias a su clave primaria.\n-- Pero buscar \"todas las ventas del producto 3\" no lo aprovecha bien.\n",
+    "solucion": "create index pedidos_cliente_idx on pedidos (cliente_id);\ncreate index pedido_items_producto_idx on pedido_items (producto_id);",
+    "comprobaciones": [
+      {
+        "consulta": "select count(*) from pg_indexes where tablename = 'pedidos' and indexdef like '%(cliente_id)'",
+        "mensaje": "Hay un índice sobre pedidos (cliente_id)."
+      },
+      {
+        "consulta": "select count(*) from pg_indexes where tablename = 'pedido_items' and indexdef like '%(producto_id)'",
+        "mensaje": "Hay un índice sobre pedido_items (producto_id)."
+      }
+    ],
+    "pistas": [
+      "La sintaxis es `create index nombre on tabla (columna);`.",
+      "Son dos: `create index pedidos_cliente_idx on pedidos (cliente_id);` y otro igual para `pedido_items (producto_id)`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "En `psql`, `\\di` lista los índices. Después de crearlos, buscá los tuyos en la lista." }
+      ],
+      "resultadoEsperado": "`\\di` muestra tus dos índices además de los de las claves primarias."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "En un plan, ¿qué significa Seq Scan?",
+      "opciones": [
+        { "texto": "Que la consulta tiene un error.", "correcta": false, "explicacion": "Es un plan válido." },
+        { "texto": "Que la base lee la tabla entera, fila por fila.", "correcta": true, "explicacion": "En tablas grandes y búsquedas puntuales, suele faltar un índice." },
+        { "texto": "Que usa un índice.", "correcta": false, "explicacion": "Eso es Index Scan." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué columnas ya tienen índice sin que lo crees?",
+      "opciones": [
+        { "texto": "La clave primaria y las unique.", "correcta": true, "explicacion": "PostgreSQL las indexa solo." },
+        { "texto": "Las claves foráneas.", "correcta": false, "explicacion": "Esas no: conviene revisarlas." },
+        { "texto": "Todas.", "correcta": false, "explicacion": "Ninguna otra." }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué no indexar todas las columnas?",
+      "opciones": [
+        { "texto": "Porque PostgreSQL permite un solo índice por tabla.", "correcta": false, "explicacion": "Permite muchos." },
+        { "texto": "Porque los índices cambian los datos.", "correcta": false, "explicacion": "No cambian los datos." },
+        { "texto": "Cada índice ocupa espacio y hace más lentos los insert y update.", "correcta": true, "explicacion": "Se crean los que las consultas necesitan." }
+      ]
+    }
+  ]
+}
