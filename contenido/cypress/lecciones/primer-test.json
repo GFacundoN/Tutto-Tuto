@@ -1,0 +1,90 @@
+{
+  "id": "primer-test",
+  "titulo": "Tu primer test",
+  "minutos": 11,
+  "objetivo": "escribir un test que entra a una página y comprueba lo que se ve.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Un archivo de tests se llama **spec**. Este es completo y corre contra la app de práctica:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "describe('Login', () => {\n  it('muestra el formulario', () => {\n    cy.visit('/login');\n    cy.contains('h1', 'Iniciar sesión').should('be.visible');\n    cy.get('[data-cy=\"entrar\"]').should('be.visible');\n  });\n\n  it('sin sesión, /tareas te manda al login', () => {\n    cy.visit('/tareas');\n    cy.location('pathname').should('eq', '/login');\n  });\n});",
+      "archivo": "cypress/e2e/login.cy.ts"
+    },
+    { "tipo": "lista", "items": [ "`describe` agrupa tests de un mismo tema. Es solo orden: ayuda a leer el resultado.", "`it` es **un** test. El texto dice qué debería pasar, en palabras de quien usa la app.", "`cy.visit('/login')` abre esa ruta, sumada a la `baseUrl`.", "`cy.contains('h1', 'Iniciar sesión')` busca un `h1` que tenga ese texto.", "`.should(…)` es la comprobación. Si no se cumple, el test falla." ] },
+    { "tipo": "texto", "md": "Todo buen test tiene tres momentos: **preparar** (ir a la página), **actuar** (escribir, hacer clic) y **comprobar** (qué tiene que verse). Si le falta el último, no está probando nada." },
+    { "tipo": "texto", "md": "Al guardar el archivo, Cypress lo vuelve a correr solo. A la izquierda queda el **registro de comandos**: pasá el mouse por un paso y la página vuelve a como estaba en ese momento." },
+    { "tipo": "nota", "variante": "comparacion", "md": "La estructura es la de cualquier framework de tests: `describe` e `it` vienen de Mocha y equivalen a una clase con métodos `@Test` en JUnit.", "soloVersiones": [ "semana" ] },
+    { "tipo": "nota", "variante": "error-comun", "md": "Un test que solo hace `cy.visit('/login')` pasa aunque la página esté en blanco. Comprobá siempre algo que la persona tendría que ver." }
+  ],
+  "recursos": {
+    "video": { "id": "HDFNjDKKO6A", "titulo": "Escribiendo el primer test (video de 2021: hoy los tests van en cypress/e2e y terminan en .cy.ts)", "canal": "midudev", "inicio": 745, "fin": 1086, "idioma": "es" },
+    "docs": [
+      { "titulo": "docs.cypress.io: Tu primer test E2E", "url": "https://docs.cypress.io/app/end-to-end-testing/writing-your-first-end-to-end-test" },
+      { "titulo": "docs.cypress.io: cy.visit", "url": "https://docs.cypress.io/api/commands/visit" },
+      { "titulo": "docs.cypress.io: cy.contains", "url": "https://docs.cypress.io/api/commands/contains" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Completá el test: entra a `/login` y comprueba que el título \"Iniciar sesión\" se vea.",
+    "lenguaje": "ts",
+    "archivo": "cypress/e2e/primero.cy.ts",
+    "plantilla": "{{0}}('Login', () => {\n  {{1}}('muestra el título', () => {\n    cy.{{2}}('/login');\n    cy.contains('h1', 'Iniciar sesión').{{3}}('be.visible');\n  });\n});",
+    "huecos": [
+      {
+        "respuestas": [
+          "describe"
+        ],
+        "ancho": 9
+      },
+      {
+        "respuestas": [
+          "it"
+        ],
+        "ancho": 4
+      },
+      {
+        "respuestas": [
+          "visit"
+        ],
+        "ancho": 6
+      },
+      {
+        "respuestas": [
+          "should"
+        ],
+        "ancho": 7
+      }
+    ],
+    "pistas": [
+      "El primero agrupa y el segundo es un test. Los dos están en el ejemplo de arriba.",
+      "Para entrar a una página es `visit`, y para comprobar es `should` (en inglés, \"debería\")."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Creá el archivo `cypress/e2e/login.cy.ts` con el ejemplo completo de la lección y abrilo desde la ventana de Cypress." },
+        { "tipo": "texto", "md": "Cambiá `Iniciar sesión` por otro texto, guardá y mirá cómo falla. Después dejalo como estaba." }
+      ],
+      "resultadoEsperado": "Los dos tests quedan en verde, y con el texto cambiado el primero falla diciendo qué esperaba encontrar."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Cuál es un buen nombre para un test?",
+      "opciones": [
+        { "texto": "'llama a onSubmit con email y clave'", "correcta": false, "explicacion": "Describe el código y no lo que ve la persona." },
+        { "texto": "'muestra un error si la clave es incorrecta'", "correcta": true, "explicacion": "Dice qué debería pasar: si falla, ya sabés qué se rompió." },
+        { "texto": "'test 1'", "correcta": false, "explicacion": "Cuando falle en el servidor no vas a saber qué revisar." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué le falta a un test que solo visita la página y hace clic?",
+      "opciones": [
+        { "texto": "Nada.", "correcta": false, "explicacion": "Puede pasar aunque el clic no haga nada." },
+        { "texto": "La comprobación: qué debería verse después.", "correcta": true, "explicacion": "Sin should, solo fallaría si el botón no existe." },
+        { "texto": "Un describe.", "correcta": false, "explicacion": "describe ordena, pero no es lo que hace útil al test." }
+      ]
+    }
+  ]
+}

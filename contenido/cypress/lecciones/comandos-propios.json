@@ -1,0 +1,108 @@
+{
+  "id": "comandos-propios",
+  "titulo": "Comandos propios: escribir el login una sola vez",
+  "minutos": 12,
+  "objetivo": "crear un comando propio con tipos de TypeScript y usarlo en todos los tests.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Llevás varias lecciones copiando las mismas cuatro líneas para entrar. Si mañana el login pide un código, habría que cambiarlas en cada archivo. Un **comando propio** las junta en un solo lugar:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "Cypress.Commands.add('entrar', (email = 'ana@equipo.com', clave = 'clave123') => {\n  cy.visit('/login');\n  cy.get('[data-cy=\"email\"]').type(email);\n  cy.get('[data-cy=\"clave\"]').type(clave, { log: false });\n  cy.get('[data-cy=\"entrar\"]').click();\n  cy.location('pathname').should('eq', '/tareas');\n});\n\n// TypeScript necesita saber que cy.entrar existe y qué recibe.\ndeclare global {\n  namespace Cypress {\n    interface Chainable {\n      entrar(email?: string, clave?: string): Chainable<void>;\n    }\n  }\n}\n\nexport {};",
+      "archivo": "cypress/support/commands.ts"
+    },
+    { "tipo": "texto", "md": "Para que se cargue, `cypress/support/e2e.ts` lo importa (Cypress lo crea así al instalar):" },
+    { "tipo": "codigo", "lenguaje": "ts", "codigo": "import './commands';", "archivo": "cypress/support/e2e.ts" },
+    { "tipo": "texto", "md": "Y los tests quedan cortos y se leen como una historia:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "describe('Con un comando propio', () => {\n  beforeEach(() => {\n    cy.request('POST', '/api/test/reiniciar');\n    cy.entrar();\n  });\n\n  it('muestra el nombre de quien entró', () => {\n    cy.get('[data-cy=\"usuario\"]').should('have.text', 'Ana');\n  });\n\n  it('cerrar sesión vuelve al login', () => {\n    cy.get('[data-cy=\"salir\"]').click();\n    cy.location('pathname').should('eq', '/login');\n  });\n});",
+      "archivo": "cypress/e2e/con-comando.cy.ts"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`{ log: false }` hace que la clave no aparezca en el registro de comandos ni en los videos del servidor.",
+        "El comando termina comprobando que entró: si el login falla, el error dice \"no se pudo entrar\" y no \"no encuentro la lista\".",
+        "No todo tiene que ser comando: una función común en un archivo (`export function agregarTarea(…)`) también sirve, y es más fácil de seguir."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Si TypeScript marca `Property 'entrar' does not exist on type 'cy'`, falta el bloque `declare global` o el `export {}` del final, o `tsconfig.json` no incluye la carpeta `support`."
+    },
+    { "tipo": "nota", "variante": "dato", "md": "Vas a ver el patrón **Page Object** (una clase por pantalla con sus selectores). Funciona, pero la documentación de Cypress recomienda comandos y funciones: menos código y menos capas para leer." }
+  ],
+  "recursos": {
+    "video": { "id": "QSp70CLKvVA", "titulo": "Comandos personalizados en Cypress (video de 2021)", "canal": "JoanMedia", "inicio": 65, "fin": 780, "idioma": "es" },
+    "docs": [
+      { "titulo": "docs.cypress.io: Comandos propios", "url": "https://docs.cypress.io/api/cypress-api/custom-commands" },
+      { "titulo": "docs.cypress.io: Tipos para comandos propios", "url": "https://docs.cypress.io/app/tooling/typescript-support#Types-for-Custom-Commands" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Completá el comando `agregarTarea`: escribe el título, elige la prioridad y hace clic en agregar.",
+    "lenguaje": "ts",
+    "plantilla": "Cypress.Commands.{{0}}('agregarTarea', (titulo: string, prioridad = 'Media') => {\n  cy.get('[data-cy=\"titulo\"]').type({{1}});\n  cy.get('[data-cy=\"prioridad\"]').{{2}}(prioridad);\n  cy.get('[data-cy=\"agregar\"]').click();\n});",
+    "huecos": [
+      {
+        "respuestas": [
+          "add"
+        ],
+        "ancho": 4
+      },
+      {
+        "respuestas": [
+          "titulo"
+        ],
+        "ancho": 7
+      },
+      {
+        "respuestas": [
+          "select"
+        ],
+        "ancho": 7
+      }
+    ],
+    "pistas": [
+      "Los comandos se registran con `Cypress.Commands.add`, y el primer argumento es el nombre.",
+      "Lo que se escribe es el parámetro `titulo` (sin comillas: es una variable). La prioridad se elige con `select`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Creá el comando `entrar` en `cypress/support/commands.ts` y reemplazá las cuatro líneas en todos tus specs." },
+        { "tipo": "texto", "md": "Pasale una clave incorrecta (`cy.entrar('ana@equipo.com', 'mal')`) y mirá el mensaje de error." }
+      ],
+      "resultadoEsperado": "Los specs quedan más cortos, y con la clave mal el error dice que la ruta seguía siendo /login."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Dónde se registran los comandos propios?",
+      "opciones": [
+        { "texto": "En cypress.config.ts.", "correcta": false, "explicacion": "La configuración corre en Node, no en el navegador." },
+        { "texto": "En cypress/support/commands.ts, que se carga antes de cada spec.", "correcta": true, "explicacion": "Así están disponibles en todos los tests." },
+        { "texto": "En cada spec.", "correcta": false, "explicacion": "Habría que repetirlos." }
+      ]
+    },
+    {
+      "pregunta": "¿Para qué sirve el bloque `declare global` con la interfaz Chainable?",
+      "opciones": [
+        { "texto": "Para que TypeScript sepa que cy.entrar existe y qué parámetros recibe.", "correcta": true, "explicacion": "Sin él, el editor lo marca como error y no autocompleta." },
+        { "texto": "Para que el comando funcione.", "correcta": false, "explicacion": "Funciona igual: el bloque es solo para los tipos." },
+        { "texto": "Para hacerlo más rápido.", "correcta": false, "explicacion": "No cambia la velocidad." }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué la clave se escribe con `{ log: false }`?",
+      "opciones": [
+        { "texto": "Porque si no, el login falla.", "correcta": false, "explicacion": "Funciona igual con o sin log." },
+        { "texto": "Para que no quede a la vista en el registro, las capturas ni los videos.", "correcta": true, "explicacion": "Los resultados del servidor los puede ver mucha gente." },
+        { "texto": "Para escribir más rápido.", "correcta": false, "explicacion": "No cambia la velocidad." }
+      ]
+    }
+  ]
+}

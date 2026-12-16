@@ -1,0 +1,109 @@
+{
+  "id": "intercept-simular",
+  "titulo": "Simular la API: errores, listas vacías y cargas lentas",
+  "minutos": 14,
+  "objetivo": "responder pedidos con datos de prueba para probar estados difíciles de conseguir con la API real.",
+  "explicacion": [
+    { "tipo": "texto", "md": "¿Cómo probás el mensaje \"No pudimos cargar las tareas\" sin apagar el servidor? `cy.intercept` también puede **responder en lugar de la API**: el pedido nunca llega al servidor y la app recibe lo que vos digas." },
+    { "tipo": "texto", "md": "Los datos de prueba se guardan en `cypress/fixtures`:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "json",
+      "codigo": "[\n  { \"id\": 1, \"titulo\": \"Tarea de prueba\", \"prioridad\": \"alta\", \"hecha\": false },\n  { \"id\": 2, \"titulo\": \"Otra tarea\", \"prioridad\": \"baja\", \"hecha\": true }\n]",
+      "archivo": "cypress/fixtures/tareas.json"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "describe('Estados de la lista con la API simulada', () => {\n  beforeEach(() => {\n    cy.visit('/login');\n    cy.get('[data-cy=\"email\"]').type('ana@equipo.com');\n    cy.get('[data-cy=\"clave\"]').type('clave123{enter}');\n  });\n\n  it('dibuja las tareas que vienen de un archivo', () => {\n    cy.intercept('GET', '/api/tareas', { fixture: 'tareas.json' }).as('lista');\n    cy.reload();\n    cy.wait('@lista');\n    cy.get('[data-cy=\"tarea\"]').should('have.length', 2);\n    cy.contains('[data-cy=\"tarea\"]', 'Tarea de prueba').should('be.visible');\n  });\n\n  it('sin tareas, muestra el mensaje de lista vacía', () => {\n    cy.intercept('GET', '/api/tareas', []).as('lista');\n    cy.reload();\n    cy.wait('@lista');\n    cy.get('[data-cy=\"vacio\"]').should('be.visible');\n  });\n\n  it('si la API falla, muestra un error útil', () => {\n    cy.intercept('GET', '/api/tareas', { statusCode: 500, body: { mensaje: 'Error' } }).as('lista');\n    cy.reload();\n    cy.wait('@lista');\n    cy.get('[data-cy=\"error\"]').should('have.text', 'No pudimos cargar las tareas. Probá de nuevo.');\n  });\n\n  it('mientras carga, avisa', () => {\n    cy.intercept('GET', '/api/tareas', { fixture: 'tareas.json', delay: 1000 }).as('lista');\n    cy.reload();\n    cy.get('[data-cy=\"cargando\"]').should('be.visible');\n    cy.wait('@lista');\n    cy.get('[data-cy=\"cargando\"]').should('not.be.visible');\n  });\n});",
+      "archivo": "cypress/e2e/simular.cy.ts"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "El tercer argumento es la respuesta: un array u objeto directo, `{ fixture: 'archivo.json' }`, o `{ statusCode, body }` para errores.",
+        "`delay` hace que la respuesta tarde: así ves el estado \"Cargando…\" que con la API real dura un instante.",
+        "Acá se usa `cy.reload()` porque, al entrar, la lista ya se había pedido. Lo normal es declarar el intercept **antes** del `cy.visit`."
+      ]
+    },
+    { "tipo": "texto", "md": "¿Real o simulada? Las dos. Con la **API real** probás que todo encaja (pocos tests, los caminos importantes). Con la **API simulada**, los estados raros: errores, vacíos, cargas lentas, listas largas." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Si la API cambia el formato y el fixture no, los tests simulados siguen en verde aunque la app esté rota. Por eso siempre conviene tener al menos un test por pantalla contra la API real." },
+    { "tipo": "nota", "variante": "comparacion", "md": "Es el `MockRestServiceServer` (o un `@MockitoBean`) del lado del front: la app no sabe que la respuesta es de mentira.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "video": { "id": "Ga3JVBz2HzI", "titulo": "Intercept con fixture y con objeto (video de 2021)", "canal": "JoanMedia", "inicio": 260, "fin": 1153, "idioma": "es" },
+    "docs": [
+      { "titulo": "docs.cypress.io: Simular respuestas (stubbing)", "url": "https://docs.cypress.io/app/guides/network-requests#Stubbing" },
+      { "titulo": "docs.cypress.io: cy.fixture", "url": "https://docs.cypress.io/api/commands/fixture" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Simulá que la API devuelve error **500** al pedir las tareas y comprobá que se vea el mensaje de error.",
+    "lenguaje": "ts",
+    "archivo": "cypress/e2e/simular-error.cy.ts",
+    "plantilla": "it('muestra el error si la API falla', () => {\n  cy.{{0}}('GET', '/api/tareas', { {{1}}: {{2}} }).as('lista');\n  cy.visit('/login');\n  cy.get('[data-cy=\"email\"]').type('ana@equipo.com');\n  cy.get('[data-cy=\"clave\"]').type('clave123{enter}');\n\n  cy.wait('@lista');\n  cy.get('[data-cy=\"error\"]').should('be.{{3}}');\n});",
+    "huecos": [
+      {
+        "respuestas": [
+          "intercept"
+        ],
+        "ancho": 10
+      },
+      {
+        "respuestas": [
+          "statusCode"
+        ],
+        "ancho": 11
+      },
+      {
+        "respuestas": [
+          "500"
+        ],
+        "ancho": 4
+      },
+      {
+        "respuestas": [
+          "visible"
+        ],
+        "ancho": 8
+      }
+    ],
+    "pistas": [
+      "El tercer argumento de `intercept` es un objeto con el código de estado de la respuesta.",
+      "La propiedad se llama `statusCode` y el error del servidor es el `500`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Creá `cypress/fixtures/tareas.json` y `cypress/e2e/simular.cy.ts` con los ejemplos. Agregá un fixture con 50 tareas y fijate cómo se ve la lista larga." }
+      ],
+      "resultadoEsperado": "Los cuatro tests pasan sin tocar los datos del servidor."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Cuándo conviene simular la respuesta de la API?",
+      "opciones": [
+        { "texto": "Siempre: es más rápido.", "correcta": false, "explicacion": "Sin ningún test real, no sabés si front y API encajan." },
+        { "texto": "Nunca.", "correcta": false, "explicacion": "Hay estados que solo así se pueden probar." },
+        { "texto": "Para estados difíciles de conseguir con la API real: errores, listas vacías, demoras.", "correcta": true, "explicacion": "Con la API real, esos casos son lentos o imposibles de preparar." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué pasa con el pedido si respondés con { fixture: 'tareas.json' }?",
+      "opciones": [
+        { "texto": "Se pierde y la app queda cargando.", "correcta": false, "explicacion": "La app recibe la respuesta del archivo." },
+        { "texto": "No llega al servidor: la app recibe el archivo.", "correcta": true, "explicacion": "Por eso no hace falta reiniciar los datos en esos tests." },
+        { "texto": "Llega al servidor y además se devuelve el archivo.", "correcta": false, "explicacion": "Cuando se responde, el pedido no sigue." }
+      ]
+    },
+    {
+      "pregunta": "¿Para qué sirve `delay: 1000`?",
+      "opciones": [
+        { "texto": "Para repetir el pedido.", "correcta": false, "explicacion": "No reintenta nada." },
+        { "texto": "Para ver el estado de carga, que con la API real dura un instante.", "correcta": true, "explicacion": "La respuesta tarda un segundo a propósito." },
+        { "texto": "Para que el test espere un segundo antes de seguir.", "correcta": false, "explicacion": "Retrasa la respuesta, no el test." }
+      ]
+    }
+  ]
+}

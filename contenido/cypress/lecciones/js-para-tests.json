@@ -1,0 +1,88 @@
+{
+  "id": "js-para-tests",
+  "titulo": "El JavaScript justo para escribir tests",
+  "minutos": 12,
+  "objetivo": "leer un test y reconocer textos, funciones flecha, objetos y llamadas encadenadas.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Los tests de Cypress se escriben en JavaScript (o en TypeScript, que es lo mismo con tipos). No hace falta saber todo el lenguaje: con cuatro piezas ya podés leer cualquier test." },
+    { "tipo": "texto", "md": "**1. Textos y variables.** Un texto va entre comillas. `const` le pone nombre a un valor para usarlo después:" },
+    { "tipo": "codigo", "lenguaje": "ts", "codigo": "const email = 'ana@equipo.com';\nconst intentos = 3;" },
+    { "tipo": "texto", "md": "**2. Llamar a una función.** Es pedirle que haga algo. Entre paréntesis van los datos que necesita:" },
+    { "tipo": "codigo", "lenguaje": "ts", "codigo": "cy.visit('/login'); // \"visitá la página /login\"" },
+    {
+      "tipo": "texto",
+      "md": "**3. Función flecha.** Es una lista de instrucciones guardada para que otro la ejecute cuando corresponda. Se reconoce por `() => { … }`:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "it('muestra el formulario', () => {\n  cy.visit('/login');\n  cy.get('[data-cy=\"email\"]');\n});"
+    },
+    { "tipo": "texto", "md": "Acá le pasás a `it` dos cosas: un texto que describe el test y una función con los pasos. Cypress ejecuta esa función cuando le toca." },
+    { "tipo": "texto", "md": "**4. Encadenar con punto.** Lo que devuelve una llamada se puede seguir usando. Se lee de izquierda a derecha, como una oración:" },
+    { "tipo": "codigo", "lenguaje": "ts", "codigo": "cy.get('[data-cy=\"entrar\"]').click(); // \"buscá el botón entrar y hacele clic\"" },
+    { "tipo": "texto", "md": "También vas a ver **objetos**, que agrupan datos con nombre entre llaves:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "const tarea = { titulo: 'Revisar el PR', hecha: false };\ntarea.titulo; // 'Revisar el PR'"
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "El error más común al empezar es olvidarse de cerrar. Cada `(`, `{` y `'` que abrís necesita su pareja. VS Code te marca en rojo la línea, o la siguiente."
+    },
+    { "tipo": "nota", "variante": "dato", "md": "Lo que está después de `//` es un comentario: lo lee la gente y la computadora lo ignora." }
+  ],
+  "recursos": {
+    "docs": [
+      { "titulo": "MDN: ¿Qué es JavaScript?", "url": "https://developer.mozilla.org/es/docs/Learn_web_development/Core/Scripting/What_is_JavaScript" },
+      { "titulo": "MDN: Funciones flecha", "url": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Functions/Arrow_functions" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "ordenar",
+    "enunciado": "Ordená las líneas para armar un test que entra a la página de login y comprueba que se vea el botón.",
+    "lenguaje": "ts",
+    "lineas": [
+      "describe('Login', () => {",
+      "  it('muestra el botón de entrar', () => {",
+      "    cy.visit('/login');",
+      "    cy.get('[data-cy=\"entrar\"]').should('be.visible');",
+      "  });",
+      "});"
+    ],
+    "pistas": [
+      "`describe` es la caja de afuera y adentro va `it`. Fijate en la sangría (los espacios a la izquierda).",
+      "No podés buscar un botón en una página que todavía no abriste."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "En la consola del navegador (F12) escribí `const nombre = \"Ana\"` y después `nombre.length`." }
+      ],
+      "resultadoEsperado": "La consola responde 3, la cantidad de letras del texto."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "En `it('suma', () => { … })`, ¿qué es lo que está después de la coma?",
+      "opciones": [
+        { "texto": "El resultado del test.", "correcta": false, "explicacion": "Todavía no se ejecutó nada: son instrucciones guardadas." },
+        { "texto": "Un comentario.", "correcta": false, "explicacion": "Los comentarios empiezan con //." },
+        {
+          "texto": "Una función con los pasos, que Cypress ejecuta cuando le toca a ese test.",
+          "correcta": true,
+          "explicacion": "Es una función flecha: () => { … }."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo leés `cy.get('.error').should('be.visible')`?",
+      "opciones": [
+        { "texto": "Buscá el elemento con clase error y comprobá que se vea.", "correcta": true, "explicacion": "Cada punto sigue trabajando con lo que encontró el paso anterior." },
+        { "texto": "Buscá el error y borralo.", "correcta": false, "explicacion": "should comprueba, no modifica nada." },
+        { "texto": "Creá un mensaje de error visible.", "correcta": false, "explicacion": "El test observa la página, no crea contenido." }
+      ]
+    }
+  ]
+}

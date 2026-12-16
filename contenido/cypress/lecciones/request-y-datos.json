@@ -1,0 +1,102 @@
+{
+  "id": "request-y-datos",
+  "titulo": "Preparar datos con la API, no con la pantalla",
+  "minutos": 12,
+  "objetivo": "usar cy.request para preparar y comprobar datos directo en la API, y cy.task para lo que corre en Node.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Para probar \"borrar una tarea\" necesitás una tarea. Podrías crearla con la pantalla (escribir, elegir, clic), pero eso ya lo prueba otro test: acá sería lento y, si se rompe el formulario, fallarían también los tests de borrar. Lo que **no** es el objetivo del test se prepara **por la API**." },
+    { "tipo": "texto", "md": "`cy.request` hace un pedido HTTP desde Cypress, sin pasar por la página:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "describe('Preparar por la API', () => {\n  beforeEach(() => {\n    cy.request('POST', '/api/test/reiniciar');\n  });\n\n  it('borra una tarea creada por la API', () => {\n    cy.request('POST', '/api/login', { email: 'ana@equipo.com', clave: 'clave123' })\n      .its('body.token')\n      .then((token) => {\n        cy.request({\n          method: 'POST',\n          url: '/api/tareas',\n          headers: { Authorization: `Bearer ${token}` },\n          body: { titulo: 'Tarea para borrar', prioridad: 'baja' },\n        });\n      });\n\n    cy.visit('/login');\n    cy.get('[data-cy=\"email\"]').type('ana@equipo.com');\n    cy.get('[data-cy=\"clave\"]').type('clave123{enter}');\n    cy.contains('[data-cy=\"tarea\"]', 'Tarea para borrar').find('[data-cy=\"borrar\"]').click();\n    cy.contains('[data-cy=\"tarea\"]', 'Tarea para borrar').should('not.exist');\n  });\n\n  it('la API rechaza un título muy corto', () => {\n    cy.request({ method: 'POST', url: '/api/login', body: { email: 'ana@equipo.com', clave: 'clave123' } })\n      .its('body.token')\n      .then((token) => {\n        cy.request({\n          method: 'POST',\n          url: '/api/tareas',\n          headers: { Authorization: `Bearer ${token}` },\n          body: { titulo: 'ab' },\n          failOnStatusCode: false,\n        })\n          .its('status')\n          .should('eq', 400);\n      });\n  });\n});",
+      "archivo": "cypress/e2e/api.cy.ts"
+    },
+    { "tipo": "lista", "items": [ "`cy.request(método, url, cuerpo)`: la forma corta. La larga recibe un objeto con `headers`, `body`, etc.", "Usa la `baseUrl` y comparte las cookies con el navegador.", "Por defecto, una respuesta 4xx o 5xx hace fallar el test. Si justo querés probar un error, `failOnStatusCode: false`.", "También sirve para tests **solo de API**, sin abrir ninguna página." ] },
+    { "tipo": "texto", "md": "Para lo que no es HTTP (borrar un archivo, sembrar la base con un script, llamar a Docker) está `cy.task`. El código corre en Node, en la configuración:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "// cypress.config.ts, dentro de e2e\nsetupNodeEvents(on) {\n  on('task', {\n    reiniciarDatos() {\n      return fetch('http://localhost:3000/api/test/reiniciar', { method: 'POST' }).then(() => null);\n    },\n  });\n},"
+    },
+    { "tipo": "texto", "md": "Y en el test: `cy.task('reiniciarDatos')`. Una tarea tiene que devolver un valor o `null`." },
+    { "tipo": "nota", "variante": "error-comun", "md": "`/api/test/reiniciar` es una ruta **solo para tests**: en tu app real tiene que existir únicamente en el entorno de pruebas, nunca en producción." },
+    { "tipo": "nota", "variante": "version", "md": "`cy.exec()` se eliminó en Cypress 16. Si necesitás correr un programa (como `docker exec`), hacelo desde una tarea con `execFileSync` de Node." }
+  ],
+  "recursos": {
+    "video": { "id": "HDFNjDKKO6A", "titulo": "No hagas los pasos previos con la interfaz: usá la API (video de 2021)", "canal": "midudev", "inicio": 3480, "fin": 3840, "idioma": "es" },
+    "docs": [
+      { "titulo": "docs.cypress.io: cy.request", "url": "https://docs.cypress.io/api/commands/request" },
+      { "titulo": "docs.cypress.io: cy.task", "url": "https://docs.cypress.io/api/commands/task" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Comprobá directo en la API que, con la clave equivocada, el login responde **401**. Como es un error, el test no tiene que fallar por el código.",
+    "lenguaje": "ts",
+    "archivo": "cypress/e2e/request.cy.ts",
+    "plantilla": "it('la API rechaza una clave incorrecta', () => {\n  cy.{{0}}({\n    method: '{{1}}',\n    url: '/api/login',\n    body: { email: 'ana@equipo.com', clave: 'mal' },\n    {{2}}: false,\n  })\n    .its('{{3}}')\n    .should('eq', 401);\n});",
+    "huecos": [
+      {
+        "respuestas": [
+          "request"
+        ],
+        "ancho": 8
+      },
+      {
+        "respuestas": [
+          "POST"
+        ],
+        "ancho": 5
+      },
+      {
+        "respuestas": [
+          "failOnStatusCode"
+        ],
+        "ancho": 17
+      },
+      {
+        "respuestas": [
+          "status"
+        ],
+        "ancho": 7
+      }
+    ],
+    "pistas": [
+      "El comando que hace pedidos HTTP es `request`, y el login es un `POST`.",
+      "La opción que evita fallar con un 401 es `failOnStatusCode`. El código de la respuesta está en `status`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Creá `cypress/e2e/api.cy.ts`. Corré solo ese archivo y fijate que el primer test no escribe nada para crear la tarea." }
+      ],
+      "resultadoEsperado": "La tarea aparece en la lista sin que el test haya usado el formulario."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "Un test prueba \"borrar una tarea\". ¿Cómo creás la tarea que va a borrar?",
+      "opciones": [
+        { "texto": "Con cy.request a la API.", "correcta": true, "explicacion": "El formulario ya tiene sus propios tests; acá es solo preparación." },
+        { "texto": "Con el formulario, escribiendo y haciendo clic.", "correcta": false, "explicacion": "Es más lento, y si el formulario se rompe falla un test que no lo prueba." },
+        { "texto": "A mano, antes de correr los tests.", "correcta": false, "explicacion": "Los tests tienen que preparar sus propios datos." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué pasa si `cy.request` recibe un 500?",
+      "opciones": [
+        { "texto": "El test falla, salvo que pongas failOnStatusCode: false.", "correcta": true, "explicacion": "Así no se te escapan errores de la API." },
+        { "texto": "Nada, sigue.", "correcta": false, "explicacion": "Por defecto falla." },
+        { "texto": "Reintenta para siempre.", "correcta": false, "explicacion": "No reintenta pedidos con error." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué reemplaza a `cy.exec()` en Cypress 16?",
+      "opciones": [
+        { "texto": "cy.task, con el código en setupNodeEvents.", "correcta": true, "explicacion": "Corre en Node, sin depender de la terminal ni del sistema operativo." },
+        { "texto": "cy.request.", "correcta": false, "explicacion": "request es para HTTP." },
+        { "texto": "Nada: ya no se puede.", "correcta": false, "explicacion": "Desde una tarea se puede correr cualquier programa con execFileSync." }
+      ]
+    }
+  ]
+}

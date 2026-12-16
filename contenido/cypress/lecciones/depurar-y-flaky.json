@@ -1,0 +1,77 @@
+{
+  "id": "depurar-y-flaky",
+  "titulo": "Depurar tests y domar los que fallan al azar",
+  "minutos": 12,
+  "objetivo": "encontrar por qué falla un test y corregir las causas de los tests que fallan al azar.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Cuando un test falla, primero **leé el error entero**: Cypress dice qué buscó, qué esperaba, qué encontró y cuánto esperó. La mayoría se resuelven ahí. Si no alcanza:" },
+    { "tipo": "lista", "items": [ "**Viajar en el tiempo**: en `cypress open`, pasá el mouse por cada paso del registro. La página vuelve a como estaba en ese momento.", "`cy.pause()`: frena el test en esa línea. Seguís paso a paso con el botón de avanzar.", "`.debug()`: frena y te deja lo que encontró el paso anterior en la consola del navegador (F12), para mirarlo.", "`cy.screenshot('antes-de-borrar')`: guarda una captura cuando quieras, además de la automática al fallar." ] },
+    { "tipo": "codigo", "lenguaje": "ts", "codigo": "cy.contains('[data-cy=\"tarea\"]', 'Revisar el PR').debug();\ncy.pause();\ncy.get('[data-cy=\"contador\"]').should('have.text', '1');" },
+    { "tipo": "texto", "md": "Un test **que falla al azar** (pasa, falla, pasa) es peor que uno que siempre falla: el equipo deja de creerle. Las causas casi siempre son estas:" },
+    { "tipo": "lista", "ordenada": true, "items": [ "**Pausas fijas** (`cy.wait(2000)`) en vez de esperar algo concreto.", "**Comprobar dentro de un `then`**, que no se reintenta.", "**Datos compartidos**: un test usa lo que dejó otro, o dos personas corren los tests contra la misma base.", "**No esperar la API**: hacer clic en \"Guardar\" y visitar otra página antes de que termine el pedido.", "**Elegir por posición** (`.first()`, `.eq(2)`) en listas cuyo orden cambia." ] },
+    { "tipo": "texto", "md": "Como red de seguridad, Cypress puede **reintentar un test entero** si falla:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "// cypress.config.ts\nexport default defineConfig({\n  retries: { runMode: 2, openMode: 0 },\n});"
+    },
+    { "tipo": "lista", "items": [ "`runMode`: los reintentos con `cypress run` (en el servidor).", "`openMode`: en la ventana. Dejalo en 0 para ver las fallas mientras escribís." ] },
+    { "tipo": "nota", "variante": "error-comun", "md": "Los reintentos esconden el problema, no lo arreglan. Si un test pasa \"al segundo intento\", tratalo como una falla para investigar: Cypress lo marca como **flaky** en el resultado." },
+    { "tipo": "nota", "variante": "dato", "md": "Para encontrar un test que falla al azar, corrélo muchas veces seguidas: si de 20 falla 2, tenés con qué investigar." }
+  ],
+  "recursos": {
+    "video": { "id": "HDFNjDKKO6A", "titulo": "Cómo usar el depurador en Cypress (video de 2021)", "canal": "midudev", "inicio": 5280, "fin": 5402, "idioma": "es" },
+    "docs": [
+      { "titulo": "docs.cypress.io: Depuración", "url": "https://docs.cypress.io/app/guides/debugging" },
+      { "titulo": "docs.cypress.io: Reintentos de tests", "url": "https://docs.cypress.io/app/guides/test-retries" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "ordenar",
+    "enunciado": "Un test falla solo en el servidor. Ordená los pasos que conviene seguir.",
+    "lenguaje": "text",
+    "lineas": [
+      "Leer el mensaje de error completo",
+      "Bajar la captura que guardó Cypress al fallar",
+      "Reproducirlo en tu PC con cypress run, igual que en el servidor",
+      "Buscar pausas fijas, then con comprobaciones o datos compartidos",
+      "Corregir la causa y correrlo varias veces seguidas para confirmar"
+    ],
+    "pistas": [
+      "Empezá por lo que ya tenés a mano: el mensaje y la captura.",
+      "Antes de cambiar nada, conseguí que falle en tu PC."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "En la app de práctica, agregá `cy.wait(100)` en lugar de un `should` y corré el spec diez veces con `npx cypress run --spec …`. Después reemplazalo por un `should`." }
+      ],
+      "resultadoEsperado": "Con la pausa, alguna corrida puede fallar; con el should, pasan todas."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Para qué sirve `cy.pause()`?",
+      "opciones": [
+        { "texto": "Para frenar el test en ese punto y avanzar de a un paso.", "correcta": true, "explicacion": "Muy útil para ver qué pasa justo antes de la falla." },
+        { "texto": "Para esperar a que la app cargue.", "correcta": false, "explicacion": "No es una espera: frena hasta que vos sigas." },
+        { "texto": "Para que el test sea más estable.", "correcta": false, "explicacion": "Es para depurar, no hay que dejarlo." }
+      ]
+    },
+    {
+      "pregunta": "Un test pasa al segundo intento gracias a retries. ¿Qué significa?",
+      "opciones": [
+        { "texto": "Que la app tiene un error.", "correcta": false, "explicacion": "Puede ser la app o el test: hay que investigar." },
+        { "texto": "Que falla al azar y hay que buscar la causa.", "correcta": true, "explicacion": "Los reintentos esconden el problema, no lo arreglan." },
+        { "texto": "Que está bien.", "correcta": false, "explicacion": "Algún día va a fallar las tres veces." }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es la causa más común de tests que fallan al azar?",
+      "opciones": [
+        { "texto": "Tener muchos tests.", "correcta": false, "explicacion": "La cantidad no los hace inestables." },
+        { "texto": "Esperar tiempos fijos en vez de algo concreto (un elemento, un pedido).", "correcta": true, "explicacion": "La duración real cambia en cada corrida." },
+        { "texto": "Usar TypeScript.", "correcta": false, "explicacion": "No tiene que ver." }
+      ]
+    }
+  ]
+}

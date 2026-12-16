@@ -1,0 +1,92 @@
+{
+  "id": "selectores",
+  "titulo": "Encontrar elementos sin que el test se rompa",
+  "minutos": 12,
+  "objetivo": "elegir selectores que no se rompan cuando cambia el diseño.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Un mismo botón se puede encontrar de muchas formas, pero no todas aguantan el paso del tiempo:" },
+    { "tipo": "lista", "items": [ "`cy.get('button')`: hay muchos botones. Si agregan otro, el test agarra el equivocado.", "`cy.get('.btn-primary')`: la clase es del diseño. Cambian los estilos y el test se rompe sin que nada ande mal.", "`cy.get('form > div:nth-child(3) button')`: depende de cómo está armado el HTML. Es el más frágil de todos.", "`cy.get('[data-cy=\"agregar\"]')`: el atributo está puesto **para el test**. Nadie lo toca por accidente.", "`cy.contains('button', 'Agregar')`: busca por el texto. Conviene si ese texto importa: si alguien lo cambia, querés enterarte." ] },
+    { "tipo": "texto", "md": "La regla: **`data-cy` por defecto, y el texto cuando el texto importa**." },
+    { "tipo": "texto", "md": "Cuando hay varios iguales (una lista), se busca primero el que corresponde y después adentro de él:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "describe('Lista de tareas', () => {\n  beforeEach(() => {\n    cy.request('POST', '/api/test/reiniciar');\n    cy.visit('/login');\n    cy.get('[data-cy=\"email\"]').type('ana@equipo.com');\n    cy.get('[data-cy=\"clave\"]').type('clave123');\n    cy.get('[data-cy=\"entrar\"]').click();\n  });\n\n  it('muestra las tareas con su prioridad', () => {\n    cy.get('[data-cy=\"tarea\"]').should('have.length', 3);\n    cy.contains('[data-cy=\"tarea\"]', 'Revisar el PR').find('[data-cy=\"etiqueta\"]').should('have.text', 'alta');\n  });\n\n  it('within trabaja adentro de un elemento', () => {\n    cy.contains('[data-cy=\"tarea\"]', 'Actualizar el README').within(() => {\n      cy.get('[data-cy=\"completar\"]').should('be.checked');\n      cy.contains('button', 'Borrar').should('be.visible');\n    });\n  });\n});",
+      "archivo": "cypress/e2e/lista.cy.ts"
+    },
+    { "tipo": "lista", "items": [ "`cy.contains(selector, texto)`: el elemento que cumple el selector **y** tiene ese texto. Es la forma de elegir una fila.", "`.find(…)`: busca adentro de lo que ya encontraste.", "`.within(() => …)`: todo lo de adentro busca solo en ese elemento.", "`beforeEach` corre antes de cada test: acá deja los datos como al principio y entra con un usuario. Lo vas a ver en detalle en el día 3." ] },
+    { "tipo": "nota", "variante": "error-comun", "md": "Evitá `.eq(0)` o `.first()` para elegir una tarea: si mañana cambia el orden, el test prueba otra cosa sin avisar. Elegila por lo que dice." },
+    { "tipo": "nota", "variante": "dato", "md": "Muchos equipos usan `data-testid`, que también entiende Testing Library. El nombre da igual: lo importante es que todos usen el mismo." }
+  ],
+  "recursos": {
+    "video": { "id": "HDFNjDKKO6A", "titulo": "Usando data-test-id: ¿es buena práctica? (video de 2021)", "canal": "midudev", "inicio": 2046, "fin": 2542, "idioma": "es" },
+    "docs": [
+      { "titulo": "docs.cypress.io: Buenas prácticas para elegir elementos", "url": "https://docs.cypress.io/app/core-concepts/best-practices#Selecting-Elements" },
+      { "titulo": "docs.cypress.io: cy.get", "url": "https://docs.cypress.io/api/commands/get" },
+      { "titulo": "docs.cypress.io: within", "url": "https://docs.cypress.io/api/commands/within" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "En la tarea \"Corregir el filtro de turnos\", comprobá que la prioridad sea `media`. Usá `data-cy` en los dos selectores.",
+    "lenguaje": "ts",
+    "plantilla": "cy.{{0}}('[data-cy=\"tarea\"]', 'Corregir el filtro de turnos')\n  .{{1}}('{{2}}')\n  .should('have.text', 'media');",
+    "huecos": [
+      {
+        "respuestas": [
+          "contains"
+        ],
+        "ancho": 9
+      },
+      {
+        "respuestas": [
+          "find"
+        ],
+        "ancho": 5
+      },
+      {
+        "respuestas": [
+          "[data-cy=\"etiqueta\"]"
+        ],
+        "ancho": 21
+      }
+    ],
+    "pistas": [
+      "El primero elige la fila por su texto. El segundo busca adentro de esa fila.",
+      "El atributo de la prioridad es `data-cy=\"etiqueta\"`, y en un selector va entre corchetes."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Creá `cypress/e2e/lista.cy.ts` con el ejemplo de la lección y corrélo." },
+        { "tipo": "texto", "md": "En la ventana de Cypress, apretá el ícono de la mira (arriba, junto a la dirección) y tocá un elemento: te sugiere un selector." }
+      ],
+      "resultadoEsperado": "Los dos tests pasan, y la mira propone selectores con data-cy."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "El equipo rediseña los botones y cambia todas las clases CSS. ¿Qué tests siguen pasando?",
+      "opciones": [
+        { "texto": "Los que usan .btn-primary.", "correcta": false, "explicacion": "La clase cambió: el test falla aunque la app funcione." },
+        { "texto": "Ninguno.", "correcta": false, "explicacion": "Depende de los selectores que se hayan usado." },
+        { "texto": "Los que usan data-cy.", "correcta": true, "explicacion": "Ese atributo no tiene que ver con el diseño." }
+      ]
+    },
+    {
+      "pregunta": "¿Cuándo conviene buscar por el texto con cy.contains?",
+      "opciones": [
+        { "texto": "Cuando ese texto es parte de lo que querés asegurar.", "correcta": true, "explicacion": "Si alguien cambia \"Pagar\" por \"Enviar\", está bien que el test avise." },
+        { "texto": "Siempre.", "correcta": false, "explicacion": "Si corrigen una palabra sin importancia, se romperían muchos tests." },
+        { "texto": "Nunca.", "correcta": false, "explicacion": "Es muy útil para textos importantes y para elegir una fila." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué hace `.find()`?",
+      "opciones": [
+        { "texto": "Espera un segundo.", "correcta": false, "explicacion": "No es una pausa: busca, y vuelve a intentar si hace falta." },
+        { "texto": "Busca adentro del elemento que ya tenías.", "correcta": true, "explicacion": "cy.get, en cambio, busca en toda la página." },
+        { "texto": "Busca otra vez en toda la página.", "correcta": false, "explicacion": "Eso es cy.get." }
+      ]
+    }
+  ]
+}

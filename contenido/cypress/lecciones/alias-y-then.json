@@ -1,0 +1,85 @@
+{
+  "id": "alias-y-then",
+  "titulo": "Guardar valores: then y alias",
+  "minutos": 13,
+  "objetivo": "entender por qué los comandos de Cypress no devuelven valores y usar then y alias para trabajar con ellos.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Esto parece lógico y **no funciona**:" },
+    { "tipo": "codigo", "lenguaje": "ts", "codigo": "const texto = cy.get('[data-cy=\"contador\"]').text(); // ✗ no existe" },
+    { "tipo": "texto", "md": "Los comandos de Cypress **no se ejecutan en el momento**: se anotan en una cola y corren después, en orden. `cy.get(…)` no devuelve el elemento sino una \"promesa\" de buscarlo. Para usar lo que encontró, se le pasa una función con `.then()`:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "describe('Usar valores de la página', () => {\n  beforeEach(() => {\n    cy.request('POST', '/api/test/reiniciar');\n    cy.visit('/login');\n    cy.get('[data-cy=\"email\"]').type('ana@equipo.com');\n    cy.get('[data-cy=\"clave\"]').type('clave123{enter}');\n  });\n\n  it('el contador baja en uno al completar', () => {\n    cy.get('[data-cy=\"contador\"]')\n      .invoke('text')\n      .then(Number)\n      .then((antes) => {\n        cy.contains('[data-cy=\"tarea\"]', 'Revisar el PR').find('[data-cy=\"completar\"]').check();\n        cy.get('[data-cy=\"contador\"]').should('have.text', String(antes - 1));\n      });\n  });\n\n  it('un alias guarda un elemento para usarlo después', () => {\n    cy.get('[data-cy=\"titulo\"]').as('titulo');\n    cy.get('@titulo').type('Probar alias');\n    cy.get('@titulo').should('have.value', 'Probar alias');\n  });\n});",
+      "archivo": "cypress/e2e/valores.cy.ts"
+    },
+    { "tipo": "lista", "items": [ "`.invoke('text')`: llama al método `text()` del elemento y sigue con el resultado.", "`.then(fn)`: recibe lo que vino antes. Lo que hagas adentro corre **en su turno**, en el orden correcto.", "`.as('nombre')`: le pone un **alias**. Después lo usás con `cy.get('@nombre')`, y Cypress vuelve a buscarlo si la página cambió." ] },
+    { "tipo": "texto", "md": "Los alias también sirven para datos: `cy.fixture('usuario.json').as('usuario')` y después `cy.get('@usuario')`. Y los vas a usar con `cy.intercept` para esperar pedidos." },
+    { "tipo": "nota", "variante": "error-comun", "md": "`let total; cy.get(…).then(($el) => (total = $el.text())); expect(total)…`: el `expect` corre **antes** de que se asigne `total`, cuando todavía vale `undefined`. Todo lo que use el valor tiene que ir adentro del `then`." },
+    { "tipo": "nota", "variante": "comparacion", "md": "Es como un `CompletableFuture`: no tenés el valor hasta que se completa, y lo que hacés con él va en el `thenApply`. Solo que acá no hay `.get()` para bloquear y esperar.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "video": { "id": "mOvzVxyfzV8", "titulo": "Alias y variables en Cypress (video de 2021)", "canal": "JoanMedia", "inicio": 145, "fin": 1020, "idioma": "es" },
+    "docs": [
+      { "titulo": "docs.cypress.io: Variables y alias", "url": "https://docs.cypress.io/app/core-concepts/variables-and-aliases" },
+      { "titulo": "docs.cypress.io: then", "url": "https://docs.cypress.io/api/commands/then" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Guardá el título de la primera tarea y comprobá que, después de recargar, siga apareciendo. Usá `invoke` para leer el texto y `then` para usarlo.",
+    "lenguaje": "ts",
+    "archivo": "cypress/e2e/then.cy.ts",
+    "plantilla": "it('el título sobrevive a recargar', () => {\n  cy.request('POST', '/api/test/reiniciar');\n  cy.visit('/login');\n  cy.get('[data-cy=\"email\"]').type('ana@equipo.com');\n  cy.get('[data-cy=\"clave\"]').type('clave123{enter}');\n\n  cy.get('[data-cy=\"tarea\"] .titulo').first()\n    .{{0}}('text')\n    .{{1}}((titulo) => {\n      cy.reload();\n      cy.contains('[data-cy=\"tarea\"]', titulo).should('be.visible');\n    });\n});",
+    "huecos": [
+      {
+        "respuestas": [
+          "invoke"
+        ],
+        "ancho": 7
+      },
+      {
+        "respuestas": [
+          "then"
+        ],
+        "ancho": 5
+      }
+    ],
+    "pistas": [
+      "Para llamar al método `text()` del elemento se usa el comando que *invoca* métodos.",
+      "Para trabajar con el valor que vino antes, `then`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Creá `cypress/e2e/valores.cy.ts` con el ejemplo y fijate en el registro de comandos: el alias aparece con el símbolo @." }
+      ],
+      "resultadoEsperado": "Los tests pasan y el registro muestra cuándo se resolvió cada alias."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué devuelve `cy.get('[data-cy=\"contador\"]')` en el momento en que se escribe?",
+      "opciones": [
+        { "texto": "El texto del contador.", "correcta": false, "explicacion": "Ni siquiera el elemento está disponible todavía." },
+        { "texto": "Un encadenable para seguir agregando comandos; el elemento llega después.", "correcta": true, "explicacion": "Por eso se usa then para trabajar con él." },
+        { "texto": "El elemento del HTML.", "correcta": false, "explicacion": "Todavía no se buscó: los comandos van a una cola." }
+      ]
+    },
+    {
+      "pregunta": "Usás `cy.get('@titulo')` después de que la página se volvió a dibujar. ¿Qué pasa?",
+      "opciones": [
+        { "texto": "Devuelve el elemento viejo, ya borrado.", "correcta": false, "explicacion": "Ese era un problema de versiones antiguas." },
+        { "texto": "Cypress vuelve a buscar el elemento con el mismo selector.", "correcta": true, "explicacion": "Los alias de elementos se refrescan si el original ya no está en la página." },
+        { "texto": "Falla siempre.", "correcta": false, "explicacion": "Cypress se ocupa de volver a buscarlo." }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué falla `let t; cy.get(x).then(e => t = e.text()); expect(t).to.eq('2');`?",
+      "opciones": [
+        { "texto": "Porque no se puede usar let.", "correcta": false, "explicacion": "let está bien; el problema es el orden." },
+        { "texto": "Porque e.text() no existe.", "correcta": false, "explicacion": "Existe: e es un elemento de jQuery." },
+        { "texto": "El expect corre antes de que se ejecute el then, cuando t es undefined.", "correcta": true, "explicacion": "El código de afuera corre ya; los comandos, después." }
+      ]
+    }
+  ]
+}

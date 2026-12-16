@@ -1,0 +1,120 @@
+{
+  "id": "acciones",
+  "titulo": "Escribir, hacer clic y elegir",
+  "minutos": 11,
+  "objetivo": "completar un formulario como lo haría una persona y comprobar el resultado.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Las **acciones** simulan lo que hace una persona. Se encadenan después de encontrar el elemento:" },
+    {
+      "tipo": "lista",
+      "items": [
+        "`.type('texto')`: escribe. Acepta teclas especiales: `.type('Comprar{enter}')` escribe y aprieta Enter.",
+        "`.clear()`: vacía un campo. Para reemplazar lo que había: `.clear().type('nuevo')`.",
+        "`.click()`: hace clic.",
+        "`.select('Alta')`: elige una opción de un `<select>`, por el texto que se ve o por su `value`.",
+        "`.check()` y `.uncheck()`: marcan y desmarcan una casilla."
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "describe('Agregar tareas', () => {\n  beforeEach(() => {\n    cy.request('POST', '/api/test/reiniciar');\n    cy.visit('/login');\n    cy.get('[data-cy=\"email\"]').type('ana@equipo.com');\n    cy.get('[data-cy=\"clave\"]').type('clave123{enter}');\n  });\n\n  it('agrega una tarea con prioridad alta', () => {\n    cy.get('[data-cy=\"titulo\"]').type('Preparar la demo');\n    cy.get('[data-cy=\"prioridad\"]').select('Alta');\n    cy.get('[data-cy=\"agregar\"]').click();\n\n    cy.contains('[data-cy=\"tarea\"]', 'Preparar la demo').should('contain', 'alta');\n    cy.get('[data-cy=\"titulo\"]').should('have.value', '');\n  });\n\n  it('filtra las pendientes', () => {\n    cy.get('[data-cy=\"solo-pendientes\"]').check();\n    cy.get('[data-cy=\"tarea\"]').should('have.length', 2);\n  });\n});",
+      "archivo": "cypress/e2e/agregar-tarea.cy.ts"
+    },
+    { "tipo": "texto", "md": "Antes de actuar, Cypress comprueba que una persona **podría** hacerlo: que el elemento se vea, que no esté deshabilitado, que nada lo tape y que no se esté moviendo. Si el botón está debajo de un cartel, el test falla, y está bien que falle." },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Vas a encontrar `.click({ force: true })`: saltea esas comprobaciones. Casi siempre esconde un problema real (algo tapa el botón). Usalo solo si sabés por qué."
+    },
+    {
+      "tipo": "nota",
+      "variante": "version",
+      "md": "Desde Cypress 16, `.type()` escribe sin pausa entre teclas (antes eran 10 milisegundos). Si un buscador necesita tiempo entre letras: `.type('ana', { delay: 50 })`."
+    }
+  ],
+  "recursos": {
+    "video": { "id": "yexHM7nVG6Q", "titulo": "Comandos más utilizados en Cypress (2025)", "canal": "JoanMedia ES", "inicio": 0, "fin": 593, "idioma": "es" },
+    "docs": [
+      { "titulo": "docs.cypress.io: Interactuar con elementos", "url": "https://docs.cypress.io/app/core-concepts/interacting-with-elements" },
+      { "titulo": "docs.cypress.io: type", "url": "https://docs.cypress.io/api/commands/type" },
+      { "titulo": "docs.cypress.io: select", "url": "https://docs.cypress.io/api/commands/select" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Completá el test: escribe el título \"Pagar el hosting\", elige prioridad **Baja**, agrega la tarea y marca \"Solo pendientes\".",
+    "lenguaje": "ts",
+    "archivo": "cypress/e2e/acciones.cy.ts",
+    "plantilla": "it('agrega una tarea y filtra', () => {\n  cy.request('POST', '/api/test/reiniciar');\n  cy.visit('/login');\n  cy.get('[data-cy=\"email\"]').type('ana@equipo.com');\n  cy.get('[data-cy=\"clave\"]').type('clave123{enter}');\n\n  cy.get('[data-cy=\"titulo\"]').{{0}};\n  cy.get('[data-cy=\"prioridad\"]').{{1}};\n  cy.get('[data-cy=\"agregar\"]').{{2}};\n  cy.get('[data-cy=\"solo-pendientes\"]').{{3}};\n\n  cy.get('[data-cy=\"tarea\"]').should('have.length', 3);\n});",
+    "huecos": [
+      {
+        "respuestas": [
+          "type('Pagar el hosting')"
+        ],
+        "ancho": 25
+      },
+      {
+        "respuestas": [
+          "select('Baja')",
+          "select('baja')"
+        ],
+        "ancho": 15
+      },
+      {
+        "respuestas": [
+          "click()"
+        ],
+        "ancho": 8
+      },
+      {
+        "respuestas": [
+          "check()",
+          "click()"
+        ],
+        "ancho": 8
+      }
+    ],
+    "pistas": [
+      "Cada hueco es una acción con sus paréntesis. Escribir es `type('…')` y hacer clic es `click()`.",
+      "Para la lista desplegable es `select('Baja')`, y para la casilla, `check()`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Creá `cypress/e2e/agregar-tarea.cy.ts` con el ejemplo de la lección." },
+        { "tipo": "texto", "md": "Agregá un tercer test que complete una tarea con `.check()` y compruebe que el contador de pendientes baja." }
+      ],
+      "resultadoEsperado": "Los tests pasan, y en el registro podés ver cada tecla y cada clic."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué hace `.type('hola{enter}')`?",
+      "opciones": [
+        { "texto": "Escribe hola y aprieta la tecla Enter.", "correcta": true, "explicacion": "Las teclas especiales van entre llaves." },
+        {
+          "texto": "Escribe el texto \"hola{enter}\" tal cual.",
+          "correcta": false,
+          "explicacion": "Las llaves tienen un significado especial."
+        },
+        { "texto": "Da error.", "correcta": false, "explicacion": "Es una forma válida y muy usada para enviar formularios." }
+      ]
+    },
+    {
+      "pregunta": "Un botón está tapado por un cartel de cookies y `.click()` falla. ¿Qué hacés?",
+      "opciones": [
+        { "texto": "Usar force: true.", "correcta": false, "explicacion": "El test pasaría aunque nadie pueda usar el botón." },
+        { "texto": "Borrar el test.", "correcta": false, "explicacion": "Estaba avisando de un problema." },
+        { "texto": "Que el test cierre el cartel, como haría una persona.", "correcta": true, "explicacion": "La falla mostró algo real: con el cartel abierto nadie puede hacer clic." }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo reemplazás el texto de un campo que ya tiene algo?",
+      "opciones": [
+        { "texto": ".clear().type('nuevo')", "correcta": true, "explicacion": "type agrega al final de lo que ya había." },
+        { "texto": ".type('nuevo')", "correcta": false, "explicacion": "Quedaría el texto viejo seguido del nuevo." },
+        { "texto": ".select('nuevo')", "correcta": false, "explicacion": "select es para listas desplegables." }
+      ]
+    }
+  ]
+}

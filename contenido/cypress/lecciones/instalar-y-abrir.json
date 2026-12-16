@@ -1,0 +1,106 @@
+{
+  "id": "instalar-y-abrir",
+  "titulo": "Instalar Cypress y abrirlo",
+  "minutos": 12,
+  "objetivo": "agregar Cypress a un proyecto, abrirlo y reconocer los archivos que crea.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Cypress se instala **en cada proyecto**, como dependencia de desarrollo. Así todo el equipo usa la misma versión:" },
+    { "tipo": "comando", "comando": "npm install -D cypress typescript", "salida": "added 170 packages in 25s" },
+    { "tipo": "texto", "md": "Después lo abrís. `npx` corre un programa instalado en el proyecto:" },
+    { "tipo": "comando", "comando": "npx cypress open" },
+    { "tipo": "texto", "md": "La primera vez te pregunta qué querés testear. Elegí **E2E Testing** y aceptá los archivos que propone crear:" },
+    { "tipo": "codigo", "lenguaje": "text", "codigo": "cypress.config.ts          configuración: la dirección de tu app, el navegador…\ncypress/\n├── e2e/                   tus tests: archivos que terminan en .cy.ts\n├── fixtures/              datos de ejemplo en JSON\n└── support/\n    ├── commands.ts        comandos propios\n    └── e2e.ts             se carga antes de cada archivo de tests" },
+    { "tipo": "texto", "md": "Lo primero que conviene configurar es la dirección de la app y el navegador:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "import { defineConfig } from 'cypress';\n\nexport default defineConfig({\n  defaultBrowser: 'edge',\n  e2e: {\n    baseUrl: 'http://localhost:3000',\n  },\n});",
+      "archivo": "cypress.config.ts"
+    },
+    { "tipo": "lista", "items": [ "`baseUrl`: así en los tests escribís `/login` y no la dirección completa. Si cambia el puerto, lo cambiás en un solo lugar.", "`defaultBrowser`: con qué navegador corre. En Windows, Edge ya viene instalado; también puede ser `chrome` o `firefox`." ] },
+    { "tipo": "texto", "md": "Si escribís los tests en TypeScript, Cypress necesita un `tsconfig.json` dentro de la carpeta `cypress`. Sin él no corre ningún test y avisa con `TsConfigNotFoundError`:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "json",
+      "codigo": "{\n  \"compilerOptions\": {\n    \"target\": \"es2022\",\n    \"lib\": [\"es2022\", \"dom\"],\n    \"types\": [\"cypress\"]\n  },\n  \"include\": [\"**/*.ts\"]\n}",
+      "archivo": "cypress/tsconfig.json"
+    },
+    { "tipo": "texto", "md": "`\"types\": [\"cypress\"]` hace que el editor conozca `cy`, `describe` y `it`, y que autocomplete cada comando." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Cypress **no levanta tu app**: la tenés que tener corriendo en otra terminal. Si no, vas a ver `cy.visit() failed trying to load: http://localhost:3000/`." },
+    { "tipo": "nota", "variante": "version", "md": "Desde Cypress 16 necesitás Node 22, 24 o 26 en adelante. Y Electron, el navegador que Cypress traía incluido, quedó desaconsejado: por eso conviene elegir uno instalado." },
+    { "tipo": "nota", "variante": "comparacion", "md": "El archivo `cypress.config.ts` cumple el rol del `application.properties`: valores que cambian según el entorno, fuera del código de los tests.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "video": { "id": "WAWFLTBSLtA", "titulo": "Cómo instalar y usar Cypress (2024)", "canal": "SystemOps", "inicio": 0, "fin": 1064, "idioma": "es" },
+    "docs": [
+      { "titulo": "docs.cypress.io: Instalar Cypress", "url": "https://docs.cypress.io/app/get-started/install-cypress" },
+      { "titulo": "docs.cypress.io: Abrir la app", "url": "https://docs.cypress.io/app/get-started/open-the-app" },
+      { "titulo": "docs.cypress.io: Configuración", "url": "https://docs.cypress.io/app/references/configuration" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "terminal",
+    "enunciado": "Agregá Cypress a un proyecto y abrilo. Escribí cada comando y apretá Enter.",
+    "pasos": [
+      {
+        "consigna": "Instalá `cypress` como dependencia **de desarrollo**.",
+        "soluciones": [
+          "npm install -D cypress"
+        ],
+        "salida": "added 168 packages in 24s"
+      },
+      {
+        "consigna": "Comprobá qué versión quedó instalada.",
+        "soluciones": [
+          "npx cypress version"
+        ],
+        "salida": "Cypress package version: 16.5.1\nCypress binary version: 16.5.1"
+      },
+      {
+        "consigna": "Abrí la aplicación de Cypress.",
+        "soluciones": [
+          "npx cypress open",
+          "npx cypress open --e2e"
+        ],
+        "salida": "Opening Cypress..."
+      }
+    ],
+    "pistas": [
+      "Instalar es con `npm install`. La opción para que sea de desarrollo es `-D`.",
+      "Los otros dos empiezan con `npx cypress` y siguen con una palabra en inglés: versión y abrir."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Seguí la guía de **Instalación en tu PC** del curso: ahí bajás la app de práctica que vas a usar en todas las lecciones." },
+        { "tipo": "texto", "md": "Con la app corriendo, abrí Cypress con `npx cypress open`, elegí **E2E Testing** y después Edge." }
+      ],
+      "resultadoEsperado": "Se abre la ventana de Cypress y te ofrece crear tu primer archivo de tests."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Por qué se instala con `-D`?",
+      "opciones": [
+        { "texto": "Para instalarlo en toda la PC.", "correcta": false, "explicacion": "Eso sería -g, y no conviene: cada proyecto necesita su versión." },
+        { "texto": "Porque se usa para desarrollar y testear: la app publicada no lo necesita.", "correcta": true, "explicacion": "Queda en devDependencies." },
+        { "texto": "Para que sea más rápido.", "correcta": false, "explicacion": "No cambia la velocidad." }
+      ]
+    },
+    {
+      "pregunta": "`cy.visit('/login')` falla con \"failed trying to load\". ¿Qué revisás primero?",
+      "opciones": [
+        { "texto": "Que la app esté corriendo y que baseUrl tenga el puerto correcto.", "correcta": true, "explicacion": "Cypress abre la dirección, pero no levanta tu servidor." },
+        { "texto": "Que haya internet.", "correcta": false, "explicacion": "La app corre en tu PC." },
+        { "texto": "Reinstalar Cypress.", "correcta": false, "explicacion": "El error dice que nadie respondió en esa dirección." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué archivos toma Cypress como tests E2E?",
+      "opciones": [
+        { "texto": "Cualquier archivo .ts del proyecto.", "correcta": false, "explicacion": "Solo los que cumplen el patrón." },
+        { "texto": "Los de cypress/support.", "correcta": false, "explicacion": "Ahí van los comandos y la preparación." },
+        { "texto": "Los que están en cypress/e2e y terminan en .cy.ts (o .cy.js).", "correcta": true, "explicacion": "Es el patrón por defecto; se puede cambiar en la configuración." }
+      ]
+    }
+  ]
+}

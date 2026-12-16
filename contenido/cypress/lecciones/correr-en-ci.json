@@ -1,0 +1,91 @@
+{
+  "id": "correr-en-ci",
+  "titulo": "Correr los tests en cada push con GitHub Actions",
+  "minutos": 13,
+  "objetivo": "correr Cypress desde la terminal y en GitHub Actions, guardando las capturas cuando algo falla.",
+  "explicacion": [
+    { "tipo": "texto", "md": "`cypress open` es para escribir tests, con ventana. Para correrlos todos y obtener un resultado, sin ventana, se usa `cypress run`:" },
+    { "tipo": "comando", "comando": "npx cypress run --browser edge", "salida": "Running:  login.cy.ts                (1 of 8)\n✔  All specs passed!     00:09     24     24" },
+    { "tipo": "texto", "md": "Las opciones que más vas a usar:" },
+    { "tipo": "lista", "items": [ "`--spec cypress/e2e/login.cy.ts`: corre solo ese archivo (acepta comodines: `\"cypress/e2e/tareas/*.cy.ts\"`).", "`--browser edge` (o `-b edge`): el navegador.", "`--headed`: muestra el navegador mientras corre, para mirar qué pasa.", "`--component`: corre los tests de componente en vez de los E2E." ] },
+    { "tipo": "texto", "md": "Si un test falla, Cypress guarda una **captura** de la pantalla en `cypress/screenshots`. Si la terminal devuelve un código distinto de 0, el pipeline se corta." },
+    { "tipo": "texto", "md": "Para que corran en cada push, el equipo de Cypress mantiene una acción oficial. Instala las dependencias, levanta la app, espera a que responda y corre los tests:" },
+    { "tipo": "codigo", "lenguaje": "yaml", "codigo": "name: Tests E2E\non: [push, pull_request]\n\njobs:\n  cypress:\n    runs-on: ubuntu-26.04\n    steps:\n      - uses: actions/checkout@v7\n      - uses: cypress-io/github-action@v7\n        with:\n          start: npm start\n          wait-on: 'http://localhost:3000'\n          browser: edge\n      - uses: actions/upload-artifact@v7\n        if: failure()\n        with:\n          name: capturas-de-cypress\n          path: cypress/screenshots\n          if-no-files-found: ignore", "archivo": ".github/workflows/e2e.yml" },
+    { "tipo": "lista", "items": [ "`start`: levanta la app de fondo. `wait-on`: no arranca los tests hasta que esa dirección responda.", "`browser: edge`: las máquinas de GitHub ya traen Edge, Chrome y Firefox.", "El último paso sube las capturas solo si algo falló (`if: failure()`): las bajás desde la pestaña Actions." ] },
+    { "tipo": "nota", "variante": "dato", "md": "Si tu app tiene un paso de build (como Angular), la acción también acepta `build: npm run build`." },
+    { "tipo": "nota", "variante": "comparacion", "md": "Es lo que hace `mvn verify` en el pipeline: si un test falla, no se publica. Podés sumar este job al mismo workflow que compila tu API.", "soloVersiones": [ "semana" ] },
+    { "tipo": "nota", "variante": "version", "md": "La acción va por su versión **v7**. Tutoriales viejos usan `v4` o `v5` y otras opciones: conviene copiar la configuración de la documentación actual." }
+  ],
+  "recursos": {
+    "video": { "id": "yG8oq2m5gko", "titulo": "Cómo configurar Cypress con GitHub Actions (2023)", "canal": "Happy Learning", "inicio": 0, "fin": 373, "idioma": "es" },
+    "docs": [
+      { "titulo": "docs.cypress.io: Línea de comandos", "url": "https://docs.cypress.io/app/references/command-line" },
+      { "titulo": "docs.cypress.io: Cypress en GitHub Actions", "url": "https://docs.cypress.io/app/continuous-integration/github-actions" },
+      { "titulo": "GitHub: cypress-io/github-action", "url": "https://github.com/cypress-io/github-action" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "terminal",
+    "enunciado": "Corré los tests como lo haría el servidor de integración continua.",
+    "pasos": [
+      {
+        "consigna": "Corré **todos** los tests E2E sin ventana, en **Edge**.",
+        "soluciones": [
+          "npx cypress run --browser edge"
+        ],
+        "salida": "Running:  login.cy.ts                (1 of 8)\n✔  All specs passed!     00:09     24     24"
+      },
+      {
+        "consigna": "Corré solo el archivo `cypress/e2e/login.cy.ts`, también en Edge.",
+        "soluciones": [
+          "npx cypress run --spec cypress/e2e/login.cy.ts --browser edge"
+        ],
+        "salida": "Running:  login.cy.ts                (1 of 1)\n✔  All specs passed!     00:01      2      2"
+      },
+      {
+        "consigna": "Corré todos de nuevo en Edge, pero **mostrando el navegador** mientras corren.",
+        "soluciones": [
+          "npx cypress run --browser edge --headed"
+        ],
+        "salida": "Running:  login.cy.ts                (1 of 8)\n✔  All specs passed!     00:11     24     24"
+      }
+    ],
+    "pistas": [
+      "Sin ventana es `npx cypress run`. El navegador se elige con `--browser`.",
+      "Un solo archivo se elige con `--spec` y la ruta. Para ver el navegador, la opción es `--headed`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Corré `npx cypress run --browser edge` en la app de práctica. Después rompé un test a propósito y buscá la captura en `cypress/screenshots`." },
+        { "tipo": "texto", "md": "Si tenés el proyecto en GitHub, creá `.github/workflows/e2e.yml` con el ejemplo y hacé un push." }
+      ],
+      "resultadoEsperado": "En la pestaña Actions del repositorio aparece el job, y si algo falla podés bajar las capturas."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué diferencia hay entre `cypress open` y `cypress run`?",
+      "opciones": [
+        { "texto": "open abre la ventana para escribir y depurar; run corre todo sin ventana y devuelve un resultado.", "correcta": true, "explicacion": "run es el que se usa en el pipeline." },
+        { "texto": "Son iguales.", "correcta": false, "explicacion": "run no abre la ventana de Cypress." },
+        { "texto": "run es más lento.", "correcta": false, "explicacion": "Suele ser más rápido: no dibuja la ventana." }
+      ]
+    },
+    {
+      "pregunta": "¿Para qué sirve `wait-on` en la acción de GitHub?",
+      "opciones": [
+        { "texto": "Para no arrancar los tests hasta que la app responda en esa dirección.", "correcta": true, "explicacion": "Si arrancan antes, fallan todos con \"failed trying to load\"." },
+        { "texto": "Para esperar a que termine otro job.", "correcta": false, "explicacion": "Espera una dirección web." },
+        { "texto": "Para darle más tiempo a cada test.", "correcta": false, "explicacion": "No cambia los tiempos de los tests." }
+      ]
+    },
+    {
+      "pregunta": "Un test falla solo en GitHub Actions. ¿Qué mirás primero?",
+      "opciones": [
+        { "texto": "Borro el test.", "correcta": false, "explicacion": "Estaba avisando de algo." },
+        { "texto": "La captura que se guardó al fallar, bajándola desde la pestaña Actions.", "correcta": true, "explicacion": "Ves cómo estaba la pantalla en el momento exacto." },
+        { "texto": "Nada: lo vuelvo a correr hasta que pase.", "correcta": false, "explicacion": "Así se esconden errores reales." }
+      ]
+    }
+  ]
+}

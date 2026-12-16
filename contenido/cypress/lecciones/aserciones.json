@@ -1,0 +1,104 @@
+{
+  "id": "aserciones",
+  "titulo": "Comprobar lo que importa",
+  "minutos": 12,
+  "objetivo": "elegir la aserción correcta y comprobar también lo que no tiene que pasar.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Una **aserción** es una afirmación que tiene que ser cierta. Se escribe con `.should()`, y `.and()` agrega otra sobre el mismo elemento. Las que vas a usar casi siempre:" },
+    { "tipo": "codigo", "lenguaje": "ts", "codigo": ".should('be.visible')             // se ve\n.should('not.exist')              // no está en la página\n.should('have.text', 'Hola')      // el texto es exactamente ese\n.should('contain', 'Hola')        // el texto incluye eso\n.should('have.value', 'ana')      // lo que hay escrito en un campo\n.should('have.length', 3)         // cuántos elementos encontró\n.should('have.class', 'hecha')    // tiene esa clase\n.should('be.disabled')            // está deshabilitado" },
+    { "tipo": "texto", "md": "En un spec completo:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "describe('Errores del login', () => {\n  beforeEach(() => cy.visit('/login'));\n\n  it('con la clave mal, avisa y no te deja entrar', () => {\n    cy.get('[data-cy=\"email\"]').type('ana@equipo.com');\n    cy.get('[data-cy=\"clave\"]').type('otra-clave{enter}');\n\n    cy.get('[data-cy=\"error-login\"]')\n      .should('be.visible')\n      .and('have.text', 'Email o clave incorrectos');\n    cy.location('pathname').should('eq', '/login');\n  });\n\n  it('con todo bien, entra', () => {\n    cy.get('[data-cy=\"email\"]').type('ana@equipo.com');\n    cy.get('[data-cy=\"clave\"]').type('clave123{enter}');\n\n    cy.location('pathname').should('eq', '/tareas');\n    cy.get('[data-cy=\"usuario\"]').should('have.text', 'Ana');\n  });\n});",
+      "archivo": "cypress/e2e/errores-login.cy.ts"
+    },
+    { "tipo": "texto", "md": "Si necesitás comprobar algo calculado, `should` también recibe una función. Adentro se usa `expect`:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "cy.get('[data-cy=\"contador\"]').should(($el) => {\n  expect(Number($el.text())).to.be.greaterThan(0);\n});"
+    },
+    { "tipo": "lista", "items": [ "`not.exist` es \"no está en el HTML\"; `not.be.visible` es \"está, pero no se ve\". Elegí según cómo lo oculte la app.", "Las aserciones **se reintentan**: `have.length` espera hasta que haya 3 elementos, o hasta que se cumplan los 4 segundos." ] },
+    { "tipo": "nota", "variante": "error-comun", "md": "Cuidado con comprobar solo una ausencia: `cy.get('.error').should('not.exist')` pasa al instante si la página todavía no cargó. Comprobá antes algo positivo, como que se vea la lista." },
+    { "tipo": "nota", "variante": "comparacion", "md": "`expect(x).to.equal(y)` viene de Chai y es el `assertEquals` de JUnit. La diferencia es que dentro de un `should` se vuelve a intentar hasta que se cumpla.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "docs": [
+      { "titulo": "docs.cypress.io: Aserciones disponibles", "url": "https://docs.cypress.io/app/references/assertions" },
+      { "titulo": "docs.cypress.io: should", "url": "https://docs.cypress.io/api/commands/should" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Completá las comprobaciones: el error **se ve**, su texto es **exactamente** ese, y la persona sigue en `/login`.",
+    "lenguaje": "ts",
+    "archivo": "cypress/e2e/comprobar.cy.ts",
+    "plantilla": "it('avisa si la clave está mal', () => {\n  cy.visit('/login');\n  cy.get('[data-cy=\"email\"]').type('ana@equipo.com');\n  cy.get('[data-cy=\"clave\"]').type('mal{enter}');\n\n  cy.get('[data-cy=\"error-login\"]')\n    .should('{{0}}')\n    .{{1}}('{{2}}', 'Email o clave incorrectos');\n  cy.location('pathname').should('{{3}}', '/login');\n});",
+    "huecos": [
+      {
+        "respuestas": [
+          "be.visible"
+        ],
+        "ancho": 11
+      },
+      {
+        "respuestas": [
+          "and",
+          "should"
+        ],
+        "ancho": 4
+      },
+      {
+        "respuestas": [
+          "have.text"
+        ],
+        "ancho": 10
+      },
+      {
+        "respuestas": [
+          "eq",
+          "equal"
+        ],
+        "ancho": 4
+      }
+    ],
+    "pistas": [
+      "\"Se ve\" es `be.visible`. Para sumar otra comprobación sobre el mismo elemento se usa `and`.",
+      "El texto exacto es `have.text`. Para comparar un valor con otro, `eq` (de *equal*, igual)."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Creá `cypress/e2e/errores-login.cy.ts` con el ejemplo de la lección." },
+        { "tipo": "texto", "md": "Agregá un test que intente crear una tarea con el título \"ab\" y compruebe el mensaje de error." }
+      ],
+      "resultadoEsperado": "Los tests pasan, y el mensaje que aparece es \"El título necesita al menos 3 letras\"."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué diferencia hay entre `have.text` y `contain`?",
+      "opciones": [
+        { "texto": "have.text exige el texto completo; contain, que lo incluya.", "correcta": true, "explicacion": "Con have.text, un espacio de más hace fallar el test." },
+        { "texto": "Son iguales.", "correcta": false, "explicacion": "contain acepta que haya más texto alrededor." },
+        { "texto": "contain es más estricto.", "correcta": false, "explicacion": "Es al revés." }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué es riesgoso un test que solo comprueba que algo NO está?",
+      "opciones": [
+        { "texto": "Porque Cypress no lo permite.", "correcta": false, "explicacion": "Se puede: not.exist es muy común." },
+        { "texto": "Porque tarda 4 segundos siempre.", "correcta": false, "explicacion": "Al contrario: pasa enseguida, y ese es el problema." },
+        { "texto": "Porque también pasa si la página todavía no cargó o está en blanco.", "correcta": true, "explicacion": "Comprobá primero algo positivo y después la ausencia." }
+      ]
+    },
+    {
+      "pregunta": "`.should('have.length', 3)` y por ahora hay 2 elementos. ¿Qué pasa?",
+      "opciones": [
+        { "texto": "Pasa, porque 2 está cerca.", "correcta": false, "explicacion": "La cantidad tiene que ser exacta." },
+        { "texto": "Cypress vuelve a contar hasta que haya 3 o se acabe el tiempo.", "correcta": true, "explicacion": "Las aserciones se reintentan junto con la búsqueda." },
+        { "texto": "Falla enseguida.", "correcta": false, "explicacion": "Recién falla al cumplirse el tiempo límite." }
+      ]
+    }
+  ]
+}

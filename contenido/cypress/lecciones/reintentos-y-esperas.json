@@ -1,0 +1,100 @@
+{
+  "id": "reintentos-y-esperas",
+  "titulo": "Esperar bien: reintentos en vez de pausas",
+  "minutos": 12,
+  "objetivo": "escribir tests que esperen lo justo, sin pausas fijas, y que no fallen al azar.",
+  "explicacion": [
+    { "tipo": "texto", "md": "La app pide las tareas a la API y tarda un poco en dibujarlas. La tentación es poner una pausa:" },
+    { "tipo": "codigo", "lenguaje": "ts", "codigo": "cy.wait(3000); // ✗ espera 3 segundos siempre\ncy.get('[data-cy=\"tarea\"]').should('have.length', 3);" },
+    { "tipo": "texto", "md": "Es una mala idea dos veces: si la API tarda 100 ms, perdiste casi 3 segundos en cada test; y si un día tarda 4, el test falla aunque la app funcione. Es la fuente número uno de tests que **fallan al azar** (en inglés, *flaky*)." },
+    { "tipo": "texto", "md": "Cypress ya espera solo. Las **consultas** (`get`, `find`, `contains`) **se reintentan junto con su aserción** hasta que se cumple o pasan 4 segundos:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "describe('Esperar sin pausas', () => {\n  beforeEach(() => {\n    cy.request('POST', '/api/test/reiniciar');\n    cy.visit('/login');\n    cy.get('[data-cy=\"email\"]').type('ana@equipo.com');\n    cy.get('[data-cy=\"clave\"]').type('clave123{enter}');\n  });\n\n  it('el contador se actualiza al completar una tarea', () => {\n    cy.get('[data-cy=\"contador\"]').should('have.text', '2');\n    cy.contains('[data-cy=\"tarea\"]', 'Revisar el PR').find('[data-cy=\"completar\"]').check();\n    cy.get('[data-cy=\"contador\"]').should('have.text', '1');\n  });\n\n  it('al borrar, la tarea desaparece', () => {\n    cy.contains('[data-cy=\"tarea\"]', 'Actualizar el README').find('[data-cy=\"borrar\"]').click();\n    cy.contains('[data-cy=\"tarea\"]', 'Actualizar el README').should('not.exist');\n    cy.get('[data-cy=\"tarea\"]').should('have.length', 2);\n  });\n});",
+      "archivo": "cypress/e2e/esperas.cy.ts"
+    },
+    { "tipo": "texto", "md": "Lo importante es **cómo** se reintenta. Cypress vuelve a correr la consulta y su aserción, pero **no las acciones**: un `.click()` se hace una sola vez." },
+    { "tipo": "lista", "items": [ "Bien: `cy.get('[data-cy=\"contador\"]').should('have.text', '1')`: se reintenta el par completo.", "Mal: `cy.get('[data-cy=\"contador\"]').then(($c) => expect($c.text()).to.eq('1'))`: el `then` corre una sola vez, con lo que había en ese momento." ] },
+    {
+      "tipo": "texto",
+      "md": "Si algo tarda más de 4 segundos a propósito (un reporte pesado), se alarga solo esa espera: `cy.get('[data-cy=\"reporte\"]', { timeout: 15000 })`. No subas el tiempo de todos los tests."
+    },
+    { "tipo": "nota", "variante": "error-comun", "md": "\"En mi PC pasa y en el servidor falla\" casi siempre es una pausa fija o una comprobación dentro de un `then`. En el servidor todo es más lento: reemplazala por un `should`." },
+    { "tipo": "nota", "variante": "dato", "md": "En la lección de la red vas a ver la otra forma buena de esperar: `cy.wait('@alias')`, que espera a que termine **un pedido concreto** y no una cantidad de segundos." },
+    { "tipo": "nota", "variante": "version", "md": "Desde Cypress 16, `cy.getCookie()` y las lecturas de `localStorage` también son consultas: sus aserciones se reintentan." }
+  ],
+  "recursos": {
+    "docs": [
+      { "titulo": "docs.cypress.io: Reintentos (retry-ability)", "url": "https://docs.cypress.io/app/core-concepts/retry-ability" },
+      { "titulo": "docs.cypress.io: Buenas prácticas: esperas innecesarias", "url": "https://docs.cypress.io/app/core-concepts/best-practices#Unnecessary-Waiting" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Reescribí el test sin la pausa: que agregue una tarea y espere a que el contador marque **3**, dejando que Cypress reintente.",
+    "lenguaje": "ts",
+    "archivo": "cypress/e2e/sin-pausas.cy.ts",
+    "plantilla": "it('el contador sube al agregar', () => {\n  cy.request('POST', '/api/test/reiniciar');\n  cy.visit('/login');\n  cy.get('[data-cy=\"email\"]').type('ana@equipo.com');\n  cy.get('[data-cy=\"clave\"]').type('clave123{enter}');\n\n  cy.get('[data-cy=\"titulo\"]').type('Escribir el changelog{enter}');\n  cy.get('[data-cy=\"contador\"]').{{0}}('{{1}}', '{{2}}');\n});",
+    "huecos": [
+      {
+        "respuestas": [
+          "should"
+        ],
+        "ancho": 7
+      },
+      {
+        "respuestas": [
+          "have.text"
+        ],
+        "ancho": 10
+      },
+      {
+        "respuestas": [
+          "3"
+        ],
+        "ancho": 4
+      }
+    ],
+    "pistas": [
+      "La comprobación que se reintenta es `should`, encadenada directo a la consulta.",
+      "El contador muestra un texto: `have.text`, con el valor `3` entre comillas."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Creá `cypress/e2e/esperas.cy.ts` con el ejemplo. Después agregá `cy.wait(3000)` antes del `should` y compará cuánto tarda." }
+      ],
+      "resultadoEsperado": "Sin la pausa, cada test tarda menos de un segundo; con la pausa, más de tres."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Por qué `cy.wait(3000)` hace tests que fallan al azar?",
+      "opciones": [
+        { "texto": "Porque a veces 3 segundos no alcanzan, y cuando sobran se pierde tiempo.", "correcta": true, "explicacion": "La duración real cambia en cada corrida." },
+        { "texto": "Porque Cypress no permite pausas.", "correcta": false, "explicacion": "Las permite; el problema es usarlas para esperar a la app." },
+        { "texto": "Porque 3000 no es un número válido.", "correcta": false, "explicacion": "Son milisegundos: 3 segundos." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué se vuelve a ejecutar cuando una aserción todavía no se cumple?",
+      "opciones": [
+        { "texto": "La consulta anterior (get, find, contains) y su aserción.", "correcta": true, "explicacion": "Las acciones como click se hacen una sola vez." },
+        { "texto": "Todo el test desde el principio.", "correcta": false, "explicacion": "Eso sería un reintento del test entero (otra cosa, que se configura aparte)." },
+        { "texto": "El click anterior.", "correcta": false, "explicacion": "Hacer clic de nuevo podría cambiar la app." }
+      ]
+    },
+    {
+      "pregunta": "Un reporte tarda 10 segundos en aparecer. ¿Qué hacés?",
+      "opciones": [
+        { "texto": "Pongo cy.wait(10000).", "correcta": false, "explicacion": "Si un día tarda 11, falla." },
+        {
+          "texto": "Le doy más tiempo solo a esa consulta con { timeout: 15000 }.",
+          "correcta": true,
+          "explicacion": "El resto de los tests sigue fallando rápido si algo anda mal."
+        },
+        { "texto": "Subo el tiempo de espera de todos los tests a 15 segundos.", "correcta": false, "explicacion": "Cada falla real tardaría 15 segundos en avisar." }
+      ]
+    }
+  ]
+}

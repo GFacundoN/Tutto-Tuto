@@ -1,0 +1,95 @@
+{
+  "id": "intercept-espiar",
+  "titulo": "Mirar los pedidos a la API con cy.intercept",
+  "minutos": 13,
+  "objetivo": "esperar un pedido concreto a la API y comprobar qué mandó la app y qué le respondieron.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Cuando agregás una tarea, la app hace un `POST /api/tareas`. Con `cy.intercept` Cypress **observa** ese pedido: lo deja pasar a la API real, pero te deja esperarlo y revisarlo." },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "describe('Pedidos a la API', () => {\n  beforeEach(() => {\n    cy.request('POST', '/api/test/reiniciar');\n    cy.visit('/login');\n    cy.get('[data-cy=\"email\"]').type('ana@equipo.com');\n    cy.get('[data-cy=\"clave\"]').type('clave123{enter}');\n  });\n\n  it('al agregar, manda el título y la API responde 201', () => {\n    cy.intercept('POST', '/api/tareas').as('crear');\n\n    cy.get('[data-cy=\"titulo\"]').type('Revisar métricas');\n    cy.get('[data-cy=\"prioridad\"]').select('Alta');\n    cy.get('[data-cy=\"agregar\"]').click();\n\n    cy.wait('@crear').then(({ request, response }) => {\n      expect(request.body).to.deep.equal({ titulo: 'Revisar métricas', prioridad: 'alta' });\n      expect(response?.statusCode).to.eq(201);\n    });\n  });\n\n  it('al borrar, llama a la tarea correcta', () => {\n    cy.intercept('DELETE', '/api/tareas/*').as('borrar');\n    cy.contains('[data-cy=\"tarea\"]', 'Actualizar el README').find('[data-cy=\"borrar\"]').click();\n    cy.wait('@borrar').its('request.url').should('match', /\\/api\\/tareas\\/2$/);\n  });\n});",
+      "archivo": "cypress/e2e/red.cy.ts"
+    },
+    { "tipo": "lista", "items": [ "`cy.intercept(método, url)` se declara **antes** de la acción que dispara el pedido. Si va después, el pedido ya pasó y no lo ve.", "`.as('crear')` le pone un alias, y `cy.wait('@crear')` espera hasta que ese pedido termine. Esta es la espera buena: no son segundos fijos, es \"hasta que vuelva la respuesta\".", "En la URL, `*` es un comodín: `/api/tareas/*` es cualquier tarea.", "`.its('request.url')` toma una propiedad del resultado, y se puede seguir con `should`." ] },
+    { "tipo": "texto", "md": "Con esto un test comprueba **las dos puntas**: que la app mandó lo correcto y que la pantalla muestra lo que corresponde." },
+    { "tipo": "nota", "variante": "comparacion", "md": "Si la API es tuya en Spring Boot, esto te muestra exactamente qué JSON le llega al `@RequestBody`. Muchos bugs de \"el front manda mal un campo\" aparecen acá.", "soloVersiones": [ "semana" ] },
+    { "tipo": "nota", "variante": "version", "md": "En Cypress 16, en Chrome y Edge los pedidos pasan por la red propia del navegador. `cy.intercept` funciona igual; solo cambian casos raros, como comprobar respuestas 304 o la versión de HTTP." }
+  ],
+  "recursos": {
+    "video": { "id": "rDldEWIwGeA", "titulo": "Cypress: intercept (2026)", "canal": "Jonatan Cantero", "inicio": 0, "fin": 1120, "idioma": "es" },
+    "docs": [
+      { "titulo": "docs.cypress.io: cy.intercept", "url": "https://docs.cypress.io/api/commands/intercept" },
+      { "titulo": "docs.cypress.io: Pedidos de red", "url": "https://docs.cypress.io/app/guides/network-requests" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Interceptá el `PATCH` que se hace al completar una tarea, dale el alias `completar` y esperalo para comprobar que mandó `hecha: true`.",
+    "lenguaje": "ts",
+    "archivo": "cypress/e2e/espiar.cy.ts",
+    "plantilla": "it('al completar, manda hecha: true', () => {\n  cy.request('POST', '/api/test/reiniciar');\n  cy.visit('/login');\n  cy.get('[data-cy=\"email\"]').type('ana@equipo.com');\n  cy.get('[data-cy=\"clave\"]').type('clave123{enter}');\n\n  cy.{{0}}('PATCH', '/api/tareas/*').{{1}}('completar');\n  cy.contains('[data-cy=\"tarea\"]', 'Revisar el PR').find('[data-cy=\"completar\"]').check();\n  cy.{{2}}('{{3}}').its('request.body').should('deep.equal', { hecha: true });\n});",
+    "huecos": [
+      {
+        "respuestas": [
+          "intercept"
+        ],
+        "ancho": 10
+      },
+      {
+        "respuestas": [
+          "as"
+        ],
+        "ancho": 4
+      },
+      {
+        "respuestas": [
+          "wait"
+        ],
+        "ancho": 5
+      },
+      {
+        "respuestas": [
+          "@completar"
+        ],
+        "ancho": 11
+      }
+    ],
+    "pistas": [
+      "Primero se declara la intercepción con `intercept` y su alias con `as`.",
+      "Para esperar un pedido con alias se usa `wait` y el nombre lleva `@` adelante."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Creá `cypress/e2e/red.cy.ts`. En la ventana de Cypress, hacé clic en la línea del `wait` del registro y abrí la consola del navegador (F12): vas a ver el pedido y la respuesta completos." }
+      ],
+      "resultadoEsperado": "Los tests pasan y la consola muestra el cuerpo que mandó la app y lo que respondió la API."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Dónde va el `cy.intercept`?",
+      "opciones": [
+        { "texto": "En cualquier lugar del test.", "correcta": false, "explicacion": "El orden importa." },
+        { "texto": "Antes de la acción que dispara el pedido.", "correcta": true, "explicacion": "Si se declara después, el pedido puede haber pasado sin que lo vea." },
+        { "texto": "Después de la acción.", "correcta": false, "explicacion": "Llega tarde." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué espera `cy.wait('@crear')`?",
+      "opciones": [
+        { "texto": "A que el usuario haga clic.", "correcta": false, "explicacion": "Espera un pedido de red." },
+        { "texto": "A que termine el pedido con ese alias, el tiempo que haga falta (hasta un límite).", "correcta": true, "explicacion": "Es la forma confiable de esperar a la API." },
+        { "texto": "1 segundo.", "correcta": false, "explicacion": "No es una pausa fija." }
+      ]
+    },
+    {
+      "pregunta": "Querés comprobar que la app mandó la prioridad en minúscula. ¿Dónde mirás?",
+      "opciones": [
+        { "texto": "En request.body del pedido interceptado.", "correcta": true, "explicacion": "Es lo que la app mandó a la API." },
+        { "texto": "En response.body.", "correcta": false, "explicacion": "Eso es lo que contestó la API." },
+        { "texto": "En la pantalla.", "correcta": false, "explicacion": "La pantalla no muestra el JSON que se mandó." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "que-es-cypress",
+  "titulo": "Qué es Cypress y qué conviene testear",
+  "minutos": 10,
+  "objetivo": "explicar qué prueba un test de punta a punta y cuándo conviene usarlo en vez de uno unitario.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Cambiás una línea en el formulario de login y el viernes a la tarde nadie puede entrar. Nadie lo notó porque nadie volvió a probar el login a mano. **Cypress** hace esa prueba por vos: abre un navegador de verdad, escribe, hace clic y comprueba lo que se ve, siempre igual y en segundos." },
+    { "tipo": "texto", "md": "Los tests se dividen según cuánto del sistema prueban:" },
+    { "tipo": "lista", "items": [ "**Unitarios**: una función o una clase sola. Son rapidísimos y hay muchos. En Angular 22 se corren con Vitest.", "**De componente**: un componente dibujado en un navegador, sin el resto de la app. Cypress también los hace.", "**De punta a punta (E2E)**: la app entera, con sus rutas y su API, usada como la usa una persona. Es la especialidad de Cypress." ] },
+    { "tipo": "texto", "md": "Cuanto más sistema abarca un test, **más confianza da y más cuesta**: tarda más y puede fallar por más motivos. Por eso los E2E se guardan para los caminos que no se pueden romper: entrar, comprar, guardar un turno." },
+    { "tipo": "nota", "variante": "comparacion", "md": "Con Spring ya conocés esta división: un test con Mockito es unitario y uno con `@SpringBootTest` levanta todo. Un E2E va un paso más allá: prueba el navegador, el front y la API juntos.", "soloVersiones": [ "semana" ] },
+    { "tipo": "nota", "variante": "comparacion", "md": "Es como probar un auto. El test unitario prueba una bujía en el banco; el de punta a punta se sube, arranca y da una vuelta a la manzana.", "soloVersiones": [ "principiantes" ] },
+    { "tipo": "texto", "md": "Lo que hace distinto a Cypress es que corre **adentro del navegador**, al lado de tu app. Por eso ves cada paso mientras ocurre y podés volver atrás para mirar cómo estaba la página en ese momento. Y además **espera solo**: si un botón tarda en aparecer, lo sigue buscando durante 4 segundos antes de dar error." },
+    { "tipo": "nota", "variante": "dato", "md": "Un buen test E2E describe lo que hace una persona (\"entro, agrego una tarea, la veo en la lista\") y no cómo está hecho por dentro. Si cambiás el código pero la pantalla se comporta igual, el test tiene que seguir pasando." },
+    { "tipo": "nota", "variante": "version", "md": "Este curso usa **Cypress 16**. En tutoriales viejos vas a ver `cypress.json`, `cy.route()`, `Cypress.env()` o `cy.exec()`: ya no existen. Cada lección te dice qué se usa hoy." }
+  ],
+  "recursos": {
+    "video": { "id": "nR5edodmlSQ", "titulo": "Introducción a Cypress E2E (2024)", "canal": "JoanMedia ES", "inicio": 0, "fin": 634, "idioma": "es" },
+    "docs": [
+      { "titulo": "docs.cypress.io: ¿Por qué Cypress?", "url": "https://docs.cypress.io/app/get-started/why-cypress" },
+      { "titulo": "docs.cypress.io: Tipos de tests", "url": "https://docs.cypress.io/app/core-concepts/testing-types" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "ordenar",
+    "enunciado": "Ordená los tests del más rápido y acotado al que más sistema prueba.",
+    "lenguaje": "text",
+    "lineas": [
+      "Unitario: la función que cuenta pendientes devuelve 2",
+      "De componente: la tarjeta de tarea muestra el título que recibe",
+      "E2E con la API simulada: la lista muestra las tareas de un archivo de ejemplo",
+      "E2E completo: entro, agrego una tarea y la API la guarda"
+    ],
+    "pistas": [
+      "Empezá por el que no necesita navegador.",
+      "El que usa la API de verdad abarca más que el que la simula."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Pensá en un proyecto tuyo y anotá los tres caminos que, si se rompen, hacen que alguien te llame por teléfono. Esos son tus primeros E2E." }
+      ],
+      "resultadoEsperado": "Tenés una lista corta de tres flujos, escritos como los haría una persona."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué conviene cubrir con tests E2E?",
+      "opciones": [
+        { "texto": "Todas las combinaciones de una función que calcula descuentos.", "correcta": false, "explicacion": "Eso es mucho más rápido y claro con tests unitarios." },
+        { "texto": "Nada, si ya hay tests unitarios.", "correcta": false, "explicacion": "Los unitarios no detectan que el botón dejó de llamar a la API." },
+        { "texto": "Los pocos caminos críticos, como entrar o guardar un turno.", "correcta": true, "explicacion": "Dan mucha confianza pero son los más lentos: se eligen con cuidado." }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué un test no debería revisar el nombre de una variable interna?",
+      "opciones": [
+        { "texto": "Porque se rompería al reordenar el código aunque la pantalla funcione igual.", "correcta": true, "explicacion": "El test tiene que describir el comportamiento, no cómo está hecho." },
+        { "texto": "Porque Cypress no sabe leer código.", "correcta": false, "explicacion": "No es una limitación técnica, es un criterio de diseño." },
+        { "texto": "Porque tarda más.", "correcta": false, "explicacion": "La velocidad no es el problema acá." }
+      ]
+    },
+    {
+      "pregunta": "Un botón aparece medio segundo después de cargar la página. ¿Qué hace Cypress?",
+      "opciones": [
+        { "texto": "Falla enseguida.", "correcta": false, "explicacion": "Solo falla si se cumple el tiempo límite sin encontrarlo." },
+        { "texto": "Hay que agregar una pausa a mano.", "correcta": false, "explicacion": "Las pausas fijas son una mala práctica; lo vas a ver más adelante." },
+        { "texto": "Lo sigue buscando durante unos segundos, sin que hagas nada.", "correcta": true, "explicacion": "Es la espera automática: 4 segundos por defecto." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "login-con-session",
+  "titulo": "Entrar una sola vez con cy.session",
+  "minutos": 12,
+  "objetivo": "guardar la sesión con cy.session para no repetir el login en cada test.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Por el aislamiento, cada test arranca sin sesión, y hay que volver a entrar: con 200 tests, son 200 logins. `cy.session` lo hace **una vez**, guarda cookies y `localStorage`, y en los tests siguientes **restaura** esa sesión en milisegundos." },
+    { "tipo": "texto", "md": "Se pone adentro del comando `entrar`:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "Cypress.Commands.add('entrar', (email = 'ana@equipo.com', clave = 'clave123') => {\n  cy.session(\n    email,\n    () => {\n      cy.visit('/login');\n      cy.get('[data-cy=\"email\"]').type(email);\n      cy.get('[data-cy=\"clave\"]').type(clave, { log: false });\n      cy.get('[data-cy=\"entrar\"]').click();\n      cy.location('pathname').should('eq', '/tareas');\n    },\n    {\n      validate() {\n        cy.window().its('localStorage.token').should('be.a', 'string');\n      },\n    },\n  );\n  cy.visit('/tareas');\n});\n\ndeclare global {\n  namespace Cypress {\n    interface Chainable {\n      entrar(email?: string, clave?: string): Chainable<void>;\n    }\n  }\n}\n\nexport {};",
+      "archivo": "cypress/support/commands.ts"
+    },
+    { "tipo": "lista", "items": [ "El primer argumento identifica la sesión. Con otro usuario (otro email), se crea otra.", "La función del medio es el login. Solo corre si no hay una sesión guardada para ese email.", "`validate` comprueba que la sesión guardada siga sirviendo. Si falla (por ejemplo, venció el token), se vuelve a entrar.", "Después de `cy.session` la página queda **en blanco**: por eso el comando termina con `cy.visit('/tareas')`." ] },
+    { "tipo": "texto", "md": "Los tests no cambian: siguen llamando a `cy.entrar()`, pero ahora el segundo test en adelante no pasa por el formulario." },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "describe('Con la sesión guardada', () => {\n  beforeEach(() => {\n    cy.request('POST', '/api/test/reiniciar');\n    cy.entrar();\n  });\n\n  it('ve la lista', () => {\n    cy.get('[data-cy=\"tarea\"]').should('have.length', 3);\n  });\n\n  it('agrega una tarea', () => {\n    cy.get('[data-cy=\"titulo\"]').type('Con sesión{enter}');\n    cy.contains('[data-cy=\"tarea\"]', 'Con sesión').should('be.visible');\n  });\n});",
+      "archivo": "cypress/e2e/sesion.cy.ts"
+    },
+    { "tipo": "nota", "variante": "error-comun", "md": "Hacer `cy.visit('/login')` **antes** de `cy.session` no sirve: Cypress limpia la página para armar la sesión. El `visit` del login va adentro de la función." },
+    { "tipo": "nota", "variante": "dato", "md": "Con `cacheAcrossSpecs: true` en las opciones, la misma sesión se comparte entre todos los archivos de la corrida. Conviene para el usuario \"normal\" que usan casi todos los tests." },
+    { "tipo": "nota", "variante": "comparacion", "md": "Es como guardar el JWT que devolvió tu API de Spring y reusarlo en los siguientes pedidos, en vez de hacer login en cada uno.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "video": { "id": "3hmpZ3fzssk", "titulo": "Usar cy.session para hacer login (video de 2022, cuando era experimental: hoy es estable)", "canal": "UPEX GALAXY", "inicio": 0, "fin": 1080, "idioma": "es" },
+    "docs": [
+      { "titulo": "docs.cypress.io: cy.session", "url": "https://docs.cypress.io/api/commands/session" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "ordenar",
+    "enunciado": "Ordená el comando para que guarde la sesión de cada usuario y después abra la lista.",
+    "lenguaje": "ts",
+    "lineas": [
+      "Cypress.Commands.add('entrar', (email: string, clave: string) => {",
+      "  cy.session(email, () => {",
+      "    cy.visit('/login');",
+      "    cy.get('[data-cy=\"email\"]').type(email);",
+      "    cy.get('[data-cy=\"clave\"]').type(clave, { log: false });",
+      "    cy.get('[data-cy=\"entrar\"]').click();",
+      "  });",
+      "  cy.visit('/tareas');",
+      "});"
+    ],
+    "pistas": [
+      "Lo que va dentro de `cy.session` es el login completo, empezando por abrir la página.",
+      "El `visit('/tareas')` va afuera, después de cerrar `cy.session`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Cambiá tu comando `entrar` por el de la lección y corré un spec con varios tests. En el registro, el primero dice **created** y los demás **restored**." }
+      ],
+      "resultadoEsperado": "Desde el segundo test, entrar tarda unos milisegundos."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué hace cy.session la segunda vez que se llama con el mismo email?",
+      "opciones": [
+        { "texto": "Falla porque la sesión ya existe.", "correcta": false, "explicacion": "Está pensado justamente para reusarla." },
+        { "texto": "Restaura cookies y localStorage guardados, sin volver a pasar por el formulario.", "correcta": true, "explicacion": "Por eso es tan rápido." },
+        { "texto": "Vuelve a hacer el login.", "correcta": false, "explicacion": "Solo lo hace si no hay sesión guardada o si validate falla." }
+      ]
+    },
+    {
+      "pregunta": "¿Para qué sirve validate?",
+      "opciones": [
+        { "texto": "Para validar el formulario de login.", "correcta": false, "explicacion": "Valida la sesión, no el formulario." },
+        { "texto": "Es obligatorio para que funcione.", "correcta": false, "explicacion": "Es opcional, pero muy recomendable." },
+        { "texto": "Para comprobar que la sesión guardada siga funcionando; si no, entra de nuevo.", "correcta": true, "explicacion": "Por ejemplo, si el token venció." }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué el comando termina con cy.visit('/tareas')?",
+      "opciones": [
+        { "texto": "Para volver a hacer el login.", "correcta": false, "explicacion": "El login ya está guardado." },
+        { "texto": "No hace falta.", "correcta": false, "explicacion": "Sin él, el test arranca en una página vacía." },
+        { "texto": "Porque después de cy.session la página queda en blanco.", "correcta": true, "explicacion": "La sesión está guardada, pero hay que abrir la pantalla." }
+      ]
+    }
+  ]
+}

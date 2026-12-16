@@ -1,0 +1,117 @@
+{
+  "id": "componentes-angular",
+  "titulo": "Tests de componente con Angular",
+  "minutos": 14,
+  "objetivo": "montar un componente de Angular en Cypress, pasarle inputs y comprobar sus outputs.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Un test E2E prueba la app entera. A veces querés probar **un componente solo**, con todos sus casos (vacío, con error, deshabilitado), sin navegar ni depender de la API. Para eso están los tests de componente: Cypress dibuja el componente en un navegador real y lo usás igual que en un E2E." },
+    { "tipo": "texto", "md": "Se configura en el mismo proyecto de Angular:" },
+    { "tipo": "comando", "comando": "npm install -D cypress @angular-devkit/build-angular@22\nnpx cypress open --component" },
+    { "tipo": "texto", "md": "Cypress detecta Angular y crea la configuración y el soporte. En `cypress.config.ts` queda:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "component: {\n  devServer: { framework: 'angular', bundler: 'webpack' },\n  specPattern: 'src/**/*.cy.ts',\n},"
+    },
+    { "tipo": "texto", "md": "El componente de este ejemplo recibe un título, puede venir ya hecho y avisa cuando lo completan:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "@Component({\n  selector: 'app-tarjeta-tarea',\n  template: `\n    <h3 data-cy=\"titulo\">{{ titulo() }}</h3>\n    <button data-cy=\"completar\" [disabled]=\"hecha()\" (click)=\"completar.emit(titulo())\">Completar</button>\n  `,\n})\nexport class TarjetaTarea {\n  readonly titulo = input.required<string>();\n  readonly hecha = input(false);\n  readonly completar = output<string>();\n}"
+    },
+    { "tipo": "texto", "md": "El test va **al lado del componente**, con el mismo nombre y terminado en `.cy.ts`:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "import { createOutputSpy } from 'cypress/angular';\nimport { TarjetaTarea } from './tarjeta-tarea';\n\ndescribe('TarjetaTarea', () => {\n  it('muestra el título que recibe', () => {\n    cy.mount(TarjetaTarea, { componentProperties: { titulo: 'Revisar el PR' } });\n    cy.get('[data-cy=\"titulo\"]').should('have.text', 'Revisar el PR');\n  });\n\n  it('avisa al padre cuando se completa', () => {\n    cy.mount(TarjetaTarea, {\n      componentProperties: { titulo: 'Revisar el PR', completar: createOutputSpy('alCompletar') },\n    });\n    cy.get('[data-cy=\"completar\"]').click();\n    cy.get('@alCompletar').should('have.been.calledWith', 'Revisar el PR');\n  });\n\n  it('una tarea hecha no se puede volver a completar', () => {\n    cy.mount(TarjetaTarea, { componentProperties: { titulo: 'Lista', hecha: true } });\n    cy.get('[data-cy=\"completar\"]').should('be.disabled');\n  });\n});",
+      "archivo": "src/app/tarjeta-tarea.cy.ts"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`cy.mount(Componente, { componentProperties })`: dibuja el componente y le pasa los inputs (funciona con `input()` de signals).",
+        "`createOutputSpy('nombre')`: un \"espía\" para un output. Después comprobás con `should('have.been.calledWith', …)` qué emitió.",
+        "Si el componente necesita servicios, se pasan en `providers`, igual que en Angular."
+      ]
+    },
+    { "tipo": "texto", "md": "Para correrlos sin ventana: `npx cypress run --component`." },
+    { "tipo": "nota", "variante": "version", "md": "Cypress 16 necesita **Angular 21 o más nuevo** para testing de componentes, y funciona sin `zone.js`. Aunque tu proyecto use `@angular/build`, hay que instalar `@angular-devkit/build-angular` en la misma versión de Angular." },
+    { "tipo": "nota", "variante": "dato", "md": "¿Cypress o Vitest para componentes? Vitest (que ya trae Angular 22) es más rápido para lógica. Cypress conviene cuando querés ver el componente de verdad, hacer clic y depurarlo con el registro de comandos." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Si los tests de Vitest empiezan a marcar errores raros con `expect` después de instalar Cypress, es que los dos declaran tipos globales con el mismo nombre. La documentación de Cypress explica cómo darle a Cypress su propio `tsconfig.json`." }
+  ],
+  "recursos": {
+    "video": { "id": "oMRry966TpE", "titulo": "Cypress Component Testing (charla en inglés, 2023)", "canal": "NG-BE", "inicio": 0, "fin": 923, "idioma": "en" },
+    "docs": [
+      { "titulo": "docs.cypress.io: Testing de componentes en Angular", "url": "https://docs.cypress.io/app/component-testing/angular/overview" },
+      { "titulo": "docs.cypress.io: Ejemplos con Angular", "url": "https://docs.cypress.io/app/component-testing/angular/examples" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Completá el test: monta la tarjeta con el título \"Pagar el hosting\" y espiá el output `completar`.",
+    "lenguaje": "ts",
+    "plantilla": "cy.{{0}}(TarjetaTarea, {\n  {{1}}: {\n    titulo: 'Pagar el hosting',\n    completar: {{2}}('alCompletar'),\n  },\n});\ncy.get('[data-cy=\"completar\"]').click();\ncy.get('{{3}}').should('have.been.calledWith', 'Pagar el hosting');",
+    "huecos": [
+      {
+        "respuestas": [
+          "mount"
+        ],
+        "ancho": 6
+      },
+      {
+        "respuestas": [
+          "componentProperties"
+        ],
+        "ancho": 20
+      },
+      {
+        "respuestas": [
+          "createOutputSpy"
+        ],
+        "ancho": 16
+      },
+      {
+        "respuestas": [
+          "@alCompletar"
+        ],
+        "ancho": 13
+      }
+    ],
+    "pistas": [
+      "Para dibujar el componente se usa `cy.mount`, y los inputs y outputs van en `componentProperties`.",
+      "El espía se crea con `createOutputSpy`, y después se lee con su alias, que lleva `@` adelante."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "En el proyecto del curso de Angular, instalá Cypress con `@angular-devkit/build-angular@22`, elegí **Component Testing** y escribí el test de un componente tuyo que tenga un input y un output." }
+      ],
+      "resultadoEsperado": "npx cypress run --component muestra el componente montado y los tests en verde."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué diferencia a un test de componente de un E2E?",
+      "opciones": [
+        { "texto": "No usa un navegador.", "correcta": false, "explicacion": "Usa un navegador real." },
+        { "texto": "Dibuja un componente solo, sin rutas ni API: probás sus casos de forma aislada.", "correcta": true, "explicacion": "El E2E usa la app entera." },
+        { "texto": "Es más lento.", "correcta": false, "explicacion": "Suele ser más rápido: no levanta toda la app." }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo comprobás que el componente emitió un output?",
+      "opciones": [
+        { "texto": "No se puede.", "correcta": false, "explicacion": "Se puede con un espía." },
+        { "texto": "Con createOutputSpy y después should('have.been.calledWith', …).", "correcta": true, "explicacion": "El espía registra cada vez que el output emite." },
+        { "texto": "Leyendo el HTML.", "correcta": false, "explicacion": "El output no se ve en el HTML." }
+      ]
+    },
+    {
+      "pregunta": "Tu proyecto es Angular 20. ¿Podés usar el testing de componentes de Cypress 16?",
+      "opciones": [
+        { "texto": "No sin actualizar: Cypress 16 pide Angular 21 o más nuevo.", "correcta": true, "explicacion": "Hay un paquete viejo de transición, pero ya no tiene soporte." },
+        { "texto": "Sí, sin cambios.", "correcta": false, "explicacion": "Cypress 16 dejó de soportar Angular 18, 19 y 20." },
+        { "texto": "Solo si usás zone.js.", "correcta": false, "explicacion": "El límite es la versión de Angular." }
+      ]
+    }
+  ]
+}

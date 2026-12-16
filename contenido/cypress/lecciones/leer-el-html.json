@@ -1,0 +1,79 @@
+{
+  "id": "leer-el-html",
+  "titulo": "Leer el HTML de una página",
+  "minutos": 11,
+  "objetivo": "reconocer etiquetas y atributos en una página y escribir un selector para encontrar un elemento.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Un test de Cypress hace lo mismo que una persona: busca un botón, lo aprieta y mira qué pasó. Pero para encontrar ese botón necesita que le digas **cuál es**, y para eso hay que saber leer el HTML." },
+    { "tipo": "texto", "md": "El HTML son **etiquetas** anidadas. Cada una puede tener **atributos**, que son datos con nombre:" },
+    { "tipo": "codigo", "lenguaje": "html", "codigo": "<form data-cy=\"form-login\">\n  <label>Email <input type=\"email\" name=\"email\" data-cy=\"email\" /></label>\n  <button type=\"submit\" data-cy=\"entrar\">Entrar</button>\n</form>" },
+    { "tipo": "lista", "items": [ "`form`, `label`, `input` y `button` son etiquetas. `input` está **adentro** de `label`, que está adentro de `form`.", "`type=\"email\"` es un atributo: `type` es el nombre y `email` el valor.", "`Entrar` es el texto que se ve en el botón." ] },
+    { "tipo": "texto", "md": "Un **selector** es una forma corta de decir \"el elemento que cumple esto\". Los que vas a usar:" },
+    { "tipo": "lista", "items": [ "`button`: todos los elementos con esa etiqueta.", "`#login`: el que tiene `id=\"login\"`.", "`.error`: los que tienen la clase `error`.", "`[data-cy=\"email\"]`: los que tienen ese atributo con ese valor. Es el que más se usa en Cypress.", "`form button`: con un espacio, \"un button **adentro** de un form\"." ] },
+    { "tipo": "texto", "md": "Para ver el HTML de cualquier página, hacé clic derecho sobre algo y elegí **Inspeccionar**. Se abren las herramientas del navegador con ese elemento marcado." },
+    { "tipo": "nota", "variante": "dato", "md": "`data-cy` no hace nada en la página: es una marca que ponen los desarrolladores para que los tests encuentren el elemento. Cualquier atributo que empieza con `data-` es para datos propios." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Los corchetes son parte del selector. `data-cy=\"email\"` a secas no encuentra nada: tiene que ser `[data-cy=\"email\"]`." }
+  ],
+  "recursos": {
+    "docs": [
+      { "titulo": "MDN: Estructurar contenido con HTML", "url": "https://developer.mozilla.org/es/docs/Learn_web_development/Core/Structuring_content" },
+      { "titulo": "MDN: Selectores de atributo", "url": "https://developer.mozilla.org/es/docs/Web/CSS/Attribute_selectors" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Completá los selectores. El HTML es `<main id=\"login\">`, con un `<button data-cy=\"entrar\">` y un `<p class=\"error\">` adentro.",
+    "lenguaje": "css",
+    "plantilla": "/* el main, por su id */\n{{0}}\n\n/* el botón, por su atributo data-cy */\n{{1}}\n\n/* el mensaje, por su clase */\n{{2}}",
+    "huecos": [
+      {
+        "respuestas": [
+          "#login"
+        ],
+        "ancho": 7
+      },
+      {
+        "respuestas": [
+          "[data-cy=\"entrar\"]",
+          "button[data-cy=\"entrar\"]"
+        ],
+        "ancho": 19
+      },
+      {
+        "respuestas": [
+          ".error",
+          "p.error"
+        ],
+        "ancho": 7
+      }
+    ],
+    "pistas": [
+      "El id va con `#`, la clase con `.` y el atributo entre corchetes.",
+      "El del botón tiene tres partes: corchete, `data-cy=\"entrar\"` y corchete."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Abrí cualquier página, apretá F12 y buscá la pestaña **Consola**. Escribí `document.querySelector(\"button\")` y Enter: te muestra el primer botón de la página." }
+      ],
+      "resultadoEsperado": "La consola muestra el elemento, y al pasarle el mouse por encima se resalta en la página."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué encuentra el selector `[data-cy=\"guardar\"]`?",
+      "opciones": [
+        { "texto": "El elemento con id guardar.", "correcta": false, "explicacion": "Para el id se usa #guardar." },
+        { "texto": "Un botón que dice \"guardar\".", "correcta": false, "explicacion": "El selector mira atributos, no el texto que se ve." },
+        { "texto": "Los elementos que tienen el atributo data-cy con el valor guardar.", "correcta": true, "explicacion": "Los corchetes buscan por atributo." }
+      ]
+    },
+    {
+      "pregunta": "En `<input type=\"password\" name=\"clave\">`, ¿qué es `name`?",
+      "opciones": [
+        { "texto": "Una etiqueta.", "correcta": false, "explicacion": "La etiqueta es input." },
+        { "texto": "El texto que se ve en pantalla.", "correcta": false, "explicacion": "Los atributos no se ven: son datos del elemento." },
+        { "texto": "Un atributo.", "correcta": true, "explicacion": "Los atributos son los pares nombre=\"valor\" dentro de la etiqueta." }
+      ]
+    }
+  ]
+}

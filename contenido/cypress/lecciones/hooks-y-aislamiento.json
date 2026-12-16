@@ -1,0 +1,85 @@
+{
+  "id": "hooks-y-aislamiento",
+  "titulo": "Tests independientes: hooks y aislamiento",
+  "minutos": 11,
+  "objetivo": "preparar cada test desde cero con beforeEach para que se pueda correr solo y en cualquier orden.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Un test **no puede depender de otro**. Si el segundo usa la tarea que creó el primero, cuando corras solo el segundo (o el primero falle) se rompe sin motivo. Cada test arranca de cero y se prepara lo que necesita." },
+    { "tipo": "texto", "md": "Para no repetir la preparación están los **hooks**:" },
+    { "tipo": "lista", "items": [ "`beforeEach`: corre antes de **cada** test del `describe`. Es el que más se usa.", "`before`: una sola vez, antes del primero.", "`afterEach` y `after`: después. Casi nunca hacen falta: limpiá **antes**, así si un test se corta a la mitad, el siguiente igual arranca limpio." ] },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "describe('Cada test arranca de cero', () => {\n  beforeEach(() => {\n    cy.request('POST', '/api/test/reiniciar'); // datos como al principio\n    cy.visit('/login');\n    cy.get('[data-cy=\"email\"]').type('ana@equipo.com');\n    cy.get('[data-cy=\"clave\"]').type('clave123{enter}');\n  });\n\n  it('borra una tarea', () => {\n    cy.contains('[data-cy=\"tarea\"]', 'Revisar el PR').find('[data-cy=\"borrar\"]').click();\n    cy.get('[data-cy=\"tarea\"]').should('have.length', 2);\n  });\n\n  it('la tarea borrada en el test anterior sigue estando', () => {\n    cy.get('[data-cy=\"tarea\"]').should('have.length', 3);\n    cy.contains('[data-cy=\"tarea\"]', 'Revisar el PR').should('be.visible');\n  });\n});",
+      "archivo": "cypress/e2e/independientes.cy.ts"
+    },
+    { "tipo": "texto", "md": "Además, Cypress aplica **aislamiento**: antes de cada test borra cookies, `localStorage` y `sessionStorage`, y deja la página en blanco. Por eso en cada test hay que volver a entrar. Si eso se vuelve lento, en el día 5 vas a ver `cy.session()`." },
+    { "tipo": "texto", "md": "Mientras escribís un test, estos dos ayudan (y no se suben a Git):" },
+    { "tipo": "lista", "items": [ "`it.only(…)`: corre solo ese test del archivo.", "`it.skip(…)`: lo saltea." ] },
+    { "tipo": "nota", "variante": "error-comun", "md": "Un `it.only` olvidado en un commit hace que en el servidor corra un solo test y los demás queden sin probar. Revisalo antes de subir." },
+    { "tipo": "nota", "variante": "dato", "md": "Para limpiar algo que no es de la API (un archivo, una base), está `cy.task()`: corre código de Node desde la configuración de Cypress. Lo vas a ver en la lección de datos." },
+    { "tipo": "nota", "variante": "version", "md": "`cy.exec()` ya no existe en Cypress 16. Si en un proyecto viejo lo ves preparando la base de datos, se reemplaza por `cy.task()`." }
+  ],
+  "recursos": {
+    "video": { "id": "gZbJPc4TdHg", "titulo": "Before, after, skip y only en Cypress (video de 2021)", "canal": "JoanMedia", "inicio": 0, "fin": 679, "idioma": "es" },
+    "docs": [
+      { "titulo": "docs.cypress.io: Escribir y organizar tests", "url": "https://docs.cypress.io/app/core-concepts/writing-and-organizing-tests" },
+      { "titulo": "docs.cypress.io: Aislamiento de tests", "url": "https://docs.cypress.io/app/core-concepts/test-isolation" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "ordenar",
+    "enunciado": "Ordená el archivo: el `beforeEach` deja los datos como al principio y entra antes de cada test.",
+    "lenguaje": "ts",
+    "lineas": [
+      "describe('Tareas', () => {",
+      "  beforeEach(() => {",
+      "    cy.request('POST', '/api/test/reiniciar');",
+      "    cy.visit('/login');",
+      "    cy.get('[data-cy=\"email\"]').type('ana@equipo.com');",
+      "    cy.get('[data-cy=\"clave\"]').type('clave123{enter}');",
+      "  });",
+      "",
+      "  it('muestra tres tareas', () => {",
+      "    cy.get('[data-cy=\"tarea\"]').should('have.length', 3);",
+      "  });",
+      "});"
+    ],
+    "pistas": [
+      "El `beforeEach` va adentro del `describe` y antes de los `it`.",
+      "Primero se reinician los datos, después se abre el login, y recién entonces se escribe."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Creá `cypress/e2e/independientes.cy.ts`. Comentá la línea del `cy.request` y volvé a correr: el segundo test se rompe." }
+      ],
+      "resultadoEsperado": "Con el reinicio, los dos tests pasan en cualquier orden; sin él, el segundo falla."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Dónde conviene limpiar los datos: antes o después de cada test?",
+      "opciones": [
+        { "texto": "No hace falta limpiar.", "correcta": false, "explicacion": "Los tests terminarían dependiendo unos de otros." },
+        { "texto": "Antes, en beforeEach.", "correcta": true, "explicacion": "Si un test se corta a la mitad, el siguiente igual arranca limpio." },
+        { "texto": "Después, en afterEach.", "correcta": false, "explicacion": "Si el test se corta, la limpieza nunca corre." }
+      ]
+    },
+    {
+      "pregunta": "El test B usa la tarea que crea el test A. ¿Qué problema tiene?",
+      "opciones": [
+        { "texto": "Que tarda más.", "correcta": false, "explicacion": "El problema es que es frágil, no lento." },
+        { "texto": "Si corrés B solo, o A falla, B se rompe sin motivo propio.", "correcta": true, "explicacion": "Cada test tiene que preparar lo que necesita." },
+        { "texto": "Ninguno, si siempre corren en orden.", "correcta": false, "explicacion": "No siempre: con only, en paralelo o cuando falla A." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué borra Cypress antes de cada test, sin que se lo pidas?",
+      "opciones": [
+        { "texto": "Los datos de tu API.", "correcta": false, "explicacion": "Tu servidor no lo maneja Cypress: por eso reiniciamos con cy.request." },
+        { "texto": "Nada.", "correcta": false, "explicacion": "Desde Cypress 12, el aislamiento viene activado." },
+        { "texto": "Cookies, localStorage y sessionStorage, y deja la página en blanco.", "correcta": true, "explicacion": "Es el aislamiento de tests." }
+      ]
+    }
+  ]
+}

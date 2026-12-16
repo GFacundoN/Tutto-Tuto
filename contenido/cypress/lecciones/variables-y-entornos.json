@@ -1,0 +1,104 @@
+{
+  "id": "variables-y-entornos",
+  "titulo": "Variables, secretos y entornos",
+  "minutos": 12,
+  "objetivo": "separar datos públicos y secretos de los tests con cy.env y Cypress.expose, y correr contra otro entorno.",
+  "explicacion": [
+    { "tipo": "texto", "md": "La clave del usuario de prueba no puede estar escrita en los tests: el repositorio lo ve todo el equipo, y en el servidor de pruebas la clave es otra. Cypress 16 separa dos tipos de datos:" },
+    { "tipo": "lista", "items": [ "**Secretos** (claves, tokens): van en `env` y se leen con `cy.env()`. Solo llegan al test los que pedís por nombre, y en el registro se ve el nombre, nunca el valor.", "**Datos públicos** (un indicador de funcionalidad, el nombre del entorno): van en `expose` y se leen al instante con `Cypress.expose()`." ] },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "// cypress.config.ts\nexport default defineConfig({\n  expose: { entorno: 'local' },\n  e2e: { baseUrl: 'http://localhost:3000' },\n});"
+    },
+    { "tipo": "texto", "md": "Los secretos no se escriben en la configuración: van en un archivo `cypress.env.json` que **no se sube a Git**, o en variables de entorno que empiezan con `CYPRESS_`:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "json",
+      "codigo": "{ \"claveAna\": \"clave123\" }",
+      "archivo": "cypress.env.json"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "ts",
+      "codigo": "describe('Login con la clave de las variables', () => {\n  it('entra con la clave guardada en env', () => {\n    cy.env(['claveAna']).then(({ claveAna }) => {\n      cy.visit('/login');\n      cy.get('[data-cy=\"email\"]').type('ana@equipo.com');\n      cy.get('[data-cy=\"clave\"]').type(claveAna, { log: false });\n      cy.get('[data-cy=\"entrar\"]').click();\n    });\n    cy.location('pathname').should('eq', '/tareas');\n  });\n});",
+      "archivo": "cypress/e2e/con-secreto.cy.ts"
+    },
+    { "tipo": "texto", "md": "Para correr contra otro entorno (por ejemplo, el de pruebas del equipo) no se cambia el código, se pisan valores desde la terminal:" },
+    { "tipo": "comando", "comando": "npx cypress run --config baseUrl=https://staging.miequipo.com --expose entorno=staging" },
+    { "tipo": "texto", "md": "En el servidor de CI, la clave va en los secretos del repositorio y llega como `CYPRESS_claveAna`." },
+    { "tipo": "nota", "variante": "version", "md": "`Cypress.env()` **se eliminó en Cypress 16**: mandaba todas las variables al navegador, donde cualquier script las podía leer. Si lo ves en un proyecto, los secretos pasan a `cy.env()` y lo público a `Cypress.expose()`." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Agregá `cypress.env.json` al `.gitignore` **antes** del primer commit. Si una clave se subió una vez, queda en el historial: hay que cambiarla." },
+    { "tipo": "nota", "variante": "comparacion", "md": "Es la misma idea que los perfiles de Spring (`application-test.properties`) y las variables de entorno que pisan propiedades: el código es uno, la configuración cambia por entorno.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "docs": [
+      { "titulo": "docs.cypress.io: cy.env", "url": "https://docs.cypress.io/api/commands/env" },
+      { "titulo": "docs.cypress.io: Cypress.expose", "url": "https://docs.cypress.io/api/cypress-api/expose" },
+      { "titulo": "docs.cypress.io: Variables de entorno y secretos", "url": "https://docs.cypress.io/app/guides/environment-variables" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Leé el secreto `claveAna` con el comando de Cypress 16 y escribilo sin que se vea en el registro.",
+    "lenguaje": "ts",
+    "archivo": "cypress/e2e/env.cy.ts",
+    "plantilla": "it('entra leyendo el secreto', () => {\n  cy.{{0}}(['{{1}}']).then(({ claveAna }) => {\n    cy.visit('/login');\n    cy.get('[data-cy=\"email\"]').type('ana@equipo.com');\n    cy.get('[data-cy=\"clave\"]').type(claveAna, { {{2}}: false });\n    cy.get('[data-cy=\"entrar\"]').click();\n  });\n  cy.location('pathname').should('eq', '/tareas');\n});",
+    "huecos": [
+      {
+        "respuestas": [
+          "env"
+        ],
+        "ancho": 4
+      },
+      {
+        "respuestas": [
+          "claveAna"
+        ],
+        "ancho": 9
+      },
+      {
+        "respuestas": [
+          "log"
+        ],
+        "ancho": 4
+      }
+    ],
+    "pistas": [
+      "Los secretos se leen con `cy.env`, que recibe un array con los nombres que necesitás.",
+      "Para que no se vea en el registro, la opción es `log: false`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Creá `cypress.env.json` con la clave, agregalo al `.gitignore` y corré el spec. Probá también `npx cypress run --expose entorno=staging` y leé el valor con `Cypress.expose('entorno')`." }
+      ],
+      "resultadoEsperado": "El registro muestra que se leyó claveAna, pero nunca su valor."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Dónde va la clave de un usuario de prueba?",
+      "opciones": [
+        { "texto": "En cypress.env.json (fuera de Git) o en una variable CYPRESS_, y se lee con cy.env.", "correcta": true, "explicacion": "Es un secreto." },
+        { "texto": "En expose, para leerla rápido.", "correcta": false, "explicacion": "expose queda visible en el navegador: es para datos públicos." },
+        { "texto": "Escrita en el test.", "correcta": false, "explicacion": "Quedaría en el repositorio para siempre." }
+      ]
+    },
+    {
+      "pregunta": "Un proyecto viejo usa `Cypress.env('apiUrl')`. ¿Qué pasa en Cypress 16?",
+      "opciones": [
+        { "texto": "Funciona igual.", "correcta": false, "explicacion": "Ya no existe." },
+        { "texto": "Se convierte solo en cy.env.", "correcta": false, "explicacion": "Hay que cambiarlo a mano." },
+        { "texto": "Falla: hay que pasar a cy.env (secretos) o Cypress.expose (públicos).", "correcta": true, "explicacion": "Se eliminó porque exponía todas las variables al navegador." }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo corrés los mismos tests contra el entorno de pruebas del equipo?",
+      "opciones": [
+        { "texto": "Pisando la baseUrl al correr: --config baseUrl=…", "correcta": true, "explicacion": "El código no cambia: cambia la configuración." },
+        { "texto": "Copiando los tests y cambiando las URLs.", "correcta": false, "explicacion": "Habría dos copias que mantener." },
+        { "texto": "No se puede.", "correcta": false, "explicacion": "Es justamente para lo que existe baseUrl." }
+      ]
+    }
+  ]
+}
