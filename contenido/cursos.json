@@ -62,6 +62,27 @@
     ]
   },
   {
+    "id": "sql",
+    "titulo": "SQL con PostgreSQL",
+    "descripcion": "Consultas, transacciones, procedimientos y triggers, con cada ejemplo corriendo en un PostgreSQL de verdad en el navegador.",
+    "color": "#336791",
+    "logo": "sql/logo.svg",
+    "estado": "disponible",
+    "area": "Datos",
+    "usas": [
+      "PL/pgSQL",
+      "Transacciones",
+      "Triggers"
+    ],
+    "logros": [
+      "Consultas con JOIN, GROUP BY, subconsultas y CTE",
+      "Transacciones con savepoints, sin datos a medias",
+      "Funciones y procedimientos en PL/pgSQL",
+      "Triggers para validar y auditar cambios",
+      "Índices leídos con EXPLAIN"
+    ]
+  },
+  {
     "id": "java-spring",
     "titulo": "Java y Spring Boot",
     "descripcion": "La API que consume el frontend: controladores REST, servicios, JPA, validaciones y seguridad con JWT.",
@@ -79,26 +100,6 @@
       "Persistencia con Spring Data JPA",
       "Login con JWT y roles",
       "Tests de integración"
-    ]
-  },
-  {
-    "id": "sql",
-    "titulo": "SQL y bases relacionales",
-    "descripcion": "Diseñar tablas, consultar y unir datos con MySQL: lo que está debajo de cada pantalla de la app.",
-    "color": "#00758f",
-    "logo": "sql/logo.svg",
-    "estado": "proximamente",
-    "area": "Datos",
-    "usas": [
-      "MySQL",
-      "JOIN",
-      "Índices"
-    ],
-    "logros": [
-      "Modelar tablas y relaciones",
-      "Consultas con JOIN, GROUP BY y subconsultas",
-      "Transacciones e índices",
-      "Migraciones sin romper datos"
     ]
   },
   {
