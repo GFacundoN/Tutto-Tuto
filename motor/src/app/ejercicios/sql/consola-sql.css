@@ -56,6 +56,9 @@ button {
   color: inherit;
   font: 0.9rem/1.6 var(--fuente-codigo);
   tab-size: 2;
+  /* Como en un editor: las líneas largas no se parten, se desplaza en horizontal. */
+  white-space: pre;
+  overflow-x: auto;
 }
 .editor:focus-visible {
   outline: 2px solid var(--foco);
