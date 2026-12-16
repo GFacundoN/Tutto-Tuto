@@ -1,0 +1,448 @@
+{
+  "id": "sql",
+  "titulo": "SQL con PostgreSQL",
+  "descripcion": "Consultas, transacciones, funciones, procedimientos y triggers, con cada ejemplo corriendo en un PostgreSQL de verdad.",
+  "color": "#336791",
+  "logo": "sql/logo.svg",
+  "versionHerramienta": "PostgreSQL 19",
+  "tituloComparacion": "Si venís de Java",
+  "baseSql": "base.sql",
+  "caminos": {
+    "navegador": "Sin instalar nada. Cada ejemplo y cada ejercicio corre en PostgreSQL 19 dentro del navegador, sobre una base de práctica que se reinicia sola.",
+    "local": "Levantás PostgreSQL 19 en Docker con la misma base de práctica, y además del ejercicio corrés cada ejemplo en psql, la consola de PostgreSQL."
+  },
+  "versiones": [
+    {
+      "id": "semana",
+      "titulo": "En una semana",
+      "descripcion": "Para quien ya programa (Java, Spring Boot, Angular o React) y usa la base a través de un ORM. Repasás SQL rápido y te metés en lo que un ORM no muestra: transacciones, aislamiento, PL/pgSQL y triggers. Unas 2 horas por día.",
+      "niveles": [
+        {
+          "id": "n0",
+          "dia": "Día 1",
+          "titulo": "Consultar",
+          "descripcion": "Elegir columnas, filtrar, ordenar y resumir con GROUP BY.",
+          "lecciones": [
+            "primera-consulta",
+            "filtrar-y-ordenar",
+            "agrupar"
+          ]
+        },
+        {
+          "id": "n1",
+          "dia": "Día 2",
+          "titulo": "Unir y cambiar datos",
+          "descripcion": "JOIN, subconsultas y CTE, e INSERT, UPDATE y DELETE sin sustos.",
+          "lecciones": [
+            "joins",
+            "subconsultas-y-cte",
+            "modificar-datos"
+          ]
+        },
+        {
+          "id": "n2",
+          "dia": "Día 3",
+          "titulo": "Tablas con reglas",
+          "descripcion": "Tipos, claves y restricciones, e índices mirando el plan de ejecución.",
+          "lecciones": [
+            "tablas-y-restricciones",
+            "indices-y-explain"
+          ]
+        },
+        {
+          "id": "n3",
+          "dia": "Día 4",
+          "titulo": "Transacciones",
+          "descripcion": "Todo o nada, volver a un punto intermedio y qué pasa cuando dos personas tocan lo mismo.",
+          "lecciones": [
+            "transacciones",
+            "savepoints",
+            "aislamiento"
+          ]
+        },
+        {
+          "id": "n4",
+          "dia": "Día 5",
+          "titulo": "Funciones y procedimientos",
+          "descripcion": "Código que vive en la base: funciones, procedimientos con CALL y manejo de errores.",
+          "lecciones": [
+            "funciones",
+            "procedimientos",
+            "errores-en-plpgsql"
+          ]
+        },
+        {
+          "id": "n5",
+          "dia": "Día 6",
+          "titulo": "Triggers",
+          "descripcion": "Validar antes de guardar, auditar cambios y decidir cuándo un trigger es mala idea.",
+          "lecciones": [
+            "triggers-before",
+            "triggers-auditoria",
+            "triggers-en-el-equipo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "principiantes",
+      "titulo": "Desde cero",
+      "descripcion": "Para quien nunca escribió una consulta. Empieza por qué es una tabla y llega a transacciones, procedimientos y triggers, con ejemplos que corrés en el navegador. A tu ritmo.",
+      "niveles": [
+        {
+          "id": "f",
+          "titulo": "Antes de SQL",
+          "descripcion": "Qué guarda una base de datos y cómo se relacionan sus tablas.",
+          "lecciones": [
+            "tablas-y-filas"
+          ]
+        },
+        {
+          "id": "n0",
+          "titulo": "Preguntarle a la base",
+          "descripcion": "Elegir columnas, filtrar, ordenar y contar.",
+          "lecciones": [
+            "primera-consulta",
+            "filtrar-y-ordenar",
+            "agrupar"
+          ]
+        },
+        {
+          "id": "n1",
+          "titulo": "Unir y cambiar datos",
+          "descripcion": "Juntar tablas con JOIN y cargar, cambiar y borrar filas.",
+          "lecciones": [
+            "joins",
+            "modificar-datos"
+          ]
+        },
+        {
+          "id": "n2",
+          "titulo": "Tablas con reglas",
+          "descripcion": "Crear tablas que no dejan guardar datos inválidos.",
+          "lecciones": [
+            "tablas-y-restricciones"
+          ]
+        },
+        {
+          "id": "n3",
+          "titulo": "Todo o nada",
+          "descripcion": "Transacciones: que un cambio a medias no quede nunca guardado.",
+          "lecciones": [
+            "transacciones",
+            "savepoints"
+          ]
+        },
+        {
+          "id": "n4",
+          "titulo": "Código en la base",
+          "descripcion": "Funciones y procedimientos escritos en PL/pgSQL.",
+          "lecciones": [
+            "funciones",
+            "procedimientos"
+          ]
+        },
+        {
+          "id": "n5",
+          "titulo": "Triggers",
+          "descripcion": "Código que se dispara solo al guardar: validar y auditar.",
+          "lecciones": [
+            "triggers-before",
+            "triggers-auditoria"
+          ]
+        }
+      ]
+    }
+  ],
+  "instalacion": [
+    {
+      "tipo": "texto",
+      "md": "Para el camino local vas a correr **PostgreSQL 19** en un contenedor de Docker, con la misma base de práctica (Mercadito) que usan los ejemplos. Necesitás **Docker Desktop** instalado y abierto; si no lo tenés, seguí la instalación del curso de Docker."
+    },
+    {
+      "tipo": "comando",
+      "comando": "docker version"
+    },
+    {
+      "tipo": "texto",
+      "md": "**1. Bajá la base de práctica** a una carpeta nueva. Es el mismo `base.sql` que carga el navegador:"
+    },
+    {
+      "tipo": "comando",
+      "comando": "mkdir mercadito\ncd mercadito\ncurl.exe -o base.sql https://gfacundon.github.io/Tutto-Tuto/contenido/sql/base.sql"
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "En macOS o Linux es `curl -o base.sql ...` (sin `.exe`). En Windows se escribe `curl.exe` porque en Windows PowerShell `curl` es otro comando."
+    },
+    {
+      "tipo": "texto",
+      "md": "**2. Levantá PostgreSQL 19** con la base cargada. La imagen oficial ejecuta los `.sql` de `/docker-entrypoint-initdb.d` la primera vez que arranca, así que el contenedor ya nace con las tablas y los datos:"
+    },
+    {
+      "tipo": "comando",
+      "comando": "docker run --name mercadito -e POSTGRES_PASSWORD=clave -p 5432:5432 -v \"${PWD}/base.sql:/docker-entrypoint-initdb.d/base.sql\" -d postgres:19"
+    },
+    {
+      "tipo": "texto",
+      "md": "**3. Abrí psql**, la consola de PostgreSQL, adentro del contenedor:"
+    },
+    {
+      "tipo": "comando",
+      "comando": "docker exec -it mercadito psql -U postgres",
+      "salida": "postgres=#"
+    },
+    {
+      "tipo": "texto",
+      "md": "Escribí `\\dt` y Enter: tienen que aparecer `clientes`, `pedido_items`, `pedidos` y `productos`. Cada sentencia termina con `;`, y podés pegar varias líneas juntas. Para salir, `\\q`."
+    },
+    {
+      "tipo": "texto",
+      "md": "**4. Para empezar de cero** (por ejemplo, después de un ejercicio que cambió datos), borrá el contenedor y repetí el paso 2. La base vuelve a quedar como al principio:"
+    },
+    {
+      "tipo": "comando",
+      "comando": "docker rm -f mercadito"
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Si el paso 2 dice `port is already allocated`, ya tenés otro PostgreSQL usando el puerto 5432. Cambiá `-p 5432:5432` por `-p 5433:5432`."
+    },
+    {
+      "tipo": "texto",
+      "md": "**Comandos de psql que vas a usar:** `\\dt` lista las tablas, `\\d productos` muestra una tabla con sus restricciones e índices, `\\df` lista las funciones, `\\x` alterna la vista vertical para filas anchas y `\\q` sale."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "Si preferís una ventana gráfica, cualquier cliente de PostgreSQL sirve (DBeaver o pgAdmin, por ejemplo): servidor `localhost`, puerto `5432`, usuario `postgres`, clave `clave`. La lección de aislamiento necesita **dos** conexiones a la vez: dos terminales con `psql` alcanzan."
+    }
+  ],
+  "proyectoFinal": {
+    "titulo": "La base de Mercadito, lista para producción",
+    "descripcion": [
+      {
+        "tipo": "texto",
+        "md": "Vas a llevar la base de práctica a lo que necesitaría una tienda real: reglas que no dejan guardar datos inválidos, ventas que nunca quedan a medias, código en la base para las operaciones importantes y un registro de cada cambio de precio. Lo escribís como **migraciones**, igual que en un proyecto con Flyway."
+      },
+      {
+        "tipo": "codigo",
+        "lenguaje": "text",
+        "codigo": "mercadito/\n├── base.sql                         (la de práctica, sin cambios)\n├── migraciones/\n│   ├── V2__indices.sql\n│   ├── V3__envios.sql\n│   ├── V4__funciones.sql\n│   ├── V5__registrar_venta.sql\n│   └── V6__triggers.sql\n├── consultas.sql                    (los reportes)\n└── pruebas.sql                      (todo entre begin y rollback)"
+      },
+      {
+        "tipo": "texto",
+        "md": "Aplicá las migraciones en orden sobre un contenedor recién creado. Marcá cada punto cuando lo cumplas. La prueba de fuego: borrá el contenedor, levantalo de nuevo, aplicá todo y corré `pruebas.sql` **dos veces seguidas**. Las dos tienen que dar lo mismo."
+      },
+      {
+        "tipo": "comando",
+        "comando": "Get-Content migraciones\\V2__indices.sql | docker exec -i mercadito psql -U postgres -v ON_ERROR_STOP=1"
+      }
+    ],
+    "criterios": [
+      {
+        "id": "reporte-ventas",
+        "texto": "Una consulta de ventas por categoría con unidades vendidas y facturado, sin contar los pedidos cancelados.",
+        "leccion": "agrupar"
+      },
+      {
+        "id": "joins",
+        "texto": "Una consulta del detalle de cada pedido (cliente, productos, cantidades) con JOIN, que incluye a los clientes sin compras.",
+        "leccion": "joins"
+      },
+      {
+        "id": "sin-compras",
+        "texto": "Una consulta de los productos que nunca se vendieron, hecha con not exists.",
+        "leccion": "subconsultas-y-cte"
+      },
+      {
+        "id": "envios",
+        "texto": "La tabla envios, con clave foránea a pedidos, check en el costo y not null donde corresponde.",
+        "leccion": "tablas-y-restricciones"
+      },
+      {
+        "id": "indices",
+        "texto": "Índices en las claves foráneas que se usan en los JOIN, comprobados con explain analyze.",
+        "leccion": "indices-y-explain"
+      },
+      {
+        "id": "total-cliente",
+        "texto": "La función total_cliente devuelve 0 para quien no compró y no cuenta pedidos cancelados.",
+        "leccion": "funciones"
+      },
+      {
+        "id": "registrar-venta",
+        "texto": "Un procedimiento registrar_venta crea el pedido, sus items y descuenta el stock; si falta stock, no queda nada a medias.",
+        "leccion": "procedimientos"
+      },
+      {
+        "id": "errores-claros",
+        "texto": "Los errores de negocio usan raise exception con un mensaje que dice qué hacer.",
+        "leccion": "errores-en-plpgsql"
+      },
+      {
+        "id": "sin-pisarse",
+        "texto": "La venta descuenta el stock sin actualización perdida: update con condición o select ... for update.",
+        "leccion": "aislamiento"
+      },
+      {
+        "id": "pruebas-rollback",
+        "texto": "pruebas.sql corre todo entre begin y rollback, así se puede repetir sin ensuciar la base.",
+        "leccion": "transacciones"
+      },
+      {
+        "id": "savepoint",
+        "texto": "Al menos una prueba provoca un error a propósito, vuelve con rollback to savepoint y sigue con la siguiente.",
+        "leccion": "savepoints"
+      },
+      {
+        "id": "trigger-normalizar",
+        "texto": "Un trigger before normaliza los emails de los clientes.",
+        "leccion": "triggers-before"
+      },
+      {
+        "id": "trigger-enviados",
+        "texto": "Un trigger before rechaza, con un error claro, cualquier cambio a un pedido que ya está enviado.",
+        "leccion": "triggers-before"
+      },
+      {
+        "id": "trigger-historial",
+        "texto": "Un trigger after guarda el historial de precios, solo cuando el precio cambia de verdad.",
+        "leccion": "triggers-auditoria"
+      },
+      {
+        "id": "trigger-total",
+        "texto": "El total de cada pedido se mantiene solo cuando se agregan items, con un trigger.",
+        "leccion": "triggers-en-el-equipo"
+      }
+    ]
+  },
+  "referencia": [
+    {
+      "titulo": "Consultar",
+      "items": [
+        {
+          "titulo": "Columnas, filtro y orden",
+          "codigo": "select nombre, precio\nfrom productos\nwhere categoria = 'Bazar' and stock > 0\norder by precio desc\nlimit 10;"
+        },
+        {
+          "titulo": "NULL y texto",
+          "codigo": "where ciudad is null\nwhere nombre ilike '%café%'\nwhere categoria in ('Almacén', 'Bazar')\nwhere precio between 4000 and 6000",
+          "nota": "Nunca = null: siempre is null."
+        },
+        {
+          "titulo": "Agrupar",
+          "codigo": "select categoria, count(*), sum(stock)\nfrom productos\ngroup by categoria\nhaving count(*) > 1;",
+          "nota": "where filtra filas antes de agrupar; having filtra grupos."
+        },
+        {
+          "titulo": "JOIN",
+          "codigo": "select c.nombre, count(p.id) as pedidos\nfrom clientes c\nleft join pedidos p on p.cliente_id = c.id\ngroup by c.id, c.nombre;",
+          "nota": "join: solo lo que tiene pareja. left join: todo lo de la izquierda."
+        },
+        {
+          "titulo": "Subconsultas y CTE",
+          "codigo": "select nombre from productos pr\nwhere not exists (select 1 from pedido_items i where i.producto_id = pr.id);\n\nwith caros as (select * from productos where precio > 10000)\nselect nombre from caros;"
+        }
+      ]
+    },
+    {
+      "titulo": "Modificar datos",
+      "items": [
+        {
+          "titulo": "Insertar y ver el id",
+          "codigo": "insert into clientes (nombre, email)\nvalues ('Ana', 'ana@mail.com')\nreturning id;"
+        },
+        {
+          "titulo": "Actualizar y borrar",
+          "codigo": "update productos set precio = precio * 1.10 where id = 3;\ndelete from pedidos where id = 4;",
+          "nota": "Sin where afecta a toda la tabla: probá antes con un select."
+        },
+        {
+          "titulo": "Upsert",
+          "codigo": "insert into clientes (nombre, email, ciudad)\nvalues ('Ana', 'ana@mail.com', 'Salta')\non conflict (email) do update set ciudad = excluded.ciudad;"
+        }
+      ]
+    },
+    {
+      "titulo": "Tablas e índices",
+      "items": [
+        {
+          "titulo": "Crear una tabla",
+          "codigo": "create table envios (\n  id int generated always as identity primary key,\n  pedido_id int not null references pedidos (id),\n  costo numeric(10, 2) not null check (costo >= 0),\n  codigo text unique,\n  creado timestamptz not null default now()\n);"
+        },
+        {
+          "titulo": "Cambiar una tabla",
+          "codigo": "alter table envios add column notas text;\nalter table envios alter column costo set default 0;"
+        },
+        {
+          "titulo": "Índice y plan",
+          "codigo": "create index pedidos_cliente_idx on pedidos (cliente_id);\nexplain analyze select * from pedidos where cliente_id = 1;",
+          "nota": "Las claves foráneas no tienen índice automático."
+        }
+      ]
+    },
+    {
+      "titulo": "Transacciones",
+      "items": [
+        {
+          "titulo": "Todo o nada",
+          "codigo": "begin;\nupdate productos set stock = stock - 1 where id = 3;\ninsert into pedido_items (...) values (...);\ncommit;   -- o rollback;",
+          "nota": "Un error aborta la transacción: el commit termina en rollback."
+        },
+        {
+          "titulo": "Savepoint",
+          "codigo": "begin;\nsavepoint intento;\n-- algo que puede fallar\nrollback to savepoint intento;\ncommit;"
+        },
+        {
+          "titulo": "Sin pisarse",
+          "codigo": "update productos set stock = stock - 1\nwhere id = 3 and stock >= 1;\n\nselect stock from productos where id = 3 for update;\n\nbegin isolation level repeatable read;",
+          "nota": "Con repeatable read o serializable, reintentá ante el código 40001."
+        }
+      ]
+    },
+    {
+      "titulo": "Funciones y procedimientos",
+      "items": [
+        {
+          "titulo": "Función en SQL",
+          "codigo": "create function precio_con_iva(precio numeric)\nreturns numeric\nlanguage sql\nimmutable\nreturn round(precio * 1.21, 2);"
+        },
+        {
+          "titulo": "Función en PL/pgSQL",
+          "codigo": "create or replace function estado_stock(p_id int)\nreturns text\nlanguage plpgsql\nas $$\ndeclare\n  v_stock int;\nbegin\n  select stock into v_stock from productos where id = p_id;\n  if v_stock = 0 then\n    return 'agotado';\n  end if;\n  return 'disponible';\nend;\n$$;"
+        },
+        {
+          "titulo": "Procedimiento",
+          "codigo": "create procedure reponer(p_id int, p_cantidad int)\nlanguage plpgsql\nas $$\nbegin\n  update productos set stock = stock + p_cantidad where id = p_id;\n  raise notice 'Repuestas %', p_cantidad;\nend;\n$$;\n\ncall reponer(4, 20);",
+          "nota": "Solo un procedimiento puede hacer commit adentro."
+        },
+        {
+          "titulo": "Errores",
+          "codigo": "raise exception 'Sin stock de %', v_nombre using hint = 'Reponé antes de vender.';\n\nbegin\n  insert into clientes (nombre, email) values (p_nombre, p_email);\nexception\n  when unique_violation then\n    return 'ya existe';\nend;"
+        }
+      ]
+    },
+    {
+      "titulo": "Triggers y psql",
+      "items": [
+        {
+          "titulo": "Trigger before",
+          "codigo": "create function normalizar_email() returns trigger\nlanguage plpgsql as $$\nbegin\n  new.email := lower(trim(new.email));\n  return new;\nend;\n$$;\n\ncreate trigger clientes_normalizar\nbefore insert or update of email on clientes\nfor each row execute function normalizar_email();",
+          "nota": "Si devuelve null, la fila no se guarda."
+        },
+        {
+          "titulo": "Trigger after",
+          "codigo": "create trigger productos_historial\nafter update of precio on productos\nfor each row\nwhen (old.precio is distinct from new.precio)\nexecute function registrar_precio();",
+          "nota": "En un after, devolvé null: el valor se ignora."
+        },
+        {
+          "titulo": "Comandos de psql",
+          "codigo": "\\dt            tablas\n\\d productos   una tabla, con restricciones e índices\n\\df           funciones\n\\di           índices\n\\x            vista vertical\n\\q            salir"
+        }
+      ]
+    }
+  ]
+}
