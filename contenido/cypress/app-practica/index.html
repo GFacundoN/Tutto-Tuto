@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tareas del equipo</title>
+    <style>
+      body { font: 16px/1.5 system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #14162b; }
+      form { display: grid; gap: 12px; margin: 16px 0; }
+      input, select, button { font: inherit; padding: 8px 12px; min-height: 44px; }
+      ul { list-style: none; padding: 0; }
+      li { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #ddd; }
+      li.hecha .titulo { text-decoration: line-through; color: #667; }
+      .titulo { flex: 1; }
+      .error { color: #b00020; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <!-- Pantalla de login (/login) -->
+    <main id="login" hidden>
+      <h1>Iniciar sesión</h1>
+      <form data-cy="form-login">
+        <label>Email <input type="email" name="email" data-cy="email" /></label>
+        <label>Clave <input type="password" name="clave" data-cy="clave" /></label>
+        <button type="submit" data-cy="entrar">Entrar</button>
+      </form>
+      <p class="error" data-cy="error-login" role="alert" hidden></p>
+    </main>
+
+    <!-- Pantalla de tareas (/tareas) -->
+    <main id="tareas" hidden>
+      <h1>Tareas del equipo</h1>
+      <p>Hola, <span data-cy="usuario"></span> <button type="button" data-cy="salir">Salir</button></p>
+
+      <form data-cy="form-tarea">
+        <label>Título <input name="titulo" data-cy="titulo" /></label>
+        <label>
+          Prioridad
+          <select name="prioridad" data-cy="prioridad">
+            <option value="baja">Baja</option>
+            <option value="media" selected>Media</option>
+            <option value="alta">Alta</option>
+          </select>
+        </label>
+        <button type="submit" data-cy="agregar">Agregar</button>
+      </form>
+
+      <label><input type="checkbox" data-cy="solo-pendientes" /> Solo pendientes</label>
+      <p data-cy="cargando" hidden>Cargando…</p>
+      <p class="error" data-cy="error" role="alert" hidden></p>
+      <p data-cy="vacio" hidden>No hay tareas. ¡Buen trabajo!</p>
+      <p><span data-cy="contador">0</span> pendientes</p>
+      <ul data-cy="lista"></ul>
+    </main>
+
+    <script>
+      const $ = (nombre) => document.querySelector(`[data-cy="${nombre}"]`);
+      const sesion = () => localStorage.getItem('token');
+      let tareas = [];
+
+      async function api(ruta, opciones = {}) {
+        const r = await fetch('/api' + ruta, {
+          ...opciones,
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sesion()}` },
+        });
+        const datos = await r.text().then((t) => (t ? JSON.parse(t) : null));
+        if (!r.ok) throw new Error(datos?.mensaje ?? 'Algo salió mal');
+        return datos;
+      }
+
+      function mostrarError(donde, mensaje) {
+        $(donde).textContent = mensaje;
+        $(donde).hidden = !mensaje;
+      }
+
+      // Muestra el login o las tareas según la URL y si hay sesión.
+      function ir(ruta) {
+        if (!sesion()) ruta = '/login';
+        else if (ruta !== '/tareas') ruta = '/tareas';
+        history.replaceState(null, '', ruta);
+        document.getElementById('login').hidden = ruta !== '/login';
+        document.getElementById('tareas').hidden = ruta !== '/tareas';
+        if (ruta === '/tareas') cargar();
+      }
+
+      async function cargar() {
+        $('usuario').textContent = localStorage.getItem('nombre');
+        $('cargando').hidden = false;
+        mostrarError('error', '');
+        try {
+          tareas = await api('/tareas');
+          dibujar();
+        } catch {
+          mostrarError('error', 'No pudimos cargar las tareas. Probá de nuevo.');
+        } finally {
+          $('cargando').hidden = true;
+        }
+      }
+
+      function dibujar() {
+        const visibles = tareas.filter((t) => !$('solo-pendientes').checked || !t.hecha);
+        $('contador').textContent = tareas.filter((t) => !t.hecha).length;
+        $('vacio').hidden = visibles.length > 0;
+        $('lista').replaceChildren(
+          ...visibles.map((t) => {
+            const li = document.createElement('li');
+            li.dataset.cy = 'tarea';
+            li.className = t.hecha ? 'hecha' : '';
+            li.innerHTML = `<input type="checkbox" data-cy="completar" ${t.hecha ? 'checked' : ''} aria-label="Completar" />
+              <span class="titulo"></span><span data-cy="etiqueta"></span>
+              <button type="button" data-cy="borrar">Borrar</button>`;
+            li.querySelector('.titulo').textContent = t.titulo;
+            li.querySelector('[data-cy="etiqueta"]').textContent = t.prioridad;
+            li.querySelector('input').onchange = (e) => cambiar(t.id, e.target.checked);
+            li.querySelector('button').onclick = () => borrar(t.id);
+            return li;
+          }),
+        );
+      }
+
+      async function cambiar(id, hecha) {
+        await api(`/tareas/${id}`, { method: 'PATCH', body: JSON.stringify({ hecha }) });
+        cargar();
+      }
+      async function borrar(id) {
+        await api(`/tareas/${id}`, { method: 'DELETE' });
+        cargar();
+      }
+
+      $('form-login').onsubmit = async (e) => {
+        e.preventDefault();
+        mostrarError('error-login', '');
+        try {
+          const datos = Object.fromEntries(new FormData(e.target));
+          const { token, nombre } = await api('/login', { method: 'POST', body: JSON.stringify(datos) });
+          localStorage.setItem('token', token);
+          localStorage.setItem('nombre', nombre);
+          ir('/tareas');
+        } catch (error) {
+          mostrarError('error-login', error.message);
+        }
+      };
+      $('form-tarea').onsubmit = async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        try {
+          await api('/tareas', { method: 'POST', body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+          form.reset();
+          await cargar();
+        } catch (error) {
+          mostrarError('error', error.message);
+        }
+      };
+      $('solo-pendientes').onchange = dibujar;
+      $('salir').onclick = () => {
+        localStorage.clear();
+        ir('/login');
+      };
+      ir(location.pathname);
+    </script>
+  </body>
+</html>
