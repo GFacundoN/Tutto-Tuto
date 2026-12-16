@@ -1,9 +1,10 @@
 <!--
   @for recorre una lista. "track" le dice a Angular cómo identificar cada elemento
   para reutilizar el DOM en vez de recrearlo (en @for es obligatorio).
-  $index es una variable implícita con la posición.
+  Acá se identifica por el bloque mismo: al cambiar de lección llegan objetos nuevos y
+  Angular recrea todo, así una consola de SQL no se queda con el código de la lección anterior.
 -->
-@for (bloque of bloques(); track $index) {
+@for (bloque of bloques(); track bloque) {
   <!-- @switch elige un bloque según el valor, como un switch de TypeScript. -->
   @switch (bloque.tipo) {
     @case ('texto') {
