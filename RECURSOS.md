@@ -180,3 +180,80 @@ Verificados el 22/11/2026 con el mismo criterio: cada video existe, se puede emb
 - [docs.docker.com: docker container exec](https://docs.docker.com/reference/cli/docker/container/exec/)
 - [docs.docker.com: Persistir datos de un contenedor](https://docs.docker.com/get-started/docker-concepts/running-containers/persisting-container-data/)
 - [docs.docker.com: Volúmenes](https://docs.docker.com/engine/storage/volumes/)
+
+## Cypress
+
+Verificados el 16/12/2026: cada video existe, se puede embeber, su idioma se confirmó con los subtítulos de YouTube y el tramo está dentro de la duración real. Los tramos salen de los capítulos del video o, si no tiene capítulos, se usa el video entero (no se eligieron tramos a ciegas). Los videos de antes de 2023 están marcados con su año en el título, porque algunos usan carpetas o comandos viejos. Cada enlace respondió 200. Todos los ejemplos de código con archivo .cy.ts se corrieron con Cypress 16.5.1 contra la app de práctica (contenido/cypress/app-practica).
+
+### Videos
+
+| Lección | Video | Canal | Tramo | Idioma | OK |
+|---|---|---|---|---|---|
+| Comandos propios: escribir el login una sola vez | [Comandos personalizados en Cypress (video de 2021)](https://www.youtube.com/watch?v=QSp70CLKvVA&t=65s) | JoanMedia | 1:05–13:00 (de 19:11) | es | ✓ |
+| Comprobar lo que importa | — (solo docs) | | | | |
+| Correr los tests en cada push con GitHub Actions | [Cómo configurar Cypress con GitHub Actions (2023)](https://www.youtube.com/watch?v=yG8oq2m5gko&t=0s) | Happy Learning | 0:00–6:13 (de 6:13) | es | ✓ |
+| Depurar tests y domar los que fallan al azar | [Cómo usar el depurador en Cypress (video de 2021)](https://www.youtube.com/watch?v=HDFNjDKKO6A&t=5280s) | midudev | 1:28:00–1:30:02 (de 1:30:02) | es | ✓ |
+| El JavaScript justo para escribir tests | — (solo docs) | | | | |
+| Encontrar elementos sin que el test se rompa | [Usando data-test-id: ¿es buena práctica? (video de 2021)](https://www.youtube.com/watch?v=HDFNjDKKO6A&t=2046s) | midudev | 34:06–42:22 (de 1:30:02) | es | ✓ |
+| Entrar una sola vez con cy.session | [Usar cy.session para hacer login (video de 2022, cuando era experimental: hoy es estable)](https://www.youtube.com/watch?v=3hmpZ3fzssk&t=0s) | UPEX GALAXY | 0:00–18:00 (de 18:00) | es | ✓ |
+| Escribir, hacer clic y elegir | [Comandos más utilizados en Cypress (2025)](https://www.youtube.com/watch?v=yexHM7nVG6Q&t=0s) | JoanMedia ES | 0:00–9:53 (de 9:53) | es | ✓ |
+| Esperar bien: reintentos en vez de pausas | — (solo docs) | | | | |
+| Guardar valores: then y alias | [Alias y variables en Cypress (video de 2021)](https://www.youtube.com/watch?v=mOvzVxyfzV8&t=145s) | JoanMedia | 2:25–17:00 (de 17:00) | es | ✓ |
+| Instalar Cypress y abrirlo | [Cómo instalar y usar Cypress (2024)](https://www.youtube.com/watch?v=WAWFLTBSLtA&t=0s) | SystemOps | 0:00–17:44 (de 17:44) | es | ✓ |
+| Leer el HTML de una página | — (solo docs) | | | | |
+| Mirar los pedidos a la API con cy.intercept | [Cypress: intercept (2026)](https://www.youtube.com/watch?v=rDldEWIwGeA&t=0s) | Jonatan Cantero | 0:00–18:40 (de 18:40) | es | ✓ |
+| Preparar datos con la API, no con la pantalla | [No hagas los pasos previos con la interfaz: usá la API (video de 2021)](https://www.youtube.com/watch?v=HDFNjDKKO6A&t=3480s) | midudev | 58:00–1:04:00 (de 1:30:02) | es | ✓ |
+| Qué es Cypress y qué conviene testear | [Introducción a Cypress E2E (2024)](https://www.youtube.com/watch?v=nR5edodmlSQ&t=0s) | JoanMedia ES | 0:00–10:34 (de 10:34) | es | ✓ |
+| Simular la API: errores, listas vacías y cargas lentas | [Intercept con fixture y con objeto (video de 2021)](https://www.youtube.com/watch?v=Ga3JVBz2HzI&t=260s) | JoanMedia | 4:20–19:13 (de 19:13) | es | ✓ |
+| Tests de componente con Angular | [Cypress Component Testing (charla en inglés, 2023)](https://www.youtube.com/watch?v=oMRry966TpE&t=0s) | NG-BE | 0:00–15:23 (de 15:23) | en | ✓ |
+| Tests independientes: hooks y aislamiento | [Before, after, skip y only en Cypress (video de 2021)](https://www.youtube.com/watch?v=gZbJPc4TdHg&t=0s) | JoanMedia | 0:00–11:19 (de 11:19) | es | ✓ |
+| Tu primer test | [Escribiendo el primer test (video de 2021: hoy los tests van en cypress/e2e y terminan en .cy.ts)](https://www.youtube.com/watch?v=HDFNjDKKO6A&t=745s) | midudev | 12:25–18:06 (de 1:30:02) | es | ✓ |
+| Variables, secretos y entornos | — (solo docs) | | | | |
+
+### Documentación
+
+- [docs.cypress.io: Comandos propios](https://docs.cypress.io/api/cypress-api/custom-commands)
+- [docs.cypress.io: Tipos para comandos propios](https://docs.cypress.io/app/tooling/typescript-support#Types-for-Custom-Commands)
+- [docs.cypress.io: Aserciones disponibles](https://docs.cypress.io/app/references/assertions)
+- [docs.cypress.io: should](https://docs.cypress.io/api/commands/should)
+- [docs.cypress.io: Línea de comandos](https://docs.cypress.io/app/references/command-line)
+- [docs.cypress.io: Cypress en GitHub Actions](https://docs.cypress.io/app/continuous-integration/github-actions)
+- [GitHub: cypress-io/github-action](https://github.com/cypress-io/github-action)
+- [docs.cypress.io: Depuración](https://docs.cypress.io/app/guides/debugging)
+- [docs.cypress.io: Reintentos de tests](https://docs.cypress.io/app/guides/test-retries)
+- [MDN: ¿Qué es JavaScript?](https://developer.mozilla.org/es/docs/Learn_web_development/Core/Scripting/What_is_JavaScript)
+- [MDN: Funciones flecha](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Functions/Arrow_functions)
+- [docs.cypress.io: Buenas prácticas para elegir elementos](https://docs.cypress.io/app/core-concepts/best-practices#Selecting-Elements)
+- [docs.cypress.io: cy.get](https://docs.cypress.io/api/commands/get)
+- [docs.cypress.io: within](https://docs.cypress.io/api/commands/within)
+- [docs.cypress.io: cy.session](https://docs.cypress.io/api/commands/session)
+- [docs.cypress.io: Interactuar con elementos](https://docs.cypress.io/app/core-concepts/interacting-with-elements)
+- [docs.cypress.io: type](https://docs.cypress.io/api/commands/type)
+- [docs.cypress.io: select](https://docs.cypress.io/api/commands/select)
+- [docs.cypress.io: Reintentos (retry-ability)](https://docs.cypress.io/app/core-concepts/retry-ability)
+- [docs.cypress.io: Buenas prácticas: esperas innecesarias](https://docs.cypress.io/app/core-concepts/best-practices#Unnecessary-Waiting)
+- [docs.cypress.io: Variables y alias](https://docs.cypress.io/app/core-concepts/variables-and-aliases)
+- [docs.cypress.io: then](https://docs.cypress.io/api/commands/then)
+- [docs.cypress.io: Instalar Cypress](https://docs.cypress.io/app/get-started/install-cypress)
+- [docs.cypress.io: Abrir la app](https://docs.cypress.io/app/get-started/open-the-app)
+- [docs.cypress.io: Configuración](https://docs.cypress.io/app/references/configuration)
+- [MDN: Estructurar contenido con HTML](https://developer.mozilla.org/es/docs/Learn_web_development/Core/Structuring_content)
+- [MDN: Selectores de atributo](https://developer.mozilla.org/es/docs/Web/CSS/Attribute_selectors)
+- [docs.cypress.io: cy.intercept](https://docs.cypress.io/api/commands/intercept)
+- [docs.cypress.io: Pedidos de red](https://docs.cypress.io/app/guides/network-requests)
+- [docs.cypress.io: cy.request](https://docs.cypress.io/api/commands/request)
+- [docs.cypress.io: cy.task](https://docs.cypress.io/api/commands/task)
+- [docs.cypress.io: ¿Por qué Cypress?](https://docs.cypress.io/app/get-started/why-cypress)
+- [docs.cypress.io: Tipos de tests](https://docs.cypress.io/app/core-concepts/testing-types)
+- [docs.cypress.io: Simular respuestas (stubbing)](https://docs.cypress.io/app/guides/network-requests#Stubbing)
+- [docs.cypress.io: cy.fixture](https://docs.cypress.io/api/commands/fixture)
+- [docs.cypress.io: Testing de componentes en Angular](https://docs.cypress.io/app/component-testing/angular/overview)
+- [docs.cypress.io: Ejemplos con Angular](https://docs.cypress.io/app/component-testing/angular/examples)
+- [docs.cypress.io: Escribir y organizar tests](https://docs.cypress.io/app/core-concepts/writing-and-organizing-tests)
+- [docs.cypress.io: Aislamiento de tests](https://docs.cypress.io/app/core-concepts/test-isolation)
+- [docs.cypress.io: Tu primer test E2E](https://docs.cypress.io/app/end-to-end-testing/writing-your-first-end-to-end-test)
+- [docs.cypress.io: cy.visit](https://docs.cypress.io/api/commands/visit)
+- [docs.cypress.io: cy.contains](https://docs.cypress.io/api/commands/contains)
+- [docs.cypress.io: cy.env](https://docs.cypress.io/api/commands/env)
+- [docs.cypress.io: Cypress.expose](https://docs.cypress.io/api/cypress-api/expose)
+- [docs.cypress.io: Variables de entorno y secretos](https://docs.cypress.io/app/guides/environment-variables)
