@@ -195,7 +195,7 @@
     },
     {
       "tipo": "texto",
-      "md": "Escribí `\\dt` y Enter: tienen que aparecer `clientes`, `pedido_items`, `pedidos` y `productos`. Cada sentencia termina con `;`, y podés pegar varias líneas juntas. Para salir, `\\q`."
+      "md": "Escribí `\\dt` y Enter: tienen que aparecer `clientes`, `pedido_items`, `pedidos` y `productos`. Si no aparece ninguna, la base todavía se está creando: esperá unos segundos y probá de nuevo (con `docker logs mercadito` ves cómo va). Cada sentencia termina con `;`, y podés pegar varias líneas juntas. Para salir, `\\q`."
     },
     {
       "tipo": "texto",
@@ -237,8 +237,12 @@
         "md": "Aplicá las migraciones en orden sobre un contenedor recién creado. Marcá cada punto cuando lo cumplas. La prueba de fuego: borrá el contenedor, levantalo de nuevo, aplicá todo y corré `pruebas.sql` **dos veces seguidas**. Las dos tienen que dar lo mismo."
       },
       {
+        "tipo": "texto",
+        "md": "Copiá la carpeta al contenedor y corré cada migración con `psql -f`. Si cambiás un archivo, volvé a copiar la carpeta. No uses `Get-Content ... | docker exec`: en Windows PowerShell las tildes llegan como `?`."
+      },
+      {
         "tipo": "comando",
-        "comando": "Get-Content migraciones\\V2__indices.sql | docker exec -i mercadito psql -U postgres -v ON_ERROR_STOP=1"
+        "comando": "docker cp migraciones/. mercadito:/migraciones\ndocker exec mercadito psql -U postgres -v ON_ERROR_STOP=1 -f /migraciones/V2__indices.sql"
       }
     ],
     "criterios": [
