@@ -1,0 +1,193 @@
+{
+  "id": "cypress",
+  "titulo": "Cypress",
+  "descripcion": "Tests de punta a punta que entran, hacen clic y comprueban como una persona, y corren solos en cada push.",
+  "color": "#1CAE7F",
+  "logo": "cypress/logo.svg",
+  "versionHerramienta": "Cypress 16",
+  "caminos": {
+    "navegador": "Sin instalar nada. Completás tests, ordenás pasos y escribís comandos en una terminal simulada que los corrige.",
+    "local": "Instalás Cypress y una app de práctica con login y tareas, y además del ejercicio corrés cada test de verdad en tu PC."
+  },
+  "versiones": [
+    {
+      "id": "semana",
+      "titulo": "En una semana",
+      "descripcion": "Para quien ya programa (Java, Spring Boot, Angular o React). De tu primer test a una suite estable que corre en GitHub Actions, con la red simulada y tests de componente. Unas 2 horas por día.",
+      "niveles": [
+        {
+          "id": "n0",
+          "dia": "Día 1",
+          "titulo": "Arrancar con Cypress",
+          "descripcion": "Qué conviene testear, la instalación y tu primer test corriendo.",
+          "lecciones": ["que-es-cypress", "instalar-y-abrir", "primer-test"]
+        },
+        {
+          "id": "n1",
+          "dia": "Día 2",
+          "titulo": "Encontrar, actuar y comprobar",
+          "descripcion": "Selectores que no se rompen, formularios completos y aserciones que importan.",
+          "lecciones": ["selectores", "acciones", "aserciones"]
+        },
+        {
+          "id": "n2",
+          "dia": "Día 3",
+          "titulo": "Tests estables",
+          "descripcion": "Esperar sin pausas, tests independientes y cómo trabajar con valores.",
+          "lecciones": ["reintentos-y-esperas", "hooks-y-aislamiento", "alias-y-then"]
+        },
+        {
+          "id": "n3",
+          "dia": "Día 4",
+          "titulo": "La red y los datos",
+          "descripcion": "Mirar y simular los pedidos a la API, y preparar datos sin pasar por la pantalla.",
+          "lecciones": ["intercept-espiar", "intercept-simular", "request-y-datos"]
+        },
+        {
+          "id": "n4",
+          "dia": "Día 5",
+          "titulo": "Una suite que se mantiene",
+          "descripcion": "Comandos propios, sesiones guardadas y secretos fuera del código.",
+          "lecciones": ["comandos-propios", "login-con-session", "variables-y-entornos"]
+        },
+        {
+          "id": "n5",
+          "dia": "Día 6",
+          "titulo": "En el equipo",
+          "descripcion": "Tests de componente de Angular, correr en GitHub Actions y depurar los que fallan al azar.",
+          "lecciones": ["componentes-angular", "correr-en-ci", "depurar-y-flaky"]
+        }
+      ]
+    },
+    {
+      "id": "principiantes",
+      "titulo": "Desde cero",
+      "descripcion": "Para quien nunca escribió un test. Empieza por leer el HTML y el JavaScript justo, y llega hasta una suite que corre sola en cada push. A tu ritmo.",
+      "niveles": [
+        {
+          "id": "f",
+          "titulo": "Antes de Cypress",
+          "descripcion": "Leer el HTML de una página y el JavaScript que vas a ver en un test.",
+          "lecciones": ["leer-el-html", "js-para-tests"]
+        },
+        {
+          "id": "n0",
+          "titulo": "Arrancar con Cypress",
+          "descripcion": "Qué conviene testear, la instalación y tu primer test corriendo.",
+          "lecciones": ["que-es-cypress", "instalar-y-abrir", "primer-test"]
+        },
+        {
+          "id": "n1",
+          "titulo": "Encontrar, actuar y comprobar",
+          "descripcion": "Selectores que no se rompen, formularios completos y aserciones que importan.",
+          "lecciones": ["selectores", "acciones", "aserciones"]
+        },
+        {
+          "id": "n2",
+          "titulo": "Tests estables",
+          "descripcion": "Esperar sin pausas y que cada test arranque de cero.",
+          "lecciones": ["reintentos-y-esperas", "hooks-y-aislamiento"]
+        },
+        {
+          "id": "n3",
+          "titulo": "La red",
+          "descripcion": "Mirar los pedidos a la API y simular errores y listas vacías.",
+          "lecciones": ["intercept-espiar", "intercept-simular"]
+        },
+        {
+          "id": "n4",
+          "titulo": "En el equipo",
+          "descripcion": "Un comando para entrar, los tests corriendo en GitHub y qué hacer cuando fallan.",
+          "lecciones": ["comandos-propios", "correr-en-ci", "depurar-y-flaky"]
+        }
+      ]
+    }
+  ],
+  "instalacion": [
+    { "tipo": "texto", "md": "Para el camino local necesitás **Node.js 22, 24 o 26 en adelante** (Cypress 16 no funciona con Node 20 ni 25) y un navegador. En Windows alcanza con **Edge**, que ya viene instalado." },
+    { "tipo": "comando", "comando": "node --version", "salida": "v24.x.x" },
+    { "tipo": "texto", "md": "**1. Bajá la app de práctica.** Es una app chica de tareas, con login y una API, preparada para practicar: todos los ejemplos del curso corren contra ella. Este comando copia solo esa carpeta del repositorio del curso:" },
+    { "tipo": "comando", "comando": "npx giget@latest gh:GFacundoN/Tutto-Tuto/contenido/cypress/app-practica tareas-practica\ncd tareas-practica", "salida": "✔ Cloned gh:GFacundoN/Tutto-Tuto/contenido/cypress/app-practica to tareas-practica" },
+    { "tipo": "texto", "md": "**2. Levantala** en una terminal y dejala abierta. Usuario: `ana@equipo.com`, clave: `clave123`." },
+    { "tipo": "comando", "comando": "npm start", "salida": "App de práctica en http://localhost:3000" },
+    { "tipo": "texto", "md": "**3. En otra terminal**, en la misma carpeta, instalá Cypress y TypeScript y abrilo. La lección *Instalar Cypress y abrirlo* explica cada archivo que crea:" },
+    { "tipo": "comando", "comando": "npm install -D cypress typescript\nnpx cypress open", "salida": "Opening Cypress..." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Si `npm install` muestra `Cypress failed to download` detrás del proxy de una empresa, configurá la variable `HTTP_PROXY` o pedile al equipo el binario de Cypress." },
+    { "tipo": "texto", "md": "**4. Extensión recomendada:** en VS Code no hace falta ninguna extensión para Cypress: con el `tsconfig.json` de la lección de instalación, el editor ya autocompleta todos los comandos." },
+    { "tipo": "nota", "variante": "dato", "md": "Si `giget` no funciona en tu red, bajá el ZIP del repositorio desde GitHub (botón **Code → Download ZIP**) y copiá la carpeta `contenido/cypress/app-practica`." }
+  ],
+  "proyectoFinal": {
+    "titulo": "La suite de tests de la app de tareas",
+    "descripcion": [
+      { "tipo": "texto", "md": "Vas a escribir la suite completa de la **app de práctica**, como si la app fuera del equipo y vos te encargaras de que nunca se rompa en producción. La meta: que cada push corra los tests solo, y que cuando algo falle el mensaje diga qué se rompió." },
+      { "tipo": "codigo", "lenguaje": "text", "codigo": "tareas-practica/\n├── cypress.config.ts\n├── cypress.env.json          (no va a Git)\n├── cypress/\n│   ├── tsconfig.json\n│   ├── fixtures/tareas.json\n│   ├── support/commands.ts\n│   └── e2e/\n│       ├── login.cy.ts\n│       ├── tareas.cy.ts\n│       └── estados-de-la-lista.cy.ts\n└── .github/workflows/e2e.yml" },
+      { "tipo": "texto", "md": "Marcá cada punto cuando lo cumplas. Al final, la prueba de fuego: corré la suite completa **diez veces seguidas** con `npx cypress run --browser edge`. Tiene que pasar las diez." }
+    ],
+    "criterios": [
+      { "id": "login", "texto": "Hay tests del login: con la clave correcta entra y con la incorrecta muestra el error sin cambiar de página.", "leccion": "aserciones" },
+      { "id": "selectores", "texto": "Todos los selectores usan data-cy o el texto cuando el texto importa: nada de clases de diseño ni posiciones.", "leccion": "selectores" },
+      { "id": "crud", "texto": "Se prueba agregar, completar y borrar una tarea, comprobando lo que se ve después de cada acción.", "leccion": "acciones" },
+      { "id": "independientes", "texto": "Cada test reinicia los datos en un beforeEach y pasa aunque se corra solo o en otro orden.", "leccion": "hooks-y-aislamiento" },
+      { "id": "sin-pausas", "texto": "No hay ningún cy.wait con milisegundos: se espera con should o con cy.wait de un alias.", "leccion": "reintentos-y-esperas" },
+      { "id": "red", "texto": "Al menos un test intercepta el POST de una tarea nueva y comprueba lo que mandó la app.", "leccion": "intercept-espiar" },
+      { "id": "simulada", "texto": "Con la API simulada se prueban la lista vacía, el error 500 y el estado de carga.", "leccion": "intercept-simular" },
+      { "id": "comando", "texto": "El login está en un comando propio cy.entrar, con sus tipos de TypeScript.", "leccion": "comandos-propios" },
+      { "id": "session", "texto": "El comando entrar usa cy.session con validate.", "leccion": "login-con-session", "versiones": ["semana"] },
+      { "id": "secretos", "texto": "La clave sale de cypress.env.json (en el .gitignore) y se lee con cy.env.", "leccion": "variables-y-entornos", "versiones": ["semana"] },
+      { "id": "datos-api", "texto": "Lo que no es el objetivo de un test se prepara con cy.request, no con la pantalla.", "leccion": "request-y-datos", "versiones": ["semana"] },
+      { "id": "ci", "texto": "Un workflow de GitHub Actions con cypress-io/github-action@v7 corre la suite en cada push y sube las capturas si algo falla.", "leccion": "correr-en-ci" },
+      { "id": "componente", "texto": "En el proyecto del curso de Angular, un componente tiene su test de componente con un input y un output.", "leccion": "componentes-angular", "versiones": ["semana"] },
+      { "id": "estable", "texto": "La suite pasa diez veces seguidas sin fallar ninguna.", "leccion": "depurar-y-flaky" },
+      { "id": "explicar", "texto": "Podés explicar sin mirar por qué un cy.wait(3000) hace que un test falle al azar y qué usar en su lugar." }
+    ]
+  },
+  "referencia": [
+    {
+      "titulo": "Lo básico",
+      "items": [
+        { "titulo": "Estructura de un spec", "codigo": "describe('Login', () => {\n  beforeEach(() => cy.visit('/login'));\n\n  it('muestra el formulario', () => {\n    cy.get('[data-cy=\"entrar\"]').should('be.visible');\n  });\n});" },
+        { "titulo": "Abrir y correr", "codigo": "npx cypress open                         # ventana, para escribir\nnpx cypress run --browser edge           # todo, sin ventana\nnpx cypress run --spec cypress/e2e/login.cy.ts\nnpx cypress run --component              # tests de componente" },
+        { "titulo": "Configuración mínima", "codigo": "import { defineConfig } from 'cypress';\n\nexport default defineConfig({\n  defaultBrowser: 'edge',\n  retries: { runMode: 2, openMode: 0 },\n  e2e: { baseUrl: 'http://localhost:3000' },\n});" }
+      ]
+    },
+    {
+      "titulo": "Encontrar y actuar",
+      "items": [
+        { "titulo": "Selectores", "codigo": "cy.get('[data-cy=\"titulo\"]')\ncy.contains('button', 'Agregar')\ncy.contains('[data-cy=\"tarea\"]', 'Revisar el PR').find('[data-cy=\"borrar\"]')\ncy.get('[data-cy=\"tarea\"]').within(() => { /* ... */ })", "nota": "data-cy por defecto; el texto cuando el texto importa." },
+        { "titulo": "Acciones", "codigo": ".type('texto{enter}')\n.clear().type('nuevo')\n.click()\n.select('Alta')\n.check()   .uncheck()" }
+      ]
+    },
+    {
+      "titulo": "Comprobar",
+      "items": [
+        { "titulo": "Aserciones frecuentes", "codigo": ".should('be.visible')\n.should('not.exist')\n.should('have.text', 'Hola')\n.should('contain', 'Hola')\n.should('have.value', 'ana')\n.should('have.length', 3)\n.and('be.disabled')" },
+        { "titulo": "Ruta actual", "codigo": "cy.location('pathname').should('eq', '/tareas')" },
+        { "titulo": "Usar un valor", "codigo": "cy.get('[data-cy=\"contador\"]').invoke('text').then((texto) => {\n  // texto ya está disponible acá adentro\n});" }
+      ]
+    },
+    {
+      "titulo": "La red",
+      "items": [
+        { "titulo": "Esperar un pedido", "codigo": "cy.intercept('POST', '/api/tareas').as('crear');\ncy.get('[data-cy=\"agregar\"]').click();\ncy.wait('@crear').its('response.statusCode').should('eq', 201);", "nota": "El intercept va antes de la acción." },
+        { "titulo": "Simular respuestas", "codigo": "cy.intercept('GET', '/api/tareas', { fixture: 'tareas.json' })\ncy.intercept('GET', '/api/tareas', [])\ncy.intercept('GET', '/api/tareas', { statusCode: 500 })\ncy.intercept('GET', '/api/tareas', { fixture: 'tareas.json', delay: 1000 })" },
+        { "titulo": "Preparar datos por la API", "codigo": "cy.request('POST', '/api/test/reiniciar');\ncy.request({ method: 'POST', url: '/api/login', body, failOnStatusCode: false })" }
+      ]
+    },
+    {
+      "titulo": "Sesión, comandos y secretos",
+      "items": [
+        { "titulo": "Comando con sesión", "codigo": "Cypress.Commands.add('entrar', (email = 'ana@equipo.com', clave = 'clave123') => {\n  cy.session(email, () => {\n    cy.visit('/login');\n    cy.get('[data-cy=\"email\"]').type(email);\n    cy.get('[data-cy=\"clave\"]').type(clave, { log: false });\n    cy.get('[data-cy=\"entrar\"]').click();\n  });\n  cy.visit('/tareas');\n});" },
+        { "titulo": "Secretos y datos públicos", "codigo": "cy.env(['claveAna']).then(({ claveAna }) => { /* ... */ });  // secretos\nCypress.expose('entorno');                                 // públicos", "nota": "Cypress.env() ya no existe en Cypress 16." },
+        { "titulo": "Código de Node desde un test", "codigo": "// cypress.config.ts → e2e.setupNodeEvents(on)\non('task', { reiniciarDatos() { /* ... */ return null; } });\n\n// en el test\ncy.task('reiniciarDatos');", "nota": "Reemplaza a cy.exec(), que se eliminó." }
+      ]
+    },
+    {
+      "titulo": "En el equipo",
+      "items": [
+        { "titulo": "GitHub Actions", "codigo": "- uses: cypress-io/github-action@v7\n  with:\n    start: npm start\n    wait-on: 'http://localhost:3000'\n    browser: edge" },
+        { "titulo": "Componente de Angular", "codigo": "cy.mount(TarjetaTarea, {\n  componentProperties: { titulo: 'Revisar el PR', completar: createOutputSpy('alCompletar') },\n});\ncy.get('@alCompletar').should('have.been.calledWith', 'Revisar el PR');" },
+        { "titulo": "Depurar", "codigo": "cy.pause();\ncy.get('[data-cy=\"lista\"]').debug();\ncy.screenshot('antes-de-borrar');" }
+      ]
+    }
+  ]
+}

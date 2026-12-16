@@ -41,6 +41,27 @@
     ]
   },
   {
+    "id": "cypress",
+    "titulo": "Cypress",
+    "descripcion": "Tests de punta a punta que entran, hacen clic y comprueban como una persona, y corren solos en cada push.",
+    "color": "#1CAE7F",
+    "logo": "cypress/logo.svg",
+    "estado": "disponible",
+    "area": "Calidad",
+    "usas": [
+      "cy.intercept",
+      "cy.session",
+      "GitHub Actions"
+    ],
+    "logros": [
+      "Tests E2E estables, sin pausas fijas",
+      "Simular la API: errores, vacíos y cargas lentas",
+      "Login guardado con cy.session y comandos propios",
+      "Tests de componente en Angular",
+      "La suite corriendo en GitHub Actions"
+    ]
+  },
+  {
     "id": "java-spring",
     "titulo": "Java y Spring Boot",
     "descripcion": "La API que consume el frontend: controladores REST, servicios, JPA, validaciones y seguridad con JWT.",
