@@ -203,3 +203,33 @@ describe('validarComando', () => {
     expect(validarComando(['docker compose down -v'], 'docker compose down')).toEqual({ ok: false, motivo: 'opciones' });
   });
 });
+
+describe('validarComando con Cypress y npm', () => {
+  const correr = ['npx cypress run --spec cypress/e2e/login.cy.ts --browser edge'];
+
+  it('acepta las opciones de Cypress en otro orden, con = y en forma corta', () => {
+    for (const variante of [
+      'npx cypress run --browser edge --spec cypress/e2e/login.cy.ts',
+      'npx cypress run --browser=edge --spec="cypress/e2e/login.cy.ts"',
+      'npx cypress run -b edge -s cypress/e2e/login.cy.ts',
+    ]) {
+      expect(validarComando(correr, variante)).toEqual({ ok: true });
+    }
+  });
+
+  it('rechaza otro spec, otro subcomando o cypress sin npx', () => {
+    expect(validarComando(correr, 'npx cypress run --spec otro.cy.ts --browser edge')).toEqual({
+      ok: false,
+      motivo: 'opciones',
+    });
+    expect(validarComando(correr, 'npx cypress open')).toEqual({ ok: false, motivo: 'subcomando' });
+    expect(validarComando(correr, 'cypress run')).toEqual({ ok: false, motivo: 'programa' });
+  });
+
+  it('npm install: -D puede ir antes o después, y se acepta npm i', () => {
+    const instalar = ['npm install -D cypress'];
+    expect(validarComando(instalar, 'npm i cypress --save-dev')).toEqual({ ok: true });
+    expect(validarComando(instalar, 'npm install cypress')).toEqual({ ok: false, motivo: 'opciones' });
+    expect(validarComando(instalar, 'npm install -D cypres')).toEqual({ ok: false, motivo: 'argumentos' });
+  });
+});

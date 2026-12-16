@@ -295,6 +295,44 @@ export function partirComando(linea: string): string[] {
   return tokens;
 }
 
+/** Lo que el corrector necesita saber de un programa para entender sus comandos. */
+interface Gramatica {
+  subcomandos: Set<string>;
+  /** Subcomandos que llevan otro adentro (docker volume create). */
+  grupos: Set<string>;
+  alias: Record<string, string>;
+  sinValor: Record<string, string[]>;
+  cortas: Record<string, Record<string, string>>;
+}
+
+/**
+ * Programas que el corrector entiende. Para enseñar otra herramienta alcanza con agregar su gramática.
+ * Un programa que no está acá se compara palabra por palabra (sirve para cd, ls, mkdir…).
+ */
+const GRAMATICAS: Record<string, Gramatica> = {
+  docker: { subcomandos: SUBCOMANDOS, grupos: GRUPOS, alias: ALIAS, sinValor: SIN_VALOR, cortas: CORTAS },
+  'npx cypress': {
+    subcomandos: new Set(['run', 'open', 'verify', 'version', 'info', 'install']),
+    grupos: new Set(),
+    alias: {},
+    sinValor: {
+      run: ['--headed', '--headless', '--e2e', '--component', '--no-exit', '-q'],
+      open: ['--e2e', '--component'],
+    },
+    cortas: {
+      run: { '--spec': '-s', '--browser': '-b', '--config': '-c', '--env': '-e', '--expose': '-x', '--quiet': '-q' },
+      open: { '--browser': '-b', '--config': '-c', '--env': '-e', '--expose': '-x' },
+    },
+  },
+  npm: {
+    subcomandos: new Set(['install', 'i', 'ci', 'run', 'start', 'test', 'init']),
+    grupos: new Set(),
+    alias: { i: 'install' },
+    sinValor: { install: ['-D'], init: ['-y'] },
+    cortas: { install: { '--save-dev': '-D' }, init: { '--yes': '-y' } },
+  },
+};
+
 /** Busca la tabla del comando ("compose up"; los "... prune" comparten una). */
 function tablaDe<T>(tablas: Record<string, T>, clave: string): T | undefined {
   return tablas[clave] ?? (clave.endsWith('prune') ? tablas['prune'] : undefined);
@@ -303,21 +341,23 @@ function tablaDe<T>(tablas: Record<string, T>, clave: string): T | undefined {
 /** Lleva un comando a su forma canónica para poder comparar variantes equivalentes. */
 export function normalizarComando(linea: string): ComandoNormalizado {
   const tokens = partirComando(linea);
-  const programa = tokens.shift() ?? '';
+  let programa = tokens.shift() ?? '';
+  // npx corre el programa que viene después: lo que importa es el par ("npx cypress").
+  if (programa === 'npx' && tokens.length) programa += ' ' + tokens.shift();
   const ruta: string[] = [];
   const opciones: string[] = [];
   const args: string[] = [];
-  const esDocker = programa === 'docker';
-  const clave = () => ALIAS[ruta.join(' ')] ?? ruta.join(' ');
+  const gramatica = GRAMATICAS[programa];
+  const clave = () => gramatica?.alias[ruta.join(' ')] ?? ruta.join(' ');
 
   while (tokens.length) {
     const token = tokens.shift()!;
     // Después del primer argumento de "run"/"exec", lo que sigue es del comando de adentro.
-    if (args.length && PASAN_EL_RESTO.has(clave())) {
+    if (programa === 'docker' && args.length && PASAN_EL_RESTO.has(clave())) {
       args.push(token, ...tokens);
       break;
     }
-    if (esDocker && token.startsWith('-') && token.length > 1) {
+    if (gramatica && token.startsWith('-') && token.length > 1) {
       const igual = token.startsWith('--') ? token.indexOf('=') : -1;
       let nombre = igual > 0 ? token.slice(0, igual) : token;
       let valor: string | undefined = igual > 0 ? token.slice(igual + 1) : undefined;
@@ -328,11 +368,15 @@ export function normalizarComando(linea: string): ComandoNormalizado {
         nombre = '-' + letras[0];
       }
       const k = clave();
-      nombre = tablaDe(CORTAS, k)?.[nombre] ?? nombre;
-      const sinValor = tablaDe(SIN_VALOR, k)?.includes(nombre) ?? false;
+      nombre = tablaDe(gramatica.cortas, k)?.[nombre] ?? nombre;
+      const sinValor = tablaDe(gramatica.sinValor, k)?.includes(nombre) ?? false;
       if (valor === undefined && !sinValor && tokens.length && !tokens[0].startsWith('-')) valor = tokens.shift();
       opciones.push(valor === undefined ? nombre : `${nombre} ${valor}`);
-    } else if (esDocker && !args.length && (ruta.length === 0 || GRUPOS.has(ruta.at(-1)!)) && SUBCOMANDOS.has(token)) {
+    } else if (
+      gramatica?.subcomandos.has(token) &&
+      !args.length &&
+      (ruta.length === 0 || gramatica.grupos.has(ruta.at(-1)!))
+    ) {
       ruta.push(token);
     } else {
       args.push(token === './' ? '.' : token);

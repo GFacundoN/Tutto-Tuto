@@ -16,9 +16,9 @@ const MENSAJES: Record<MotivoComando, string> = {
   vacio: 'Escribí un comando y apretá Enter.',
   programa: 'Este paso se resuelve con otro programa. Fijate con qué palabra empieza el comando.',
   'compose-viejo': 'docker-compose (con guion) es la versión vieja. Hoy se escribe docker compose, con espacio.',
-  subcomando: 'Ese comando no hace lo que pide la consigna. Revisá el subcomando (run, ps, logs…).',
+  subcomando: 'Ese comando no hace lo que pide la consigna. Revisá la palabra que dice la acción (run, open, logs…).',
   opciones: 'Vas bien con el comando, pero faltan, sobran o cambian opciones (lo que empieza con - o --).',
-  argumentos: 'Las opciones están bien. Revisá el nombre de la imagen, del contenedor o la ruta.',
+  argumentos: 'Las opciones están bien. Revisá los nombres y las rutas (lo que no empieza con guion).',
 };
 
 /**
