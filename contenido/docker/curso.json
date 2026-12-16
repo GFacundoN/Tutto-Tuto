@@ -5,6 +5,7 @@
   "color": "#1D63ED",
   "logo": "docker/logo.svg",
   "versionHerramienta": "Docker Engine 29 · Compose v5",
+  "tituloComparacion": "Para comparar",
   "caminos": {
     "navegador": "Sin instalar nada. Los comandos se escriben en una terminal simulada que los corrige, y los Dockerfile y compose se completan en pantalla.",
     "local": "Instalás Docker Desktop y, además del ejercicio, corrés cada comando de verdad en tu PC, como en el trabajo."

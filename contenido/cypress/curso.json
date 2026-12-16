@@ -5,6 +5,7 @@
   "color": "#1CAE7F",
   "logo": "cypress/logo.svg",
   "versionHerramienta": "Cypress 16",
+  "tituloComparacion": "Si venís de Java",
   "caminos": {
     "navegador": "Sin instalar nada. Completás tests, ordenás pasos y escribís comandos en una terminal simulada que los corrige.",
     "local": "Instalás Cypress y una app de práctica con login y tareas, y además del ejercicio corrés cada test de verdad en tu PC."
