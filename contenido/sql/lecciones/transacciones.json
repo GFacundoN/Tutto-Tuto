@@ -71,11 +71,11 @@
       ]
     },
     {
-      "pregunta": "En Spring, ¿qué hace @Transactional si el método tira una RuntimeException?",
+      "pregunta": "Una sentencia falla en medio de una transacción y después escribís commit. ¿Qué queda guardado?",
       "opciones": [
-        { "texto": "Commit de lo que alcanzó a hacer.", "correcta": false, "explicacion": "Eso dejaría datos a medias." },
-        { "texto": "Nada: hay que llamar a rollback a mano.", "correcta": false, "explicacion": "Spring lo hace solo." },
-        { "texto": "Rollback de todo lo que hizo el método.", "correcta": true, "explicacion": "Es el mismo todo o nada." }
+        { "texto": "Todo menos la sentencia que falló.", "correcta": false, "explicacion": "Para eso hace falta un savepoint, que ves en la próxima lección." },
+        { "texto": "Nada: PostgreSQL hace rollback de toda la transacción.", "correcta": true, "explicacion": "Una transacción abortada no se puede confirmar: el commit responde ROLLBACK." },
+        { "texto": "Lo que se hizo antes del error.", "correcta": false, "explicacion": "Eso dejaría datos a medias, justo lo que la transacción evita." }
       ]
     }
   ]

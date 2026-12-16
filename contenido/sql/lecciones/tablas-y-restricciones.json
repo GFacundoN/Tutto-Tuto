@@ -73,7 +73,7 @@
       ]
     },
     {
-      "pregunta": "Si tu app ya valida con @Valid, ¿para qué poner check en la base?",
+      "pregunta": "Si tu app ya valida los datos antes de guardarlos, ¿para qué poner check en la base?",
       "opciones": [
         { "texto": "No hace falta.", "correcta": false, "explicacion": "Cualquier insert por fuera de la app se saltearía la validación." },
         { "texto": "Para que la app ande más rápido.", "correcta": false, "explicacion": "No es por velocidad." },

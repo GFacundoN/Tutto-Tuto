@@ -67,11 +67,11 @@
       ]
     },
     {
-      "pregunta": "¿Qué ventaja tiene un trigger sobre un @PrePersist de JPA?",
+      "pregunta": "¿Qué ventaja tiene un trigger sobre corregir los datos en el código de tu app?",
       "opciones": [
+        { "texto": "Es más fácil de testear.", "correcta": false, "explicacion": "Suele ser al revés." },
         { "texto": "Es más rápido de escribir.", "correcta": false, "explicacion": "No es esa la diferencia." },
-        { "texto": "Corre siempre, venga el cambio de donde venga.", "correcta": true, "explicacion": "@PrePersist solo corre si el cambio pasa por Hibernate." },
-        { "texto": "Es más fácil de testear.", "correcta": false, "explicacion": "Suele ser al revés." }
+        { "texto": "Corre siempre, venga el cambio de donde venga.", "correcta": true, "explicacion": "El código de la app solo corre si el cambio pasa por la app, no por un script u otro programa." }
       ]
     }
   ]

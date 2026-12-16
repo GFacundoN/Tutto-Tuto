@@ -12,7 +12,7 @@
     { "tipo": "texto", "md": "`delete` las borra:" },
     { "tipo": "codigo", "lenguaje": "sql", "codigo": "delete from pedidos\nwhere estado = 'cancelado'\nreturning id;", "ejecutable": true },
     { "tipo": "texto", "md": "El pedido 4 tenía items: se borraron solos porque `pedido_items` se creó con `on delete cascade`. Sin eso, PostgreSQL no te deja borrar un pedido con items (lo vas a ver en la lección de restricciones)." },
-    { "tipo": "nota", "variante": "error-comun", "md": "Un `update` o un `delete` **sin where** afecta a **toda la tabla**. Antes de correrlo, escribí primero el `select` con el mismo `where`, mirá las filas, y recién ahí cambiá `select` por `update`. Y si es una base importante, hacelo dentro de una transacción (lo ves el Día 4)." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Un `update` o un `delete` **sin where** afecta a **toda la tabla**. Antes de correrlo, escribí primero el `select` con el mismo `where`, mirá las filas, y recién ahí cambiá `select` por `update`. Y si es una base importante, hacelo dentro de una transacción (lo ves en el módulo de transacciones)." },
     { "tipo": "texto", "md": "PostgreSQL tiene además el **upsert**: insertar, o actualizar si ya existe. Se apoya en una restricción única, como la del email:" },
     { "tipo": "codigo", "lenguaje": "sql", "codigo": "insert into clientes (nombre, email, ciudad)\nvalues ('Ana Gómez', 'ana@mail.com', 'Villa María')\non conflict (email) do update set ciudad = excluded.ciudad\nreturning id, nombre, ciudad;", "ejecutable": true },
     { "tipo": "texto", "md": "`excluded` son los valores que intentaste insertar. Ana ya existía, así que solo se actualizó su ciudad." },
