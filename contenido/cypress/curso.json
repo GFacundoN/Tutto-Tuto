@@ -108,7 +108,7 @@
     { "tipo": "texto", "md": "Para el camino local necesitás **Node.js 22, 24 o 26 en adelante** (Cypress 16 no funciona con Node 20 ni 25) y un navegador. En Windows alcanza con **Edge**, que ya viene instalado." },
     { "tipo": "comando", "comando": "node --version", "salida": "v24.x.x" },
     { "tipo": "texto", "md": "**1. Bajá la app de práctica.** Es una app chica de tareas, con login y una API, preparada para practicar: todos los ejemplos del curso corren contra ella. Este comando copia solo esa carpeta del repositorio del curso:" },
-    { "tipo": "comando", "comando": "npx giget@latest gh:GFacundoN/Tutto-Tuto/contenido/cypress/app-practica tareas-practica\ncd tareas-practica", "salida": "✔ Cloned gh:GFacundoN/Tutto-Tuto/contenido/cypress/app-practica to tareas-practica" },
+    { "tipo": "comando", "comando": "npx giget@latest gh:GFacundoN/Tutto-Tuto/contenido/cypress/app-practica tareas-practica\ncd tareas-practica", "salida": "✨ Successfully cloned `GFacundoN-Tutto-Tuto` to `tareas-practica`" },
     { "tipo": "texto", "md": "**2. Levantala** en una terminal y dejala abierta. Usuario: `ana@equipo.com`, clave: `clave123`." },
     { "tipo": "comando", "comando": "npm start", "salida": "App de práctica en http://localhost:3000" },
     { "tipo": "texto", "md": "**3. En otra terminal**, en la misma carpeta, instalá Cypress y TypeScript y abrilo. La lección *Instalar Cypress y abrirlo* explica cada archivo que crea:" },
