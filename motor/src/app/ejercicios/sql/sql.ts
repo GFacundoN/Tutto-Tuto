@@ -5,7 +5,10 @@
 export interface ConexionSql {
   exec(
     sql: string,
-    opciones?: { onNotice?: (aviso: { message?: string }) => void },
+    opciones?: {
+      onNotice?: (aviso: { message?: string }) => void;
+      parsers?: Record<number, (texto: string) => unknown>;
+    },
   ): Promise<
     {
       rows: Record<string, unknown>[];
@@ -15,6 +18,15 @@ export interface ConexionSql {
     }[]
   >;
 }
+
+/**
+ * Fechas, horas y JSON se muestran como texto, tal cual los escribe PostgreSQL (como en psql), en vez
+ * de convertirlos a objetos de JavaScript: 2026-11-02 y no 2026-11-02T00:00:00.000Z.
+ * Son los OID de los tipos: date, time, timestamp, timestamptz, timetz, interval, json y jsonb.
+ */
+const COMO_TEXTO = Object.fromEntries(
+  [1082, 1083, 1114, 1184, 1266, 1186, 114, 3802].map((oid) => [oid, (t: string) => t]),
+);
 
 /** Lo que pasó con una sentencia: sus filas, el comando que corrió o el error. */
 export interface ResultadoSentencia {
@@ -81,7 +93,10 @@ export async function ejecutarScript(db: ConexionSql, sql: string): Promise<Resu
     const avisos: string[] = [];
     try {
       const [r] = (
-        await db.exec(sentencia, { onNotice: (a) => a.message && avisos.push(a.message) })
+        await db.exec(sentencia, {
+          onNotice: (a) => a.message && avisos.push(a.message),
+          parsers: COMO_TEXTO,
+        })
       ).slice(-1);
       const comando = r?.command ?? sentencia.split(/\s+/)[0].toUpperCase();
       const conFilas = !!r && r.fields.length > 0;
