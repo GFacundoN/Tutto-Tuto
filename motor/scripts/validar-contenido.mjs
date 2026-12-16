@@ -19,6 +19,23 @@ const { validarHuecos, validarOrden, verificarArchivos, validarComando } = await
   'data:text/javascript;base64,' + Buffer.from(outputFiles[0].text).toString('base64')
 );
 
+// Lo mismo para SQL: el validador corre cada ejemplo y cada ejercicio en PostgreSQL (PGlite) en Node.
+const sqlTs = fileURLToPath(new URL('../src/app/ejercicios/sql/sql.ts', import.meta.url));
+const { outputFiles: salidaSql } = await build({ entryPoints: [sqlTs], bundle: true, format: 'esm', write: false });
+const { ejecutarScript, reiniciar, corregirSql } = await import(
+  'data:text/javascript;base64,' + Buffer.from(salidaSql[0].text).toString('base64')
+);
+let postgres;
+async function abrirPostgres() {
+  if (!postgres) {
+    const { PGlite } = await import('@electric-sql/pglite');
+    postgres = await PGlite.create();
+  }
+  return postgres;
+}
+/** Revisiones de SQL pendientes: se corren al final, todas en la misma base (se reinicia entre cada una). */
+const revisionesSql = [];
+
 const errores = [];
 const avisos = [];
 const error = (donde, msg) => errores.push(`${donde}: ${msg}`);
@@ -102,6 +119,10 @@ function validarEjercicio(donde, ej, plantilla) {
       if (!(archivo in inicio)) error(donde, `abrirArchivo apunta a "${archivo}", que no existe en el proyecto`);
     }
     if (Object.keys(plantilla).length === 0) error(donde, 'ejercicio de proyecto pero el curso no tiene plantilla-proyecto/');
+  } else if (ej.tipo === 'sql') {
+    if (!ej.solucion?.trim() || !Array.isArray(ej.comprobaciones)) error(donde, 'ejercicio de SQL sin solución o sin comprobaciones');
+    if (!ej.comprobaciones?.length && !ej.compararSalida) error(donde, 'ejercicio de SQL que no compara nada');
+    revisionesSql.push({ donde, ejercicio: ej });
   } else if (ej.tipo === 'terminal') {
     // Cada solución tiene que aprobar su propio paso, y un paso no puede resolverse con el comando de otro
     // (si dos pasos aceptan lo mismo se avisa: puede ser a propósito, como repetir docker ps).
@@ -137,6 +158,8 @@ function validarLeccion(cursoId, id, plantilla, versiones) {
   validarBloques(donde, l.explicacion);
   validarQuiz(donde, l.quiz);
   validarEjercicio(donde, l.ejercicio, plantilla);
+  const ejecutables = l.explicacion.filter((b) => b.tipo === 'codigo' && b.ejecutable);
+  if (ejecutables.length) revisionesSql.push({ donde, bloques: ejecutables });
   const v = l.recursos?.video;
   if (v && (!/^[\w-]{11}$/.test(v.id) || !(v.fin > v.inicio))) error(donde, 'video con id o tramo inválido');
   if (!v && !l.recursos?.docs?.length) error(donde, 'no tiene ni video ni documentación');
@@ -153,12 +176,18 @@ function validarLeccion(cursoId, id, plantilla, versiones) {
 }
 
 const indice = leerJson(join(raiz, 'cursos.json')) ?? [];
+const basesSql = new Map();
 for (const { id: cursoId, logo, estado } of indice) {
   if (logo && !existsSync(join(raiz, logo))) error(cursoId, `el logo "${logo}" no existe en contenido/`);
   // Los cursos anunciados todavía no tienen curso.json ni lecciones.
   if (estado === 'proximamente') continue;
   const curso = leerJson(join(raiz, cursoId, 'curso.json'));
   if (!curso) continue;
+  if (curso.baseSql) {
+    const rutaBase = join(raiz, cursoId, curso.baseSql);
+    if (existsSync(rutaBase)) basesSql.set(cursoId, readFileSync(rutaBase, 'utf8'));
+    else error(cursoId, `no existe la base SQL "${curso.baseSql}"`);
+  }
   const plantilla = leerCarpeta(join(raiz, cursoId, 'plantilla-proyecto'));
   const versiones = curso.versiones.map((v) => v.id);
   const todas = new Set(curso.versiones.flatMap((v) => v.niveles.flatMap((n) => n.lecciones)));
@@ -174,6 +203,53 @@ for (const { id: cursoId, logo, estado } of indice) {
   const sobrantes = readdirSync(join(raiz, cursoId, 'lecciones')).map((f) => f.replace(/\.json$/, '')).filter((f) => !todas.has(f));
   if (sobrantes.length) avisos.push(`${cursoId}: lecciones que ningún recorrido usa: ${sobrantes.join(', ')}`);
   console.log(`${cursoId}: ${todas.size} lecciones revisadas`);
+}
+
+// ---- SQL: cada ejemplo ejecutable corre sin errores (salvo los marcados conErrores) y cada
+// ejercicio aprueba con su solución y NO aprueba con el código inicial. ----
+if (revisionesSql.length) {
+  const db = await abrirPostgres();
+  for (const r of revisionesSql) {
+    const base = basesSql.get(r.donde.split('/')[0]) ?? '';
+    if (r.bloques) {
+      for (let i = 0; i < r.bloques.length; i++) {
+        await reiniciar(db, base);
+        for (const previo of r.bloques.slice(0, i)) await ejecutarScript(db, previo.codigo);
+        const resultado = await ejecutarScript(db, r.bloques[i].codigo);
+        const fallas = resultado.filter((x) => x.error);
+        const d = `${r.donde} ejemplo SQL ${i + 1}`;
+        if (fallas.length && !r.bloques[i].conErrores) error(d, `falla: ${fallas[0].error} (en: ${fallas[0].sentencia.slice(0, 60)})`);
+        if (!fallas.length && r.bloques[i].conErrores) error(d, 'está marcado conErrores pero no falla');
+      }
+    } else {
+      const ej = r.ejercicio;
+      await reiniciar(db, base);
+      if (ej.preparacion) {
+        const prep = (await ejecutarScript(db, ej.preparacion)).find((x) => x.error);
+        if (prep) error(r.donde, `la preparación falla: ${prep.error}`);
+      }
+      const sol = (await ejecutarScript(db, ej.solucion)).find((x) => x.error);
+      if (sol) error(r.donde, `la solución falla: ${sol.error}`);
+      for (const c of ej.comprobaciones) {
+        const [res] = await ejecutarScript(db, c.consulta);
+        if (res?.error) error(r.donde, `la comprobación "${c.mensaje}" falla: ${res.error}`);
+      }
+      const datos = {
+        base,
+        preparacion: ej.preparacion,
+        solucion: ej.solucion,
+        comprobaciones: ej.comprobaciones,
+        compararSalida: ej.compararSalida,
+      };
+      // La solución contra sí misma tiene que aprobar: atrapa comprobaciones que dependen de now(),
+      // random() o de un orden de filas que no está fijado.
+      const consigo = await corregirSql(db, { ...datos, escrito: ej.solucion });
+      consigo.forEach((x) => !x.ok && error(r.donde, `la solución no aprueba contra sí misma: "${x.mensaje}"`));
+      const conInicial = await corregirSql(db, { ...datos, escrito: ej.inicial });
+      if (conInicial.every((x) => x.ok)) error(r.donde, 'el código inicial ya aprueba el ejercicio');
+    }
+  }
+  console.log(`SQL: ${revisionesSql.length} revisiones corridas en PostgreSQL`);
 }
 
 avisos.forEach((a) => console.warn('AVISO  ' + a));
