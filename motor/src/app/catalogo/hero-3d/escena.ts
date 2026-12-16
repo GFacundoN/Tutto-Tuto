@@ -66,17 +66,17 @@ export interface EscenaHero {
 }
 
 /** Tamaño de cada logo (su lado más largo), en unidades de la escena. */
-const TAMANO = 1.3;
+const TAMANO = 1.2;
 
 /**
  * Dónde flota cada logo: en una espiral alrededor del eje vertical. Cada uno queda a otra altura y a
- * 144° del anterior, así al girar la atmósfera dos logos nunca quedan uno encima del otro.
+ * 137,5° del anterior (el ángulo áureo: nunca se repite, haya los cursos que haya).
  * El primero (el primer curso de la lista) arranca al frente.
  */
 function lugar(i: number, total: number): Vector3 {
-  const angulo = i * ((Math.PI * 4) / 5);
-  const radio = i % 2 ? 1.7 : 1.3;
-  const alto = total > 1 ? 1.3 - (i * 2.6) / (total - 1) : 0;
+  const angulo = i * Math.PI * (3 - Math.sqrt(5));
+  const radio = i % 2 ? 1.8 : 1.35;
+  const alto = total > 1 ? 1.65 - (i * 3.3) / (total - 1) : 0;
   return new Vector3(Math.sin(angulo) * radio, alto, Math.cos(angulo) * radio);
 }
 
@@ -248,12 +248,15 @@ export function crearEscena(op: OpcionesEscena): EscenaHero {
         const x = b.x * Math.cos(a) + b.z * Math.sin(a);
         const z = -b.x * Math.sin(a) + b.z * Math.cos(a);
         const k2 = distancia / (distancia - z); // perspectiva: lo cercano se ve más grande y más afuera
-        return { x: x * k2, y: b.y * k2 };
+        // r: medio logo en pantalla (también crece con la cercanía).
+        return { x: x * k2, y: b.y * k2, r: (TAMANO / 2) * k2 };
       });
       let separacion = Infinity;
       for (let i = 0; i < puntos.length; i++) {
         for (let j = i + 1; j < puntos.length; j++) {
-          separacion = Math.min(separacion, Math.hypot(puntos[i].x - puntos[j].x, puntos[i].y - puntos[j].y));
+          // Distancia entre bordes, no entre centros: negativa = se tapan.
+          const centros = Math.hypot(puntos[i].x - puntos[j].x, puntos[i].y - puntos[j].y);
+          separacion = Math.min(separacion, centros - puntos[i].r - puntos[j].r);
         }
       }
       if (separacion > mejorSeparacion) {
