@@ -72,7 +72,12 @@
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
-  flex-shrink: 0;
+  /* Si no entra todo (un curso con nombre largo), el nombre se corta con "…" en vez de desbordar la barra. */
+  min-width: 0;
+}
+.curso span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Navegación */
@@ -310,6 +315,19 @@ main:focus {
     min-height: 48px;
     border-radius: 12px;
     font-size: 1rem;
+  }
+}
+
+/* Dentro de un curso, en pantallas medianas, el botón usa su texto corto para que entre el nombre del curso. */
+@media (max-width: 1360px) {
+  .con-curso .barra-interior {
+    gap: 12px;
+  }
+  .con-curso .largo {
+    display: none;
+  }
+  .con-curso .corto {
+    display: inline;
   }
 }
 
