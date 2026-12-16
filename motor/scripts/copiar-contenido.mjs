@@ -42,6 +42,18 @@ function copiar() {
 copiar();
 console.log('Contenido copiado a public/contenido');
 
+// PostgreSQL para el navegador (PGlite): se sirve desde public/vendor/pglite y se carga recién cuando
+// una lección ejecuta SQL. Se copian solo los archivos que usa en tiempo de ejecución (sin mapas ni extensiones).
+const pglite = fileURLToPath(new URL('../node_modules/@electric-sql/pglite/dist', import.meta.url));
+const vendor = fileURLToPath(new URL('../public/vendor/pglite', import.meta.url));
+if (existsSync(pglite)) {
+  rmSync(vendor, { recursive: true, force: true });
+  cpSync(pglite, vendor, {
+    recursive: true,
+    filter: (ruta) => ruta === pglite || /\.(js|wasm|data)$/.test(ruta) && !ruta.slice(pglite.length + 1).includes(sep),
+  });
+}
+
 if (process.argv.includes('--watch')) {
   let espera;
   watch(origen, { recursive: true }, () => {
