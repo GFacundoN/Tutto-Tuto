@@ -19,7 +19,7 @@
     (input)="codigo.set($any($event.target).value)"
     (keydown)="alTeclear($event)"
     [rows]="lineas(codigo())"
-    [attr.aria-label]="'Editor de SQL: ' + titulo() + '. Control+Enter ejecuta.'"
+    [attr.aria-label]="'Editor de SQL: ' + titulo() + '. Control+Enter ejecuta. Tab escribe una sangría: para salir, Escape y después Tab.'"
     wrap="off"
     spellcheck="false"
     autocapitalize="off"
