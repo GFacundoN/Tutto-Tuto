@@ -257,3 +257,75 @@ Verificados el 16/12/2026: cada video existe, se puede embeber, su idioma se con
 - [docs.cypress.io: cy.env](https://docs.cypress.io/api/commands/env)
 - [docs.cypress.io: Cypress.expose](https://docs.cypress.io/api/cypress-api/expose)
 - [docs.cypress.io: Variables de entorno y secretos](https://docs.cypress.io/app/guides/environment-variables)
+
+## SQL con PostgreSQL
+
+Verificados el 16/12/2026: cada video existe, se puede embeber, su idioma se confirmó con los subtítulos de YouTube y el tramo está dentro de la duración real. Los tramos salen de los capítulos del video o, si no tiene capítulos, se usa el video entero (no se eligieron tramos a ciegas). Los videos que no son de este año están marcados con su año. Cada enlace respondió 200. Todos los ejemplos ejecutables y los ejercicios corren en PostgreSQL 19.0 (PGlite 0.6.3): el validador los ejecuta antes de cada publicación. Los comandos de Docker de la instalación se revisaron contra la documentación de la imagen oficial `postgres`, pero no se corrieron.
+
+### Videos
+
+| Lección | Video | Canal | Tramo | Idioma | OK |
+|---|---|---|---|---|---|
+| Crear tablas que se defienden solas | [Aprende SQL desde cero: restricciones y claves foráneas](https://www.youtube.com/watch?v=6JBsoPOwPew&t=2944s) | freeCodeCamp Español | 49:04–1:08:02 (de 4:15:17) | es | ✓ |
+| Dos personas tocando lo mismo: aislamiento y bloqueos | [Transacciones en PostgreSQL desde cero: COMMIT, ROLLBACK y concurrencia (2026)](https://www.youtube.com/watch?v=dHYSDCSMWJM&t=0s) | Juan Francisco Reyes | 0:00–25:34 (de 25:34) | es | ✓ |
+| Errores en PL/pgSQL: lanzarlos y atraparlos | [Ciclos, excepciones y funciones en PL/pgSQL (2024)](https://www.youtube.com/watch?v=-BPLFT9wZOg&t=0s) | Programando con Coderdiaz | 0:00–32:55 (de 32:55) | es | ✓ |
+| Filtrar con WHERE y ordenar | [Aprende SQL desde cero: WHERE y ORDER BY](https://www.youtube.com/watch?v=6JBsoPOwPew&t=6480s) | freeCodeCamp Español | 1:48:00–1:56:24 (de 4:15:17) | es | ✓ |
+| Funciones en SQL y en PL/pgSQL | [Introducción a PL/pgSQL, usos e implementaciones (2024)](https://www.youtube.com/watch?v=Kd1S9E1U6Bc&t=0s) | Programando con Coderdiaz | 0:00–43:10 (de 43:10) | es | ✓ |
+| Índices y el plan de ejecución | [EXPLAIN ANALYZE en PostgreSQL: filas estimadas, filas reales y plan de ejecución (2026)](https://www.youtube.com/watch?v=hCNII1vgYdU&t=200s) | Kiko Palomares | 3:20–10:28 (de 18:41) | es | ✓ |
+| Insertar, actualizar y borrar | [Aprende SQL desde cero: UPDATE y DELETE](https://www.youtube.com/watch?v=6JBsoPOwPew&t=5580s) | freeCodeCamp Español | 1:33:00–1:43:40 (de 4:15:17) | es | ✓ |
+| Procedimientos almacenados con CALL | [Aprende fácilmente el uso de procedimientos almacenados en PostgreSQL (2021)](https://www.youtube.com/watch?v=g-qrebOaAm0&t=0s) | Instructor Alejandro Guzman | 0:00–14:25 (de 14:25) | es | ✓ |
+| Resumir con GROUP BY y HAVING | [Aprende SQL desde cero: GROUP BY y HAVING](https://www.youtube.com/watch?v=6JBsoPOwPew&t=9828s) | freeCodeCamp Español | 2:43:48–2:55:10 (de 4:15:17) | es | ✓ |
+| Savepoints: volver a un punto intermedio | [COMMIT, ROLLBACK y SAVEPOINT (2026)](https://www.youtube.com/watch?v=4-5SVRkMWq8&t=0s) | Code&ScriptLab | 0:00–8:10 (de 8:10) | es | ✓ |
+| Subconsultas y WITH | [Aprende SQL desde cero: subconsultas](https://www.youtube.com/watch?v=6JBsoPOwPew&t=9370s) | freeCodeCamp Español | 2:36:10–2:43:48 (de 4:15:17) | es | ✓ |
+| Tablas, filas y columnas | [Aprende SQL desde cero: qué es SQL y cómo se organiza una base](https://www.youtube.com/watch?v=6JBsoPOwPew&t=202s) | freeCodeCamp Español | 3:22–20:17 (de 4:15:17) | es | ✓ |
+| Transacciones: todo o nada | [COMMIT y ROLLBACK en SQL: qué pasa si falla una transferencia (2026)](https://www.youtube.com/watch?v=ARyMXSUrj7I&t=0s) | Kiko Palomares | 0:00–10:58 (de 10:58) | es | ✓ |
+| Triggers AFTER: auditar cada cambio | [PostgreSQL: procedimientos, funciones avanzadas, SQL dinámico y triggers (2026)](https://www.youtube.com/watch?v=bDHXCrIvjOc&t=0s) | El Ingeniero de Datos | 0:00–18:17 (de 18:17) | es | ✓ |
+| Triggers BEFORE: corregir y validar antes de guardar | [TRIGGERS: introducción y ejercicios resueltos en PL/pgSQL (2020)](https://www.youtube.com/watch?v=Jpl2d_ce8-4&t=0s) | Juaramir | 0:00–15:42 (de 15:42) | es | ✓ |
+| Triggers en un proyecto real: cuándo sí y cuándo no | [Transacciones en SQL y Spring Boot: @Transactional y rollbackFor (2025)](https://www.youtube.com/watch?v=-fYjhcbPIro&t=0s) | Gabriel Chaldu | 0:00–17:43 (de 17:43) | es | ✓ |
+| Tu primera consulta: elegir columnas y calcular | [Aprende SQL desde cero: SELECT, WHERE, ORDER BY y alias](https://www.youtube.com/watch?v=6JBsoPOwPew&t=6436s) | freeCodeCamp Español | 1:47:16–1:59:21 (de 4:15:17) | es | ✓ |
+| Unir tablas con JOIN | [Aprende SQL desde cero: LEFT JOIN, RIGHT JOIN y tres tablas](https://www.youtube.com/watch?v=6JBsoPOwPew&t=8846s) | freeCodeCamp Español | 2:27:26–2:36:10 (de 4:15:17) | es | ✓ |
+
+### Documentación
+
+- [postgresql.org: Restricciones](https://www.postgresql.org/docs/current/ddl-constraints.html)
+- [postgresql.org: Columnas identity](https://www.postgresql.org/docs/current/ddl-identity-columns.html)
+- [postgresql.org: Tipos de datos](https://www.postgresql.org/docs/current/datatype.html)
+- [postgresql.org: Aislamiento de transacciones](https://www.postgresql.org/docs/current/transaction-iso.html)
+- [postgresql.org: Bloqueos explícitos (FOR UPDATE)](https://www.postgresql.org/docs/current/explicit-locking.html)
+- [postgresql.org: Errores y mensajes (RAISE)](https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html)
+- [postgresql.org: Atrapar errores (EXCEPTION)](https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-ERROR-TRAPPING)
+- [postgresql.org: Códigos de error](https://www.postgresql.org/docs/current/errcodes-appendix.html)
+- [postgresql.org: WHERE](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-WHERE)
+- [postgresql.org: Operadores de comparación](https://www.postgresql.org/docs/current/functions-comparison.html)
+- [postgresql.org: LIKE e ILIKE](https://www.postgresql.org/docs/current/functions-matching.html)
+- [postgresql.org: CREATE FUNCTION](https://www.postgresql.org/docs/current/sql-createfunction.html)
+- [postgresql.org: PL/pgSQL](https://www.postgresql.org/docs/current/plpgsql-overview.html)
+- [postgresql.org: Estructuras de control de PL/pgSQL](https://www.postgresql.org/docs/current/plpgsql-control-structures.html)
+- [postgresql.org: Índices](https://www.postgresql.org/docs/current/indexes.html)
+- [postgresql.org: Usar EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)
+- [postgresql.org: INSERT](https://www.postgresql.org/docs/current/sql-insert.html)
+- [postgresql.org: UPDATE](https://www.postgresql.org/docs/current/sql-update.html)
+- [postgresql.org: Devolver datos de filas modificadas (RETURNING)](https://www.postgresql.org/docs/current/dml-returning.html)
+- [postgresql.org: CREATE PROCEDURE](https://www.postgresql.org/docs/current/sql-createprocedure.html)
+- [postgresql.org: CALL](https://www.postgresql.org/docs/current/sql-call.html)
+- [postgresql.org: Manejo de transacciones en PL/pgSQL](https://www.postgresql.org/docs/current/plpgsql-transactions.html)
+- [postgresql.org: Funciones de agregación (tutorial)](https://www.postgresql.org/docs/current/tutorial-agg.html)
+- [postgresql.org: GROUP BY y HAVING](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUP)
+- [postgresql.org: SAVEPOINT](https://www.postgresql.org/docs/current/sql-savepoint.html)
+- [postgresql.org: ROLLBACK TO SAVEPOINT](https://www.postgresql.org/docs/current/sql-rollback-to.html)
+- [postgresql.org: Expresiones con subconsultas](https://www.postgresql.org/docs/current/functions-subquery.html)
+- [postgresql.org: Consultas WITH (CTE)](https://www.postgresql.org/docs/current/queries-with.html)
+- [postgresql.org: Conceptos (tutorial oficial)](https://www.postgresql.org/docs/current/tutorial-concepts.html)
+- [postgresql.org: Transacciones (tutorial)](https://www.postgresql.org/docs/current/tutorial-transactions.html)
+- [postgresql.org: BEGIN](https://www.postgresql.org/docs/current/sql-begin.html)
+- [postgresql.org: Funciones de trigger en PL/pgSQL](https://www.postgresql.org/docs/current/plpgsql-trigger.html)
+- [postgresql.org: Ejemplo de auditoría con triggers](https://www.postgresql.org/docs/current/plpgsql-trigger.html#PLPGSQL-TRIGGER-AUDIT-EXAMPLE)
+- [postgresql.org: Funciones de JSON](https://www.postgresql.org/docs/current/functions-json.html)
+- [postgresql.org: CREATE TRIGGER](https://www.postgresql.org/docs/current/sql-createtrigger.html)
+- [postgresql.org: Visión general del comportamiento de los triggers](https://www.postgresql.org/docs/current/trigger-definition.html)
+- [Spring Framework: Gestión declarativa de transacciones](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative.html)
+- [Flyway: Migraciones versionadas y repetibles](https://documentation.red-gate.com/fd/migrations-271585107.html)
+- [postgresql.org: Consultar una tabla](https://www.postgresql.org/docs/current/tutorial-select.html)
+- [postgresql.org: Listas de SELECT](https://www.postgresql.org/docs/current/queries-select-lists.html)
+- [postgresql.org: Uniones entre tablas (tutorial)](https://www.postgresql.org/docs/current/tutorial-join.html)
+- [postgresql.org: Tipos de JOIN](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN)
