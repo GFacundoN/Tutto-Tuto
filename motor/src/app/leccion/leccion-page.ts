@@ -12,6 +12,7 @@ import { PracticaProyecto } from '../ejercicios/practica-proyecto/practica-proye
 import { ResultadoEjercicio } from '../ejercicios/resultado';
 import { TerminalSimulada } from '../ejercicios/terminal-simulada/terminal-simulada';
 import { EjercicioSqlComponente } from '../ejercicios/sql/ejercicio-sql';
+import { EjercicioGitComponente } from '../ejercicios/git/ejercicio-git';
 import { Pregunta } from '../quiz/pregunta/pregunta';
 import { Bloques } from '../shared/bloques/bloques';
 import { VideoYoutube } from '../shared/video-youtube/video-youtube';
@@ -29,7 +30,7 @@ export const PASOS = [
 
 @Component({
   selector: 'app-leccion-page',
-  imports: [RouterLink, Bloques, VideoYoutube, CompletarCodigo, OrdenarLineas, PracticaProyecto, TerminalSimulada, EjercicioSqlComponente, Pregunta, Confeti, IconoPaso],
+  imports: [RouterLink, Bloques, VideoYoutube, CompletarCodigo, OrdenarLineas, PracticaProyecto, TerminalSimulada, EjercicioSqlComponente, EjercicioGitComponente, Pregunta, Confeti, IconoPaso],
   templateUrl: './leccion-page.html',
   styleUrl: './leccion-page.css',
 })

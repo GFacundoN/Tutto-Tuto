@@ -1,0 +1,112 @@
+<section class="laboratorio" [attr.aria-label]="titulo()">
+  <header>
+    <span class="titulo">{{ titulo() }}</span>
+    <button type="button" class="reiniciar no-imprimir" (click)="reiniciar()">Empezar de nuevo</button>
+  </header>
+
+  <div class="cuerpo">
+    <div class="terminal">
+      <!-- role="log": el lector de pantalla lee lo que se agrega, sin repetir todo. -->
+      <div #pantalla class="pantalla" role="log" tabindex="0" aria-label="Salida de la terminal" (click)="enfocar()">
+        @for (h of historial(); track $index) {
+          <p class="orden"><span class="signo" aria-hidden="true">$</span> {{ h.comando }}</p>
+          @if (h.salida) {
+            <pre [class.fallo]="h.error">@for (p of partes(h.salida); track $index) {<span [class]="p.clase">{{ p.texto }}
+</span>}</pre>
+          }
+        } @empty {
+          <p class="vacio">
+            {{ sugeridos().length ? 'Corré los comandos de a uno con el botón verde, o escribí los tuyos.' : 'Escribí un comando de git. Con "ayuda" ves los de consola.' }}
+          </p>
+        }
+      </div>
+
+      <form class="entrada no-imprimir" (submit)="$event.preventDefault(); correr(escrito())">
+        <label>
+          <span class="donde" aria-hidden="true">{{ donde() || '~' }}@if (rama(); as r) {<b> ({{ r }})</b>} $</span>
+          <span class="solo-lectores">Comando</span>
+          <input
+            #entrada
+            type="text"
+            [value]="escrito()"
+            (input)="escrito.set($any($event.target).value)"
+            (keydown)="alTeclear($event)"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="send"
+          />
+        </label>
+        <button type="submit" class="enviar" [disabled]="!escrito().trim()">Ejecutar</button>
+      </form>
+
+      @if (sugeridos().length) {
+        <div class="sugerido no-imprimir">
+          @if (sugeridos()[siguiente()]; as s) {
+            <button type="button" class="siguiente" (click)="correr(s)">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 3l9 5-9 5z" /></svg>
+              <span class="solo-lectores">Correr: </span><code>{{ s }}</code>
+            </button>
+            <span class="cuenta">{{ siguiente() + 1 }} de {{ sugeridos().length }}</span>
+          } @else {
+            <span class="cuenta">Corriste todo el ejemplo. Seguí probando por tu cuenta.</span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="paneles">
+      <h3>Historial</h3>
+      @if (grafo(); as g) {
+        <app-dibujo-grafo [grafo]="g" />
+        @if (haySueltos()) {
+          <p class="aclaracion">Los punteados ya no están en ninguna rama, pero el reflog todavía los recuerda.</p>
+        }
+      } @else {
+        <p class="aclaracion">
+          {{ carpeta().git ? 'Todavía no hay commits.' : 'Todavía no hay un repositorio. Se crea con git init.' }}
+        </p>
+      }
+
+      @if (remoto(); as r) {
+        <h3>GitHub</h3>
+        <app-dibujo-grafo [grafo]="r" />
+      }
+
+      <h3>Tu carpeta</h3>
+      <ul class="archivos">
+        @for (a of archivos(); track a.ruta) {
+          <li>
+            <button
+              type="button"
+              [disabled]="a.estado === 'borrado'"
+              [attr.aria-expanded]="abierto() === a.ruta"
+              (click)="abrir(a.ruta)"
+            >
+              <span class="ruta">{{ a.ruta }}</span>
+              @if (a.estado !== 'igual') {
+                <span class="estado" [attr.data-estado]="a.estado">{{ a.estado }}</span>
+              }
+            </button>
+            @if (abierto() === a.ruta) {
+              <div class="editor">
+                <textarea
+                  [value]="borrador()"
+                  (input)="borrador.set($any($event.target).value)"
+                  [attr.aria-label]="'Contenido de ' + a.ruta"
+                  [rows]="borrador().split('\n').length + 1"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  wrap="off"
+                ></textarea>
+                <button type="button" class="guardar" (click)="guardar()">Guardar</button>
+              </div>
+            }
+          </li>
+        } @empty {
+          <li class="aclaracion">Está vacía.</li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

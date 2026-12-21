@@ -3,6 +3,7 @@ import { CursoActual } from '../../core/curso-actual';
 import { Bloque } from '../../core/contenido/modelos';
 import { TextoMdPipe } from '../texto-md.pipe';
 import { CodigoCopiable } from '../codigo-copiable/codigo-copiable';
+import { LaboratorioGit } from '../../ejercicios/git/laboratorio-git';
 import { ConsolaSql } from '../../ejercicios/sql/consola-sql';
 
 const TITULO_NOTA: Record<string, string> = {
@@ -15,7 +16,7 @@ const TITULO_NOTA: Record<string, string> = {
 /** Dibuja una lista de bloques de contenido (texto, código, notas, listas, comandos). */
 @Component({
   selector: 'app-bloques',
-  imports: [TextoMdPipe, CodigoCopiable, ConsolaSql],
+  imports: [TextoMdPipe, CodigoCopiable, ConsolaSql, LaboratorioGit],
   templateUrl: './bloques.html',
   styleUrl: './bloques.css',
 })
@@ -32,7 +33,7 @@ export class Bloques {
   }));
 
   /**
-   * Para cada bloque, el SQL ejecutable que vino antes: un ejemplo puede usar la tabla que creó el
+   * Para cada bloque, el código ejecutable que vino antes: un ejemplo puede usar la tabla que creó el
    * anterior, como en una libreta (notebook). Se calcula una sola vez por lista de bloques.
    */
   protected readonly previos = computed(() => {

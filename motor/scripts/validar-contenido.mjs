@@ -25,6 +25,12 @@ const { outputFiles: salidaSql } = await build({ entryPoints: [sqlTs], bundle: t
 const { ejecutarScript, reiniciar, corregirSql } = await import(
   'data:text/javascript;base64,' + Buffer.from(salidaSql[0].text).toString('base64')
 );
+// Y para Git: cada ejemplo y cada ejercicio corre en el laboratorio.
+const gitTs = fileURLToPath(new URL('../src/app/ejercicios/git/correccion.ts', import.meta.url));
+const { outputFiles: salidaGit } = await build({ entryPoints: [gitTs], bundle: true, format: 'esm', write: false });
+const { corregirGit, fallasDe, preparar } = await import(
+  'data:text/javascript;base64,' + Buffer.from(salidaGit[0].text).toString('base64')
+);
 let postgres;
 async function abrirPostgres() {
   if (!postgres) {
@@ -123,6 +129,13 @@ function validarEjercicio(donde, ej, plantilla) {
     if (!ej.solucion?.trim() || !Array.isArray(ej.comprobaciones)) error(donde, 'ejercicio de SQL sin solución o sin comprobaciones');
     if (!ej.comprobaciones?.length && !ej.compararSalida) error(donde, 'ejercicio de SQL que no compara nada');
     revisionesSql.push({ donde, ejercicio: ej });
+  } else if (ej.tipo === 'git') {
+    if (!ej.solucion?.trim()) return error(donde, 'ejercicio de Git sin solución');
+    const terminado = preparar(`${ej.preparacion ?? ''}\n${ej.solucion}`);
+    corregirGit(terminado, ej).forEach((m) => error(donde, `la solución no aprueba: "${m}"`));
+    if (!corregirGit(preparar(ej.preparacion), ej).length) error(donde, 'el punto de partida ya aprueba el ejercicio');
+    revisarGit(`${donde} (preparación)`, ej.preparacion ?? '');
+    revisarGit(`${donde} (solución)`, ej.solucion, ej.preparacion);
   } else if (ej.tipo === 'terminal') {
     // Cada solución tiene que aprobar su propio paso, y un paso no puede resolverse con el comando de otro
     // (si dos pasos aceptan lo mismo se avisa: puede ser a propósito, como repetir docker ps).
@@ -144,6 +157,14 @@ function validarEjercicio(donde, ej, plantilla) {
   }
 }
 
+/** Los comandos que terminan en error tienen que ser a propósito: un conflicto o un push rechazado. */
+function revisarGit(donde, guion, previo = '', aProposito = false) {
+  const fallas = fallasDe(guion, previo).filter((f) => !/CONFLICT|\[rejected\]/.test(f.salida));
+  if (!aProposito || fallas.some((f) => /^laboratorio:|command not found/.test(f.salida))) {
+    fallas.forEach((f) => error(donde, `"${f.linea}" falla: ${f.salida.split('\n')[0]}`));
+  }
+}
+
 function validarLeccion(cursoId, id, plantilla, versiones) {
   const ruta = join(raiz, cursoId, 'lecciones', `${id}.json`);
   const donde = `${cursoId}/${id}`;
@@ -158,7 +179,14 @@ function validarLeccion(cursoId, id, plantilla, versiones) {
   validarBloques(donde, l.explicacion);
   validarQuiz(donde, l.quiz);
   validarEjercicio(donde, l.ejercicio, plantilla);
-  const ejecutables = l.explicacion.filter((b) => b.tipo === 'codigo' && b.ejecutable);
+  const ejecutables = l.explicacion.filter((b) => b.tipo === 'codigo' && b.ejecutable && b.lenguaje !== 'git');
+  let previo = '';
+  l.explicacion
+    .filter((b) => b.ejecutable && b.lenguaje === 'git')
+    .forEach((b, i) => {
+      revisarGit(`${donde} ejemplo ${i + 1}`, b.codigo, previo, b.conErrores);
+      previo += b.codigo + '\n';
+    });
   if (ejecutables.length) revisionesSql.push({ donde, bloques: ejecutables });
   const v = l.recursos?.video;
   if (v && (!/^[\w-]{11}$/.test(v.id) || !(v.fin > v.inicio))) error(donde, 'video con id o tramo inválido');

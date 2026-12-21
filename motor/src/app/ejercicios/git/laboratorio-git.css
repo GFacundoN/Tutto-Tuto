@@ -1,0 +1,298 @@
+:host {
+  display: block;
+  margin: 0 0 1em;
+  /* El laboratorio se acomoda a su propio ancho: en una lección es angosto aunque la pantalla no. */
+  container-type: inline-size;
+}
+.laboratorio {
+  border-radius: var(--radio);
+  overflow: hidden;
+  background: var(--codigo-fondo);
+  color: var(--codigo-tinta);
+  border: 1px solid color-mix(in oklab, var(--codigo-fondo) 80%, white);
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 16px;
+  background: color-mix(in oklab, var(--codigo-fondo) 88%, white);
+}
+.titulo {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+button {
+  font: 600 0.85rem var(--fuente-texto);
+  color: inherit;
+  cursor: pointer;
+}
+.reiniciar {
+  min-height: 40px;
+  padding: 4px 12px;
+  border: 0;
+  background: none;
+  color: color-mix(in oklab, var(--codigo-tinta) 75%, transparent);
+}
+.reiniciar:hover {
+  color: inherit;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+.pantalla:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: -2px;
+}
+
+.cuerpo {
+  display: grid;
+}
+@container (min-width: 720px) {
+  .cuerpo {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+  .paneles {
+    border-top: 0;
+    border-left: 1px solid color-mix(in oklab, var(--codigo-fondo) 80%, white);
+  }
+}
+
+/* ---- Terminal ---- */
+.terminal {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font: 0.85rem/1.55 var(--fuente-codigo);
+}
+.pantalla {
+  flex: 1;
+  height: 260px;
+  max-height: 460px;
+  min-height: 180px;
+  overflow: auto;
+  padding: 12px 16px;
+  cursor: text;
+  overscroll-behavior: contain;
+}
+.pantalla p {
+  margin: 0;
+}
+.orden:not(:first-child) {
+  margin-top: 10px;
+}
+.orden {
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+.signo {
+  color: #34d399;
+}
+pre {
+  margin: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: color-mix(in oklab, var(--codigo-tinta) 84%, transparent);
+  tab-size: 4;
+}
+.mas {
+  color: #6ee7b7;
+}
+.menos,
+.alerta {
+  color: #fca5a5;
+}
+.tramo {
+  color: #93c5fd;
+}
+.pista {
+  color: #fcd34d;
+}
+.vacio {
+  color: color-mix(in oklab, var(--codigo-tinta) 70%, transparent);
+  font-family: var(--fuente-texto);
+}
+.entrada {
+  display: flex;
+  border-top: 1px solid color-mix(in oklab, var(--codigo-fondo) 80%, white);
+}
+.entrada label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding-left: 16px;
+}
+.donde {
+  flex-shrink: 0;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #34d399;
+}
+.donde b {
+  color: #c4b5fd;
+  font-weight: 500;
+}
+.entrada input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  border: 0;
+  background: none;
+  color: #fff;
+  /* 16 px: con menos, el iPhone acerca la pantalla al tocar el campo. */
+  font: 1rem var(--fuente-codigo);
+}
+.enviar {
+  padding: 0 16px;
+  border: 0;
+  background: none;
+}
+.enviar:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.sugerido {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px 12px;
+  font-family: var(--fuente-texto);
+}
+.siguiente {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #34d399;
+  color: #052e1c;
+}
+.siguiente:hover {
+  background: #6ee7b7;
+}
+.siguiente svg {
+  flex-shrink: 0;
+  fill: currentColor;
+}
+.siguiente code {
+  border: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: 500 0.85rem var(--fuente-codigo);
+}
+.cuenta {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  color: color-mix(in oklab, var(--codigo-tinta) 72%, transparent);
+}
+.sugerido > .cuenta:only-child {
+  flex-shrink: 1;
+  padding: 10px 4px;
+}
+
+/* ---- Historial y archivos ---- */
+.paneles {
+  min-width: 0;
+  padding: 4px 16px 16px;
+  border-top: 1px solid color-mix(in oklab, var(--codigo-fondo) 80%, white);
+  background: color-mix(in oklab, var(--codigo-fondo) 95%, white);
+}
+h3 {
+  margin: 14px 0 6px;
+  font: 600 0.85rem var(--fuente-texto);
+  color: #fff;
+}
+.aclaracion {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: color-mix(in oklab, var(--codigo-tinta) 72%, transparent);
+}
+.archivos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.archivos li {
+  margin: 0;
+}
+.archivos li > button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  text-align: left;
+}
+.archivos li > button:not(:disabled):hover,
+.archivos button[aria-expanded='true'] {
+  background: rgb(255 255 255 / 0.07);
+}
+.archivos button:disabled {
+  cursor: default;
+}
+.ruta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 0.85rem var(--fuente-codigo);
+}
+.estado {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  color: #fcd34d;
+}
+.estado[data-estado='preparado'] {
+  color: #6ee7b7;
+}
+.estado[data-estado='conflicto'],
+.estado[data-estado='borrado'] {
+  color: #fca5a5;
+}
+.estado[data-estado='ignorado'] {
+  color: color-mix(in oklab, var(--codigo-tinta) 65%, transparent);
+}
+.editor {
+  padding: 4px 8px 10px;
+}
+.editor textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #6b72b8;
+  border-radius: var(--radio-chico);
+  background: var(--codigo-fondo);
+  color: inherit;
+  font: 0.9rem/1.6 var(--fuente-codigo);
+  white-space: pre;
+  resize: vertical;
+}
+.guardar {
+  margin-top: 8px;
+  min-height: 38px;
+  padding: 4px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #e5e7eb;
+  color: #0b0d1f;
+}

@@ -157,6 +157,9 @@
                       @case ('sql') {
                         <app-ejercicio-sql [ejercicio]="ej" (resuelto)="alResolverEjercicio($event)" />
                       }
+                      @case ('git') {
+                        <app-ejercicio-git [ejercicio]="ej" (resuelto)="alResolverEjercicio($event)" />
+                      }
                       @case ('terminal') {
                         <app-terminal-simulada [ejercicio]="ej" (resuelto)="alResolverEjercicio($event)" />
                       }
