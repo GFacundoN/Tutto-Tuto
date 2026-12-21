@@ -19,7 +19,7 @@ En los ejemplos uso `tutto.midominio.com`: cambialo por el tuyo.
 ## 1. Publicar las imágenes
 
 1. Uní la rama `cuentas` a `main` y esperá a que termine **Imágenes del servidor** en la pestaña Actions.
-2. En tu perfil de GitHub → **Packages** vas a ver `tutto-tuto-web` y `tutto-tuto-servidor`. Suelen nacer privadas. En cada una: **Package settings** → **Change visibility** → **Public**. No tienen claves adentro, pero el cambio no se puede deshacer.
+2. En tu perfil de GitHub → **Packages** vas a ver `tutto-tuto-web` y `tutto-tuto-servidor`. Si dicen **Private**, entrá a cada una: **Package settings** → **Change visibility** → **Public**. No tienen claves adentro. Según GitHub, una imagen pública no puede volver a ser privada.
 
 Si preferís dejarlas privadas, en el servidor corré antes `docker login ghcr.io` con un token de GitHub que tenga el permiso `read:packages`.
 
@@ -40,9 +40,7 @@ nslookup tutto.midominio.com
 3. En **Clients** → **Create client**, tipo **Web application**. En **Authorized redirect URIs** poné exactamente:
    `https://tutto.midominio.com/login/oauth2/code/google`
 4. Copiá el **Client ID** y el **Client secret** en ese momento: el secreto se muestra una sola vez.
-5. Volvé a **Audience** y tocá **Publish app**, para que no quede en modo de prueba.
-
-La app solo pide el perfil público (`openid` y `profile`), no el correo.
+La app solo pide el perfil público (`openid` y `profile`), no el correo. Con esos permisos, según la [ayuda de Google](https://support.google.com/cloud/answer/15549945), puede entrar cualquier cuenta aunque la app figure en **Testing**. Pasarla a producción con **Audience** → **Publish app** es opcional, y puede que Google te pida más datos.
 
 ## 4. Crear el ingreso con GitHub
 
