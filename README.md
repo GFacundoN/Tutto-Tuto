@@ -15,6 +15,7 @@ Cursos interactivos cortos, con práctica en cada paso: lecciones de 5 a 15 minu
 - **`servidor/`**: la API en Spring Boot 4 con PostgreSQL: ingreso con Google y GitHub y progreso por cuenta. Es opcional: sin ella, la app funciona igual y sin cuentas.
 - **Tipos de ejercicio**: `completar` (huecos en código), `ordenar` (líneas o pasos), `proyecto` (proyecto real en StackBlitz), `terminal` (comandos que se corrigen sin ejecutarse, aceptando variantes equivalentes; entiende `docker`, `npx cypress` y `npm`), `git` (se corre en el Git del navegador y se corrige por cómo queda el repositorio) y `sql` (se ejecuta en PostgreSQL y se corrige comparando el resultado con el de la solución, no el texto). Los bloques de código SQL marcados `ejecutable` se pueden editar y correr dentro de la lección.
 - **`RECURSOS.md`**: los videos y la documentación de cada curso, verificados.
+- **`CONTRIBUTING.md`**: cómo corregir una lección o cambiar la app.
 - **`DESPLIEGUE.md`**: cómo subir todo a un servidor propio con Docker y HTTPS.
 - **`GUIA-ANGULAR.md`**: recorrido del código del motor y 5 ejercicios para modificarlo.
 
