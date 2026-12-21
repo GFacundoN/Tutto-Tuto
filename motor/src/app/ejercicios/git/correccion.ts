@@ -71,7 +71,7 @@ export function corregirGit(m: Mundo, { preparacion, solucion }: DatosCorreccion
   for (const r of sueltos) fallas.push(`En tu carpeta, ${r} no quedó como se pedía.`);
   if (!sueltos.length) {
     const nuevosE = sinSeguimiento(esperada);
-    for (const r of sinSeguimiento(suya)) if (!nuevosE.includes(r)) fallas.push(`${r} todavía no está en ningún commit.`);
+    for (const r of sinSeguimiento(suya)) if (!nuevosE.includes(r) && !listosE.includes(r)) fallas.push(`${r} todavía no está en ningún commit.`);
   }
   return fallas;
 }

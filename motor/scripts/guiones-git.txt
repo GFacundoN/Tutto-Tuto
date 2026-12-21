@@ -533,3 +533,25 @@ git fetch
 git merge origin/main
 git log --oneline --graph --all
 git status
+
+=== rutas y rama actual
+git init
+echo "a" > a.txt
+echo "b" > b.txt
+git add .
+git commit -m "uno"
+echo "a2" >> a.txt
+echo "b2" >> b.txt
+git switch main
+git diff --stat -- a.txt
+git diff --name-only b.txt
+git commit -am "dos"
+git diff HEAD~1 HEAD -- a.txt
+git diff --stat HEAD~1 HEAD -- a.txt
+git diff HEAD~1 b.txt
+git remote add origin https://github.com/mercadito/tienda.git
+git push -u origin main
+git switch main
+git commit --allow-empty -m "tres"
+git switch main
+git checkout main

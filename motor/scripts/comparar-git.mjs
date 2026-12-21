@@ -29,7 +29,7 @@ const guiones = readFileSync(ruta('guiones-git.txt'), 'utf8')
 const lecciones = ruta('../../contenido/git-equipo/lecciones');
 for (const f of existsSync(lecciones) ? readdirSync(lecciones) : []) {
   const l = JSON.parse(readFileSync(join(lecciones, f), 'utf8'));
-  const ejemplos = l.explicacion.filter((b) => b.ejecutable).map((b) => b.codigo);
+  const ejemplos = l.explicacion.filter((b) => b.ejecutable).map((b) => `${b.preparacion ?? ''}\n${b.codigo}`);
   if (ejemplos.length) guiones.push({ nombre: `${l.id} (ejemplos)`, guion: ejemplos.join('\n') });
   if (l.ejercicio.tipo === 'git') {
     guiones.push({ nombre: `${l.id} (ejercicio)`, guion: `${l.ejercicio.preparacion ?? ''}\n${l.ejercicio.solucion}` });

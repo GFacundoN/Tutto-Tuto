@@ -430,7 +430,7 @@ const diff: Comando = (x, args) => {
   const rutas = [...(o.rutas ?? [])];
   for (const s of o.sueltos) {
     if (/\w?\.{2,3}\w/.test(s) && !(s in x.carpeta.archivos)) refs.push(...s.split(/\.{2,3}/).map((p) => p || 'HEAD'));
-    else if (!rutas.length && resolver(g, s)) refs.push(s);
+    else if (rutas.length === (o.rutas?.length ?? 0) && resolver(g, s)) refs.push(s);
     else if ([...Object.keys(g.indice), ...Object.keys(x.carpeta.archivos)].some((r) => coincide(s, r))) rutas.push(s);
     else resolverOFallar(g, s);
   }
@@ -447,8 +447,12 @@ const diff: Comando = (x, args) => {
     antes = arbolDe(g, primero);
   }
   Object.keys(g.conflictos).forEach((r) => x.decir(`* Unmerged path ${r}`));
+  if (rutas.length) {
+    const elegidas = (a: Arbol): Arbol => Object.fromEntries(Object.entries(a).filter(([r]) => rutas.some((p) => coincide(p, r))));
+    [antes, despues] = [elegidas(antes), elegidas(despues)];
+  }
   if (o.tiene('--name-only')) return comparar(antes, despues).forEach((d) => x.decir(d.ruta));
-  (o.tiene('--stat') ? estadistica(antes, despues) : diffDe(antes, despues, rutas)).forEach(x.decir);
+  (o.tiene('--stat') ? estadistica(antes, despues) : diffDe(antes, despues)).forEach(x.decir);
 };
 
 const reflog: Comando = (x, args) => {
@@ -496,7 +500,11 @@ function irARama(x: Contexto, nombre: string, desde?: string): void {
     const que = { merge: 'merging', rebase: 'rebasing', 'cherry-pick': 'cherry-picking', revert: 'reverting' }[g.enCurso.tipo];
     fallar(`fatal: cannot switch branch while ${que}\nConsider "git ${g.enCurso.tipo} --quit" or "git worktree add".`);
   }
-  if (nombre === ramaActual(g) && desde === undefined) return x.decir(`Already on '${nombre}'`);
+  if (nombre === ramaActual(g) && desde === undefined) {
+    comparar(arbolDe(g, idActual(g)), seguidosEnCarpeta(x.carpeta)).forEach((d) => x.decir(`${d.estado}\t${d.ruta}`));
+    x.decir(`Already on '${nombre}'`);
+    return contarDistancia(g).forEach(x.decir);
+  }
   const actual = idActual(g);
   if (!actual && !desde) {
     g.head = { rama: nombre };

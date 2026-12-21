@@ -184,6 +184,10 @@ function validarLeccion(cursoId, id, plantilla, versiones) {
   l.explicacion
     .filter((b) => b.ejecutable && b.lenguaje === 'git')
     .forEach((b, i) => {
+      if (b.preparacion) {
+        revisarGit(`${donde} preparación del ejemplo ${i + 1}`, b.preparacion, previo);
+        previo += b.preparacion + '\n';
+      }
       revisarGit(`${donde} ejemplo ${i + 1}`, b.codigo, previo, b.conErrores);
       previo += b.codigo + '\n';
     });
