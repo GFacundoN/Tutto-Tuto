@@ -1,0 +1,69 @@
+{
+  "id": "rebase",
+  "titulo": "Rebase: ordenar antes de compartir",
+  "minutos": 12,
+  "objetivo": "poner tu rama al día con rebase y saber cuándo no usarlo.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Arrancaste una rama hace tres días y `main` siguió avanzando. Querés probar tu cambio con lo último. Podés traer `main` con un merge, o hacer como si hubieras empezado hoy: eso es un **rebase**." },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git log --oneline --graph --all\ngit rebase main\ngit log --oneline --graph --all", "ejecutable": true, "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\ngit switch -c envios\necho \"Retiro en el local\" > envios.txt\ngit add .\ngit commit -m \"Agrega el retiro en el local\"\necho \"Envío a domicilio\" >> envios.txt\ngit commit -am \"Agrega el envío a domicilio\"\ngit switch main\necho \"Mate 9500\" >> precios.txt\ngit commit -am \"Suma el mate\"\ngit switch envios" },
+    { "tipo": "texto", "md": "Mirá qué pasó en el dibujo. Git tomó tus dos commits, se paró en la punta de `main` y los volvió a hacer ahí, de a uno. Los viejos quedaron punteados y los nuevos tienen **otro hash**." },
+    { "tipo": "texto", "md": "Por eso, el merge que sigue es un fast-forward:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git switch main\ngit merge envios", "ejecutable": true },
+    { "tipo": "texto", "md": "**Entonces, ¿merge o rebase?** El código final es el mismo. Cambia lo que cuenta el historial:" },
+    { "tipo": "lista", "items": [ "**Merge** cuenta lo que pasó: hubo dos líneas de trabajo y se juntaron acá.", "**Rebase** cuenta una versión ordenada: primero una cosa y después la otra." ] },
+    { "tipo": "texto", "md": "Lo habitual es rebase para poner al día **tu** rama y merge (el del PR) para llevarla a `main`." },
+    { "tipo": "texto", "md": "**La regla que no se rompe:** no hagas rebase de commits que otra persona ya tiene. Como los reemplaza por otros nuevos, su historial y el tuyo dejan de coincidir." },
+    { "tipo": "texto", "md": "Si la rama es tuya pero ya la subiste para el PR, después del rebase el push va a ser rechazado. Acá sí corresponde forzar, con la versión cuidadosa: `git push --force-with-lease`. Se niega si en GitHub hay algo que no viste." },
+    { "tipo": "nota", "variante": "error-comun", "md": "En un rebase con conflictos, `HEAD` es la rama **de destino** (`main`) y lo que llega es tu commit: al revés que en un merge. Se avanza con `git add` y `git rebase --continue`, sin `git commit`." }
+  ],
+  "recursos": {
+    "video": { "id": "NhLv3WHI_BI", "titulo": "Git merge vs Git rebase - ¿Cuál usar?", "canal": "codigofacilito", "inicio": 0, "fin": 336, "idioma": "es" },
+    "docs": [
+      { "titulo": "Pro Git: Reorganizar el trabajo realizado", "url": "https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Reorganizar-el-Trabajo-Realizado" },
+      { "titulo": "git-scm.com: git rebase", "url": "https://git-scm.com/docs/git-rebase" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "git",
+    "enunciado": "Estás en `pagos` y `main` avanzó. Poné `pagos` arriba de `main` con un rebase y después unila a `main`. No tiene que quedar ningún commit de merge.",
+    "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\ngit switch -c pagos\necho \"Efectivo y transferencia\" > pagos.txt\ngit add .\ngit commit -m \"Agrega los medios de pago\"\ngit switch main\necho \"Lunes a sábado de 9 a 20\" > horarios.txt\ngit add .\ngit commit -m \"Agrega los horarios\"\ngit switch pagos",
+    "solucion": "git rebase main\ngit switch main\ngit merge pagos",
+    "pistas": [
+      "El rebase se corre parado en la rama que querés mover, o sea `pagos`.",
+      "`git rebase main`, después `git switch main` y `git merge pagos`, que va a ser fast-forward."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "En una rama tuya que no hayas subido, poné la rama al día con main." },
+        { "tipo": "comando", "comando": "git rebase main" }
+      ],
+      "resultadoEsperado": "`git log --oneline --graph --all` muestra una sola línea, con tus commits arriba."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Por qué cambian los hashes después de un rebase?",
+      "opciones": [
+        { "texto": "No cambian.", "correcta": false, "explicacion": "Mirá el log antes y después." },
+        { "texto": "Porque son commits nuevos: el mismo cambio con otro padre.", "correcta": true, "explicacion": "El padre es parte de lo que se usa para calcular el hash." },
+        { "texto": "Porque Git los renombra.", "correcta": false, "explicacion": "No se renombran: se crean otra vez." }
+      ]
+    },
+    {
+      "pregunta": "¿Cuándo no conviene hacer rebase?",
+      "opciones": [
+        { "texto": "Cuando la rama tiene más de un commit.", "correcta": false, "explicacion": "Los vuelve a aplicar todos, uno por uno." },
+        { "texto": "Cuando otra persona ya tiene esos commits.", "correcta": true, "explicacion": "Su historial dejaría de coincidir con el tuyo." },
+        { "texto": "Cuando main avanzó.", "correcta": false, "explicacion": "Justo ahí es útil." }
+      ]
+    },
+    {
+      "pregunta": "Hiciste rebase de tu rama, que ya estaba en GitHub. ¿Cómo la subís?",
+      "opciones": [
+        { "texto": "git push", "correcta": false, "explicacion": "Va a ser rechazado: las historias ya no coinciden." },
+        { "texto": "git pull y git push", "correcta": false, "explicacion": "Te duplica los commits viejos y los nuevos." },
+        { "texto": "git push --force-with-lease", "correcta": true, "explicacion": "Reemplaza la rama, pero frena si alguien subió algo que no viste." }
+      ]
+    }
+  ]
+}

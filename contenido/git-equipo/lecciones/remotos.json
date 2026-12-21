@@ -1,0 +1,70 @@
+{
+  "id": "remotos",
+  "titulo": "Compartir con GitHub",
+  "minutos": 12,
+  "objetivo": "conectar tu repositorio con GitHub, subir commits y traer los de otros.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Hasta acá, todo vivió en tu PC. Un **remoto** es otra copia del mismo repositorio, casi siempre en GitHub, que el equipo usa como punto de encuentro. Se le pone un nombre, y por costumbre es `origin`." },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git remote add origin https://github.com/mercadito/tienda.git\ngit remote -v\ngit push -u origin main", "ejecutable": true, "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"" },
+    { "tipo": "texto", "md": "`git push` sube tus commits. El `-u` se usa solo la primera vez: deja anotado que tu `main` va con la `main` de `origin`. Desde ahí alcanza con `git push`." },
+    { "tipo": "texto", "md": "Aparecieron dos cosas: el dibujo **GitHub**, con su propia `main`, y una etiqueta punteada `origin/main` en el tuyo. `origin/main` es **tu recuerdo** de cómo estaba GitHub la última vez que hablaste con él. No se actualiza sola." },
+    { "tipo": "texto", "md": "Entra Beto al equipo. Los comandos con `@beto` corren en la computadora de Beto:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "@beto git clone https://github.com/mercadito/tienda.git\n@beto cd tienda\n@beto echo \"Lunes a sábado de 9 a 20\" > horarios.txt\n@beto git add .\n@beto git commit -m \"Agrega los horarios\"\n@beto git push", "ejecutable": true },
+    { "tipo": "texto", "md": "`git clone` descarga el repositorio entero, con todo su historial, y ya deja configurado `origin`." },
+    { "tipo": "texto", "md": "Ese commit está en GitHub y vos todavía no lo tenés. Hay dos formas de traerlo:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git fetch\ngit status\ngit pull", "ejecutable": true },
+    { "tipo": "lista", "items": [ "`git fetch` descarga y actualiza `origin/main`, sin tocar tus archivos. Sirve para mirar antes.", "`git pull` hace un `fetch` y además une lo que llegó con tu rama." ] },
+    { "tipo": "texto", "md": "Una rama nueva se sube igual: `git push -u origin nombre-de-la-rama`." },
+    { "tipo": "nota", "variante": "error-comun", "md": "GitHub no acepta tu contraseña en la terminal. En Windows, **Git Credential Manager** (viene con Git) abre el navegador para que ingreses. La otra opción es una [clave SSH](https://docs.github.com/es/authentication/connecting-to-github-with-ssh)." },
+    { "tipo": "nota", "variante": "comparacion", "md": "Los IDE juntan varios pasos: *Commit and Push* en IntelliJ, *Sync Changes* en VS Code (que hace pull y después push). Si algo sale raro, en la terminal ves cuál de los dos falló.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "video": { "id": "9aNANviDFwQ", "titulo": "¿Cómo usar GIT PUSH & GIT PULL?", "canal": "Alpaca Tech", "inicio": 0, "fin": 438, "idioma": "es" },
+    "docs": [
+      { "titulo": "Pro Git: Trabajar con remotos", "url": "https://git-scm.com/book/es/v2/Fundamentos-de-Git-Trabajar-con-Remotos" },
+      { "titulo": "GitHub Docs: Agregar código local a GitHub", "url": "https://docs.github.com/es/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "git",
+    "enunciado": "El repositorio ya está conectado con GitHub y Beto subió un cambio. Traelo, agregá `direccion.txt` con el texto `Av. Colón 1234` en un commit y subilo.",
+    "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\ngit remote add origin https://github.com/mercadito/tienda.git\ngit push -u origin main\n@beto git clone https://github.com/mercadito/tienda.git\n@beto cd tienda\n@beto echo \"Lunes a sábado de 9 a 20\" > horarios.txt\n@beto git add .\n@beto git commit -m \"Agrega los horarios\"\n@beto git push",
+    "solucion": "git pull\necho \"Av. Colón 1234\" > direccion.txt\ngit add .\ngit commit -m \"Agrega la dirección\"\ngit push",
+    "pistas": [
+      "Empezá por traer lo de Beto con `git pull`; así tu commit queda arriba del suyo.",
+      "Después es el ciclo de siempre (archivo, `git add`, `git commit`) y al final `git push`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Creá un repositorio vacío en [github.com/new](https://github.com/new), sin README ni .gitignore, y subí el tuyo." },
+        { "tipo": "comando", "comando": "git push -u origin main" }
+      ],
+      "resultadoEsperado": "Al recargar la página de GitHub ves tus archivos y tus commits."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué diferencia hay entre `git fetch` y `git pull`?",
+      "opciones": [
+        { "texto": "fetch descarga sin tocar tu rama; pull además la une con lo que llegó.", "correcta": true, "explicacion": "Por eso fetch es seguro en cualquier momento." },
+        { "texto": "fetch sube y pull baja.", "correcta": false, "explicacion": "Subir es git push." },
+        { "texto": "Son lo mismo.", "correcta": false, "explicacion": "pull es un fetch seguido de un merge o un rebase." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué es `origin/main`?",
+      "opciones": [
+        { "texto": "Una copia de seguridad de tu main.", "correcta": false, "explicacion": "Es un registro de la rama del remoto." },
+        { "texto": "Cómo estaba main en GitHub la última vez que hiciste fetch, pull o push.", "correcta": true, "explicacion": "Puede estar desactualizada." },
+        { "texto": "La rama main de GitHub, en vivo.", "correcta": false, "explicacion": "No se entera de lo nuevo hasta el próximo fetch." }
+      ]
+    },
+    {
+      "pregunta": "¿Para qué sirve `-u` en `git push -u origin main`?",
+      "opciones": [
+        { "texto": "Para recordar con qué rama del remoto va la tuya.", "correcta": true, "explicacion": "Después alcanza con git push y git pull." },
+        { "texto": "Para actualizar GitHub a la fuerza.", "correcta": false, "explicacion": "Eso es --force." }
+      ]
+    }
+  ]
+}

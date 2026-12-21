@@ -1,0 +1,73 @@
+{
+  "id": "deshacer",
+  "titulo": "Deshacer sin miedo",
+  "minutos": 14,
+  "objetivo": "elegir entre restore, reset y revert según dónde esté el error.",
+  "explicacion": [
+    { "tipo": "texto", "md": "La pregunta no es \"cómo deshago\", sino **dónde está el error**. Hay cuatro casos." },
+    { "tipo": "texto", "md": "**1. Está en tu carpeta, sin agregar.** `git restore` devuelve el archivo a como estaba:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "echo \"borrador sin sentido\" > precios.txt\ngit diff\ngit restore precios.txt\ngit status", "ejecutable": true, "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"" },
+    { "tipo": "nota", "variante": "error-comun", "md": "Ese cambio nunca estuvo en un commit, así que **no hay forma de recuperarlo**. Es uno de los pocos comandos de Git que pierden trabajo de verdad. Corré `git diff` antes." },
+    { "tipo": "texto", "md": "**2. Ya lo agregaste, pero no querés que entre.** `git restore --staged` lo saca del índice y deja el archivo como está:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "echo \"notas para mí\" > notas.txt\ngit add .\ngit restore --staged notas.txt\ngit status", "ejecutable": true },
+    { "tipo": "texto", "md": "**3. Está en tu último commit y no lo subiste.** `git reset` mueve la rama hacia atrás. Qué pasa con los cambios depende de la opción:" },
+    { "tipo": "lista", "items": [ "`--soft`: quedan en el índice, listos para otro commit.", "sin opción (`--mixed`): quedan en tu carpeta, sin agregar.", "`--hard`: se borran de tu carpeta." ] },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "echo \"Mate 95000\" >> precios.txt\ngit commit -am \"Suma el mate\"\ngit reset --soft HEAD~1\ngit status\ngit commit -m \"Suma el mate, con el precio a revisar\"", "ejecutable": true },
+    { "tipo": "texto", "md": "Mirá el dibujo: el commit viejo quedó punteado. Ninguna rama lo usa, pero todavía existe. En la lección de rescate vas a ver cómo traerlo de vuelta." },
+    { "tipo": "texto", "md": "**4. Está en un commit que ya subiste.** Otros ya lo tienen, así que no se borra: se hace un commit nuevo que lo da vuelta." },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git log --oneline\ngit revert HEAD\ngit log --oneline", "ejecutable": true },
+    { "tipo": "texto", "md": "`revert` agrega historia en vez de cambiarla. Por eso es la opción segura en una rama compartida." },
+    { "tipo": "nota", "variante": "comparacion", "md": "Para dejar la rama igual que en el servidor y descartar lo tuyo: `git fetch` y `git reset --hard origin/main`. Antes mirá `git status`: los cambios sin commitear se pierden.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "video": { "id": "MManOxBfrTQ", "titulo": "Guía definitiva para DESHACER en GIT (Reset, Revert, Rebase)", "canal": "Camba Code Labs", "inicio": 0, "fin": 1108, "idioma": "es" },
+    "docs": [
+      { "titulo": "Pro Git: Deshacer cosas", "url": "https://git-scm.com/book/es/v2/Fundamentos-de-Git-Deshacer-Cosas" },
+      { "titulo": "git-scm.com: git reset", "url": "https://git-scm.com/docs/git-reset" },
+      { "titulo": "git-scm.com: git revert", "url": "https://git-scm.com/docs/git-revert" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "git",
+    "enunciado": "El último commit subió un precio equivocado y **ya está en GitHub**. Deshacelo sin borrar historia y subí el arreglo.",
+    "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\ngit remote add origin https://github.com/mercadito/tienda.git\ngit push -u origin main\necho \"Mate 95000\" >> precios.txt\ngit commit -am \"Suma el mate\"\ngit push",
+    "solucion": "git revert HEAD\ngit push",
+    "pistas": [
+      "Como el commit ya se compartió, `reset` no va: hay que agregar un commit que lo dé vuelta.",
+      "`git revert HEAD` crea ese commit. Después falta subirlo con `git push`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "En un repositorio de prueba, hacé un commit de más y probá las tres versiones de reset. Mirá `git status` después de cada una." },
+        { "tipo": "comando", "comando": "git reset --soft HEAD~1" }
+      ],
+      "resultadoEsperado": "Con `--soft` el cambio queda preparado, sin opción queda sin preparar y con `--hard` desaparece."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "Hiciste un commit con un error y ya lo subiste a main. ¿Qué usás?",
+      "opciones": [
+        { "texto": "git revert", "correcta": true, "explicacion": "Agrega un commit que lo deshace, sin tocar lo que otros ya tienen." },
+        { "texto": "git reset --hard y git push --force", "correcta": false, "explicacion": "Cambiás historia que otros ya descargaron." },
+        { "texto": "git restore", "correcta": false, "explicacion": "Restaura archivos, no commits." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué diferencia hay entre `reset --soft` y `reset --hard`?",
+      "opciones": [
+        { "texto": "--soft es para ramas y --hard para archivos.", "correcta": false, "explicacion": "Los dos mueven la rama actual." },
+        { "texto": "--soft conserva los cambios listos para commitear; --hard los borra de tu carpeta.", "correcta": true, "explicacion": "Los dos mueven la rama al mismo lugar." },
+        { "texto": "--soft deshace un commit y --hard deshace todos.", "correcta": false, "explicacion": "Los dos van hasta el commit que les digas." }
+      ]
+    },
+    {
+      "pregunta": "Corriste `git restore precios.txt` sobre un cambio que nunca commiteaste. ¿Se puede recuperar?",
+      "opciones": [
+        { "texto": "Sí, con git revert.", "correcta": false, "explicacion": "Revert trabaja sobre commits." },
+        { "texto": "Sí, con git log.", "correcta": false, "explicacion": "El log solo muestra commits." },
+        { "texto": "No con Git: nunca estuvo en un commit.", "correcta": true, "explicacion": "Quizás tu editor lo tenga en su historial local." }
+      ]
+    }
+  ]
+}

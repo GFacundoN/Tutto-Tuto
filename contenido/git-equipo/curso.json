@@ -1,0 +1,395 @@
+{
+  "id": "git-equipo",
+  "titulo": "Git y trabajo en equipo",
+  "descripcion": "Ramas, conflictos, pull requests y revisiones de código, con un Git de práctica que dibuja el historial mientras escribís.",
+  "color": "#f05032",
+  "logo": "git-equipo/logo.svg",
+  "versionHerramienta": "Git 2",
+  "tituloComparacion": "Si ya programás",
+  "caminos": {
+    "navegador": "Sin instalar nada. Los comandos corren en un Git de práctica dentro del navegador, con el historial dibujado al lado y un compañero de equipo, Beto, que también sube cambios.",
+    "local": "Usás Git en tu PC y GitHub, con un repositorio tuyo. Cada lección suma un paso para hacer en tu terminal."
+  },
+  "versiones": [
+    {
+      "id": "semana",
+      "titulo": "En una semana",
+      "descripcion": "Para quien ya programa y usa Git con tres comandos aprendidos de memoria. Entendés qué hace cada uno y salís resolviendo conflictos, ordenando tu rama y trabajando con pull requests. Alrededor de 1 hora por día.",
+      "niveles": [
+        {
+          "id": "n0",
+          "dia": "Día 1",
+          "titulo": "Commits que sirven",
+          "descripcion": "Elegir qué entra en cada commit y leer el historial.",
+          "lecciones": [
+            "primer-commit",
+            "que-entra-en-un-commit",
+            "historial"
+          ]
+        },
+        {
+          "id": "n1",
+          "dia": "Día 2",
+          "titulo": "Deshacer y separar",
+          "descripcion": "Volver atrás según dónde esté el error y trabajar en ramas.",
+          "lecciones": [
+            "deshacer",
+            "ramas",
+            "merge"
+          ]
+        },
+        {
+          "id": "n2",
+          "dia": "Día 3",
+          "titulo": "Trabajar con otros",
+          "descripcion": "Conflictos, GitHub y qué hacer cuando rechaza tu push.",
+          "lecciones": [
+            "conflictos",
+            "remotos",
+            "push-rechazado"
+          ]
+        },
+        {
+          "id": "n3",
+          "dia": "Día 4",
+          "titulo": "Tu rama, en orden",
+          "descripcion": "Pull requests, rebase y apartar cambios a medias.",
+          "lecciones": [
+            "pull-requests",
+            "rebase",
+            "stash"
+          ]
+        },
+        {
+          "id": "n4",
+          "dia": "Día 5",
+          "titulo": "Rescatar y publicar",
+          "descripcion": "Recuperar lo perdido, limpiar commits y marcar versiones.",
+          "lecciones": [
+            "rescate",
+            "historial-limpio",
+            "cherry-pick-y-tags"
+          ]
+        },
+        {
+          "id": "n5",
+          "dia": "Día 6",
+          "titulo": "El equipo",
+          "descripcion": "Revisar código, elegir un flujo y ordenar las tareas.",
+          "lecciones": [
+            "code-review",
+            "flujo-de-equipo",
+            "tablero"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "principiantes",
+      "titulo": "Desde cero",
+      "descripcion": "Para quien nunca usó Git. Empieza por qué problema resuelve y llega a trabajar con pull requests, probando cada comando en el navegador. A tu ritmo.",
+      "niveles": [
+        {
+          "id": "f",
+          "titulo": "Antes de empezar",
+          "descripcion": "Qué guarda Git y por qué no es lo mismo que GitHub.",
+          "lecciones": [
+            "que-es-git"
+          ]
+        },
+        {
+          "id": "n0",
+          "titulo": "Guardar tu trabajo",
+          "descripcion": "Tu primer commit, qué dejar afuera y cómo mirar para atrás.",
+          "lecciones": [
+            "primer-commit",
+            "que-entra-en-un-commit",
+            "historial"
+          ]
+        },
+        {
+          "id": "n1",
+          "titulo": "Equivocarte tranquilo",
+          "descripcion": "Deshacer cambios y recuperar lo que parecía perdido.",
+          "lecciones": [
+            "deshacer",
+            "rescate"
+          ]
+        },
+        {
+          "id": "n2",
+          "titulo": "Ramas",
+          "descripcion": "Trabajar aparte, unir y resolver conflictos.",
+          "lecciones": [
+            "ramas",
+            "merge",
+            "conflictos"
+          ]
+        },
+        {
+          "id": "n3",
+          "titulo": "GitHub",
+          "descripcion": "Subir tu código, traer el de otros y pedir que lo unan.",
+          "lecciones": [
+            "remotos",
+            "push-rechazado",
+            "pull-requests"
+          ]
+        },
+        {
+          "id": "n4",
+          "titulo": "En equipo",
+          "descripcion": "Revisar código, acordar cómo trabajar y organizar las tareas.",
+          "lecciones": [
+            "code-review",
+            "flujo-de-equipo",
+            "tablero"
+          ]
+        }
+      ]
+    }
+  ],
+  "instalacion": [
+    {
+      "tipo": "texto",
+      "md": "Para el camino local necesitás **Git** en tu PC y una cuenta gratuita en GitHub."
+    },
+    {
+      "tipo": "texto",
+      "md": "**1. Instalá Git.** En Windows, bajalo de [git-scm.com](https://git-scm.com/downloads/win) o instalalo desde PowerShell. Las opciones que vienen marcadas están bien. Trae también **Git Bash**, una consola donde los comandos de Linux funcionan igual que en el curso."
+    },
+    {
+      "tipo": "comando",
+      "comando": "winget install --id Git.Git -e --source winget"
+    },
+    {
+      "tipo": "texto",
+      "md": "En macOS, `xcode-select --install`. En Ubuntu o Debian, `sudo apt install git`."
+    },
+    {
+      "tipo": "texto",
+      "md": "**2. Comprobalo** en una terminal nueva:"
+    },
+    {
+      "tipo": "comando",
+      "comando": "git --version"
+    },
+    {
+      "tipo": "texto",
+      "md": "**3. Decile quién sos.** Ese nombre y ese email quedan en cada commit. Usá el mismo email que en GitHub:"
+    },
+    {
+      "tipo": "comando",
+      "comando": "git config --global user.name \"Tu nombre\"\ngit config --global user.email \"tu@email.com\""
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "Los commits son públicos si el repositorio lo es, y el email también. GitHub te da uno para no mostrar el tuyo: está en [Settings → Emails](https://github.com/settings/emails), termina en `@users.noreply.github.com`."
+    },
+    {
+      "tipo": "texto",
+      "md": "**4. Dos ajustes que evitan problemas.** Que la primera rama se llame `main` y que los mensajes se escriban en VS Code en vez de en Vim:"
+    },
+    {
+      "tipo": "comando",
+      "comando": "git config --global init.defaultBranch main\ngit config --global core.editor \"code --wait\""
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Si Git te abrió una pantalla rara de la que no podés salir, es Vim. Apretá Esc, escribí `:q!` y Enter para salir sin guardar."
+    },
+    {
+      "tipo": "texto",
+      "md": "**5. Creá tu cuenta en [GitHub](https://github.com/signup).** La primera vez que hagas `git push`, Git Credential Manager te abre el navegador para ingresar."
+    }
+  ],
+  "proyectoFinal": {
+    "titulo": "Un repositorio que da gusto abrir",
+    "descripcion": [
+      {
+        "tipo": "texto",
+        "md": "Elegí un proyecto tuyo, chico, y llevalo a GitHub como si mañana se sumara una persona al equipo. No importa qué hace el programa: importa que alguien que no te conoce lo entienda leyendo el historial, los pull requests y el tablero."
+      },
+      {
+        "tipo": "texto",
+        "md": "Si podés, hacelo con otra persona y revísense los PR. Si trabajás solo, cloná el repositorio en dos carpetas y hacé los dos papeles: vas a pasar por un push rechazado y un conflicto de verdad."
+      },
+      {
+        "tipo": "texto",
+        "md": "Marcá cada punto cuando lo cumplas. La prueba final: pedile a alguien que clone el repositorio, lo levante siguiendo el README y te cuente, mirando solo GitHub, qué se hizo esta semana."
+      }
+    ],
+    "criterios": [
+      {
+        "id": "gitignore",
+        "texto": "El repositorio tiene un .gitignore desde el primer commit y no hay claves ni dependencias en ningún commit.",
+        "leccion": "que-entra-en-un-commit"
+      },
+      {
+        "id": "commits",
+        "texto": "Hay al menos diez commits, cada uno con una sola idea y un mensaje que se entiende solo.",
+        "leccion": "primer-commit"
+      },
+      {
+        "id": "convencion",
+        "texto": "Todos los mensajes siguen el mismo formato.",
+        "leccion": "historial-limpio"
+      },
+      {
+        "id": "readme",
+        "texto": "El README explica qué es el proyecto y cómo levantarlo, y se probó desde un clon nuevo.",
+        "leccion": "remotos"
+      },
+      {
+        "id": "ramas",
+        "texto": "Cada cambio salió de una rama corta con un nombre que dice de qué se trata.",
+        "leccion": "ramas"
+      },
+      {
+        "id": "protegida",
+        "texto": "main está protegida: GitHub rechaza un push directo.",
+        "leccion": "flujo-de-equipo"
+      },
+      {
+        "id": "prs",
+        "texto": "Hay al menos tres pull requests unidos, con qué cambia, por qué y cómo probarlo.",
+        "leccion": "pull-requests"
+      },
+      {
+        "id": "revision",
+        "texto": "Al menos un PR recibió un comentario que pedía un cambio, y el cambio se hizo en la misma rama.",
+        "leccion": "code-review"
+      },
+      {
+        "id": "tests",
+        "texto": "Los tests (o al menos el build) corren solos en cada PR.",
+        "leccion": "flujo-de-equipo"
+      },
+      {
+        "id": "conflicto",
+        "texto": "Resolviste un conflicto real y el resultado combina los dos cambios.",
+        "leccion": "conflictos"
+      },
+      {
+        "id": "revert",
+        "texto": "Deshiciste un cambio que ya estaba en main con git revert.",
+        "leccion": "deshacer"
+      },
+      {
+        "id": "tablero",
+        "texto": "El tablero tiene tarjetas con su lista de \"está lista cuando\", enlazadas a los PR.",
+        "leccion": "tablero"
+      },
+      {
+        "id": "version",
+        "texto": "La primera versión está marcada con un tag anotado y tiene su Release en GitHub.",
+        "leccion": "cherry-pick-y-tags"
+      }
+    ]
+  },
+  "referencia": [
+    {
+      "titulo": "Todos los días",
+      "items": [
+        {
+          "titulo": "Mirar cómo está todo",
+          "codigo": "git status\ngit diff            # lo que no agregaste\ngit diff --staged   # lo que va a entrar"
+        },
+        {
+          "titulo": "Guardar",
+          "codigo": "git add archivo.txt\ngit commit -m \"Corrige el total\"\n\n# agrega lo que Git ya sigue y commitea\ngit commit -am \"Corrige el total\"",
+          "nota": "-am no incluye archivos nuevos."
+        },
+        {
+          "titulo": "Ver el historial",
+          "codigo": "git log --oneline --graph --all\ngit show abc1234\ngit log -p -- archivo.txt\ngit blame archivo.txt"
+        }
+      ]
+    },
+    {
+      "titulo": "Ramas",
+      "items": [
+        {
+          "titulo": "Crear y cambiar",
+          "codigo": "git switch -c feature/envios\ngit switch main\ngit switch -            # la anterior"
+        },
+        {
+          "titulo": "Unir",
+          "codigo": "git switch main\ngit merge feature/envios\ngit branch -d feature/envios"
+        },
+        {
+          "titulo": "Poner al día tu rama",
+          "codigo": "git fetch\ngit rebase origin/main\ngit push --force-with-lease",
+          "nota": "Solo si nadie más trabaja en esa rama."
+        },
+        {
+          "titulo": "Conflicto",
+          "codigo": "git status              # qué archivos\n# editar y borrar las marcas\ngit add archivo.txt\ngit commit              # si era un merge\ngit rebase --continue   # si era un rebase\n\ngit merge --abort       # volver atrás"
+        }
+      ]
+    },
+    {
+      "titulo": "GitHub",
+      "items": [
+        {
+          "titulo": "Conectar y subir",
+          "codigo": "git remote add origin <url>\ngit push -u origin main\ngit push"
+        },
+        {
+          "titulo": "Traer",
+          "codigo": "git fetch           # solo mirar\ngit pull --rebase   # traer y poner lo tuyo arriba"
+        },
+        {
+          "titulo": "Limpiar ramas viejas",
+          "codigo": "git fetch --prune\ngit branch --merged"
+        }
+      ]
+    },
+    {
+      "titulo": "Deshacer",
+      "items": [
+        {
+          "titulo": "Un archivo sin commitear",
+          "codigo": "git restore archivo.txt            # pierde el cambio\ngit restore --staged archivo.txt   # solo lo saca del add"
+        },
+        {
+          "titulo": "El último commit, sin subir",
+          "codigo": "git commit --amend            # corregirlo\ngit reset --soft HEAD~1       # deshacerlo y conservar los cambios\ngit reset --hard HEAD~1       # deshacerlo y borrar los cambios"
+        },
+        {
+          "titulo": "Un commit ya subido",
+          "codigo": "git revert abc1234\ngit push"
+        },
+        {
+          "titulo": "Recuperar algo perdido",
+          "codigo": "git reflog\ngit branch rescate HEAD@{2}",
+          "nota": "Sirve para lo que alguna vez estuvo en un commit."
+        }
+      ]
+    },
+    {
+      "titulo": "Cada tanto",
+      "items": [
+        {
+          "titulo": "Apartar algo a medias",
+          "codigo": "git stash push -u -m \"a medias\"\ngit stash list\ngit stash pop"
+        },
+        {
+          "titulo": "Copiar un commit",
+          "codigo": "git switch version-1.0\ngit cherry-pick abc1234"
+        },
+        {
+          "titulo": "Marcar una versión",
+          "codigo": "git tag -a v1.2.0 -m \"Suma los envíos\"\ngit push origin v1.2.0"
+        },
+        {
+          "titulo": "Sacar un archivo del repositorio sin borrarlo",
+          "codigo": "git rm --cached .env\ngit commit -m \"Deja de seguir .env\"",
+          "nota": "Sigue en los commits viejos: si era una clave, cambiala."
+        }
+      ]
+    }
+  ]
+}

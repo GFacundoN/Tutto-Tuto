@@ -1,0 +1,91 @@
+{
+  "id": "historial",
+  "titulo": "Leer el historial",
+  "minutos": 10,
+  "objetivo": "encontrar qué cambió, cuándo y por qué con log, show y diff.",
+  "explicacion": [
+    { "tipo": "texto", "md": "El historial no es un archivo que se guarda por las dudas: es la mejor documentación del proyecto. Cuando una línea te parece rara, el commit que la agregó suele explicar por qué está." },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git log\ngit log --oneline\ngit log --oneline -2", "ejecutable": true, "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\necho \"Mate 9500\" >> precios.txt\ngit commit -am \"Suma el mate\"\necho \"Yerba 5200\" > precios.txt\necho \"Café 7800\" >> precios.txt\necho \"Mate 9500\" >> precios.txt\ngit commit -am \"Actualiza el precio de la yerba\"" },
+    { "tipo": "texto", "md": "La versión larga muestra el hash completo, autor, fecha y mensaje. `--oneline` deja una línea por commit y alcanza casi siempre. Los primeros siete caracteres del hash son suficientes para nombrar un commit." },
+    { "tipo": "texto", "md": "Al lado del último ves `(HEAD -> main)`. **HEAD** es \"dónde estás parado\": ahora, en la rama `main`, en su último commit. Desde ahí podés contar para atrás: `HEAD~1` es el anterior, `HEAD~2` el anterior a ese." },
+    { "tipo": "texto", "md": "Para ver qué hizo un commit, `git show`:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git show\ngit show HEAD~2\ngit show --stat HEAD~1", "ejecutable": true },
+    { "tipo": "texto", "md": "Y para comparar dos puntos cualquiera, `git diff`:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git diff HEAD~2 HEAD\ngit diff HEAD~2 HEAD -- precios.txt", "ejecutable": true },
+    { "tipo": "texto", "md": "También se puede buscar. `-- archivo` deja solo los commits que lo tocaron, `--grep` busca en los mensajes y `--author` por persona:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git log --oneline -- LEEME.md\ngit log --oneline --grep yerba\ngit log --oneline --author Ana", "ejecutable": true },
+    { "tipo": "nota", "variante": "dato", "md": "En tu PC, un `log` largo se abre en un lector: bajás con la flecha o la barra espaciadora y salís con la tecla `q`." },
+    { "tipo": "nota", "variante": "comparacion", "md": "`git blame archivo` muestra qué commit escribió cada línea. En IntelliJ es *Annotate with Git Blame* sobre el margen, y en VS Code lo muestra la extensión GitLens.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "video": { "id": "h8FrNLDjmgc", "titulo": "Cómo Ver el Historial de Cambios (Commits) con git log", "canal": "TheHarryCode", "inicio": 0, "fin": 245, "idioma": "es" },
+    "docs": [
+      { "titulo": "Pro Git: Ver el historial de confirmaciones", "url": "https://git-scm.com/book/es/v2/Fundamentos-de-Git-Ver-el-Historial-de-Confirmaciones" },
+      { "titulo": "git-scm.com: git log", "url": "https://git-scm.com/docs/git-log" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "terminal",
+    "enunciado": "Una clienta avisa que la yerba subió de golpe. Encontrá el commit usando la terminal.",
+    "pasos": [
+      {
+        "consigna": "Mostrá el historial con una línea por commit.",
+        "soluciones": [
+          "git log --oneline"
+        ],
+        "salida": "9f1c2ab (HEAD -> main) Suma el azúcar\n41d7e0c Actualiza el precio de la yerba\n21ac410 Agrega la lista de precios"
+      },
+      {
+        "consigna": "Mostrá solo los commits que tocaron precios.txt, una línea por commit.",
+        "soluciones": [
+          "git log --oneline -- precios.txt",
+          "git log --oneline precios.txt"
+        ],
+        "salida": "9f1c2ab (HEAD -> main) Suma el azúcar\n41d7e0c Actualiza el precio de la yerba\n21ac410 Agrega la lista de precios"
+      },
+      {
+        "consigna": "Mostrá qué cambió el commit 41d7e0c.",
+        "soluciones": [
+          "git show 41d7e0c"
+        ],
+        "salida": "-Yerba 4500\n+Yerba 5200"
+      }
+    ],
+    "pistas": [
+      "Los tres comandos ya los viste: dos son `git log` con opciones y el último es `git show`.",
+      "Para limitar el log a un archivo se agrega al final `-- precios.txt`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "En un proyecto tuyo, elegí un archivo y mirá su historia con los cambios incluidos." },
+        { "tipo": "comando", "comando": "git log -p -- README.md" }
+      ],
+      "resultadoEsperado": "Ves cada commit que tocó ese archivo, con sus líneas agregadas y borradas."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué es HEAD?",
+      "opciones": [
+        { "texto": "El commit en el que estás parado ahora.", "correcta": true, "explicacion": "Casi siempre, el último de tu rama." },
+        { "texto": "El primer commit del repositorio.", "correcta": false, "explicacion": "Es al revés: suele ser el más nuevo." },
+        { "texto": "La copia que está en GitHub.", "correcta": false, "explicacion": "Esa es origin/main." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué commit es `HEAD~2`?",
+      "opciones": [
+        { "texto": "El que viene dos commits después.", "correcta": false, "explicacion": "Con ~ solo se va hacia atrás." },
+        { "texto": "El que está dos commits antes del actual.", "correcta": true, "explicacion": "HEAD~1 es el anterior y HEAD~2, el anterior a ese." },
+        { "texto": "El segundo commit del proyecto.", "correcta": false, "explicacion": "Se cuenta desde donde estás, para atrás." }
+      ]
+    },
+    {
+      "pregunta": "Querés saber por qué una línea está como está. ¿Qué te ayuda más?",
+      "opciones": [
+        { "texto": "Buscar el commit que la cambió y leer su mensaje.", "correcta": true, "explicacion": "Con git log sobre el archivo o con git blame." },
+        { "texto": "Mirar la fecha de modificación del archivo.", "correcta": false, "explicacion": "No dice quién ni por qué." }
+      ]
+    }
+  ]
+}

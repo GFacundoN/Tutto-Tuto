@@ -1,0 +1,70 @@
+{
+  "id": "cherry-pick-y-tags",
+  "titulo": "Publicar versiones: tags y cherry-pick",
+  "minutos": 11,
+  "objetivo": "marcar una versión con un tag y llevar un arreglo puntual a otra rama.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Hoy publicás Mercadito. Mañana alguien reporta un error \"en la versión 1.0\" y necesitás saber exactamente qué código era. Para eso están los **tags**: etiquetas que, a diferencia de una rama, no se mueven." },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git tag -a v1.0.0 -m \"Primera versión pública\"\ngit tag\ngit show v1.0.0\ngit push origin v1.0.0", "ejecutable": true, "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\ngit remote add origin https://github.com/mercadito/tienda.git\ngit push -u origin main" },
+    { "tipo": "texto", "md": "Con `-a` el tag es **anotado**: guarda quién, cuándo y un mensaje. Es el que se usa para versiones. Los tags no se suben con un `git push` común: hay que nombrarlos o usar `git push --tags`." },
+    { "tipo": "texto", "md": "El número sigue el **versionado semántico**, `MAYOR.MENOR.PARCHE`:" },
+    { "tipo": "lista", "items": [ "`1.0.1`: arreglos, nada nuevo.", "`1.1.0`: algo nuevo que no rompe lo que había.", "`2.0.0`: un cambio que obliga a quien lo usa a adaptarse." ] },
+    { "tipo": "texto", "md": "**Un arreglo para la versión publicada.** `main` ya tiene cosas nuevas sin terminar y encima un arreglo importante. Querés llevar **solo el arreglo** a la 1.0. Eso hace `git cherry-pick`: copia un commit a la rama en la que estás." },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git branch version-1.0\necho \"Ofertas: en construcción\" > ofertas.txt\ngit add .\ngit commit -m \"Empieza las ofertas\"\necho \"Yerba 5200\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit commit -am \"Corrige el precio de la yerba\"\ngit switch version-1.0\ngit cherry-pick main\ngit log --oneline --graph --all", "ejecutable": true },
+    { "tipo": "texto", "md": "`git cherry-pick main` copia **un** commit: el último de `main`. También se le puede dar un hash. El arreglo quedó en las dos ramas, como dos commits distintos con el mismo cambio, y las ofertas a medias no viajaron." },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git tag -a v1.0.1 -m \"Corrige el precio de la yerba\"\ngit push origin version-1.0 v1.0.1", "ejecutable": true },
+    { "tipo": "nota", "variante": "dato", "md": "En GitHub, un tag se puede convertir en una **Release**, con sus notas y archivos para descargar. Muchos equipos publican solos cuando aparece un tag nuevo, con GitHub Actions." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Si te encontrás haciendo cherry-pick todos los días, probablemente lo que necesitás es un merge. Está pensado para la excepción." }
+  ],
+  "recursos": {
+    "video": { "id": "odlxs6hnN2w", "titulo": "Salva tu rama de git con cherry-pick", "canal": "codigofacilito", "inicio": 0, "fin": 193, "idioma": "es" },
+    "docs": [
+      { "titulo": "Pro Git: Etiquetado", "url": "https://git-scm.com/book/es/v2/Fundamentos-de-Git-Etiquetado" },
+      { "titulo": "git-scm.com: git cherry-pick", "url": "https://git-scm.com/docs/git-cherry-pick" },
+      { "titulo": "Versionado semántico en español", "url": "https://semver.org/lang/es/" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "git",
+    "enunciado": "En `main` hay un arreglo, que es su último commit, y la rama `version-1.0` lo necesita. Llevalo sin traer el resto y marcá el resultado con el tag anotado `v1.0.1`. Terminá en `version-1.0`.",
+    "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\ngit tag -a v1.0.0 -m \"Primera versión\"\ngit branch version-1.0\necho \"Ofertas: en construcción\" > ofertas.txt\ngit add .\ngit commit -m \"Empieza las ofertas\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 8700\" >> precios.txt\ngit commit -am \"Corrige el precio del café\"",
+    "solucion": "git switch version-1.0\ngit cherry-pick main\ngit tag -a v1.0.1 -m \"Corrige el precio del café\"",
+    "pistas": [
+      "El cherry-pick copia el commit a la rama en la que estás, así que primero cambiá a `version-1.0`.",
+      "`git cherry-pick main` toma el último commit de main. El tag anotado lleva mensaje: `git tag -a v1.0.1 -m \"...\"`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Marcá una versión en un proyecto tuyo y subila." },
+        { "tipo": "comando", "comando": "git tag -a v0.1.0 -m \"Primera versión\"\ngit push origin v0.1.0" }
+      ],
+      "resultadoEsperado": "En la página del repositorio en GitHub, la sección Tags muestra v0.1.0."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿En qué se diferencia un tag de una rama?",
+      "opciones": [
+        { "texto": "En nada, es un sinónimo.", "correcta": false, "explicacion": "Los dos son etiquetas, pero solo la rama se mueve." },
+        { "texto": "El tag queda fijo en su commit; la rama avanza con cada commit nuevo.", "correcta": true, "explicacion": "Por eso sirve para marcar versiones." },
+        { "texto": "El tag guarda archivos y la rama commits.", "correcta": false, "explicacion": "Los dos apuntan a un commit." }
+      ]
+    },
+    {
+      "pregunta": "Tu biblioteca va por la 1.4.2 y agregás una función nueva sin romper nada. ¿Qué versión sigue?",
+      "opciones": [
+        { "texto": "2.0.0", "correcta": false, "explicacion": "Ese es para cambios que rompen compatibilidad." },
+        { "texto": "1.5.0", "correcta": true, "explicacion": "Sube el número del medio y el último vuelve a cero." },
+        { "texto": "1.4.3", "correcta": false, "explicacion": "Ese es para arreglos." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué hace `git cherry-pick abc1234`?",
+      "opciones": [
+        { "texto": "Une la rama que contiene ese commit.", "correcta": false, "explicacion": "Trae uno solo." },
+        { "texto": "Copia ese commit a la rama actual, como un commit nuevo.", "correcta": true, "explicacion": "El original sigue donde estaba." },
+        { "texto": "Mueve el commit de una rama a otra.", "correcta": false, "explicacion": "No lo saca de la rama original." }
+      ]
+    }
+  ]
+}

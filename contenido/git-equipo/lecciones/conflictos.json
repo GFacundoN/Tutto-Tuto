@@ -1,0 +1,71 @@
+{
+  "id": "conflictos",
+  "titulo": "Resolver un conflicto",
+  "minutos": 13,
+  "objetivo": "leer las marcas de un conflicto, decidir qué queda y terminar el merge.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Un conflicto no es un error: es una pregunta. Dos ramas cambiaron **las mismas líneas** de formas distintas y Git no puede saber cuál vale. Frena y te pide que decidas." },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git merge oferta\ngit status\ncat precios.txt", "ejecutable": true, "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\ngit switch -c oferta\necho \"Yerba 3900\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit commit -am \"Baja la yerba por la oferta\"\ngit switch main\necho \"Yerba 5200\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit commit -am \"Actualiza el precio de la yerba\"" },
+    { "tipo": "texto", "md": "Git escribió las dos versiones dentro del archivo:" },
+    { "tipo": "codigo", "lenguaje": "text", "codigo": "<<<<<<< HEAD\nYerba 5200\n=======\nYerba 3900\n>>>>>>> oferta\nCafé 7800", "archivo": "precios.txt" },
+    { "tipo": "lista", "items": [ "Entre `<<<<<<< HEAD` y `=======` está **lo tuyo**: la rama en la que estás.", "Entre `=======` y `>>>>>>> oferta`, **lo que llega**.", "Lo que está afuera de las marcas (`Café 7800`) no tuvo problema." ] },
+    { "tipo": "texto", "md": "Se resuelve en tres pasos:" },
+    { "tipo": "lista", "ordenada": true, "items": [ "Editás el archivo hasta que quede como tiene que quedar y borrás las tres marcas.", "`git add` avisa que ese archivo está resuelto.", "`git commit` termina el merge." ] },
+    { "tipo": "texto", "md": "En el laboratorio abrí `precios.txt` desde **Tu carpeta**, editalo y tocá **Guardar**. O corré estos comandos, que lo escriben de nuevo:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "echo \"Yerba 3900\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add precios.txt\ngit status\ngit commit -m \"Une la oferta de yerba\"", "ejecutable": true },
+    { "tipo": "texto", "md": "Elegir no siempre es \"uno u otro\". A veces hay que combinar los dos cambios, y para eso hace falta entender qué quiso hacer cada persona. Si no lo tenés claro, preguntale." },
+    { "tipo": "texto", "md": "**¿Te arrepentiste?** Mientras el merge está a medias, `git merge --abort` deja todo como antes de empezar." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Commitear el archivo con las marcas adentro. Git no lo impide si hiciste `git add`. Antes del commit buscá `<<<<<<<` en el proyecto y corré los tests: que no haya conflicto no significa que el código funcione." },
+    { "tipo": "nota", "variante": "dato", "md": "VS Code muestra botones encima de cada conflicto (*Accept Current Change*, *Accept Incoming Change*, *Accept Both Changes*). Hacen lo mismo que editar a mano." }
+  ],
+  "recursos": {
+    "video": { "id": "ufN38CUhfVU", "titulo": "¿Cómo usar GIT MERGE y RESOLVER CONFLICTOS?", "canal": "Alpaca Tech", "inicio": 0, "fin": 370, "idioma": "es" },
+    "docs": [
+      { "titulo": "Pro Git: Principales conflictos que pueden surgir", "url": "https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Procedimientos-B%C3%A1sicos-para-Ramificar-y-Fusionar" },
+      { "titulo": "GitHub Docs: Resolver un conflicto con la línea de comandos", "url": "https://docs.github.com/es/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-using-the-command-line" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "git",
+    "enunciado": "Uní la rama `horario-verano` a `main`. Va a haber un conflicto en `horarios.txt`: el resultado tiene que tener **una sola línea**, `Lunes a sábado de 8 a 21`, que toma los días de `main` y las horas de la rama.",
+    "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\necho \"Lunes a viernes de 9 a 20\" > horarios.txt\ngit add .\ngit commit -m \"Agrega los horarios\"\ngit switch -c horario-verano\necho \"Lunes a viernes de 8 a 21\" > horarios.txt\ngit commit -am \"Extiende el horario en verano\"\ngit switch main\necho \"Lunes a sábado de 9 a 20\" > horarios.txt\ngit commit -am \"Abre los sábados\"",
+    "solucion": "git merge horario-verano\necho \"Lunes a sábado de 8 a 21\" > horarios.txt\ngit add horarios.txt\ngit commit -m \"Une el horario de verano\"",
+    "pistas": [
+      "Empezá con `git merge horario-verano`. Después abrí `horarios.txt` y dejá una sola línea, sin marcas.",
+      "Con el archivo arreglado faltan dos comandos: `git add horarios.txt` y `git commit -m \"...\"`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Provocá uno en tu repositorio: cambiá la misma línea en dos ramas y uní. Resolvelo desde tu editor." },
+        { "tipo": "comando", "comando": "git merge otra-rama" }
+      ],
+      "resultadoEsperado": "`git status` dice que no hay nada para commitear y el archivo no tiene marcas."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Cuándo aparece un conflicto?",
+      "opciones": [
+        { "texto": "Cada vez que dos personas tocan el mismo archivo.", "correcta": false, "explicacion": "Si tocan partes distintas, Git los junta solo." },
+        { "texto": "Cuando alguien usa mal Git.", "correcta": false, "explicacion": "Es parte normal de trabajar en equipo." },
+        { "texto": "Cuando las dos ramas cambiaron las mismas líneas de forma distinta.", "correcta": true, "explicacion": "Git no puede elegir por vos." }
+      ]
+    },
+    {
+      "pregunta": "En un merge, ¿qué hay entre `<<<<<<< HEAD` y `=======`?",
+      "opciones": [
+        { "texto": "La versión de la rama en la que estás.", "correcta": true, "explicacion": "Lo que llega está después de los signos igual." },
+        { "texto": "La versión de la otra rama.", "correcta": false, "explicacion": "Esa está entre ======= y >>>>>>>." },
+        { "texto": "La versión original, antes de los dos cambios.", "correcta": false, "explicacion": "Por defecto Git no la muestra." }
+      ]
+    },
+    {
+      "pregunta": "Ya arreglaste el archivo. ¿Qué falta?",
+      "opciones": [
+        { "texto": "git push.", "correcta": false, "explicacion": "Primero hay que terminar el merge." },
+        { "texto": "git add del archivo y git commit.", "correcta": true, "explicacion": "El add marca el conflicto como resuelto y el commit cierra el merge." },
+        { "texto": "git merge otra vez.", "correcta": false, "explicacion": "El merge ya está en curso." }
+      ]
+    }
+  ]
+}

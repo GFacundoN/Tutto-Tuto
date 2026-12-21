@@ -105,21 +105,20 @@
   {
     "id": "git-equipo",
     "titulo": "Git y trabajo en equipo",
-    "descripcion": "Ramas, pull requests y revisiones de código, con el tablero de tareas del equipo en Trello.",
+    "descripcion": "Ramas, conflictos, pull requests y revisiones de código, con un Git de práctica que dibuja el historial mientras escribís.",
     "color": "#f05032",
     "logo": "git-equipo/logo.svg",
-    "estado": "proximamente",
     "area": "Equipo",
     "usas": [
       "Git",
-      "Pull requests",
-      "Trello"
+      "GitHub",
+      "Pull requests"
     ],
     "logros": [
-      "Ramas, merge y rebase sin miedo",
+      "Ramas, merge y rebase entendiendo qué pasa",
+      "Resolver conflictos y rescatar commits",
       "Pull requests y code review",
-      "Resolver conflictos",
-      "Organizar el trabajo en un tablero"
+      "Un tablero unido a tus ramas"
     ]
   }
 ]

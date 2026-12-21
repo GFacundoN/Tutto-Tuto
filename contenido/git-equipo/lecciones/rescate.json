@@ -1,0 +1,75 @@
+{
+  "id": "rescate",
+  "titulo": "Rescatar lo que parecía perdido",
+  "minutos": 10,
+  "objetivo": "recuperar commits y ramas borradas con el reflog.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Corriste `git reset --hard` con un número de más y dos commits desaparecieron del log. Respirá: **lo que estuvo en un commit casi nunca se pierde**." },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git reset --hard HEAD~2\ngit log --oneline\ngit reflog", "ejecutable": true, "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\necho \"Efectivo y transferencia\" > pagos.txt\ngit add .\ngit commit -m \"Agrega los medios de pago\"\necho \"Tarjeta en 3 cuotas\" >> pagos.txt\ngit commit -am \"Suma las cuotas\"" },
+    { "tipo": "texto", "md": "El `log` muestra lo que se alcanza desde tu rama. El **reflog** es otra cosa: el diario de todos los lugares por los que pasó HEAD en tu PC. Cada línea dice en qué commit quedaste y qué comando te llevó." },
+    {
+      "tipo": "texto",
+      "md": "La línea `HEAD@{1}` es dónde estabas **antes** del último movimiento. Volvé ahí:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "git",
+      "codigo": "git reset --hard HEAD@{1}\ngit log --oneline",
+      "ejecutable": true
+    },
+    { "tipo": "texto", "md": "Funciona igual con una rama borrada: los commits siguen, lo que falta es la etiqueta." },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git switch -c ofertas\necho \"2x1 en yerba\" > ofertas.txt\ngit add .\ngit commit -m \"Agrega la oferta de yerba\"\ngit switch main\ngit branch -D ofertas\ngit reflog", "ejecutable": true },
+    { "tipo": "texto", "md": "Buscá la línea del commit que querés. Con su hash, o con su posición, creás la rama otra vez:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "git",
+      "codigo": "git branch ofertas HEAD@{1}\ngit log --oneline --graph --all",
+      "ejecutable": true
+    },
+    { "tipo": "texto", "md": "**Los límites del rescate:**" },
+    { "tipo": "lista", "items": [ "Es de **tu** PC: no se sube a GitHub, y un clon nuevo arranca con el reflog vacío.", "Los commits sueltos se borran con el tiempo (30 días, si no cambiaste la configuración).", "No tiene lo que nunca commiteaste. Es la mejor razón para hacer commits chicos y seguidos." ] },
+    { "tipo": "nota", "variante": "dato", "md": "Antes de un comando que te da miedo, dejá una marca: `git branch respaldo`. Si sale mal, `git reset --hard respaldo`. Si sale bien, la borrás." }
+  ],
+  "recursos": {
+    "video": { "id": "DaphRnz2pb0", "titulo": "Tutorial de Git – 37. Cómo usar git reflog", "canal": "makigas", "inicio": 0, "fin": 595, "idioma": "es" },
+    "docs": [
+      { "titulo": "Pro Git: Mantenimiento y recuperación de datos", "url": "https://git-scm.com/book/es/v2/Los-entresijos-internos-de-Git-Mantenimiento-y-recuperaci%C3%B3n-de-datos" },
+      { "titulo": "git-scm.com: git reflog", "url": "https://git-scm.com/docs/git-reflog" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "git",
+    "enunciado": "Borraste la rama `envios` antes de unirla y tenía un commit que necesitás. Encontralo en el reflog y volvé a crear la rama `envios` en ese commit. Quedate en `main`.",
+    "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\ngit switch -c envios\necho \"Retiro en el local\" > envios.txt\ngit add .\ngit commit -m \"Agrega el retiro en el local\"\ngit switch main\ngit branch -D envios",
+    "solucion": "git reflog\ngit branch envios HEAD@{1}",
+    "pistas": [
+      "Corré `git reflog` y buscá la línea que dice `commit: Agrega el retiro en el local`.",
+      "`git branch envios` seguido del hash de esa línea crea la rama en ese commit sin moverte de `main`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "En un repositorio de prueba, borrá una rama con -D y recuperala." },
+        { "tipo": "comando", "comando": "git reflog" }
+      ],
+      "resultadoEsperado": "`git log --oneline --all` vuelve a mostrar el commit de la rama borrada."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué muestra `git reflog`?",
+      "opciones": [
+        { "texto": "Los commits de todas las ramas.", "correcta": false, "explicacion": "Eso es git log --all." },
+        { "texto": "Los commits por los que pasó HEAD en tu PC, aunque ya no estén en ninguna rama.", "correcta": true, "explicacion": "Es un diario local de movimientos." },
+        { "texto": "El historial de GitHub.", "correcta": false, "explicacion": "El reflog no se comparte." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué no se puede recuperar con el reflog?",
+      "opciones": [
+        { "texto": "Cambios que nunca llegaron a un commit.", "correcta": true, "explicacion": "El reflog guarda commits, no archivos sueltos." },
+        { "texto": "Una rama borrada con -D.", "correcta": false, "explicacion": "Si sus commits están en el reflog, sí." },
+        { "texto": "Un commit deshecho con reset --hard.", "correcta": false, "explicacion": "Es justo el caso más común." }
+      ]
+    }
+  ]
+}

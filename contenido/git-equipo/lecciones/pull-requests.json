@@ -1,0 +1,80 @@
+{
+  "id": "pull-requests",
+  "titulo": "Pull requests",
+  "minutos": 12,
+  "objetivo": "llevar un cambio de tu rama a main con un pull request.",
+  "explicacion": [
+    { "tipo": "texto", "md": "En la mayoría de los equipos nadie sube directo a `main`. Hacés una rama, la subís y pedís que la unan: eso es un **pull request** (PR). En GitLab se llama *merge request* y es lo mismo." },
+    { "tipo": "texto", "md": "No es un comando de Git: es una página de GitHub donde se ven los cambios, se comentan, corren los tests y alguien aprueba." },
+    { "tipo": "texto", "md": "El camino completo, del lado de Git:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git switch -c envios\necho \"Retiro en el local\" > envios.txt\ngit add .\ngit commit -m \"Agrega el retiro en el local\"\ngit push -u origin envios", "ejecutable": true, "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\ngit remote add origin https://github.com/mercadito/tienda.git\ngit push -u origin main\n@beto git clone https://github.com/mercadito/tienda.git\n@beto cd tienda" },
+    { "tipo": "texto", "md": "En GitHub aparece un botón, **Compare & pull request**. Ahí escribís el título y la descripción." },
+    { "tipo": "texto", "md": "**Una descripción que ayuda** responde tres preguntas:" },
+    { "tipo": "codigo", "lenguaje": "md", "codigo": "## Qué cambia\nAgrega el retiro en el local como opción de envío.\n\n## Por qué\nLos clientes del barrio lo piden seguido (tarjeta #42).\n\n## Cómo probarlo\n1. Abrir una compra.\n2. Elegir \"Retiro en el local\".\n3. El costo de envío tiene que quedar en cero.", "archivo": "Descripción del PR" },
+    { "tipo": "texto", "md": "Si te piden cambios, no se abre otro PR: hacés un commit más en la misma rama y lo subís. El PR se actualiza solo." },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "echo \"Horario de retiro: 9 a 20\" >> envios.txt\ngit commit -am \"Aclara el horario de retiro\"\ngit push", "ejecutable": true },
+    { "tipo": "texto", "md": "Con la aprobación, alguien lo une desde GitHub. Hay tres formas y suele elegirla el equipo:" },
+    { "tipo": "lista", "items": [ "**Merge commit**: entran todos tus commits más uno de merge.", "**Squash and merge**: todos tus commits se vuelven uno solo.", "**Rebase and merge**: tus commits entran de a uno, sin commit de merge." ] },
+    { "tipo": "texto", "md": "Acá lo hace Beto con un merge commit. Vos te ponés al día y borrás la rama:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "@beto git fetch\n@beto git merge --no-ff origin/envios\n@beto git push\ngit switch main\ngit pull\ngit branch -d envios", "ejecutable": true },
+    { "tipo": "nota", "variante": "dato", "md": "Los PR chicos se revisan rápido y bien. Uno de 50 líneas recibe comentarios útiles; uno de 2000 recibe un \"dale, aprobado\". Si tu cambio es grande, partilo." },
+    { "tipo": "nota", "variante": "dato", "md": "Si trabajás en un proyecto donde no tenés permiso para subir ramas, primero hacés un **fork**: tu copia del repositorio en GitHub. Subís ahí y el PR va de tu copia al original." }
+  ],
+  "recursos": {
+    "video": { "id": "BPns9r76vSI", "titulo": "CÓMO hacer tu primera PULL REQUEST a un proyecto en GITHUB", "canal": "midulive", "inicio": 0, "fin": 265, "idioma": "es" },
+    "docs": [
+      { "titulo": "GitHub Docs: Acerca de los pull requests", "url": "https://docs.github.com/es/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests" },
+      { "titulo": "GitHub Docs: Métodos de fusión", "url": "https://docs.github.com/es/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "ordenar",
+    "enunciado": "Ordená el camino de un cambio desde tu PC hasta main.",
+    "lenguaje": "text",
+    "lineas": [
+      "Creo una rama desde main actualizada",
+      "Hago commits en la rama",
+      "Subo la rama con git push",
+      "Abro el pull request y explico qué cambia",
+      "Corrijo lo que me pidieron y subo otro commit",
+      "Unen el pull request a main",
+      "Actualizo mi main y borro la rama"
+    ],
+    "pistas": [
+      "El pull request necesita que la rama ya esté en GitHub, así que el push va antes.",
+      "Las correcciones se suben con el PR abierto. Actualizar tu main va al final, cuando el cambio ya entró."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Abrí un PR en un repositorio tuyo, aunque trabajes solo: miralo como si lo hubiera hecho otra persona y unilo." }
+      ],
+      "resultadoEsperado": "En la pestaña Pull requests el tuyo figura como Merged, y tu main local tiene el cambio después de un `git pull`."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "Te pidieron cambios en un PR. ¿Qué hacés?",
+      "opciones": [
+        { "texto": "Lo corrijo directo en main.", "correcta": false, "explicacion": "Es justo lo que el PR evita." },
+        { "texto": "Otro commit en la misma rama y git push.", "correcta": true, "explicacion": "El PR muestra siempre lo último de la rama." },
+        { "texto": "Cierro el PR y abro uno nuevo.", "correcta": false, "explicacion": "Se pierde la conversación." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué deja en main un *Squash and merge*?",
+      "opciones": [
+        { "texto": "Un solo commit con todos los cambios de la rama.", "correcta": true, "explicacion": "Útil si la rama tiene commits de prueba y corrección." },
+        { "texto": "Todos los commits más uno de merge.", "correcta": false, "explicacion": "Eso es Create a merge commit." },
+        { "texto": "Nada: solo cierra el PR.", "correcta": false, "explicacion": "El cambio entra igual." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué va en la descripción de un PR?",
+      "opciones": [
+        { "texto": "La lista de archivos modificados.", "correcta": false, "explicacion": "GitHub ya la muestra." },
+        { "texto": "Nada, el código se explica solo.", "correcta": false, "explicacion": "El código dice qué hace, no por qué hacía falta." },
+        { "texto": "Qué cambia, por qué y cómo probarlo.", "correcta": true, "explicacion": "Lo que hace falta para revisarlo sin preguntarte." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "ramas",
+  "titulo": "Ramas: trabajar sin romper lo que anda",
+  "minutos": 11,
+  "objetivo": "crear una rama, cambiar entre ramas y entender qué se mueve.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Tenés que agregar los envíos a Mercadito y te va a llevar tres días. Mientras tanto, `main` tiene que seguir andando, por si hay que publicar un arreglo. Para eso están las **ramas**." },
+    { "tipo": "texto", "md": "Una rama es una etiqueta que apunta a un commit. Nada más: crearla no copia archivos y es instantáneo." },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git branch\ngit switch -c envios\ngit branch", "ejecutable": true, "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"" },
+    { "tipo": "texto", "md": "`git switch -c envios` hace dos cosas: crea la rama (`-c`, de *create*) y te cambia a ella. En el dibujo, `envios` y `main` están en el mismo commit; la que está pintada es la rama en la que estás." },
+    { "tipo": "texto", "md": "Cuando hacés un commit, se mueve **solo la rama actual**:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "echo \"Retiro en el local\" > envios.txt\ngit add .\ngit commit -m \"Agrega el retiro en el local\"\necho \"Envío a domicilio\" >> envios.txt\ngit commit -am \"Agrega el envío a domicilio\"", "ejecutable": true },
+    { "tipo": "texto", "md": "`main` quedó donde estaba. Volvé y mirá el panel **Tu carpeta**:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git switch main\nls\necho \"Mate 9500\" >> precios.txt\ngit commit -am \"Suma el mate\"\ngit log --oneline --graph --all", "ejecutable": true },
+    { "tipo": "texto", "md": "`envios.txt` desapareció de la carpeta porque en `main` no existe. No se perdió: volvé con `git switch envios` y aparece." },
+    { "tipo": "texto", "md": "Ahora las ramas se separaron. En la próxima lección las unís." },
+    { "tipo": "texto", "md": "**Nombres.** Corto, en minúsculas y con guiones. Muchos equipos ponen el tipo adelante: `feature/envios`, `fix/total-carrito`." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Si tenés cambios sin guardar que chocan con la otra rama, `git switch` no te deja pasar: **Your local changes would be overwritten**. Hacé un commit o guardalos con `git stash`." },
+    { "tipo": "nota", "variante": "version", "md": "En tutoriales viejos vas a ver `git checkout -b envios`. Hace lo mismo. `switch` y `restore` llegaron en Git 2.23 porque `checkout` hacía demasiadas cosas distintas." }
+  ],
+  "recursos": {
+    "video": { "id": "gjKKtQVVCZU", "titulo": "GIT: TODO LO QUE TENÉS QUE SABER SOBRE BRANCHES (RAMAS)", "canal": "TodoCode", "inicio": 0, "fin": 831, "idioma": "es" },
+    "docs": [
+      { "titulo": "Pro Git: ¿Qué es una rama?", "url": "https://git-scm.com/book/es/v2/Ramificaciones-en-Git-%C2%BFQu%C3%A9-es-una-rama%3F" },
+      { "titulo": "git-scm.com: git switch", "url": "https://git-scm.com/docs/git-switch" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "git",
+    "enunciado": "Estás en `main`. Creá la rama `ofertas`, agregá en ella un archivo `ofertas.txt` con el texto `2x1 en yerba` y guardalo en un commit. Terminá parado en `main`.",
+    "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"",
+    "solucion": "git switch -c ofertas\necho \"2x1 en yerba\" > ofertas.txt\ngit add .\ngit commit -m \"Agrega la oferta de yerba\"\ngit switch main",
+    "pistas": [
+      "Primero la rama y después el archivo: el commit se hace en la rama en la que estás.",
+      "`git switch -c ofertas` la crea y te cambia. Al final, `git switch main`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "En un repositorio tuyo, creá una rama, hacé un commit y volvé a main. Mirá en tu editor cómo cambian los archivos." },
+        { "tipo": "comando", "comando": "git log --oneline --graph --all" }
+      ],
+      "resultadoEsperado": "El dibujo muestra tu rama un commit adelante de main."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué es una rama en Git?",
+      "opciones": [
+        { "texto": "Una copia de la carpeta del proyecto.", "correcta": false, "explicacion": "No se copia ningún archivo." },
+        { "texto": "Un repositorio aparte.", "correcta": false, "explicacion": "Las ramas viven en el mismo repositorio." },
+        { "texto": "Una etiqueta que apunta a un commit y avanza con cada commit nuevo.", "correcta": true, "explicacion": "Por eso crear una no cuesta nada." }
+      ]
+    },
+    {
+      "pregunta": "Hacés un commit estando en `envios`. ¿Qué pasa con `main`?",
+      "opciones": [
+        { "texto": "Nada: se queda en su commit.", "correcta": true, "explicacion": "Solo avanza la rama en la que estás." },
+        { "texto": "Avanza también.", "correcta": false, "explicacion": "Para eso hay que hacer un merge." }
+      ]
+    },
+    {
+      "pregunta": "Cambiaste a `main` y un archivo desapareció de la carpeta. ¿Qué pasó?",
+      "opciones": [
+        { "texto": "Se perdió por no hacer push.", "correcta": false, "explicacion": "Los commits están en tu PC." },
+        { "texto": "Git lo borró del historial.", "correcta": false, "explicacion": "Cambiar de rama no toca el historial." },
+        { "texto": "Ese archivo solo existe en la otra rama.", "correcta": true, "explicacion": "Al volver a la rama, reaparece." }
+      ]
+    }
+  ]
+}

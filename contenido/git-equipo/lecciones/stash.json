@@ -1,0 +1,63 @@
+{
+  "id": "stash",
+  "titulo": "Guardar algo a medias con stash",
+  "minutos": 8,
+  "objetivo": "apartar cambios sin commitear para atender otra cosa y recuperarlos.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Estás en el medio de algo y te piden un arreglo urgente en `main`. Lo tuyo no está para un commit. `git stash` lo aparta en un cajón y deja la carpeta limpia:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git status\ngit stash push -m \"envío a domicilio, falta el precio\"\ngit status\ngit stash list", "ejecutable": true, "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\ngit switch -c envios\necho \"Retiro en el local\" > envios.txt\ngit add .\ngit commit -m \"Agrega el retiro en el local\"\necho \"Envío a domicilio (falta el precio)\" >> envios.txt" },
+    { "tipo": "texto", "md": "Con la carpeta limpia, atendés lo urgente:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git switch main\necho \"Café 8200\" > precios.txt\ngit commit -am \"Corrige el precio del café\"\ngit switch envios", "ejecutable": true },
+    { "tipo": "texto", "md": "Y volvés a lo tuyo:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git stash pop\ngit status\ngit stash list", "ejecutable": true },
+    { "tipo": "texto", "md": "`pop` aplica lo guardado **y lo saca** del cajón. `apply` lo aplica y lo deja guardado, por si lo querés usar en otra rama." },
+    {
+      "tipo": "texto",
+      "md": "El cajón apila: el último que entra es `stash@{0}`. Podés sacar uno en particular con `git stash pop stash@{1}` y ver qué tiene con `git stash show`."
+    },
+    { "tipo": "nota", "variante": "error-comun", "md": "Por defecto, `git stash` no guarda los archivos **nuevos** que nunca agregaste: quedan en la carpeta. Para incluirlos, `git stash -u`." },
+    { "tipo": "nota", "variante": "dato", "md": "El stash es para minutos, no para semanas. Vive solo en tu PC, no se sube con `push` y es fácil de olvidar. Si vas a dejar algo hasta mañana, hacé una rama y un commit que diga \"a medias\"." }
+  ],
+  "recursos": {
+    "video": { "id": "lH3ZkwbVp5E", "titulo": "Git Stash en 5 minutos", "canal": "Colt Steele", "inicio": 0, "fin": 294, "idioma": "en" },
+    "docs": [
+      { "titulo": "Pro Git: Guardado rápido y limpieza", "url": "https://git-scm.com/book/es/v2/Herramientas-de-Git-Guardado-r%C3%A1pido-y-Limpieza" },
+      { "titulo": "git-scm.com: git stash", "url": "https://git-scm.com/docs/git-stash" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "git",
+    "enunciado": "Estás en `ofertas` con un cambio a medias en `precios.txt`. Apartalo, andá a `main`, agregá `telefono.txt` con el texto `351 555-0101` en un commit, volvé a `ofertas` y recuperá tu cambio.",
+    "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\ngit switch -c ofertas\necho \"2x1 en yerba (falta confirmar)\" >> precios.txt",
+    "solucion": "git stash\ngit switch main\necho \"351 555-0101\" > telefono.txt\ngit add .\ngit commit -m \"Agrega el teléfono\"\ngit switch ofertas\ngit stash pop",
+    "pistas": [
+      "Empezá con `git stash` y recién después cambiá de rama.",
+      "Al volver con `git switch ofertas`, el cambio se recupera con `git stash pop`. Tiene que quedar sin commitear."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Probalo con un cambio cualquiera en un proyecto tuyo." },
+        { "tipo": "comando", "comando": "git stash push -m \"prueba\"" }
+      ],
+      "resultadoEsperado": "`git status` queda limpio, y después de `git stash pop` el cambio vuelve."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué diferencia hay entre `stash pop` y `stash apply`?",
+      "opciones": [
+        { "texto": "pop borra el cambio y apply lo aplica.", "correcta": false, "explicacion": "Los dos lo aplican." },
+        { "texto": "pop es para archivos y apply para commits.", "correcta": false, "explicacion": "Los dos trabajan con lo guardado." },
+        { "texto": "pop lo aplica y lo saca de la lista; apply lo deja guardado.", "correcta": true, "explicacion": "Con apply podés repetirlo en otra rama." }
+      ]
+    },
+    {
+      "pregunta": "Creaste un archivo nuevo, corriste `git stash` y el archivo sigue ahí. ¿Por qué?",
+      "opciones": [
+        { "texto": "Porque está en el .gitignore.", "correcta": false, "explicacion": "Un archivo ignorado ni siquiera aparece en el status." },
+        { "texto": "Porque Git no lo sigue todavía: hacía falta git stash -u.", "correcta": true, "explicacion": "-u incluye los archivos sin seguimiento." },
+        { "texto": "Porque el stash falló.", "correcta": false, "explicacion": "Guardó solo los archivos que Git ya sigue." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "que-es-git",
+  "titulo": "Qué es Git y qué problema resuelve",
+  "minutos": 8,
+  "objetivo": "explicar qué guarda Git y en qué se diferencia de GitHub.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Seguro viste una carpeta así: `informe.docx`, `informe-final.docx`, `informe-final-2-ESTE.docx`. Cada copia es un intento de no perder lo anterior. Con un programa de cien archivos y cinco personas, ese sistema no aguanta ni un día." },
+    { "tipo": "texto", "md": "**Git** resuelve eso. Es un programa que corre en tu PC y guarda fotos de una carpeta. Cada foto se llama **commit** y tiene:" },
+    { "tipo": "lista", "items": [ "el contenido de todos los archivos en ese momento,", "quién la sacó y cuándo,", "un mensaje que explica el cambio,", "cuál era la foto anterior." ] },
+    { "tipo": "texto", "md": "Como cada commit recuerda al anterior, forman una cadena: el **historial**. Con él podés ver qué cambió, quién lo cambió y volver a cualquier punto." },
+    { "tipo": "texto", "md": "La carpeta con historial se llama **repositorio** (o *repo*). Mirá cómo crece uno. Corré los comandos de a uno con el botón verde; a la derecha aparece cada commit:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git init\necho \"Yerba 4500\" > precios.txt\ngit add precios.txt\ngit commit -m \"Agrega la lista de precios\"\necho \"Café 7800\" >> precios.txt\ngit add precios.txt\ngit commit -m \"Suma el café\"", "ejecutable": true },
+    { "tipo": "texto", "md": "No hace falta que entiendas cada comando todavía: son los de la próxima lección. Fijate que el dibujo tiene dos puntos y una etiqueta, `main`, que se movió sola al último." },
+    { "tipo": "texto", "md": "Ese código raro que acompaña a cada commit (`6530807`, por ejemplo) es su **hash**: un número que Git calcula a partir del contenido. Sirve de nombre único." },
+    { "tipo": "texto", "md": "**Git no es GitHub.** Git es el programa y funciona sin internet. GitHub, GitLab y Bitbucket son sitios donde subís una copia del repositorio para compartirla con tu equipo." },
+    { "tipo": "nota", "variante": "dato", "md": "Lo que ves arriba no es un video: es un Git de práctica que corre en tu navegador. Podés escribir cualquier comando, equivocarte y volver a empezar." }
+  ],
+  "recursos": {
+    "video": { "id": "mCVQgSyjCkI", "titulo": "¿Qué es GIT? ¿Qué son los REPOSITORIOS?", "canal": "TodoCode", "inicio": 0, "fin": 324, "idioma": "es" },
+    "docs": [
+      { "titulo": "Pro Git: Acerca del control de versiones", "url": "https://git-scm.com/book/es/v2/Inicio---Sobre-el-Control-de-Versiones-Acerca-del-Control-de-Versiones" },
+      { "titulo": "Pro Git: Fundamentos de Git", "url": "https://git-scm.com/book/es/v2/Inicio---Sobre-el-Control-de-Versiones-Fundamentos-de-Git" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "ordenar",
+    "enunciado": "Ordená lo que pasa desde que arrancás un proyecto hasta que tu equipo ve tu cambio.",
+    "lenguaje": "text",
+    "lineas": [
+      "Creo un repositorio en mi carpeta",
+      "Escribo o cambio un archivo",
+      "Guardo el cambio en un commit, con un mensaje",
+      "Subo mis commits a GitHub",
+      "Mis compañeros descargan los commits nuevos"
+    ],
+    "pistas": [
+      "El commit se guarda primero en tu PC. GitHub se entera recién cuando lo subís.",
+      "No podés guardar un cambio que todavía no hiciste: primero se escribe el archivo y después viene el commit."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Instalá Git siguiendo la guía de instalación y abrí una terminal." },
+        { "tipo": "comando", "comando": "git --version" }
+      ],
+      "resultadoEsperado": "La terminal muestra algo como `git version 2.x`."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué es un commit?",
+      "opciones": [
+        { "texto": "Una copia de la carpeta en otra ubicación.", "correcta": false, "explicacion": "Git guarda todo dentro del mismo repositorio." },
+        { "texto": "Un archivo que se sube a GitHub.", "correcta": false, "explicacion": "El commit existe en tu PC aunque nunca lo subas." },
+        { "texto": "Una foto de todos los archivos del proyecto en un momento, con autor, fecha y mensaje.", "correcta": true, "explicacion": "Y sabe cuál fue la foto anterior." }
+      ]
+    },
+    {
+      "pregunta": "¿Podés usar Git sin internet y sin cuenta en GitHub?",
+      "opciones": [
+        { "texto": "Sí: Git trabaja sobre tu carpeta, en tu PC.", "correcta": true, "explicacion": "Solo necesitás conexión para subir o bajar commits." },
+        { "texto": "No, los commits se guardan en GitHub.", "correcta": false, "explicacion": "Se guardan en tu PC; GitHub tiene una copia." }
+      ]
+    }
+  ]
+}

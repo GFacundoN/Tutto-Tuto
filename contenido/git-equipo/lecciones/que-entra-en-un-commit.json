@@ -1,0 +1,71 @@
+{
+  "id": "que-entra-en-un-commit",
+  "titulo": "Qué entra en cada commit",
+  "minutos": 12,
+  "objetivo": "armar commits con una sola idea y dejar afuera lo que no va con .gitignore.",
+  "explicacion": [
+    { "tipo": "texto", "md": "¿Por qué hay dos pasos, `add` y `commit`, en vez de uno? Porque casi nunca trabajás en una sola cosa. Estás sumando un producto, ves un horario mal escrito y lo corregís. Son dos ideas y merecen dos commits." },
+    { "tipo": "texto", "md": "Un archivo pasa por tres lugares:" },
+    { "tipo": "lista", "items": [ "**Tu carpeta** (*working tree*): lo que ves y editás.", "**El índice** (*staging area*): lo que elegiste para el próximo commit.", "**El historial**: los commits." ] },
+    { "tipo": "texto", "md": "Este repositorio tiene dos archivos con cambios. Vamos a separarlos:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git status\ngit add precios.txt\ngit status\ngit commit -m \"Suma el mate\"\ngit add horarios.txt\ngit commit -m \"Corrige los horarios\"", "ejecutable": true, "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\necho \"Lunes a sabado\" > horarios.txt\ngit add .\ngit commit -m \"Agrega los horarios\"\necho \"Mate 9500\" >> precios.txt\necho \"Lunes a sábado de 9 a 20\" > horarios.txt" },
+    { "tipo": "texto", "md": "`git diff` te muestra qué cambió, línea por línea. Tiene dos versiones y conviene conocer las dos:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "echo \"Azúcar 1800\" >> precios.txt\ngit diff\ngit add precios.txt\ngit diff\ngit diff --staged\ngit commit -m \"Suma el azúcar\"", "ejecutable": true },
+    { "tipo": "texto", "md": "`git diff` compara tu carpeta con el índice: lo que **todavía no agregaste**. Por eso el segundo sale vacío. `git diff --staged` compara el índice con el último commit: lo que **va a entrar**. Mirarlo antes de cada commit te ahorra subir un `console.log` olvidado." },
+    { "tipo": "texto", "md": "**Lo que no va nunca.** Dependencias (`node_modules/`), lo que genera el build (`dist/`, `target/`) y, sobre todo, contraseñas (`.env`). Se listan en un archivo `.gitignore`:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "echo \"CLAVE=secreta\" > .env\ngit status\necho \".env\" > .gitignore\necho \"node_modules/\" >> .gitignore\ngit status\ngit add .gitignore\ngit commit -m \"Ignora claves y dependencias\"", "ejecutable": true },
+    { "tipo": "texto", "md": "Con el `.gitignore` puesto, `.env` desapareció del status: ya no lo podés agregar sin querer con `git add .`." },
+    { "tipo": "nota", "variante": "error-comun", "md": "`.gitignore` solo afecta a archivos que Git **todavía no sigue**. Si ya commiteaste el `.env`, agregarlo al `.gitignore` no lo saca: hace falta `git rm --cached .env` y otro commit. Y la contraseña sigue en el historial, así que hay que cambiarla." },
+    { "tipo": "nota", "variante": "dato", "md": "Para arrancar con uno completo, [gitignore.io](https://www.toptal.com/developers/gitignore) lo arma según tu lenguaje y tu editor. Los proyectos creados con Angular CLI o Spring Initializr ya lo traen." }
+  ],
+  "recursos": {
+    "video": { "id": "TLLzSvcoVQg", "titulo": "¿Cómo configuramos nuestro .gitignore?", "canal": "Carpi Coder", "inicio": 0, "fin": 252, "idioma": "es" },
+    "docs": [
+      { "titulo": "git-scm.com: gitignore", "url": "https://git-scm.com/docs/gitignore" },
+      { "titulo": "Pro Git: Ver los cambios preparados y no preparados", "url": "https://git-scm.com/book/es/v2/Fundamentos-de-Git-Guardando-cambios-en-el-Repositorio" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "git",
+    "enunciado": "Hay dos cambios mezclados y un archivo con claves. Dejá **tres commits nuevos**, en este orden: uno con `precios.txt`, otro con `direccion.txt` y otro con un `.gitignore` que ignore `.env`. El `.env` no puede quedar en ningún commit.",
+    "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\necho \"Mate 9500\" >> precios.txt\necho \"Av. Colón 1234\" > direccion.txt\necho \"CLAVE=secreta\" > .env",
+    "solucion": "git add precios.txt\ngit commit -m \"Suma el mate\"\ngit add direccion.txt\ngit commit -m \"Agrega la dirección\"\necho \".env\" > .gitignore\ngit add .gitignore\ngit commit -m \"Ignora las claves\"",
+    "pistas": [
+      "`git add .` mete todo junto. Acá conviene nombrar cada archivo: `git add precios.txt` y su commit, y después el siguiente.",
+      "El `.gitignore` se crea con `echo \".env\" > .gitignore`, y también se commitea."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "En un proyecto tuyo, mirá qué ignora el `.gitignore` y buscá si falta algo." },
+        { "tipo": "comando", "comando": "git status --ignored" }
+      ],
+      "resultadoEsperado": "La sección Ignored files muestra node_modules, dist o target, y ningún archivo que debería estar en el repositorio."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "Cambiaste un archivo, hiciste `git add` y después lo volviste a cambiar. ¿Qué guarda el commit?",
+      "opciones": [
+        { "texto": "El archivo como estaba al hacer git add.", "correcta": true, "explicacion": "El segundo cambio sigue en tu carpeta, sin preparar." },
+        { "texto": "La última versión.", "correcta": false, "explicacion": "Solo si hacés git add otra vez." },
+        { "texto": "Las dos versiones.", "correcta": false, "explicacion": "Un commit tiene una sola versión de cada archivo." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué muestra `git diff --staged`?",
+      "opciones": [
+        { "texto": "Lo que cambiaste y todavía no agregaste.", "correcta": false, "explicacion": "Eso es git diff, sin opciones." },
+        { "texto": "La diferencia con GitHub.", "correcta": false, "explicacion": "Para eso se compara con origin/main." },
+        { "texto": "Lo que va a entrar en el próximo commit.", "correcta": true, "explicacion": "Compara el índice con el último commit." }
+      ]
+    },
+    {
+      "pregunta": "Subiste una contraseña y después la agregaste al `.gitignore`. ¿Alcanza?",
+      "opciones": [
+        { "texto": "Sí, Git la borra del historial.", "correcta": false, "explicacion": ".gitignore no toca lo que ya está commiteado." },
+        { "texto": "Sí, si borro el archivo en otro commit.", "correcta": false, "explicacion": "El commit viejo la sigue teniendo." },
+        { "texto": "No: sigue en el historial. Hay que cambiar la contraseña.", "correcta": true, "explicacion": "Cualquiera con el repositorio puede ver los commits viejos." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "code-review",
+  "titulo": "Revisar código (y que te lo revisen)",
+  "minutos": 11,
+  "objetivo": "hacer comentarios útiles en un PR y recibirlos sin tomarlo personal.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Una revisión busca errores, pero lo más valioso es otra cosa: que al menos dos personas entiendan cada parte del sistema." },
+    { "tipo": "texto", "md": "**En qué orden mirar.** De lo que más cuesta cambiar a lo que menos:" },
+    { "tipo": "lista", "ordenada": true, "items": [ "¿Resuelve lo que dice la tarea? Leé la descripción antes que el código.", "¿Está en el lugar correcto? ¿Hay algo que ya hacía eso?", "¿Qué pasa con los casos raros? Lista vacía, texto con tildes, dos personas a la vez.", "¿Hay algo inseguro? Claves en el código, datos sin validar, permisos.", "¿Hay un test que falle si esto se rompe?", "¿Se entiende? Nombres, funciones largas." ] },
+    { "tipo": "texto", "md": "El formato (espacios, comillas) no se discute: lo resuelve una herramienta como Prettier o el formateador del IDE." },
+    { "tipo": "texto", "md": "**Cómo escribir un comentario.** Compará:" },
+    { "tipo": "codigo", "lenguaje": "text", "codigo": "Esto está mal." },
+    { "tipo": "codigo", "lenguaje": "text", "codigo": "Si el carrito está vacío, `items[0]` es undefined y esto tira error.\n¿Validamos antes, o devolvemos 0?" },
+    { "tipo": "texto", "md": "El segundo dice qué pasa, cuándo y propone una salida. Hablá del código y no de la persona: \"esta función\" en vez de \"vos hiciste\"." },
+    { "tipo": "texto", "md": "Aclará cuánto importa cada cosa. Muchos equipos usan un prefijo: `bloqueante:` (así no puede entrar), `sugerencia:` (lo haría distinto, decidí vos) y `pregunta:` (no lo entendí)." },
+    { "tipo": "texto", "md": "En GitHub, una revisión termina en una de tres opciones:" },
+    { "tipo": "lista", "items": [ "**Comment**: dejás comentarios sin decidir.", "**Approve**: por vos, puede entrar.", "**Request changes**: hay que cambiar algo antes." ] },
+    { "tipo": "texto", "md": "Para proponer un cambio exacto, usá un bloque `suggestion`. Quien hizo el PR lo aplica con un clic:" },
+    { "tipo": "codigo", "lenguaje": "md", "codigo": "```suggestion\nif (items.length === 0) return 0;\n```", "archivo": "Comentario en el PR" },
+    { "tipo": "texto", "md": "**Cuando te revisan a vos:**" },
+    { "tipo": "lista", "items": [ "Releé tu propio PR en GitHub antes de pedir revisión. Vas a encontrar cosas.", "Contestá todos los comentarios, aunque sea con \"hecho\".", "Si no estás de acuerdo, explicá por qué. Si después de dos idas y vueltas siguen igual, hablen en persona." ] },
+    { "tipo": "texto", "md": "Para probar un PR ajeno en tu PC, bajá su rama:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git fetch\ngit switch descuentos\ngit log --oneline main..descuentos\ngit diff main descuentos", "ejecutable": true, "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\ngit remote add origin https://github.com/mercadito/tienda.git\ngit push -u origin main\n@beto git clone https://github.com/mercadito/tienda.git\n@beto cd tienda\n@beto git switch -c descuentos\n@beto echo \"10% pagando en efectivo\" > descuentos.txt\n@beto git add .\n@beto git commit -m \"Agrega el descuento en efectivo\"\n@beto git push -u origin descuentos" },
+    { "tipo": "nota", "variante": "dato", "md": "Una revisión que llega dos días tarde frena a la persona y la obliga a retomar algo que ya olvidó. Contestar en el día, aunque sea con \"lo miro a la tarde\", vale más que una revisión perfecta la semana que viene." }
+  ],
+  "recursos": {
+    "video": { "id": "O4LehwVcVTo", "titulo": "Qué es el CODE REVIEW y cómo hacer uno de manera efectiva", "canal": "Lazy Loading", "inicio": 0, "fin": 203, "idioma": "es" },
+    "docs": [
+      { "titulo": "GitHub Docs: Acerca de las revisiones", "url": "https://docs.github.com/es/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews" },
+      { "titulo": "Google: Guía de code review (en inglés)", "url": "https://google.github.io/eng-practices/review/" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Completá esta revisión. El PR suma un total de compras y no contempla el carrito vacío: así como está, la app se cae.",
+    "lenguaje": "md",
+    "plantilla": "{{0}}: si el carrito está {{1}}, `items[0]` es undefined y la página se cae.\n\nAsí lo resolvería:\n\n```{{2}}\nif (items.length === 0) return 0;\n```\n\nEstado de la revisión: {{3}}",
+    "huecos": [
+      {
+        "respuestas": [
+          "bloqueante"
+        ],
+        "ancho": 11
+      },
+      {
+        "respuestas": [
+          "vacío"
+        ],
+        "ancho": 6
+      },
+      {
+        "respuestas": [
+          "suggestion"
+        ],
+        "ancho": 11
+      },
+      {
+        "respuestas": [
+          "Request changes"
+        ],
+        "ancho": 16
+      }
+    ],
+    "pistas": [
+      "El error tira abajo la página, así que el prefijo tiene que decir que así no puede entrar. El caso que falla es cuando no hay ningún producto.",
+      "El bloque que se aplica con un clic se llama `suggestion`, y la opción que pide cambios antes de unir es **Request changes**."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Buscá un PR abierto en un proyecto que uses y leé la conversación completa. Fijate qué comentarios ayudaron y cuáles no." }
+      ],
+      "resultadoEsperado": "Podés nombrar un comentario que explicaba el problema y proponía una salida."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Cuál es el mejor comentario?",
+      "opciones": [
+        { "texto": "\"Esto está mal.\"", "correcta": false, "explicacion": "No dice qué ni por qué." },
+        { "texto": "\"Yo lo hubiera hecho distinto.\"", "correcta": false, "explicacion": "No aporta nada que se pueda cambiar." },
+        { "texto": "\"Con un email vacío esto guarda null. ¿Validamos acá o en el DTO?\"", "correcta": true, "explicacion": "Dice cuándo falla y abre una salida." }
+      ]
+    },
+    {
+      "pregunta": "Encontrás un detalle de estilo que no afecta el funcionamiento. ¿Qué hacés?",
+      "opciones": [
+        { "texto": "Lo marco como sugerencia y apruebo.", "correcta": true, "explicacion": "No vale la pena frenar un cambio por eso." },
+        { "texto": "Pido cambios.", "correcta": false, "explicacion": "Request changes es para lo que no puede entrar así." },
+        { "texto": "No digo nada nunca.", "correcta": false, "explicacion": "Una sugerencia clara suma, si se nota que es opcional." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué se mira primero en una revisión?",
+      "opciones": [
+        { "texto": "Los espacios y las comillas.", "correcta": false, "explicacion": "Eso lo arregla una herramienta." },
+        { "texto": "Si el cambio resuelve lo que pide la tarea.", "correcta": true, "explicacion": "Si no, el resto de los comentarios no sirve." },
+        { "texto": "Los nombres de las variables.", "correcta": false, "explicacion": "Importan, pero son lo más fácil de cambiar." }
+      ]
+    }
+  ]
+}
