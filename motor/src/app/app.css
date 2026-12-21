@@ -13,105 +13,158 @@
   top: 12px;
 }
 
-/* Barra superior: vidrio oscuro sobre los focos de luz del fondo. */
+/* Barra principal: siempre la misma, en el home y dentro de un curso. */
 .barra {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: color-mix(in oklab, var(--fondo) 72%, transparent);
-  backdrop-filter: blur(16px) saturate(1.4);
+  background: var(--fondo);
   border-bottom: 1px solid var(--borde);
   padding-top: env(safe-area-inset-top);
 }
-
-.barra-interior {
+.barra-interior,
+.barra-curso-interior {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
   max-width: calc(var(--ancho-pagina) + 2 * var(--gutter));
   margin-inline: auto;
-  padding: 10px var(--gutter);
+  padding-inline: var(--gutter);
+}
+.barra-interior {
   min-height: 68px;
 }
-
 .marca {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-weight: 800;
-  font-size: 1.15rem;
-  letter-spacing: -0.02em;
-  text-decoration: none;
   min-height: 44px;
   flex-shrink: 0;
-}
-.marca-logo {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #6d5cf6, #4f46e5 60%, #3b2fb8);
-  box-shadow: 0 0 24px rgb(109 92 246 / 0.45);
-  color: #fff;
-  font: 700 0.85rem var(--fuente-codigo);
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.03em;
+  text-decoration: none;
 }
 
-.separador {
-  width: 1px;
-  height: 24px;
-  background: var(--borde);
-  flex-shrink: 0;
-}
-
-.curso {
+/* Explorar: botón y panel con todos los cursos. */
+.explorar {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
   min-height: 44px;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-  /* Si no entra todo (un curso con nombre largo), el nombre se corta con "…" en vez de desbordar la barra. */
-  min-width: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--tinta);
+  font: 600 0.98rem var(--fuente-texto);
+  cursor: pointer;
 }
-.curso span {
-  overflow: hidden;
-  text-overflow: ellipsis;
+.explorar:hover,
+.barra:has(#menu-explorar:popover-open) .explorar {
+  background: var(--superficie-2);
 }
-
-/* Navegación */
-.nav {
+.explorar svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rayas {
+  display: none;
+}
+.flecha {
+  transition: transform 200ms var(--ease-salida);
+}
+.barra:has(#menu-explorar:popover-open) .flecha {
+  transform: rotate(180deg);
+}
+#menu-explorar {
+  inset: calc(68px + env(safe-area-inset-top)) auto auto max(var(--gutter), (100% - var(--ancho-pagina)) / 2);
+  width: min(860px, 100vw - 2 * var(--gutter));
+  max-height: calc(100dvh - 84px);
+  margin: 0;
+  padding: 24px;
+  border: 1px solid var(--borde-control);
+  border-radius: 0 0 var(--radio) var(--radio);
+  background: var(--superficie);
+  color: var(--tinta);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#menu-explorar:popover-open {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  animation: bajar 180ms var(--ease-salida);
+}
+@keyframes bajar {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+#menu-explorar h2 {
+  margin: 0 0 8px 12px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--tinta-suave);
+}
+#menu-explorar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu-cursos ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.menu-extra {
+  padding-left: 12px;
+  border-left: 1px solid var(--borde);
+}
+.opcion {
   display: flex;
   align-items: center;
-  gap: 4px;
-}
-.nav a,
-.nav button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  padding: 0 14px;
-  border-radius: 999px;
+  gap: 14px;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 12px;
   border: 0;
+  border-radius: 10px;
   background: none;
-  color: var(--tinta-suave);
-  font: 500 0.95rem var(--fuente-texto);
+  color: inherit;
+  font: 400 1rem/1.35 var(--fuente-texto);
+  text-align: left;
   text-decoration: none;
-  white-space: nowrap;
+}
+.opcion:is(a, button) {
   cursor: pointer;
-  transition:
-    color var(--dur),
-    background var(--dur);
 }
-.nav a:hover,
-.nav button:hover {
-  color: var(--tinta);
-  background: color-mix(in oklab, var(--tinta) 6%, transparent);
+.opcion:is(a, button):hover {
+  background: var(--acento-suave);
 }
-.nav a.activo {
-  color: var(--tinta);
-  background: color-mix(in oklab, var(--tinta) 8%, transparent);
+.opcion img {
+  flex-shrink: 0;
+  object-fit: contain;
+}
+.opcion strong {
+  display: block;
+  font-weight: 600;
+}
+.opcion small {
+  font-size: 0.86rem;
+  color: var(--tinta-suave);
+}
+.pronto-menu img {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.pronto-menu strong {
+  color: var(--tinta-suave);
 }
 
 .acciones {
@@ -120,16 +173,89 @@
   gap: 10px;
   margin-left: auto;
 }
+.laboratorio {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  text-decoration: none;
+}
+.laboratorio:hover {
+  background: var(--superficie-2);
+}
+.laboratorio.activo {
+  color: var(--acento);
+}
+.cta {
+  min-height: 44px;
+  padding: 8px 20px;
+  white-space: nowrap;
+}
 
-/* Progreso compacto: anillo de avance, racha y XP en una sola píldora. */
+/* Barra del curso: dónde estás y cuánto llevás. */
+.barra-curso {
+  border-bottom: 1px solid var(--borde);
+  background: color-mix(in oklab, var(--superficie) 60%, transparent);
+}
+.barra-curso-interior {
+  gap: 24px;
+  min-height: 52px;
+}
+.curso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.curso span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.curso img {
+  flex-shrink: 0;
+  object-fit: contain;
+}
+.barra-curso nav {
+  display: flex;
+  align-self: stretch;
+  flex-shrink: 0;
+}
+.barra-curso nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 14px;
+  /* La línea va por dentro para tapar el borde de la barra. */
+  box-shadow: inset 0 0 0 transparent;
+  color: var(--tinta-suave);
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.barra-curso nav a:hover {
+  color: var(--tinta);
+}
+.barra-curso nav a:focus-visible {
+  outline-offset: -3px;
+}
+.barra-curso nav a.activo {
+  color: var(--tinta);
+  font-weight: 600;
+  box-shadow: inset 0 -3px 0 var(--acento);
+}
+
+/* Tu progreso: anillo de avance, racha y XP. */
 .stats {
   display: flex;
   align-items: center;
-  margin: 0;
-  padding: 4px;
-  border: 1px solid var(--borde);
-  border-radius: 999px;
-  background: color-mix(in oklab, var(--superficie) 70%, transparent);
+  margin: 0 0 0 auto;
 }
 .stats div + div {
   border-left: 1px solid var(--borde);
@@ -139,7 +265,7 @@
   align-items: center;
   gap: 6px;
   margin: 0;
-  padding: 4px 10px;
+  padding: 4px 12px;
   font: 600 0.82rem var(--fuente-codigo);
   font-variant-numeric: tabular-nums;
 }
@@ -163,62 +289,6 @@
     conic-gradient(var(--exito) calc(var(--p) * 1%), var(--borde) 0);
 }
 
-.cta {
-  min-height: 40px;
-  padding: 8px 18px;
-  font-size: 0.92rem;
-  white-space: nowrap;
-}
-
-/* Hamburguesa: solo en pantallas chicas. */
-.hamburguesa {
-  display: none;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  border: 1px solid var(--borde-control);
-  background: none;
-  color: var(--tinta);
-  cursor: pointer;
-}
-.hamburguesa span,
-.hamburguesa span::before,
-.hamburguesa span::after {
-  display: block;
-  width: 18px;
-  height: 2px;
-  border-radius: 1px;
-  background: currentColor;
-  transition:
-    transform 220ms var(--ease-salida),
-    opacity 150ms;
-}
-.hamburguesa span {
-  position: relative;
-}
-.hamburguesa span::before,
-.hamburguesa span::after {
-  content: '';
-  position: absolute;
-  left: 0;
-}
-.hamburguesa span::before {
-  transform: translateY(-6px);
-}
-.hamburguesa span::after {
-  transform: translateY(6px);
-}
-.abierta .hamburguesa span {
-  background: transparent;
-}
-.abierta .hamburguesa span::before {
-  transform: rotate(45deg);
-}
-.abierta .hamburguesa span::after {
-  transform: rotate(-45deg);
-}
-
 /* Aviso si Google o GitHub no completaron el ingreso. */
 .aviso-ingreso {
   display: flex;
@@ -238,166 +308,103 @@ main:focus {
   outline: none;
 }
 
-.corto {
-  display: none;
-}
-
-/*
-  Tablet: la navegación pasa al menú desplegable. Dentro de un curso la barra tiene más
-  elementos (curso, progreso), así que el menú aparece antes (1200px en vez de 960px).
-*/
-@media (max-width: 960px) {
-  .barra:not(.con-curso) .hamburguesa {
-    display: grid;
-  }
-  .barra:not(.con-curso) .nav {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 2px;
-    padding: 8px var(--gutter) 16px;
-    background: var(--fondo);
-    border-bottom: 1px solid var(--borde);
-    visibility: hidden;
-    opacity: 0;
-    transform: translateY(-8px);
-    transition:
-      opacity 150ms ease-in,
-      transform 150ms ease-in,
-      visibility 0s 150ms;
-  }
-  .barra.abierta:not(.con-curso) .nav {
-    visibility: visible;
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity 220ms var(--ease-salida),
-      transform 220ms var(--ease-salida),
-      visibility 0s;
-  }
-}
-@media (max-width: 1200px) {
-  .con-curso .hamburguesa {
-    display: grid;
-  }
-  .con-curso .nav {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 2px;
-    padding: 8px var(--gutter) 16px;
-    /* Fondo opaco: un backdrop-filter anidado dentro de otro no funciona. */
-    background: var(--fondo);
-    border-bottom: 1px solid var(--borde);
-    /* Cerrado: fuera de la vista y sin foco (visibility). */
-    visibility: hidden;
-    opacity: 0;
-    transform: translateY(-8px);
-    transition:
-      opacity 150ms ease-in,
-      transform 150ms ease-in,
-      visibility 0s 150ms;
-  }
-  .abierta.con-curso .nav {
-    visibility: visible;
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity 220ms var(--ease-salida),
-      transform 220ms var(--ease-salida),
-      visibility 0s;
-  }
-}
-@media (max-width: 1200px) {
-  .con-curso .nav a {
-    min-height: 48px;
-    border-radius: 12px;
-    font-size: 1rem;
-  }
-}
-@media (max-width: 960px) {
-  .nav a,
-  .nav button {
-    min-height: 48px;
-    border-radius: 12px;
-    font-size: 1rem;
-  }
-}
-
-/* Dentro de un curso, en pantallas medianas, el botón usa su texto corto para que entre el nombre del curso. */
-@media (max-width: 1360px) {
-  .con-curso .barra-interior {
-    gap: 12px;
-  }
-  .con-curso .nav a {
-    padding-inline: 10px;
-  }
-  .con-curso .largo {
+/* Tablet: entran el buscador (como botón) y el menú; el resto pasa adentro de Explorar. */
+@media (max-width: 1000px) {
+  .laboratorio {
     display: none;
   }
-  .con-curso .corto {
-    display: inline;
-  }
 }
-
-/* Tablet dentro de un curso: la barra tiene más cosas, así que se acorta antes. */
 @media (max-width: 860px) {
-  .con-curso .marca-texto,
-  .con-curso .separador,
-  .con-curso .largo {
-    display: none;
-  }
-  .con-curso .corto {
-    display: inline;
-  }
-}
-
-/* Celular: se esconden el texto de la marca, el nombre del curso y el XP para que entre todo. */
-@media (max-width: 600px) {
   .barra-interior {
     gap: 10px;
   }
-  .marca-texto,
-  .curso span,
-  .separador,
+  .acciones {
+    gap: 8px;
+    margin-left: 0;
+  }
   .stats div:last-child {
+    display: none;
+  }
+  .barra-curso-interior {
+    gap: 12px;
+  }
+}
+/* Celular: Explorar es el botón de menú, a la derecha de todo. */
+@media (max-width: 640px) {
+  .explorar {
+    order: 1;
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+    border: 1px solid var(--borde-control);
+    border-radius: 12px;
+  }
+  .explorar span,
+  .flecha {
+    display: none;
+  }
+  .rayas {
+    display: block;
+  }
+  #menu-explorar {
+    inset: calc(68px + env(safe-area-inset-top)) 0 0 0;
+    width: 100vw;
+    height: calc(100dvh - 68px - env(safe-area-inset-top));
+    max-height: none;
+    padding: 20px max(12px, env(safe-area-inset-left)) calc(24px + env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    border-radius: 0;
+  }
+  #menu-explorar:popover-open {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+  .menu-cursos ul {
+    grid-template-columns: 1fr;
+  }
+  .menu-extra {
+    padding: 20px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--borde);
+  }
+  .curso {
+    flex-shrink: 0;
+  }
+  .curso span,
+  .stats div + div {
+    display: none;
+  }
+  .barra-curso nav a {
+    padding: 0 10px;
+  }
+  .stats dd {
+    padding-right: 0;
+  }
+}
+/* El avance ya está en el temario: en pantallas chicas la barra es para moverse. */
+@media (max-width: 460px) {
+  .stats {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .marca-texto {
     display: none;
   }
   .cta {
     padding: 8px 14px;
   }
-  .largo {
-    display: none;
-  }
-  .corto {
-    display: inline;
-  }
-  .acciones {
-    gap: 6px;
-  }
 }
-@media (max-width: 400px) {
-  .stats {
-    display: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .nav,
-  .hamburguesa span,
-  .hamburguesa span::before,
-  .hamburguesa span::after {
-    transition: none !important;
+  .flecha {
+    transition: none;
+  }
+  #menu-explorar:popover-open {
+    animation: none;
   }
 }
 
-/* Footer: mismo vidrio oscuro que la barra, con un foco de luz tenue arriba. */
+/* Footer, con un foco de luz tenue arriba. */
 .pie {
   position: relative;
   overflow: hidden;

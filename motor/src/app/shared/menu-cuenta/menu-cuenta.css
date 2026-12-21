@@ -64,7 +64,7 @@
 
 [popover] {
   /* Debajo de la barra y alineado con su borde derecho. */
-  inset: calc(76px + env(safe-area-inset-top)) max(var(--gutter), (100vw - var(--ancho-pagina)) / 2) auto auto;
+  inset: calc(76px + env(safe-area-inset-top)) max(var(--gutter), (100% - var(--ancho-pagina)) / 2) auto auto;
   width: min(320px, 100vw - 2 * var(--gutter));
   margin: 0;
   padding: 20px;

@@ -1,5 +1,5 @@
 import { httpResource } from '@angular/common/http';
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import { Component, computed, effect, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
@@ -8,6 +8,8 @@ import { CursoResumen } from './core/contenido/modelos';
 import { Cuenta } from './core/cuenta/cuenta';
 import { CursoActual } from './core/curso-actual';
 import { Progreso } from './core/progreso/progreso';
+import { Buscador } from './shared/buscador/buscador';
+import { Logo } from './shared/logo/logo';
 import { MenuCuenta } from './shared/menu-cuenta/menu-cuenta';
 import { SelectorTema } from './shared/selector-tema/selector-tema';
 
@@ -19,11 +21,9 @@ import { SelectorTema } from './shared/selector-tema/selector-tema';
 //   no afecta a otros componentes).
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, MenuCuenta, SelectorTema],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Buscador, Logo, MenuCuenta, SelectorTema],
   templateUrl: './app.html',
   styleUrl: './app.css',
-  // host: atributos y eventos de la propia etiqueta <app-root>. Escape cierra el menú en celular.
-  host: { '(document:keydown.escape)': 'menuAbierto.set(false)' },
 })
 export class App {
   protected readonly cursoActual = inject(CursoActual);
@@ -49,9 +49,9 @@ export class App {
     return { hechas, total: orden.length, porcentaje: orden.length ? Math.round((hechas / orden.length) * 100) : 0 };
   });
 
-  protected readonly menuAbierto = signal(false);
+  private readonly menu = viewChild.required<ElementRef<HTMLElement>>('menu');
 
-  /** Índice de cursos para el footer. httpResource: una petición GET expuesta como signal. */
+  /** Índice de cursos para el menú y el footer. httpResource: una petición GET expuesta como signal. */
   private readonly indice = httpResource<CursoResumen[]>(() => 'contenido/cursos.json');
   protected readonly indiceCursos = computed(() => (this.indice.hasValue() ? this.indice.value() : []));
 
@@ -60,13 +60,13 @@ export class App {
       const id = this.cursoActual.cursoId();
       if (id) this.ultimoCurso.set(id);
     });
-    // Al navegar a otra pantalla, el menú de celular se cierra solo.
+    // Al navegar a otra pantalla, el menú se cierra solo.
     this.router.events
       .pipe(
         filter((e) => e instanceof NavigationEnd),
         takeUntilDestroyed(),
       )
-      .subscribe(() => this.menuAbierto.set(false));
+      .subscribe(() => this.menu().nativeElement.hidePopover());
   }
 
   protected saltarAlContenido(): void {
@@ -80,11 +80,10 @@ export class App {
   }
 
   /**
-   * Links a secciones del home. Con el router en modo hash no se puede usar href="#id"
-   * (cambiaría de ruta), así que navegamos al home si hace falta y después hacemos scroll.
+   * Links a secciones del home: se navega al home si hace falta y después se hace scroll.
    */
   protected async irASeccion(id: string): Promise<void> {
-    this.menuAbierto.set(false);
+    this.menu().nativeElement.hidePopover();
     if (this.router.url !== '/') await this.router.navigate(['/']);
     requestAnimationFrame(() => {
       const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
