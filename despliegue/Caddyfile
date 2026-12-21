@@ -1,0 +1,31 @@
+# Caddy pide y renueva solo el certificado HTTPS del dominio.
+{$DOMINIO} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		# YouTube necesita saber desde qué sitio se muestra el video: no usar no-referrer.
+		Referrer-Policy strict-origin-when-cross-origin
+		Content-Security-Policy "frame-ancestors 'self'"
+	}
+
+	# La API y las dos direcciones del ingreso con Google y GitHub.
+	@servidor path /api/* /oauth2/authorization/* /login/oauth2/code/*
+	handle @servidor {
+		request_body {
+			max_size 128KB
+		}
+		reverse_proxy servidor:8080
+	}
+
+	handle {
+		root * /srv
+		# Los archivos con código en el nombre (main-Ab3_d-9X.js) no cambian nunca; el resto se revalida.
+		@fijos path_regexp ^/[^/]+-[A-Za-z0-9_-]{8}\.(js|css)$
+		@cambian not path_regexp ^/[^/]+-[A-Za-z0-9_-]{8}\.(js|css)$
+		header @cambian Cache-Control no-cache
+		header @fijos Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+}

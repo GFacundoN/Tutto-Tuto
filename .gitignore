@@ -4,3 +4,7 @@ dist/
 .DS_Store
 Thumbs.db
 .claude/
+
+# Datos del servidor
+.env
+copias/

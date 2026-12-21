@@ -71,6 +71,7 @@
       }
 
       <app-selector-tema />
+      <app-menu-cuenta />
 
       @if (curso(); as curso) {
         @if (!cursoActual.version()) {
@@ -101,6 +102,12 @@
 </header>
 
 <main id="contenido-principal" tabindex="-1">
+  @if (cuenta.falloIngreso()) {
+    <p class="aviso-ingreso" role="alert">
+      No pudimos completar el ingreso. Probá de nuevo desde “Ingresar”; tu progreso sigue en este navegador.
+      <button type="button" class="boton boton-secundario" (click)="cuenta.falloIngreso.set(false)">Entendido</button>
+    </p>
+  }
   <!-- router-outlet: acá se dibuja el componente de la ruta actual. -->
   <router-outlet />
 </main>
@@ -147,12 +154,21 @@
       <ul>
         <li><a href="https://github.com/GFacundoN/Tutto-Tuto" target="_blank" rel="noopener">Código en GitHub</a></li>
         <li><a href="https://gfacundon.dev" target="_blank" rel="noopener">Hecho por GFacundoN</a></li>
+        <li><a routerLink="/privacidad">Privacidad</a></li>
       </ul>
     </div>
   </div>
 
   <div class="pie-legal">
-    <p>Tu progreso se guarda solo en este navegador. Gratis y sin registrarte.</p>
+    <p>
+      @if (cuenta.usuario()) {
+        Tu progreso se guarda en tu cuenta.
+      } @else if (cuenta.proveedores().length) {
+        Tu progreso se guarda en este navegador. Si ingresás, lo tenés en todos tus dispositivos.
+      } @else {
+        Tu progreso se guarda solo en este navegador. Gratis y sin registrarte.
+      }
+    </p>
     <button type="button" class="arriba" (click)="volverArriba()">
       Volver arriba
       <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" /></svg>

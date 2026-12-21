@@ -1,0 +1,78 @@
+# Tutto-Tuto completo: la web con HTTPS, la API y la base. Los valores salen del archivo .env.
+name: tutto-tuto
+
+x-comun: &comun
+  restart: unless-stopped
+  logging:
+    options:
+      max-size: 10m
+      max-file: "3"
+
+services:
+  web:
+    <<: *comun
+    image: ghcr.io/gfacundon/tutto-tuto-web:latest
+    build:
+      context: .
+      dockerfile: despliegue/web.Dockerfile
+    environment:
+      DOMINIO: ${DOMINIO:?falta DOMINIO en .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - certificados:/data
+    depends_on:
+      servidor:
+        condition: service_healthy
+
+  servidor:
+    <<: *comun
+    image: ghcr.io/gfacundon/tutto-tuto-servidor:latest
+    build: ./servidor
+    environment:
+      BASE_URL: jdbc:postgresql://base:5432/tutto
+      BASE_CLAVE: ${BASE_CLAVE:?falta BASE_CLAVE en .env}
+      GOOGLE_ID: ${GOOGLE_ID:-}
+      GOOGLE_SECRETO: ${GOOGLE_SECRETO:-}
+      GITHUB_ID: ${GITHUB_ID:-}
+      GITHUB_SECRETO: ${GITHUB_SECRETO:-}
+    mem_limit: 512m
+    healthcheck:
+      # La imagen no trae curl: bash alcanza para pedir /actuator/health.
+      test:
+        - CMD
+        - bash
+        - -c
+        - exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /actuator/health HTTP/1.0\r\n\r\n' >&3 && grep -q UP <&3
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+      start_interval: 2s
+    depends_on:
+      base:
+        condition: service_healthy
+
+  # Sin "ports": solo la API puede llegar a la base, no internet.
+  base:
+    <<: *comun
+    image: postgres:18
+    environment:
+      POSTGRES_DB: tutto
+      POSTGRES_USER: tutto
+      POSTGRES_PASSWORD: ${BASE_CLAVE:?falta BASE_CLAVE en .env}
+    volumes:
+      - base:/var/lib/postgresql
+    healthcheck:
+      # Con -h: durante la primera carga la base solo escucha por socket y todavía no está lista.
+      test: pg_isready -h 127.0.0.1 -U tutto -d tutto
+      interval: 10s
+      retries: 12
+      start_period: 30s
+      start_interval: 1s
+
+volumes:
+  base:
+  certificados:

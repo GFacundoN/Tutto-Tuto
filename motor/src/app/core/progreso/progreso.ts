@@ -17,7 +17,7 @@ export interface EstadoProgreso {
   proyecto: Record<string, boolean>;
 }
 
-const VACIO: EstadoProgreso = {
+export const PROGRESO_VACIO: EstadoProgreso = {
   completadas: {},
   xp: 0,
   diasActivos: [],
@@ -43,7 +43,7 @@ export class Progreso {
   /** Estado completo; se recarga desde localStorage al cambiar de curso. */
   readonly estado = linkedSignal<EstadoProgreso>(() => {
     const id = this.cursoActual.cursoId();
-    return id ? { ...VACIO, ...leer<Partial<EstadoProgreso>>(claveDe(id, 'progreso'), {}) } : VACIO;
+    return id ? { ...PROGRESO_VACIO, ...leer<Partial<EstadoProgreso>>(claveDe(id, 'progreso'), {}) } : PROGRESO_VACIO;
   });
 
   readonly completadas = computed(() => new Set(Object.keys(this.estado().completadas)));
@@ -93,6 +93,6 @@ export class Progreso {
   reiniciar(): void {
     const id = this.cursoActual.cursoId();
     if (id) borrar(claveDe(id, 'progreso'));
-    this.estado.set(VACIO);
+    this.estado.set(PROGRESO_VACIO);
   }
 }

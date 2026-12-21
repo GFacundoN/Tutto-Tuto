@@ -1,0 +1,4 @@
+# Los tests vacían las tablas: usan siempre su propia base, nunca la de desarrollo.
+spring:
+  datasource:
+    url: ${BASE_URL_TEST:jdbc:postgresql://localhost:5432/tutto_test}
