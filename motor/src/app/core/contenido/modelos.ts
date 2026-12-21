@@ -87,6 +87,8 @@ export type Bloque = (
        * cada línea es un comando del laboratorio de Git ("@beto git push" lo corre otra persona).
        */
       ejecutable?: boolean;
+      /** Solo Git: comandos que corren antes del ejemplo sin mostrarse (dejan el repositorio listo). */
+      preparacion?: string;
       /** El ejemplo muestra un error a propósito (el validador lo acepta). */
       conErrores?: boolean;
     }

@@ -40,7 +40,9 @@ export class Bloques {
     const acumulado: string[] = [];
     return this.bloques().map((b) => {
       const antes = [...acumulado];
-      if (b.tipo === 'codigo' && b.ejecutable) acumulado.push(b.codigo);
+      if (b.tipo !== 'codigo' || !b.ejecutable) return antes;
+      if (b.preparacion) antes.push(b.preparacion);
+      acumulado.splice(0, acumulado.length, ...antes, b.codigo);
       return antes;
     });
   });
