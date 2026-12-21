@@ -8,9 +8,12 @@ Cursos interactivos cortos, con práctica en cada paso: lecciones de 5 a 15 minu
   - `contenido/docker/`: Docker Engine 29 y Compose v5, de `docker run` a levantar front, API y base con un comando.
   - `contenido/cypress/`: Cypress 16, de tu primer test a una suite estable en GitHub Actions, con una app de práctica en `app-practica/` para correr cada ejemplo.
   - `contenido/sql/`: PostgreSQL 19, de `select` a transacciones, procedimientos y triggers. Los ejemplos corren en un PostgreSQL de verdad dentro del navegador ([PGlite](https://pglite.dev)), sobre la base de práctica `base.sql`.
+  - `contenido/git-equipo/`: Git en equipo, de ramas y conflictos a rebase y versiones. Se practica en un Git que corre en el navegador.
+  - `contenido/java-spring/`: Java 21 y Spring Boot 4, del primer controlador a una API con JPA, JWT y tests.
   - `contenido/cursos.json`: el índice del home. Un curso con `"estado": "proximamente"` se anuncia sin contenido todavía.
+- **`ejemplos/tareas-api/`**: la API del curso de Spring Boot, con sus tests. `npm run validar-contenido` controla que los ejemplos de las lecciones coincidan con este código.
 - **`servidor/`**: la API en Spring Boot 4 con PostgreSQL: ingreso con Google y GitHub y progreso por cuenta. Es opcional: sin ella, la app funciona igual y sin cuentas.
-- **Tipos de ejercicio**: `completar` (huecos en código), `ordenar` (líneas o pasos), `proyecto` (proyecto real en StackBlitz), `terminal` (comandos que se corrigen sin ejecutarse, aceptando variantes equivalentes; entiende `docker`, `npx cypress` y `npm`) y `sql` (se ejecuta en PostgreSQL y se corrige comparando el resultado con el de la solución, no el texto). Los bloques de código SQL marcados `ejecutable` se pueden editar y correr dentro de la lección.
+- **Tipos de ejercicio**: `completar` (huecos en código), `ordenar` (líneas o pasos), `proyecto` (proyecto real en StackBlitz), `terminal` (comandos que se corrigen sin ejecutarse, aceptando variantes equivalentes; entiende `docker`, `npx cypress` y `npm`), `git` (se corre en el Git del navegador y se corrige por cómo queda el repositorio) y `sql` (se ejecuta en PostgreSQL y se corrige comparando el resultado con el de la solución, no el texto). Los bloques de código SQL marcados `ejecutable` se pueden editar y correr dentro de la lección.
 - **`RECURSOS.md`**: los videos y la documentación de cada curso, verificados.
 - **`DESPLIEGUE.md`**: cómo subir todo a un servidor propio con Docker y HTTPS.
 - **`GUIA-ANGULAR.md`**: recorrido del código del motor y 5 ejercicios para modificarlo.
@@ -38,7 +41,19 @@ mvn spring-boot:test-run
 
 Y en otra terminal, dentro de `motor/`, `npx ng serve --configuration servidor`. Los tests (`mvn test`) vacían esa base.
 
+### Comprobar los cambios
+
+Dentro de `motor/`:
+
+- `npm run validar-contenido`: revisa todas las lecciones y corre los ejercicios de SQL y de Git.
+- `npm run comparar-git`: corre los mismos comandos en el Git del navegador y en el de tu PC, y compara los resultados.
+- `npx ng test --watch=false`: los tests de la app.
+
+En `ejemplos/tareas-api/`, `./mvnw test`.
+
 ## Publicación
+
+El build arma una página por lección para los buscadores. Las direcciones completas y el `sitemap.xml` usan la variable `SITIO`, que en GitHub Pages ya está puesta.
 
 Cada push a `main` valida el contenido (incluido correr en PostgreSQL cada ejemplo y ejercicio de SQL), corre los tests y publica en GitHub Pages (`.github/workflows/publicar.yml`).
 
