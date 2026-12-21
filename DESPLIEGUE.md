@@ -16,12 +16,11 @@ GitHub Actions arma las imágenes en cada push a `main`. Tu servidor solo las de
 
 En los ejemplos uso `tutto.midominio.com`: cambialo por el tuyo.
 
-## 1. Publicar las imágenes
+## 1. Las imágenes
 
-1. Uní la rama `cuentas` a `main` y esperá a que termine **Imágenes del servidor** en la pestaña Actions.
-2. En tu perfil de GitHub → **Packages** vas a ver `tutto-tuto-web` y `tutto-tuto-servidor`. Si dicen **Private**, entrá a cada una: **Package settings** → **Change visibility** → **Public**. No tienen claves adentro. Según GitHub, una imagen pública no puede volver a ser privada.
+No hay que hacer nada: el workflow **Imágenes del servidor** las publica en cada push a `main` y son públicas, así que el servidor las descarga sin iniciar sesión.
 
-Si preferís dejarlas privadas, en el servidor corré antes `docker login ghcr.io` con un token de GitHub que tenga el permiso `read:packages`.
+Si usás un fork, cambiá `gfacundon` por tu usuario en `compose.yml` y fijate en tu perfil → **Packages** que `tutto-tuto-web` y `tutto-tuto-servidor` digan **Public**.
 
 ## 2. Apuntar el dominio
 
@@ -130,7 +129,7 @@ Los cambios de tablas se aplican solos al arrancar (Flyway).
 | `redirect_uri_mismatch` (Google) o "redirect_uri is not associated" (GitHub) | La dirección de vuelta no es idéntica a la de los pasos 3 y 4. En Google un cambio puede tardar de minutos a horas. |
 | No aparece "Ingresar" | Faltan el id o el secreto en `.env`. Corregilo y corré `sudo docker compose up -d`. |
 | Vuelve con "No pudimos completar el ingreso" | El secreto está mal copiado. |
-| `denied` o `unauthorized` al hacer `pull` | Las imágenes siguen privadas (paso 1). |
+| `denied` o `unauthorized` al hacer `pull` | Las imágenes son privadas (paso 1). |
 | El servidor no arranca | `sudo docker compose logs servidor` |
 
 Si tu VPS es ARM, las imágenes publicadas no sirven: armalas ahí con `sudo docker compose up -d --build --wait` (necesita unos 4 GB de RAM).
