@@ -32,6 +32,9 @@ import { TextoMdPipe } from '../shared/texto-md.pipe';
             </section>
           }
         </div>
+      } @else if (cursoActual.curso.error()) {
+        <h1>No encontré este curso</h1>
+        <a class="boton boton-principal" routerLink="/">Ver los cursos</a>
       } @else {
         <p class="tinta-suave" role="status">Cargando…</p>
       }
@@ -90,7 +93,8 @@ import { TextoMdPipe } from '../shared/texto-md.pipe';
 })
 export class ReferenciaPage {
   readonly cursoId = input.required<string>();
-  protected readonly curso = inject(CursoActual).datos;
+  protected readonly cursoActual = inject(CursoActual);
+  protected readonly curso = this.cursoActual.datos;
 
   protected imprimir(): void {
     window.print();

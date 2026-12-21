@@ -13,7 +13,7 @@ import { Bloques } from '../shared/bloques/bloques';
 })
 export class ProyectoPage {
   readonly cursoId = input.required<string>();
-  private readonly cursoActual = inject(CursoActual);
+  protected readonly cursoActual = inject(CursoActual);
   protected readonly progreso = inject(Progreso);
 
   protected readonly proyecto = computed(() => this.cursoActual.datos()?.proyectoFinal);
