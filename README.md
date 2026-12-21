@@ -1,6 +1,6 @@
 # Tutto-Tuto
 
-Cursos interactivos cortos, con práctica en cada paso: lecciones de 5 a 15 minutos con explicación, video, ejercicio con corrección automática y quiz. Guarda XP, racha y progreso en el navegador.
+Cursos interactivos cortos, con práctica en cada paso: lecciones de 5 a 15 minutos con explicación, video, ejercicio con corrección automática y quiz. Guarda XP, racha y progreso en el navegador y, en la versión con servidor propio, en tu cuenta de Google o GitHub.
 
 - **`motor/`**: la app en Angular 22. Es la misma para todos los cursos.
 - **`contenido/`**: los cursos en JSON, cada uno con dos recorridos: *En una semana* (para quien ya programa) y *Desde cero*.
@@ -9,8 +9,10 @@ Cursos interactivos cortos, con práctica en cada paso: lecciones de 5 a 15 minu
   - `contenido/cypress/`: Cypress 16, de tu primer test a una suite estable en GitHub Actions, con una app de práctica en `app-practica/` para correr cada ejemplo.
   - `contenido/sql/`: PostgreSQL 19, de `select` a transacciones, procedimientos y triggers. Los ejemplos corren en un PostgreSQL de verdad dentro del navegador ([PGlite](https://pglite.dev)), sobre la base de práctica `base.sql`.
   - `contenido/cursos.json`: el índice del home. Un curso con `"estado": "proximamente"` se anuncia sin contenido todavía.
+- **`servidor/`**: la API en Spring Boot 4 con PostgreSQL: ingreso con Google y GitHub y progreso por cuenta. Es opcional: sin ella, la app funciona igual y sin cuentas.
 - **Tipos de ejercicio**: `completar` (huecos en código), `ordenar` (líneas o pasos), `proyecto` (proyecto real en StackBlitz), `terminal` (comandos que se corrigen sin ejecutarse, aceptando variantes equivalentes; entiende `docker`, `npx cypress` y `npm`) y `sql` (se ejecuta en PostgreSQL y se corrige comparando el resultado con el de la solución, no el texto). Los bloques de código SQL marcados `ejecutable` se pueden editar y correr dentro de la lección.
 - **`RECURSOS.md`**: los videos y la documentación de cada curso, verificados.
+- **`DESPLIEGUE.md`**: cómo subir todo a un servidor propio con Docker y HTTPS.
 - **`GUIA-ANGULAR.md`**: recorrido del código del motor y 5 ejercicios para modificarlo.
 
 ## Correrlo en tu PC
@@ -25,6 +27,19 @@ npm start
 
 Abrí <http://localhost:4200>.
 
+### Con cuentas
+
+Necesitás Java 21, Maven y un PostgreSQL con una base `tutto_test` del usuario `tutto` (clave `tutto`). La API de prueba trae un GitHub simulado, así que no hacen falta credenciales:
+
+```powershell
+cd servidor
+mvn spring-boot:test-run
+```
+
+Y en otra terminal, dentro de `motor/`, `npx ng serve --configuration servidor`. Los tests (`mvn test`) vacían esa base.
+
 ## Publicación
 
 Cada push a `main` valida el contenido (incluido correr en PostgreSQL cada ejemplo y ejercicio de SQL), corre los tests y publica en GitHub Pages (`.github/workflows/publicar.yml`).
+
+En paralelo, `.github/workflows/servidor.yml` prueba la API, levanta todo con Docker y publica las imágenes que usa el servidor.
