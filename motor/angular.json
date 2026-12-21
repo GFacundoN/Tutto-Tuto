@@ -48,6 +48,14 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "servidor": {
+              "fileReplacements": [
+                {
+                  "replace": "src/entorno.ts",
+                  "with": "src/entorno.servidor.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -60,6 +68,10 @@
             },
             "development": {
               "buildTarget": "motor:build:development"
+            },
+            "servidor": {
+              "buildTarget": "motor:build:development,servidor",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

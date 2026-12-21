@@ -31,3 +31,12 @@ export function borrar(clave: string): void {
     // Ídem.
   }
 }
+
+/** Los cursos que tienen progreso guardado en este navegador. */
+export function cursosGuardados(): string[] {
+  try {
+    return Object.keys(localStorage).flatMap((clave) => /^tutto-tuto:([^:]+):progreso$/.exec(clave)?.[1] ?? []);
+  } catch {
+    return [];
+  }
+}
