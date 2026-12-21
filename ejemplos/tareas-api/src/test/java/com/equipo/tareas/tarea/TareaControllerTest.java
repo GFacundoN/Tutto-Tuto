@@ -52,4 +52,15 @@ class TareaControllerTest {
   void sinTokenResponde401() {
     assertThat(mvc.get().uri("/api/tareas")).hasStatus(HttpStatus.UNAUTHORIZED);
   }
+
+  @Test
+  void avisaSiNoExiste() {
+    given(servicio.obtener(99L)).willThrow(new TareaNoEncontrada(99L));
+
+    assertThat(mvc.get().uri("/api/tareas/99").with(jwt()))
+        .hasStatus(HttpStatus.NOT_FOUND)
+        .bodyJson()
+        .extractingPath("$.detail")
+        .isEqualTo("No existe la tarea 99");
+  }
 }

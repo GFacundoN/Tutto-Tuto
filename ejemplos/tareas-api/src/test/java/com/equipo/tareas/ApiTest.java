@@ -85,4 +85,15 @@ class ApiTest {
         .hasStatusOk()
         .hasHeader("Access-Control-Allow-Origin", "http://localhost:4200");
   }
+
+  @Test
+  void alCerrarlaPasaAHechas() throws Exception {
+    var token = entrar("ana@equipo.com");
+    assertThat(mvc.patch().uri("/api/tareas/1").header("Authorization", token)
+        .contentType(MediaType.APPLICATION_JSON)
+        .content("{ \"estado\": \"hecha\" }"))
+        .hasStatusOk();
+    assertThat(mvc.get().uri("/api/tareas?estado=hecha").header("Authorization", token))
+        .bodyJson().extractingPath("$[0].id").isEqualTo(1);
+  }
 }

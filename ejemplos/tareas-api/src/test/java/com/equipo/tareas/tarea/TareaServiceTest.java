@@ -52,4 +52,11 @@ class TareaServiceTest {
     assertThatThrownBy(() -> servicio.crear(datos)).isInstanceOf(UsuarioNoEncontrado.class);
     verify(tareas, never()).save(any());
   }
+
+  @Test
+  void avisaSiLaTareaNoExiste() {
+    given(tareas.findById(99L)).willReturn(Optional.empty());
+
+    assertThatThrownBy(() -> servicio.obtener(99L)).isInstanceOf(TareaNoEncontrada.class);
+  }
 }
