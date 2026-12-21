@@ -21,8 +21,10 @@ export const seleccionarCursoGuard: CanActivateFn = (route) => {
  * corre un instante después, y leer de ahí justo al confirmar daría un falso "no elegido".
  * Funciona porque Angular ejecuta los guards de padre a hijo: seleccionarCursoGuard ya corrió.
  */
-export const cursoElegidoGuard: CanActivateFn = (route) => {
+export const cursoElegidoGuard: CanActivateFn = (route, state) => {
   const cursoActual = inject(CursoActual);
   if (cursoActual.preferencias()) return true;
+  // Una lección se puede leer suelta: es a donde llega quien viene de un buscador o de un enlace.
+  if (state.url.includes('/leccion/')) return true;
   return inject(Router).createUrlTree(['/', route.paramMap.get('cursoId'), 'empezar']);
 };

@@ -1,5 +1,6 @@
 import { httpResource } from '@angular/common/http';
-import { Component, computed, inject, input, linkedSignal } from '@angular/core';
+import { Component, computed, effect, inject, input, linkedSignal } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { aplicarVariante, urlLeccion } from '../core/contenido/contenido-cursos';
 import { Leccion } from '../core/contenido/modelos';
@@ -65,8 +66,13 @@ export class LeccionPage {
 
   private readonly orden = this.cursoActual.ordenLecciones;
   protected readonly posicion = computed(() => this.orden().indexOf(this.leccionId()));
-  protected readonly desbloqueada = computed(() =>
-    estaDesbloqueada(this.orden(), this.leccionId(), this.progreso.completadas()),
+  /** Sin recorrido elegido: llegó directo a esta lección, desde un buscador o un enlace. */
+  protected readonly suelta = computed(() => !this.cursoActual.preferencias());
+  /** Pidió leerla aunque le falten las anteriores. */
+  protected readonly abierta = linkedSignal({ source: this.leccionId, computation: () => false });
+  protected readonly desbloqueada = computed(
+    () =>
+      this.suelta() || this.abierta() || estaDesbloqueada(this.orden(), this.leccionId(), this.progreso.completadas()),
   );
   protected readonly yaCompletada = computed(() => this.progreso.completadas().has(this.leccionId()));
   protected readonly siguiente = computed(() => this.orden()[this.posicion() + 1] ?? null);
@@ -112,6 +118,15 @@ export class LeccionPage {
         return true;
     }
   });
+
+  constructor() {
+    // El título de la pestaña: el de la lección, no uno genérico.
+    const titulo = inject(Title);
+    effect(() => {
+      const leccion = this.leccion();
+      if (leccion) titulo.setTitle(`${leccion.titulo} | ${this.cursoActual.datos()?.titulo ?? 'Tutto-Tuto'}`);
+    });
+  }
 
   protected irAPaso(indice: number): void {
     this.paso.set(indice);
