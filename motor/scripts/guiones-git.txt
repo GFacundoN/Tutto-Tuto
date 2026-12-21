@@ -1,0 +1,535 @@
+Guiones para comparar el laboratorio con el Git instalado (npm run comparar-git).
+Cada "=== nombre" arranca de cero. "@beto comando" corre en la computadora de Beto.
+
+=== basico
+git status
+git init
+git status
+ls
+echo "# Mercadito" > LEEME.md
+git status
+git status -s
+git log
+git add LEEME.md
+git status
+git commit -m "agrego el léeme"
+git status
+echo "Tienda de barrio" >> LEEME.md
+echo "yerba" > productos.txt
+git status
+git status -s
+git diff
+git add .
+git diff
+git diff --staged
+git status -s
+git commit -m "sumo productos"
+git log
+git log --oneline
+git show
+git show HEAD~1 --stat
+git commit -m "nada"
+rm productos.txt
+git status
+git add productos.txt
+git status
+git commit -m "borro productos"
+git log --stat
+git log --oneline -2
+git log --oneline -- productos.txt
+git add noexiste.txt
+cat LEEME.md
+cat noexiste.txt
+
+=== parcial-e-ignore
+git init
+echo "a" > a.txt
+echo "b" > b.txt
+echo "clave=123" > .env
+echo ".env" > .gitignore
+mkdir node_modules
+echo "x" > node_modules/lib.js
+echo "node_modules/" >> .gitignore
+git status
+git add a.txt
+git commit -m "solo a"
+git add .env
+git add .
+git status
+git restore --staged b.txt
+git status -s
+git commit -m "ignoro lo que no va"
+echo "a2" > a.txt
+git add a.txt
+echo "a3" > a.txt
+git status
+git diff
+git diff --staged
+git restore a.txt
+cat a.txt
+git restore --staged a.txt
+git restore a.txt
+git status
+git rm a.txt
+git status
+git commit -m "saco a"
+git rm --cached b.txt
+git status
+
+=== deshacer
+git init
+echo "1" > n.txt
+git add .
+git commit -m "uno"
+echo "2" > n.txt
+git commit -am "dos"
+echo "3" > n.txt
+git commit -am "tres"
+git commit --amend -m "tres, corregido"
+git log --oneline
+git reset --soft HEAD~1
+git status
+git commit -m "tres otra vez"
+git reset HEAD~1
+git status
+git commit -am "tres de nuevo"
+git reset --hard HEAD~2
+git log --oneline
+git reflog
+git reset --hard HEAD@{1}
+git log --oneline
+git revert HEAD
+git log
+git revert HEAD~1
+git revert --abort
+git status
+git show HEAD:n.txt
+git reflog
+
+=== ramas
+git init
+echo "inicio" > inicio.txt
+git add .
+git commit -m "inicio"
+git branch
+git branch carrito
+git branch
+git switch carrito
+echo "carrito" > carrito.txt
+git add .
+git commit -m "armo el carrito"
+ls
+git switch main
+ls
+git log --oneline --all
+git merge carrito
+git branch -d carrito
+git switch -c pagos
+echo "pagos" > pagos.txt
+git add .
+git commit -m "agrego pagos"
+git switch main
+echo "envios" > envios.txt
+git add .
+git commit -m "agrego envios"
+git log --oneline --graph --all
+git branch -d pagos
+git merge pagos
+git log --oneline --graph --all
+git log --graph
+git show
+git branch -d pagos
+git branch -v
+git switch -c a
+git switch -c b
+git switch -
+git switch -
+git switch noexiste
+git branch main
+git branch -m a nueva
+git branch
+git switch main
+git merge --no-ff nueva
+git merge main
+
+=== no-ff
+git init
+echo "x" > x.txt
+git add .
+git commit -m "x"
+git switch -c rama
+echo "y" > y.txt
+git add .
+git commit -m "y"
+echo "z" > y.txt
+git commit -am "z"
+git switch main
+git merge --no-ff rama
+git log --oneline --graph
+git log --oneline main~1..rama
+git diff main~1 main --stat
+git reset --hard HEAD~1
+git merge --squash rama
+git status
+git commit -m "junto la rama"
+git log --oneline --graph --all
+git branch -d rama
+git branch -D rama
+
+=== squash-fecha
+git init
+echo "x" > x.txt
+git add .
+git commit -m "x"
+git switch -c rama
+echo "y" > y.txt
+git add .
+git commit -m "y"
+git switch main
+echo "w" > w.txt
+git add .
+git commit -m "w"
+git merge --squash rama
+git commit
+git log
+git merge --ff-only rama
+
+=== conflicto
+git init
+echo "titulo" > pagina.txt
+echo "precio: 100" >> pagina.txt
+echo "pie" >> pagina.txt
+git add .
+git commit -m "pagina"
+git switch -c oferta
+echo "titulo" > pagina.txt
+echo "precio: 80" >> pagina.txt
+echo "pie" >> pagina.txt
+git commit -am "bajo el precio"
+git switch main
+echo "titulo" > pagina.txt
+echo "precio: 120" >> pagina.txt
+echo "pie" >> pagina.txt
+git commit -am "subo el precio"
+git merge oferta
+git status
+git status -s
+cat pagina.txt
+git commit -m "sigo"
+git merge oferta
+git switch oferta
+git merge --abort
+git status
+git merge oferta
+git restore --theirs pagina.txt
+cat pagina.txt
+echo "titulo" > pagina.txt
+echo "precio: 90" >> pagina.txt
+echo "pie" >> pagina.txt
+git add pagina.txt
+git status
+git commit
+git log --oneline --graph --all
+git status
+
+=== conflicto-borrado
+git init
+echo "a" > a.txt
+echo "b" > b.txt
+git add .
+git commit -m "base"
+git switch -c borra
+git rm a.txt
+git commit -m "borro a"
+git switch main
+echo "a2" > a.txt
+git commit -am "cambio a"
+git merge borra
+git status
+git add a.txt
+git commit -m "me quedo con a"
+git log --oneline
+
+=== rebase
+git init
+echo "1" > base.txt
+git add .
+git commit -m "base"
+git switch -c filtros
+echo "f1" > filtros.txt
+git add .
+git commit -m "agrego filtros"
+echo "f2" >> filtros.txt
+git commit -am "filtro por precio"
+git switch main
+echo "2" >> base.txt
+git commit -am "avanza main"
+git switch filtros
+git log --oneline --graph --all
+git rebase main
+git log --oneline --graph --all
+git log
+git rebase main
+git reflog
+git switch main
+git merge filtros
+git log --oneline --graph
+
+=== rebase-conflicto
+git init
+echo "precio: 100" > precio.txt
+git add .
+git commit -m "precio"
+git switch -c iva
+echo "nota" > nota.txt
+git add .
+git commit -m "agrego nota"
+echo "precio: 121" > precio.txt
+git commit -am "sumo el iva"
+echo "fin" > fin.txt
+git add .
+git commit -m "agrego fin"
+git switch main
+echo "precio: 110" > precio.txt
+git commit -am "aumento"
+git switch iva
+git rebase main
+git status
+cat precio.txt
+git rebase --continue
+git rebase --abort
+git log --oneline --graph --all
+git status
+git rebase main
+echo "precio: 133" > precio.txt
+git add precio.txt
+git status
+git rebase --continue
+git log --oneline --graph --all
+git status
+git reflog
+
+=== stash
+git init
+echo "a" > a.txt
+git add .
+git commit -m "a"
+git stash
+echo "a2" > a.txt
+git stash
+git status
+cat a.txt
+git stash list
+git stash pop
+git stash push -m "a medias"
+git stash list
+git stash show
+git stash show -p
+echo "otro" > otro.txt
+git add .
+git commit -m "otro"
+git stash apply
+git stash drop
+git restore .
+echo "nuevo" > nuevo.txt
+git stash -u
+ls
+git stash pop
+ls
+git add nuevo.txt
+git stash
+git stash pop
+git stash pop
+
+=== stash-conflicto
+git init
+echo "a" > a.txt
+git add .
+git commit -m "a"
+echo "mio" > a.txt
+git stash
+echo "otro" > a.txt
+git commit -am "otro"
+git stash pop
+git status
+cat a.txt
+
+=== cambios-en-el-medio
+git init
+echo "a" > a.txt
+git add .
+git commit -m "a"
+git switch -c rama
+echo "rama" > a.txt
+git commit -am "rama"
+git switch main
+echo "sin guardar" > a.txt
+git switch rama
+git merge rama
+git rebase rama
+git restore a.txt
+echo "b" > b.txt
+git switch rama
+git add b.txt
+git switch main
+git status -s
+
+=== cherry-pick-y-tags
+git init
+echo "a" > a.txt
+git add .
+git commit -m "a"
+git switch -c dev
+echo "arreglo" > arreglo.txt
+git add .
+git commit -m "arreglo urgente"
+echo "nuevo" > nuevo.txt
+git add .
+git commit -m "algo nuevo"
+git switch main
+git cherry-pick dev~1
+git log --oneline --graph --all
+git tag -a v1.0 -m "primera versión"
+git tag liviano
+git tag
+git log --oneline
+git show v1.0
+git tag -d liviano
+git switch v1.0
+git switch --detach v1.0
+git status
+git branch
+echo "suelto" > suelto.txt
+git add .
+git commit -m "commit suelto"
+git switch main
+git reflog
+git checkout v1.0
+git checkout dev
+
+=== cherry-pick-conflicto
+git init
+echo "a" > a.txt
+git add .
+git commit -m "a"
+git switch -c dev
+echo "dev" > a.txt
+git commit -am "cambio en dev"
+git switch main
+echo "main" > a.txt
+git commit -am "cambio en main"
+git cherry-pick dev
+git status
+echo "los dos" > a.txt
+git add a.txt
+git status
+git cherry-pick --continue
+git log --oneline
+git revert HEAD~1
+git status
+git revert --abort
+
+=== remoto
+git init
+echo "# Tienda" > LEEME.md
+git add .
+git commit -m "inicio"
+git push
+git remote add origin https://github.com/mercadito/tienda.git
+git remote -v
+git push
+git push -u origin main
+git status
+git push
+@beto git clone https://github.com/mercadito/tienda.git
+@beto cd tienda
+@beto ls
+@beto git log --oneline
+@beto git branch -a
+@beto echo "por Beto" >> LEEME.md
+@beto git commit -am "firma de Beto"
+@beto git push
+git status
+git fetch
+git status
+git log --oneline --all
+git branch -vv
+git pull
+git pull
+git log --oneline
+git switch -c envios
+echo "envios" > envios.txt
+git add .
+git commit -m "envios"
+git push
+git push -u origin envios
+@beto git fetch
+@beto git switch envios
+@beto git branch -a
+@beto git switch main
+@beto git merge origin/envios
+@beto git push
+git push origin --delete envios
+@beto git fetch --prune
+git branch -a
+
+=== remoto-divergente
+git init
+echo "# Tienda" > LEEME.md
+git add .
+git commit -m "inicio"
+git remote add origin https://github.com/mercadito/tienda.git
+git push -u origin main
+@beto git clone https://github.com/mercadito/tienda.git
+@beto cd tienda
+@beto echo "beto" > beto.txt
+@beto git add .
+@beto git commit -m "lo de Beto"
+@beto git push
+echo "ana" > ana.txt
+git add .
+git commit -m "lo de Ana"
+git push
+git status
+git pull
+git status
+git push
+git pull --rebase
+git log --oneline --graph --all
+git push
+git status
+@beto git pull
+git commit --amend -m "lo de Ana, mejor"
+git push
+git push --force-with-lease
+git status
+git reflog
+git tag -a v1 -m "uno"
+git push origin v1
+@beto git fetch
+
+=== pull-merge
+git init
+echo "# Tienda" > LEEME.md
+git add .
+git commit -m "inicio"
+git remote add origin https://github.com/mercadito/tienda.git
+git push -u origin main
+@beto git clone https://github.com/mercadito/tienda.git
+@beto cd tienda
+@beto echo "beto" > beto.txt
+@beto git add .
+@beto git commit -m "lo de Beto"
+@beto git push
+git fetch
+git merge origin/main
+echo "a" > a.txt
+git add .
+git commit -m "a"
+@beto echo "otra" >> beto.txt
+@beto git commit -am "otra de Beto"
+@beto git push
+git fetch
+git merge origin/main
+git log --oneline --graph --all
+git status

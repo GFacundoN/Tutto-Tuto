@@ -9,6 +9,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "comparar-git": "node scripts/comparar-git.mjs",
     "validar-contenido": "node scripts/validar-contenido.mjs"
   },
   "private": true,
