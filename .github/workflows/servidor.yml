@@ -1,0 +1,66 @@
+# Prueba la API, arma las imágenes de Docker, las levanta juntas y, en main, las publica en ghcr.io.
+# El servidor solo las descarga: compilar Angular y Java necesita más memoria que un VPS chico.
+name: Imágenes del servidor
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: servidor-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    services:
+      base:
+        image: postgres:18
+        env:
+          POSTGRES_USER: tutto
+          POSTGRES_PASSWORD: tutto
+          POSTGRES_DB: tutto_test
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -h 127.0.0.1 -U tutto" --health-interval 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - run: mvn -B test
+        working-directory: servidor
+
+  imagenes:
+    needs: probar
+    runs-on: ubuntu-latest
+    env:
+      DOMINIO: http://localhost
+      BASE_CLAVE: solo-para-esta-prueba
+      GOOGLE_ID: prueba
+      GOOGLE_SECRETO: prueba
+      GITHUB_ID: prueba
+      GITHUB_SECRETO: prueba
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose build
+      - run: docker compose up -d --wait --wait-timeout 180
+      - run: bash despliegue/probar.sh http://localhost
+      - name: La copia de la base sale y se puede restaurar
+        run: |
+          bash despliegue/copia.sh
+          docker compose exec -T base pg_restore -U tutto -d tutto --clean --if-exists --exit-on-error < copias/*.dump
+      - if: failure()
+        run: docker compose logs --tail 80
+      - name: Publicar en ghcr.io
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker compose push web servidor
