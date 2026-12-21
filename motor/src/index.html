@@ -4,10 +4,15 @@
   <meta charset="utf-8">
   <title>Tutto-Tuto</title>
   <base href="/">
+  <script>
+    // Los enlaces viejos eran con # (…/#/angular): se pasan a la dirección nueva antes de que arranque la app.
+    if (location.hash.indexOf('#/') === 0) history.replaceState(null, '', document.baseURI + location.hash.slice(2));
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Cursos interactivos cortos, con práctica en cada paso.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="icono-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,5 +27,7 @@
 </head>
 <body>
   <app-root></app-root>
+  <!-- scripts/armar-paginas.mjs lo completa con el texto de cada pantalla. -->
+  <noscript id="sin-js">Tutto-Tuto necesita JavaScript para funcionar.</noscript>
 </body>
 </html>

@@ -1,6 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter, withComponentInputBinding, withHashLocation, withInMemoryScrolling, withNavigationErrorHandler, withRouterConfig } from '@angular/router';
+import { provideRouter, withComponentInputBinding, withInMemoryScrolling, withNavigationErrorHandler, withRouterConfig } from '@angular/router';
 import { routes } from './app.routes';
 import { Cuenta } from './core/cuenta/cuenta';
 
@@ -19,9 +19,6 @@ export const appConfig: ApplicationConfig = {
       routes,
       // Los parámetros de la URL (:cursoId, :leccionId) llegan como input() del componente.
       withComponentInputBinding(),
-      // URLs con # (…/#/angular/leccion/x): GitHub Pages no sabe redirigir rutas de una SPA,
-      // y con # el servidor siempre recibe la misma página index.html.
-      withHashLocation(),
       // Al navegar, vuelve arriba de la página (como un sitio normal).
       withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
       // Las rutas hijas también reciben los parámetros del padre (el :cursoId).
