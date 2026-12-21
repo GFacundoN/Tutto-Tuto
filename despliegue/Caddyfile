@@ -26,13 +26,20 @@
 		@cambian not path_regexp ^/[^/]+-[A-Za-z0-9_-]{8}\.(js|css)$
 		header @cambian Cache-Control no-cache
 		header @fijos Cache-Control "public, max-age=31536000, immutable"
-		# Cada pantalla tiene su HTML (/angular → angular.html). Una dirección que no existe abre la app,
-		# que lleva al inicio; un archivo que falta (con extensión) sigue dando 404.
+		# Cada pantalla tiene su HTML (/angular → angular.html). Lo que no existe da 404 (ver abajo).
 		@pantallas {
 			not path_regexp \.[a-z0-9]+$
-			file {path} {path}.html /404.html
+			file {path} {path}.html
 		}
 		rewrite @pantallas {file_match.relative}
+		file_server
+	}
+
+	# Una dirección que no existe responde 404 y abre la app, que muestra el aviso.
+	handle_errors 404 {
+		root * /srv
+		header Cache-Control no-cache
+		rewrite * /404.html
 		file_server
 	}
 }

@@ -22,6 +22,8 @@ revisar "un enlace directo a una lección" "<title>.*Angular" "$sitio/angular/le
 revisar "la API responde y no hay nadie adentro" '"usuario":null' "$sitio/api/sesion"
 revisar "el progreso pide ingresar" "^HTTP/[0-9.]+ 401" "$sitio/api/progreso"
 revisar "el estado interno no se publica" "^HTTP/[0-9.]+ 404" "$sitio/actuator/health"
+revisar "una dirección que no existe" "^HTTP/[0-9.]+ 404" "$sitio/no-existe"
+revisar "y abre la app igual" "<app-root" "$sitio/no-existe"
 for proveedor in $(curl -sS "$sitio/api/sesion" | grep -oE 'google|github' | sort -u); do
   revisar "$proveedor vuelve a este sitio" "redirect_uri=$sitio/login/oauth2/code/$proveedor" "$sitio/oauth2/authorization/$proveedor"
 done
