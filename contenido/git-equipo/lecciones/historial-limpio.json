@@ -1,0 +1,71 @@
+{
+  "id": "historial-limpio",
+  "titulo": "Un historial que se pueda leer",
+  "minutos": 12,
+  "objetivo": "corregir el último commit, juntar varios en uno y escribir mensajes con un formato.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Mientras trabajás, tus commits son borradores: \"prueba\", \"ahora sí\", \"arreglo tilde\". Antes de compartirlos se pueden ordenar. Son **tuyos y no los subiste**, así que cambiarlos no molesta a nadie." },
+    { "tipo": "texto", "md": "**Corregir el último: `--amend`.** Te olvidaste un archivo o escribiste mal el mensaje:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "echo \"Retiro en el local\" > envios.txt\ngit add .\ngit commit -m \"Agrega el retiro en el locla\"\ngit commit --amend -m \"Agrega el retiro en el local\"\ngit log --oneline -2", "ejecutable": true, "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\ngit switch -c envios" },
+    { "tipo": "texto", "md": "Para sumar un archivo olvidado sin tocar el mensaje: `git add archivo` y `git commit --amend --no-edit`." },
+    { "tipo": "texto", "md": "**Juntar varios en uno.** Con `reset --soft` volvés atrás sin perder los cambios, y hacés un solo commit con todo:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "echo \"Envio a domicilio\" >> envios.txt\ngit commit -am \"prueba\"\necho \"Costo: 1500\" >> envios.txt\ngit commit -am \"ahora sí\"\ngit reset --soft HEAD~2\ngit commit -m \"Agrega el envío a domicilio con su costo\"\ngit log --oneline", "ejecutable": true },
+    { "tipo": "texto", "md": "En tu PC también está `git rebase -i HEAD~3`, que abre una lista donde elegís qué hacer con cada commit: `squash` lo junta con el anterior, `reword` cambia el mensaje, `drop` lo saca. Acá no está porque necesita un editor." },
+    { "tipo": "texto", "md": "**Mensajes con formato.** Muchos equipos usan *Conventional Commits*: un tipo, dos puntos y qué hace." },
+    { "tipo": "codigo", "lenguaje": "text", "codigo": "feat: agrega el retiro en el local\nfix: corrige el total cuando el carrito está vacío\ndocs: explica cómo levantar la base\nrefactor: separa el cálculo de envío\ntest: cubre el descuento por cantidad\nfeat(envios)!: cambia el formato del costo" },
+    { "tipo": "lista", "items": [ "`feat` es algo nuevo y `fix`, un arreglo.", "El paréntesis es opcional y dice qué parte toca.", "El `!` avisa que rompe compatibilidad." ] },
+    { "tipo": "texto", "md": "La gracia es que lo puede leer un programa: hay herramientas que arman la lista de novedades y deciden el número de versión a partir de los mensajes." },
+    { "tipo": "nota", "variante": "error-comun", "md": "`--amend` y `reset` cambian commits que ya existían. Si ya los subiste a una rama compartida, vale la misma regla que con el rebase: no." },
+    { "tipo": "nota", "variante": "dato", "md": "No hace falta que uses esa convención. Hace falta que el equipo use **una**. Mirá el `git log` del proyecto antes de tu primer commit y escribí igual." }
+  ],
+  "recursos": {
+    "video": { "id": "pq4G31ojxPA", "titulo": "Conventional Commits para ESCRIBIR BUENOS COMMITS", "canal": "Alpaca Tech", "inicio": 0, "fin": 337, "idioma": "es" },
+    "docs": [
+      { "titulo": "Conventional Commits en español", "url": "https://www.conventionalcommits.org/es/v1.0.0/" },
+      { "titulo": "Pro Git: Reescribiendo la historia", "url": "https://git-scm.com/book/es/v2/Herramientas-de-Git-Reescribiendo-la-Historia" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "git",
+    "enunciado": "En `ofertas` hiciste tres commits que en realidad son uno solo. Juntalos en **un commit** con el mensaje que quieras, sin cambiar cómo quedó `ofertas.txt`.",
+    "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\ngit switch -c ofertas\necho \"2x1 en yerba\" > ofertas.txt\ngit add .\ngit commit -m \"ofertas\"\necho \"10% en café\" >> ofertas.txt\ngit commit -am \"mas ofertas\"\necho \"Hasta el domingo\" >> ofertas.txt\ngit commit -am \"ahora si\"",
+    "solucion": "git reset --soft HEAD~3\ngit commit -m \"Agrega las ofertas de la semana\"",
+    "pistas": [
+      "Hay que volver tres commits atrás sin perder los cambios: ¿qué opción de `reset` los deja listos para commitear?",
+      "`git reset --soft HEAD~3` y después un solo `git commit -m \"...\"`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "En una rama de prueba con tres commits, juntalos con un rebase interactivo." },
+        { "tipo": "comando", "comando": "git rebase -i HEAD~3" }
+      ],
+      "resultadoEsperado": "Dejando `pick` en el primero y `squash` en los otros, `git log --oneline` muestra un solo commit."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué hace `git commit --amend`?",
+      "opciones": [
+        { "texto": "Agrega un commit de corrección.", "correcta": false, "explicacion": "No suma uno: lo reemplaza." },
+        { "texto": "Cambia cualquier commit del historial.", "correcta": false, "explicacion": "Solo el último." },
+        { "texto": "Reemplaza el último commit por uno nuevo con lo que tenías más lo que agregaste.", "correcta": true, "explicacion": "Por eso cambia el hash." }
+      ]
+    },
+    {
+      "pregunta": "¿Cuándo está mal reescribir el historial?",
+      "opciones": [
+        { "texto": "Nunca.", "correcta": false, "explicacion": "En una rama compartida rompe el trabajo de los demás." },
+        { "texto": "Cuando esos commits ya están en una rama que usan otros.", "correcta": true, "explicacion": "Sus copias dejarían de coincidir." },
+        { "texto": "Siempre.", "correcta": false, "explicacion": "Ordenar tus commits antes de compartir es buena práctica." }
+      ]
+    },
+    {
+      "pregunta": "Con Conventional Commits, ¿cómo se escribe el arreglo de un error?",
+      "opciones": [
+        { "texto": "feat: corrige el total del carrito vacío", "correcta": false, "explicacion": "feat es para algo nuevo." },
+        { "texto": "Arreglo #42", "correcta": false, "explicacion": "No tiene tipo ni dice qué arregla." },
+        { "texto": "fix: corrige el total del carrito vacío", "correcta": true, "explicacion": "El tipo, dos puntos y qué hace." }
+      ]
+    }
+  ]
+}

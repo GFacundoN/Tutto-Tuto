@@ -11,8 +11,11 @@
     @if (!desbloqueada() && !yaCompletada()) {
       <div class="aviso">
         <h1>{{ leccion.titulo }}</h1>
-        <p>Esta lección se desbloquea cuando completás la anterior.</p>
-        <a class="boton boton-principal" [routerLink]="['/', cursoId()]">Volver al curso</a>
+        <p>Para llegar acá conviene completar antes la lección anterior. Si ya sabés el tema, podés entrar igual.</p>
+        <div class="fila">
+          <a class="boton boton-principal" [routerLink]="['/', cursoId()]">Volver al curso</a>
+          <button type="button" class="boton boton-secundario" (click)="abierta.set(true)">Entrar igual</button>
+        </div>
       </div>
     } @else {
       <div class="disposicion">
@@ -68,7 +71,9 @@
                 }.
               </p>
               <div class="fila">
-                @if (siguiente(); as sig) {
+                @if (suelta()) {
+                  <a class="boton boton-principal" [routerLink]="['/', cursoId(), 'empezar']">Empezar el curso</a>
+                } @else if (siguiente(); as sig) {
                   <a class="boton boton-principal" [routerLink]="['/', cursoId(), 'leccion', sig]">Seguir con la próxima</a>
                 } @else {
                   <a class="boton boton-principal" [routerLink]="['/', cursoId(), 'proyecto']">Ir al proyecto final</a>
@@ -156,6 +161,9 @@
                       }
                       @case ('sql') {
                         <app-ejercicio-sql [ejercicio]="ej" (resuelto)="alResolverEjercicio($event)" />
+                      }
+                      @case ('git') {
+                        <app-ejercicio-git [ejercicio]="ej" (resuelto)="alResolverEjercicio($event)" />
                       }
                       @case ('terminal') {
                         <app-terminal-simulada [ejercicio]="ej" (resuelto)="alResolverEjercicio($event)" />

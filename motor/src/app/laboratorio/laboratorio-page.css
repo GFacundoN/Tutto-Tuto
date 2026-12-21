@@ -1,0 +1,95 @@
+:host {
+  display: block;
+  padding: 40px 0 64px;
+}
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: -0.03em;
+}
+.bajada {
+  margin: 0 0 28px;
+  max-width: 62ch;
+  font-size: 1.1rem;
+  color: var(--tinta-suave);
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  padding: 0;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.opciones label {
+  position: relative;
+  cursor: pointer;
+}
+/* El radio sigue ahí para teclado y lectores: solo no se ve. */
+.opciones input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.opciones span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--borde-control);
+  border-radius: 999px;
+  background: var(--superficie);
+  font-weight: 500;
+}
+.opciones input:checked + span {
+  border-color: var(--acento);
+  background: var(--acento-suave);
+  color: var(--acento);
+  font-weight: 600;
+}
+.opciones input:focus-visible + span {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+.idea {
+  margin: 14px 0 18px;
+  max-width: 78ch;
+  color: var(--tinta-suave);
+}
+.compartido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radio);
+  background: var(--acento-suave);
+}
+.compartido p {
+  margin: 0;
+}
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.aviso {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.93rem;
+}
+.mas {
+  margin-top: 28px;
+}

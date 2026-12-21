@@ -1,0 +1,492 @@
+{
+  "id": "java-spring",
+  "titulo": "Java y Spring Boot",
+  "descripcion": "La API que consume el frontend: controladores REST, JPA, validaciones, login con JWT y tests. Con Spring Boot 4 y Java 21.",
+  "color": "#3d8b37",
+  "logo": "java-spring/logo.svg",
+  "versionHerramienta": "Spring Boot 4.2 · Java 21",
+  "tituloComparacion": "Para comparar",
+  "caminos": {
+    "navegador": "Sin instalar nada. Completás el código en pantalla y se corrige solo. Los ejemplos salen de una API real que podés descargar.",
+    "local": "Instalás el JDK y, además del ejercicio, vas armando la API en tu PC lección por lección, como en el trabajo."
+  },
+  "versiones": [
+    {
+      "id": "semana",
+      "titulo": "En una semana",
+      "descripcion": "Para quien ya programa, en Java o en otro lenguaje. Va directo a la API que se arma en un equipo: capas, base de datos, seguridad y tests. Unas 2 horas por día.",
+      "niveles": [
+        {
+          "id": "n0",
+          "dia": "Día 1",
+          "titulo": "Arrancar",
+          "descripcion": "Qué hace Spring Boot, crear el proyecto y responder el primer pedido.",
+          "lecciones": [
+            "que-es-spring-boot",
+            "crear-el-proyecto",
+            "primer-controlador",
+            "inyeccion-de-dependencias"
+          ]
+        },
+        {
+          "id": "n1",
+          "dia": "Día 2",
+          "titulo": "Una API que responde bien",
+          "descripcion": "Leer la URL y el cuerpo del pedido, validar los datos y elegir el código correcto.",
+          "lecciones": [
+            "rutas-y-parametros",
+            "crear-y-responder",
+            "validacion"
+          ]
+        },
+        {
+          "id": "n2",
+          "dia": "Día 3",
+          "titulo": "La base de datos",
+          "descripcion": "Entidades, repositorios y cambios de la base que quedan en Git.",
+          "lecciones": [
+            "entidades",
+            "repositorios",
+            "migraciones"
+          ]
+        },
+        {
+          "id": "n3",
+          "dia": "Día 4",
+          "titulo": "Datos en serio",
+          "descripcion": "Errores claros, cambios de todo o nada, relaciones sin consultas de más y configuración.",
+          "lecciones": [
+            "errores",
+            "transacciones",
+            "relaciones",
+            "configuracion"
+          ]
+        },
+        {
+          "id": "n4",
+          "dia": "Día 5",
+          "titulo": "Seguridad",
+          "descripcion": "Login con JWT, roles y la conexión con el front.",
+          "lecciones": [
+            "seguridad",
+            "login-con-jwt",
+            "roles",
+            "conectar-el-front"
+          ]
+        },
+        {
+          "id": "n5",
+          "dia": "Día 6",
+          "titulo": "Tests y producción",
+          "descripcion": "Probar reglas, rutas y la app entera, y dejarla lista para publicar.",
+          "lecciones": [
+            "tests-del-servicio",
+            "tests-del-controlador",
+            "tests-de-integracion",
+            "a-produccion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "principiantes",
+      "titulo": "Desde cero",
+      "descripcion": "Para quien nunca hizo un backend. Empieza por lo justo de Java y de HTTP, y llega a una API con base de datos, login y tests. A tu ritmo.",
+      "niveles": [
+        {
+          "id": "f",
+          "titulo": "Antes de Spring",
+          "descripcion": "Lo justo de Java para leer un proyecto, y cómo se hablan un front y una API.",
+          "lecciones": [
+            "java-lo-minimo",
+            "http-y-json"
+          ]
+        },
+        {
+          "id": "n0",
+          "titulo": "Arrancar",
+          "descripcion": "Qué hace Spring Boot, crear el proyecto y responder el primer pedido.",
+          "lecciones": [
+            "que-es-spring-boot",
+            "crear-el-proyecto",
+            "primer-controlador",
+            "inyeccion-de-dependencias"
+          ]
+        },
+        {
+          "id": "n1",
+          "titulo": "Una API que responde bien",
+          "descripcion": "Leer la URL y el cuerpo del pedido, validar los datos y elegir el código correcto.",
+          "lecciones": [
+            "rutas-y-parametros",
+            "crear-y-responder",
+            "validacion"
+          ]
+        },
+        {
+          "id": "n2",
+          "titulo": "La base de datos",
+          "descripcion": "Guardar las tareas, consultarlas y cambiar las tablas sin perder nada.",
+          "lecciones": [
+            "entidades",
+            "repositorios",
+            "migraciones"
+          ]
+        },
+        {
+          "id": "n2b",
+          "titulo": "Cuando algo sale mal",
+          "descripcion": "Explicar los errores y que un cambio a medias no quede guardado.",
+          "lecciones": [
+            "errores",
+            "transacciones"
+          ]
+        },
+        {
+          "id": "n3",
+          "titulo": "Seguridad",
+          "descripcion": "Quién puede entrar, cómo inicia sesión y cómo se conecta el front.",
+          "lecciones": [
+            "configuracion",
+            "seguridad",
+            "login-con-jwt",
+            "conectar-el-front"
+          ]
+        },
+        {
+          "id": "n4",
+          "titulo": "Tests",
+          "descripcion": "Probar las reglas y las rutas para cambiar el código sin miedo.",
+          "lecciones": [
+            "tests-del-servicio",
+            "tests-del-controlador"
+          ]
+        }
+      ]
+    }
+  ],
+  "instalacion": [
+    {
+      "tipo": "texto",
+      "md": "Hace falta un **JDK 21** (el compilador de Java y todo lo necesario para correrlo) y un editor. Maven viene con cada proyecto, así que no se instala."
+    },
+    {
+      "tipo": "texto",
+      "md": "**1. Instalá el JDK.** En Windows, desde PowerShell. Eclipse Temurin es una versión gratis y de código abierto:"
+    },
+    {
+      "tipo": "comando",
+      "comando": "winget install EclipseAdoptium.Temurin.21.JDK"
+    },
+    {
+      "tipo": "texto",
+      "md": "En Mac: `brew install --cask temurin@21`. En Ubuntu o Debian: `sudo apt install openjdk-21-jdk`. También hay instaladores en [adoptium.net](https://adoptium.net/temurin/releases/?version=21)."
+    },
+    {
+      "tipo": "texto",
+      "md": "**2. Comprobá** en una terminal nueva:"
+    },
+    {
+      "tipo": "comando",
+      "comando": "java -version",
+      "salida": "openjdk version \"21.0.x\" ..."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Si dice otra versión, tenés más de un Java. Revisá la variable `JAVA_HOME`: Maven usa el que está ahí. En Windows, buscá *Editar las variables de entorno* y apuntala a la carpeta del JDK 21."
+    },
+    {
+      "tipo": "texto",
+      "md": "**3. El editor.** IntelliJ IDEA es el más usado para Java. En VS Code, instalá las extensiones *Extension Pack for Java* y *Spring Boot Extension Pack*."
+    },
+    {
+      "tipo": "texto",
+      "md": "**4. Probá con la API del curso**, ya terminada. Está en el repositorio de Tutto-Tuto:"
+    },
+    {
+      "tipo": "comando",
+      "comando": "git clone https://github.com/GFacundoN/Tutto-Tuto.git\ncd Tutto-Tuto/ejemplos/tareas-api\n./mvnw spring-boot:run",
+      "salida": "Started TareasApiApplication in 3.2 seconds"
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "La primera vez descarga las dependencias y tarda unos minutos. En PowerShell el comando es `.\\mvnw spring-boot:run`. Queda en `http://localhost:8080`, con una base en memoria: no hay que instalar PostgreSQL."
+    }
+  ],
+  "proyectoFinal": {
+    "titulo": "La API del tablero del equipo",
+    "descripcion": [
+      {
+        "tipo": "texto",
+        "md": "Vas a construir la API completa que usa el tablero de tareas: con base de datos, validaciones, errores claros, login y tests. Es la misma que consume el front del curso de **Angular**, la que prueba el de **Cypress** y la que se empaqueta en el de **Docker**."
+      },
+      {
+        "tipo": "texto",
+        "md": "Hacela en un proyecto nuevo, sin copiar. Cuando te trabes, volvé a la lección que figura en cada punto. Al final, comparala con [la nuestra](https://github.com/GFacundoN/Tutto-Tuto/tree/main/ejemplos/tareas-api)."
+      },
+      {
+        "tipo": "codigo",
+        "lenguaje": "text",
+        "codigo": "POST   /api/login                 { email, clave } → { token }\nGET    /api/yo                    quién sos\nGET    /api/tareas?estado=        la lista, con filtro opcional\nGET    /api/tareas/{id}           una tarea, o 404\nPOST   /api/tareas                201 con Location\nPATCH  /api/tareas/{id}           cambia el estado\nDELETE /api/tareas/{id}           204, solo ADMIN"
+      },
+      {
+        "tipo": "texto",
+        "md": "Si querés ir más lejos: agregá comentarios a las tareas, con autor y fecha. Junta todo lo del curso: entidad, migración, relación, validación, permisos y tests."
+      }
+    ],
+    "criterios": [
+      {
+        "id": "arranca",
+        "texto": "Con ./mvnw spring-boot:run la app arranca en una PC recién clonada, sin instalar una base.",
+        "leccion": "crear-el-proyecto"
+      },
+      {
+        "id": "capas",
+        "texto": "El controlador solo habla HTTP, las reglas están en el servicio y las consultas, en el repositorio.",
+        "leccion": "inyeccion-de-dependencias"
+      },
+      {
+        "id": "filtro",
+        "texto": "GET /api/tareas acepta ?estado= y un estado que no existe da 400.",
+        "leccion": "rutas-y-parametros"
+      },
+      {
+        "id": "codigos",
+        "texto": "Crear da 201 con Location, borrar da 204 y lo que no existe da 404.",
+        "leccion": "crear-y-responder"
+      },
+      {
+        "id": "dto",
+        "texto": "Lo que entra y lo que sale son records: ninguna entidad viaja en el JSON.",
+        "leccion": "crear-y-responder"
+      },
+      {
+        "id": "validacion",
+        "texto": "Un título vacío o demasiado largo da 400 y dice qué campo está mal.",
+        "leccion": "validacion"
+      },
+      {
+        "id": "errores",
+        "texto": "Todos los errores salen como application/problem+json desde un solo @RestControllerAdvice.",
+        "leccion": "errores"
+      },
+      {
+        "id": "base",
+        "texto": "Las tareas y las personas se guardan con JPA, y el estado se guarda como texto.",
+        "leccion": "entidades"
+      },
+      {
+        "id": "flyway",
+        "texto": "Las tablas las crea Flyway y ddl-auto está en validate.",
+        "leccion": "migraciones"
+      },
+      {
+        "id": "regla",
+        "texto": "Una tarea sin responsable no se puede cerrar: responde 409.",
+        "leccion": "errores"
+      },
+      {
+        "id": "n1",
+        "texto": "Listar las tareas hace una sola consulta, sin importar cuántos responsables haya.",
+        "leccion": "relaciones",
+        "versiones": [
+          "semana"
+        ]
+      },
+      {
+        "id": "claves",
+        "texto": "Las claves se guardan con BCrypt y el login no aclara si falló el email o la clave.",
+        "leccion": "seguridad"
+      },
+      {
+        "id": "jwt",
+        "texto": "Sin token se responde 401, y el token vence.",
+        "leccion": "login-con-jwt"
+      },
+      {
+        "id": "roles",
+        "texto": "Solo un ADMIN puede borrar: a los demás les da 403.",
+        "leccion": "roles",
+        "versiones": [
+          "semana"
+        ]
+      },
+      {
+        "id": "front",
+        "texto": "Un front en localhost:4200 puede usar la API, y otro origen no.",
+        "leccion": "conectar-el-front"
+      },
+      {
+        "id": "secretos",
+        "texto": "En el repositorio no hay ninguna clave de producción: salen de variables de entorno.",
+        "leccion": "configuracion"
+      },
+      {
+        "id": "tests-reglas",
+        "texto": "Las reglas del servicio tienen tests, también los casos que fallan.",
+        "leccion": "tests-del-servicio"
+      },
+      {
+        "id": "tests-web",
+        "texto": "Hay tests de que sin token da 401 y con datos mal da 400.",
+        "leccion": "tests-del-controlador"
+      },
+      {
+        "id": "test-completo",
+        "texto": "Un test recorre la app entera: entra, crea una tarea y la encuentra.",
+        "leccion": "tests-de-integracion",
+        "versiones": [
+          "semana"
+        ]
+      },
+      {
+        "id": "prod",
+        "texto": "El .jar arranca con el perfil prod contra PostgreSQL o MySQL y /actuator/health responde UP.",
+        "leccion": "a-produccion",
+        "versiones": [
+          "semana"
+        ]
+      },
+      {
+        "id": "explicar",
+        "texto": "Podés explicar sin mirar qué pasa desde que llega el pedido hasta que sale el JSON."
+      }
+    ]
+  },
+  "referencia": [
+    {
+      "titulo": "Maven",
+      "items": [
+        {
+          "titulo": "Correr, probar y empaquetar",
+          "codigo": "./mvnw spring-boot:run\n./mvnw test\n./mvnw test -Dtest=TareaServiceTest\n./mvnw clean package"
+        },
+        {
+          "titulo": "Correr el .jar",
+          "codigo": "java -jar target/tareas-api-0.0.1-SNAPSHOT.jar\njava -jar app.jar --server.port=9000 --spring.profiles.active=prod"
+        },
+        {
+          "titulo": "Agregar una dependencia",
+          "codigo": "<dependency>\n  <groupId>org.springframework.boot</groupId>\n  <artifactId>spring-boot-starter-validation</artifactId>\n</dependency>",
+          "nota": "Sin versión: la pone spring-boot-starter-parent."
+        }
+      ]
+    },
+    {
+      "titulo": "Controladores",
+      "items": [
+        {
+          "titulo": "La clase",
+          "codigo": "@RestController\n@RequestMapping(\"/api/tareas\")\npublic class TareaController {\n  private final TareaService servicio;\n\n  public TareaController(TareaService servicio) {\n    this.servicio = servicio;\n  }\n}"
+        },
+        {
+          "titulo": "Leer datos del pedido",
+          "codigo": "@GetMapping(\"/{id}\")   obtener(@PathVariable Long id)\n@GetMapping            listar(@RequestParam(required = false) EstadoTarea estado)\n@PostMapping           crear(@Valid @RequestBody CrearTarea datos)"
+        },
+        {
+          "titulo": "Elegir la respuesta",
+          "codigo": "ResponseEntity.created(uri).body(creada)   // 201\nResponseEntity.noContent().build()         // 204\nResponseEntity.of(optional)                // 200 o 404"
+        }
+      ]
+    },
+    {
+      "titulo": "Validación y errores",
+      "items": [
+        {
+          "titulo": "Reglas en el DTO",
+          "codigo": "public record CrearTarea(\n    @NotBlank @Size(max = 80) String titulo,\n    @Email String responsable) {}",
+          "nota": "No hacen nada sin @Valid en el controlador."
+        },
+        {
+          "titulo": "Una excepción, una respuesta",
+          "codigo": "@RestControllerAdvice\nclass Errores extends ResponseEntityExceptionHandler {\n  @ExceptionHandler(TareaNoEncontrada.class)\n  ProblemDetail noEncontrada(TareaNoEncontrada e) {\n    return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());\n  }\n}"
+        },
+        {
+          "titulo": "Qué código usar",
+          "codigo": "400  datos mal          401  no se sabe quién sos\n403  no tenés permiso   404  no existe\n409  choca con el estado actual"
+        }
+      ]
+    },
+    {
+      "titulo": "Datos con JPA",
+      "items": [
+        {
+          "titulo": "Entidad",
+          "codigo": "@Entity\n@Table(name = \"tareas\")\npublic class Tarea {\n  @Id\n  @GeneratedValue(strategy = GenerationType.IDENTITY)\n  private Long id;\n\n  @Enumerated(EnumType.STRING)\n  private EstadoTarea estado;\n\n  @ManyToOne(fetch = FetchType.LAZY)\n  private Usuario responsable;\n}"
+        },
+        {
+          "titulo": "Repositorio",
+          "codigo": "interface TareaRepository extends JpaRepository<Tarea, Long> {\n  List<Tarea> findByEstadoOrderById(EstadoTarea estado);\n  Page<Tarea> findByTituloContainingIgnoreCase(String texto, Pageable pagina);\n  long countByEstado(EstadoTarea estado);\n}"
+        },
+        {
+          "titulo": "Evitar N+1",
+          "codigo": "@EntityGraph(attributePaths = \"responsable\")\nList<Tarea> findAllByOrderById();"
+        },
+        {
+          "titulo": "Transacciones",
+          "codigo": "@Service\n@Transactional(readOnly = true)   // la clase: solo leer\nclass TareaService {\n  @Transactional                  // el método: escribir\n  public void borrar(Long id) { /* ... */ }\n}"
+        },
+        {
+          "titulo": "Migración de Flyway",
+          "codigo": "src/main/resources/db/migration/V3__prioridad.sql",
+          "nota": "Dos guiones bajos. Una migración que ya corrió no se edita."
+        }
+      ]
+    },
+    {
+      "titulo": "Configuración",
+      "items": [
+        {
+          "titulo": "Lo de todos los días",
+          "codigo": "spring.datasource.url=jdbc:postgresql://localhost:5432/tareas\nspring.jpa.hibernate.ddl-auto=validate\nspring.jpa.open-in-view=false\nspring.jpa.show-sql=true\nserver.port=${PORT:8080}"
+        },
+        {
+          "titulo": "Un grupo de propiedades",
+          "codigo": "@ConfigurationProperties(\"app.jwt\")\npublic record PropiedadesJwt(String secreto, Duration duracion) {}"
+        },
+        {
+          "titulo": "Elegir el perfil",
+          "codigo": "SPRING_PROFILES_ACTIVE=prod java -jar app.jar",
+          "nota": "Lee application-prod.properties por encima de application.properties."
+        }
+      ]
+    },
+    {
+      "titulo": "Seguridad",
+      "items": [
+        {
+          "titulo": "Cadena de filtros",
+          "codigo": "http\n  .cors(Customizer.withDefaults())\n  .csrf(csrf -> csrf.disable())\n  .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))\n  .authorizeHttpRequests(p -> p\n    .requestMatchers(HttpMethod.POST, \"/api/login\").permitAll()\n    .anyRequest().authenticated())\n  .oauth2ResourceServer(s -> s.jwt(Customizer.withDefaults()))\n  .build();"
+        },
+        {
+          "titulo": "Claves",
+          "codigo": "codificador.encode(clave)            // al crear la cuenta\ncodificador.matches(escrita, hash)   // al entrar"
+        },
+        {
+          "titulo": "Permisos y quién es",
+          "codigo": "@PreAuthorize(\"hasRole('ADMIN')\")\npublic void borrar(@PathVariable Long id)\n\npublic Yo yo(@AuthenticationPrincipal Jwt token)",
+          "nota": "@PreAuthorize necesita @EnableMethodSecurity."
+        }
+      ]
+    },
+    {
+      "titulo": "Tests",
+      "items": [
+        {
+          "titulo": "Del servicio",
+          "codigo": "@ExtendWith(MockitoExtension.class)\nclass TareaServiceTest {\n  @Mock TareaRepository tareas;\n  @InjectMocks TareaService servicio;\n}\n\ngiven(tareas.findById(1L)).willReturn(Optional.of(tarea));\nassertThatThrownBy(() -> servicio.obtener(9L))\n    .isInstanceOf(TareaNoEncontrada.class);"
+        },
+        {
+          "titulo": "Del controlador",
+          "codigo": "@WebMvcTest(TareaController.class)\nclass TareaControllerTest {\n  @Autowired MockMvcTester mvc;\n  @MockitoBean TareaService servicio;\n}\n\nassertThat(mvc.get().uri(\"/api/tareas\").with(jwt()))\n    .hasStatusOk()\n    .bodyJson().extractingPath(\"$[0].estado\").isEqualTo(\"en-curso\");"
+        },
+        {
+          "titulo": "Qué levanta cada uno",
+          "codigo": "@ExtendWith(MockitoExtension.class)   nada de Spring\n@WebMvcTest                           la parte web\n@DataJpaTest                          repositorios y base\n@SpringBootTest                       la app entera"
+        }
+      ]
+    }
+  ]
+}

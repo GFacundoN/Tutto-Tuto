@@ -1,0 +1,40 @@
+# Cómo colaborar
+
+Gracias por querer sumar. Lo más útil es corregir algo que esté mal, desactualizado o que no se entienda.
+
+## Avisar de un error
+
+Abrí un issue con el enlace de la lección, qué dice y qué debería decir. Si es un dato técnico, sumá el enlace a la documentación oficial.
+
+## Cambiar una lección
+
+Cada lección es un archivo JSON en `contenido/<curso>/lecciones/`. El orden y los recorridos están en `contenido/<curso>/curso.json`.
+
+1. Instalá y levantá la app como dice el [README](README.md#correrlo-en-tu-pc). Con `npm start`, los cambios en `contenido/` se copian solos.
+2. Editá la lección y mirala en el navegador.
+3. Dentro de `motor/`, corré `npm run validar-contenido`. Tiene que terminar en `Contenido OK.`
+
+Los campos de una lección están en `motor/src/app/core/contenido/modelos.ts`. Los obligatorios son `titulo`, `minutos`, `objetivo`, `explicacion`, `recursos`, `ejercicio` y `quiz`.
+
+## Cómo escribimos
+
+- En español rioplatense, con voseo y frases cortas.
+- Una lección enseña una sola cosa y dura de 5 a 15 minutos.
+- Los ejemplos son de trabajo real y funcionan. Los de SQL y Git se corren al validar, y los de Spring Boot tienen que coincidir con el código de `ejemplos/tareas-api/`.
+- Cada ejercicio tiene al menos dos pistas, y la primera no da la respuesta.
+- Los enlaces van a la documentación oficial.
+
+## Cambiar la app
+
+[GUIA-ANGULAR.md](GUIA-ANGULAR.md) recorre el código. Antes de abrir el pull request, corré dentro de `motor/`:
+
+```bash
+npx ng test --watch=false
+npm run build
+```
+
+Si tocás el Git del navegador (`motor/src/app/ejercicios/git/`), corré también `npm run comparar-git`: lo compara con el Git de tu PC.
+
+## El pull request
+
+Uno por tema y chico. Contá qué cambia y cómo lo probaste.

@@ -1,0 +1,113 @@
+{
+  "id": "a-produccion",
+  "titulo": "Lista para producción",
+  "minutos": 12,
+  "objetivo": "armar el `.jar`, revisar la salud de la app con Actuator y publicarla con su configuración.",
+  "explicacion": [
+    { "tipo": "texto", "md": "La API anda en tu PC. Para que la use el equipo faltan tres cosas: empaquetarla, configurarla y saber si está bien." },
+    { "tipo": "texto", "md": "**1. Un solo archivo.** `package` corre los tests y arma un `.jar` con todo adentro, incluido el servidor web:" },
+    { "tipo": "comando", "comando": "./mvnw package\njava -jar target/tareas-api-0.0.1-SNAPSHOT.jar" },
+    { "tipo": "texto", "md": "En el servidor solo hace falta Java. O Docker, que ya lo trae:" },
+    { "tipo": "codigo", "lenguaje": "dockerfile", "codigo": "FROM maven:3.9-eclipse-temurin-21 AS build\nWORKDIR /app\nCOPY pom.xml .\nRUN mvn dependency:go-offline\nCOPY src ./src\nRUN mvn package -DskipTests\n\nFROM eclipse-temurin:21-jre\nWORKDIR /app\nCOPY --from=build /app/target/*.jar app.jar\nEXPOSE 8080\nENTRYPOINT [\"java\", \"-jar\", \"app.jar\"]", "archivo": "Dockerfile" },
+    { "tipo": "texto", "md": "El porqué de cada línea está en el curso de Docker." },
+    { "tipo": "texto", "md": "**2. La configuración, por afuera.** Con el perfil `prod` la app exige sus variables:" },
+    { "tipo": "codigo", "lenguaje": "properties", "codigo": "SPRING_PROFILES_ACTIVE=prod\nDB_URL=jdbc:postgresql://db:5432/tareas\nDB_USUARIO=tareas\nDB_CLAVE=una-clave-larga\nJWT_SECRETO=al-menos-32-caracteres-al-azar\nORIGEN_DEL_FRONT=https://tablero.com", "archivo": ".env (no va a Git)" },
+    { "tipo": "texto", "md": "Un secreto al azar se genera con `openssl rand -base64 48`." },
+    { "tipo": "texto", "md": "Cambiar de H2 a PostgreSQL es esto y nada más: el driver ya está en el `pom.xml`, y las mismas migraciones crean las tablas al arrancar." },
+    { "tipo": "texto", "md": "**3. Saber si está bien.** El starter **Actuator** agrega rutas para vigilar la app:" },
+    {
+      "tipo": "comando",
+      "comando": "curl http://localhost:8080/actuator/health",
+      "salida": "{\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}"
+    },
+    { "tipo": "texto", "md": "Comprueba también la base: si se cae, `status` pasa a `DOWN` y la respuesta es `503`. La consultan Docker, el balanceador o el servicio que te avisa a las tres de la mañana." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Por defecto solo `health` se ve desde la web. No pongas `management.endpoints.web.exposure.include=*` en una app pública: `env` y `heapdump` muestran configuración y memoria." },
+    { "tipo": "texto", "md": "**Antes de publicar, revisá:**" },
+    { "tipo": "lista", "items": [ "El perfil `prod` está activo y no se cargaron los datos de ejemplo.", "El secreto y las claves no están en Git.", "La base tiene copias de seguridad, y alguna vez probaste restaurar una.", "Va por HTTPS: sin eso, el token viaja a la vista.", "El log no escribe claves ni tokens.", "Los tests corren en cada cambio, por ejemplo con GitHub Actions." ] },
+    { "tipo": "nota", "variante": "dato", "md": "Una API chica anda bien con 512 MB a 1 GB de memoria. Se limita con `JAVA_TOOL_OPTIONS=-Xmx512m`, y conviene mirar cuánto usa antes de achicarla." },
+    { "tipo": "nota", "variante": "dato", "md": "La API de este curso, completa y con sus tests, está en [GitHub](https://github.com/GFacundoN/Tutto-Tuto/tree/main/ejemplos/tareas-api). Compará con la tuya, o usala de punto de partida." }
+  ],
+  "recursos": {
+    "video": { "id": "t4pua5nlOKo", "titulo": "Spring Boot 4 & Framework 7", "canal": "Programando en JAVA", "inicio": 0, "fin": 643, "idioma": "es" },
+    "docs": [
+      { "titulo": "Spring Boot: Actuator", "url": "https://docs.spring.io/spring-boot/reference/actuator/endpoints.html" },
+      { "titulo": "Spring Boot: imágenes de contenedor", "url": "https://docs.spring.io/spring-boot/reference/packaging/container-images/dockerfiles.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "terminal",
+    "enunciado": "Prepará la entrega: armá el paquete, corrélo como en producción y comprobá que esté bien.",
+    "pasos": [
+      {
+        "consigna": "Armá el `.jar`, corriendo también los tests.",
+        "soluciones": [
+          "./mvnw package",
+          ".\\mvnw package",
+          "mvnw package",
+          "./mvnw clean package",
+          ".\\mvnw clean package"
+        ],
+        "salida": "Tests run: 23, Failures: 0, Errors: 0, Skipped: 0\nBuilding jar: target/tareas-api-0.0.1-SNAPSHOT.jar\nBUILD SUCCESS"
+      },
+      {
+        "consigna": "Corré `target/tareas-api-0.0.1-SNAPSHOT.jar` pasándole el argumento `--spring.profiles.active=prod`.",
+        "soluciones": [
+          "java -jar target/tareas-api-0.0.1-SNAPSHOT.jar --spring.profiles.active=prod",
+          "java -jar target\\tareas-api-0.0.1-SNAPSHOT.jar --spring.profiles.active=prod"
+        ],
+        "salida": "The following 1 profile is active: \"prod\"\nSuccessfully applied 2 migrations to schema \"public\", now at version v2\nStarted TareasApiApplication in 3.4 seconds"
+      },
+      {
+        "consigna": "En otra terminal, preguntale con `curl` a `http://localhost:8080/actuator/health` si está bien.",
+        "soluciones": [
+          "curl http://localhost:8080/actuator/health",
+          "curl -i http://localhost:8080/actuator/health"
+        ],
+        "salida": "{\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}"
+      },
+      {
+        "consigna": "Pedí `http://localhost:8080/api/tareas` con `curl -i` para confirmar que sin token no se entra.",
+        "soluciones": [
+          "curl -i http://localhost:8080/api/tareas"
+        ],
+        "salida": "HTTP/1.1 401\nWWW-Authenticate: Bearer"
+      }
+    ],
+    "pistas": [
+      "`package` es el paso de Maven que deja el archivo en `target`.",
+      "Los argumentos de la app van después del nombre del `.jar`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Si tenés PostgreSQL, creá una base vacía, definí las variables de la lectura y corré tu `.jar` con el perfil prod." }
+      ],
+      "resultadoEsperado": "Flyway crea las tablas, health responde UP y no hay ninguna tarea de ejemplo."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué hay que instalar en el servidor para correr el `.jar`?",
+      "opciones": [
+        { "texto": "Java, y nada más.", "correcta": true, "explicacion": "El servidor web viene adentro. Con Docker, ni siquiera Java." },
+        { "texto": "Tomcat y Maven.", "correcta": false, "explicacion": "Tomcat viene en el .jar y Maven solo se usa para armarlo." },
+        { "texto": "El JDK y el código fuente.", "correcta": false, "explicacion": "Alcanza con el JRE y el .jar." }
+      ]
+    },
+    {
+      "pregunta": "¿Para qué sirve `/actuator/health`?",
+      "opciones": [
+        { "texto": "Para que otro programa sepa si la app está bien.", "correcta": true, "explicacion": "Docker lo usa para esperar o reiniciar." },
+        { "texto": "Para ver las tareas de cada persona.", "correcta": false, "explicacion": "No muestra datos de la app." },
+        { "texto": "Para reiniciar la API.", "correcta": false, "explicacion": "Solo informa." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué problema tiene exponer todos los endpoints de Actuator en internet?",
+      "opciones": [
+        { "texto": "Hacen más lenta la API.", "correcta": false, "explicacion": "El problema es lo que revelan." },
+        { "texto": "Ninguno, son de solo lectura.", "correcta": false, "explicacion": "Leer secretos ya es grave." },
+        { "texto": "Algunos muestran configuración y memoria de la app.", "correcta": true, "explicacion": "Exponé los que uses, y a quien corresponda." }
+      ]
+    }
+  ]
+}

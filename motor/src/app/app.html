@@ -1,49 +1,105 @@
 <!--
   (click): event binding. Llama al método cuando ocurre el evento.
-  Es un botón y no un <a href="#…"> porque con el router en modo hash, un enlace a #id cambiaría de ruta.
+  Es un botón y no un <a href="#…"> porque con <base href>, un enlace a #id llevaría al inicio.
 -->
 <button type="button" class="saltar boton boton-principal" (click)="saltarAlContenido()">Saltar al contenido</button>
 
-<header class="barra no-imprimir" [class.abierta]="menuAbierto()" [class.con-curso]="!!curso()">
+<header class="barra no-imprimir">
   <div class="barra-interior">
     <!-- routerLink: navega sin recargar la página (como <Link> en React Router). -->
     <a class="marca" routerLink="/" aria-label="Tutto-Tuto, ir al inicio">
-      <span class="marca-logo" aria-hidden="true">tt</span>
+      <app-logo />
       <span class="marca-texto">Tutto-Tuto</span>
     </a>
 
-    <!--
-      @if: control flow de Angular 17+. Muestra el bloque solo si la condición es verdadera.
-      "as curso" guarda el resultado en una variable local para usarla adentro.
-      (En código viejo vas a ver *ngIf="curso() as curso", que hace lo mismo.)
-    -->
-    @if (curso(); as curso) {
-      <span class="separador" aria-hidden="true"></span>
-      <!-- [propiedad]="expresión": property binding. Evalúa TypeScript y lo asigna (acá, un array de ruta). -->
-      <a class="curso" [routerLink]="['/', curso.id]">
-        @if (curso.logo) {
-          <img [src]="'contenido/' + curso.logo" alt="" width="22" height="22" />
-        }
-        <span>{{ curso.titulo }}</span>
-      </a>
-    }
+    <!-- popovertarget: el navegador abre y cierra el menú, y lo cierra solo con Escape o tocando afuera. -->
+    <button type="button" class="explorar" popovertarget="menu-explorar" aria-label="Explorar">
+      <svg class="rayas" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
+      <span>Explorar</span>
+      <svg class="flecha" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" /></svg>
+    </button>
+    <div popover id="menu-explorar" #menu>
+      <div class="menu-cursos">
+        <h2>Cursos</h2>
+        <ul>
+          <!-- @for: control flow de Angular 17+. track le dice cómo reconocer cada elemento. -->
+          @for (c of indiceCursos(); track c.id) {
+            <li>
+              @if (c.estado === 'proximamente') {
+                <span class="opcion pronto-menu">
+                  <img [src]="'contenido/' + c.logo" alt="" width="28" height="28" />
+                  <span><strong>{{ c.titulo }}</strong><small>En preparación</small></span>
+                </span>
+              } @else {
+                <!-- [propiedad]="expresión": property binding. Evalúa TypeScript y lo asigna (acá, un array de ruta). -->
+                <a class="opcion" [routerLink]="['/', c.id]">
+                  <img [src]="'contenido/' + c.logo" alt="" width="28" height="28" />
+                  <span><strong>{{ c.titulo }}</strong><small>{{ c.usas?.join(', ') }}</small></span>
+                </a>
+              }
+            </li>
+          }
+        </ul>
+      </div>
+      <div class="menu-extra">
+        <h2>Para probar</h2>
+        <ul>
+          <li>
+            <a class="opcion" routerLink="/laboratorio">
+              <span><strong>Laboratorio de Git</strong><small>Escribí comandos y mirá el historial en vivo</small></span>
+            </a>
+          </li>
+          <li>
+            <button type="button" class="opcion" (click)="irASeccion('seccion-como')">
+              <span><strong>Cómo es cada lección</strong><small>Los cuatro pasos, en un minuto</small></span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
 
-    <nav class="nav" id="menu-principal" aria-label="Principal">
-      @if (curso(); as curso) {
-        <!-- routerLinkActive agrega la clase cuando la ruta está activa; exact: solo si coincide entera. -->
-        <a [routerLink]="['/', curso.id]" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Temario</a>
-        <a [routerLink]="['/', curso.id, 'referencia']" routerLinkActive="activo">Referencia</a>
-        <a [routerLink]="['/', curso.id, 'proyecto']" routerLinkActive="activo">Proyecto final</a>
-        <a routerLink="/">Todos los cursos</a>
-      } @else {
-        <button type="button" (click)="irASeccion('seccion-cursos')">Cursos</button>
-        <button type="button" (click)="irASeccion('seccion-areas')">Áreas</button>
-        <button type="button" (click)="irASeccion('seccion-como')">Cómo funciona</button>
-      }
-    </nav>
+    <app-buscador />
 
     <div class="acciones">
-      @if (curso() && cursoActual.version()) {
+      <a class="laboratorio" routerLink="/laboratorio" routerLinkActive="activo">Laboratorio</a>
+      <app-selector-tema />
+      <app-menu-cuenta />
+      @if (!curso()) {
+        @if (ultimoCurso(); as ultimo) {
+          <a class="boton boton-principal cta" [routerLink]="['/', ultimo]">Seguir</a>
+        } @else {
+          <button type="button" class="boton boton-principal cta" (click)="irASeccion('seccion-cursos')">Empezar</button>
+        }
+      } @else if (!cursoActual.version()) {
+        <a class="boton boton-principal cta" [routerLink]="['/', cursoActual.cursoId(), 'empezar']">Empezar</a>
+      } @else if (proxima(); as proxima) {
+        <a class="boton boton-principal cta" [routerLink]="['/', cursoActual.cursoId(), 'leccion', proxima]">Seguir</a>
+      }
+    </div>
+  </div>
+</header>
+
+<!--
+  @if: muestra el bloque solo si la condición es verdadera. "as curso" guarda el resultado en una variable
+  local. (En código viejo vas a ver *ngIf="curso() as curso", que hace lo mismo.)
+  La barra del curso no queda fija: al bajar por una lección, el lugar es para leer.
+-->
+@if (curso(); as curso) {
+  <div class="barra-curso no-imprimir">
+    <div class="barra-curso-interior">
+      <p class="curso">
+        @if (curso.logo) {
+          <img [src]="'contenido/' + curso.logo" alt="" width="24" height="24" />
+        }
+        <span>{{ curso.titulo }}</span>
+      </p>
+      <nav [attr.aria-label]="'Curso ' + curso.titulo">
+        <!-- routerLinkActive agrega la clase cuando la ruta está activa; exact: solo si coincide entera. -->
+        <a [routerLink]="['/', curso.id]" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">Temario</a>
+        <a [routerLink]="['/', curso.id, 'referencia']" routerLinkActive="activo" ariaCurrentWhenActive="page">Referencia</a>
+        <a [routerLink]="['/', curso.id, 'proyecto']" routerLinkActive="activo" ariaCurrentWhenActive="page">Proyecto final</a>
+      </nav>
+      @if (cursoActual.version()) {
         <!-- {{ }}: interpolación. Muestra el valor como texto (escapado, sin riesgo de XSS). -->
         <dl class="stats" aria-label="Tu progreso">
           <div title="Lecciones completadas">
@@ -69,37 +125,9 @@
           </div>
         </dl>
       }
-
-      <app-selector-tema />
-      <app-menu-cuenta />
-
-      @if (curso(); as curso) {
-        @if (!cursoActual.version()) {
-          <a class="boton boton-principal cta" [routerLink]="['/', curso.id, 'empezar']">Empezar</a>
-        } @else if (proxima(); as proxima) {
-          <a class="boton boton-principal cta" [routerLink]="['/', curso.id, 'leccion', proxima]"><span class="largo">Seguir aprendiendo</span><span class="corto">Seguir</span></a>
-        } @else {
-          <a class="boton boton-principal cta" [routerLink]="['/', curso.id, 'proyecto']">Proyecto final</a>
-        }
-      } @else if (ultimoCurso(); as ultimo) {
-        <a class="boton boton-principal cta" [routerLink]="['/', ultimo]"><span class="largo">Seguir aprendiendo</span><span class="corto">Seguir</span></a>
-      } @else {
-        <button type="button" class="boton boton-principal cta" (click)="irASeccion('seccion-cursos')"><span class="largo">Empezar gratis</span><span class="corto">Empezar</span></button>
-      }
-
-      <button
-        type="button"
-        class="hamburguesa"
-        (click)="menuAbierto.set(!menuAbierto())"
-        [attr.aria-expanded]="menuAbierto()"
-        aria-controls="menu-principal"
-        [attr.aria-label]="menuAbierto() ? 'Cerrar menú' : 'Abrir menú'"
-      >
-        <span aria-hidden="true"></span>
-      </button>
     </div>
   </div>
-</header>
+}
 
 <main id="contenido-principal" tabindex="-1">
   @if (cuenta.falloIngreso()) {
@@ -116,7 +144,7 @@
   <div class="pie-interior">
     <div class="pie-marca">
       <a class="marca" routerLink="/" aria-label="Tutto-Tuto, ir al inicio">
-        <span class="marca-logo" aria-hidden="true">tt</span>
+        <app-logo />
         <span>Tutto-Tuto</span>
       </a>
       <p>
@@ -144,6 +172,7 @@
       <h2>Explorar</h2>
       <ul>
         <li><button type="button" (click)="irASeccion('seccion-cursos')">Todos los cursos</button></li>
+        <li><a routerLink="/laboratorio">Laboratorio de Git</a></li>
         <li><button type="button" (click)="irASeccion('seccion-areas')">Áreas</button></li>
         <li><button type="button" (click)="irASeccion('seccion-como')">Cómo es cada lección</button></li>
       </ul>

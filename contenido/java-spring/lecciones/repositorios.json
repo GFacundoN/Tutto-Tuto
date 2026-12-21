@@ -1,0 +1,133 @@
+{
+  "id": "repositorios",
+  "titulo": "Repositorios: consultas sin escribir SQL",
+  "minutos": 14,
+  "objetivo": "usar `JpaRepository`, crear consultas con el nombre del método y paginar resultados.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Un **repositorio** es la puerta a una tabla. Con Spring Data alcanza con una interfaz:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "public interface UsuarioRepository extends JpaRepository<Usuario, Long> {\n  Optional<Usuario> findByEmail(String email);\n}",
+      "archivo": "UsuarioRepository.java"
+    },
+    { "tipo": "texto", "md": "`JpaRepository<Usuario, Long>` dice qué entidad maneja y de qué tipo es su id. Spring escribe la clase por vos cuando arranca, con todo esto listo: `findAll()`, `findById(id)`, `save(x)`, `delete(x)`, `count()`." },
+    { "tipo": "texto", "md": "**El nombre del método es la consulta.** `findByEmail` se convierte en `where email = ?`. Se pueden combinar palabras:" },
+    { "tipo": "codigo", "lenguaje": "java", "codigo": "List<Tarea> findByEstadoOrderById(EstadoTarea estado);", "archivo": "TareaRepository.java" },
+    { "tipo": "codigo", "lenguaje": "java", "codigo": "Page<Tarea> findByTituloContainingIgnoreCase(String texto, Pageable pagina);", "archivo": "TareaRepository.java" },
+    { "tipo": "texto", "md": "Los nombres se revisan **al arrancar**: si escribís `findByEstdo`, la app no levanta y te dice que `Tarea` no tiene esa propiedad." },
+    { "tipo": "texto", "md": "Cuando el nombre se haría larguísimo, escribí la consulta. Es **JPQL**, parecido a SQL pero con clases y campos, no con tablas y columnas:" },
+    { "tipo": "codigo", "lenguaje": "java", "codigo": "@Query(\"select count(t) from Tarea t where t.responsable.email = :email and t.estado <> :estado\")\nlong contarSinEstado(String email, EstadoTarea estado);", "archivo": "TareaRepository.java" },
+    { "tipo": "texto", "md": "**De a páginas.** Una tabla crece, y devolver diez mil filas tarda para el servidor y para el front. `Pageable` trae qué página, de qué tamaño y en qué orden. Spring lo arma desde la URL:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@GetMapping(\"/buscar\")\npublic PagedModel<TareaRespuesta> buscar(@RequestParam String texto, Pageable pagina) {\n  return new PagedModel<>(servicio.buscar(texto, pagina));\n}",
+      "archivo": "TareaController.java"
+    },
+    {
+      "tipo": "comando",
+      "comando": "curl \"http://localhost:8080/api/tareas/buscar?texto=el&size=2&sort=titulo\"",
+      "salida": "{\"content\":[...],\"page\":{\"size\":2,\"number\":0,\"totalElements\":3,\"totalPages\":2}}"
+    },
+    { "tipo": "texto", "md": "La primera página es la `0`." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Traer todo y filtrar en Java (`findAll().stream().filter(...)`) anda con diez filas y se cae con cien mil. Filtrá en la consulta: para eso está la base." },
+    { "tipo": "nota", "variante": "version", "md": "Si devolvés un `Page` directo, Spring avisa que ese JSON puede cambiar entre versiones. `PagedModel` es la forma estable." },
+    { "tipo": "nota", "variante": "dato", "md": "`:email` es un parámetro: el valor viaja separado de la consulta. Nunca armes una consulta sumando textos con lo que escribió alguien, porque es la puerta a la **inyección SQL**." }
+  ],
+  "recursos": {
+    "video": { "id": "6Vy0rS9Obog", "titulo": "Spring Data JPA con JpaRepository", "canal": "Programando en JAVA", "inicio": 0, "fin": 524, "idioma": "es" },
+    "docs": [
+      { "titulo": "Spring Data JPA: métodos de consulta", "url": "https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html" },
+      { "titulo": "Spring Data: soporte web y paginación", "url": "https://docs.spring.io/spring-data/commons/reference/repositories/core-extensions.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Escribí el repositorio de comentarios: los de una tarea, del más nuevo al más viejo; una búsqueda por texto de a páginas; y cuántos tiene una tarea.",
+    "lenguaje": "java",
+    "archivo": "ComentarioRepository.java",
+    "plantilla": "public {{0}} ComentarioRepository\n    extends {{1}}<Comentario, {{2}}> {\n\n  List<Comentario> {{3}}TareaIdOrderByCreadoDesc(Long tareaId);\n\n  {{4}}<Comentario> findByTextoContainingIgnoreCase(String texto, {{5}} pagina);\n\n  long {{6}}TareaId(Long tareaId);\n}",
+    "huecos": [
+      {
+        "respuestas": [
+          "interface"
+        ],
+        "ancho": 10
+      },
+      {
+        "respuestas": [
+          "JpaRepository"
+        ],
+        "ancho": 14
+      },
+      {
+        "respuestas": [
+          "Long"
+        ],
+        "ancho": 5
+      },
+      {
+        "respuestas": [
+          "findBy"
+        ],
+        "ancho": 7
+      },
+      {
+        "respuestas": [
+          "Page"
+        ],
+        "ancho": 5
+      },
+      {
+        "respuestas": [
+          "Pageable"
+        ],
+        "ancho": 9
+      },
+      {
+        "respuestas": [
+          "countBy"
+        ],
+        "ancho": 8
+      }
+    ],
+    "pistas": [
+      "Un repositorio no tiene código: es solo la lista de lo que se puede pedir.",
+      "`find…By` trae filas y `count…By` las cuenta."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Reemplazá el mapa en memoria de tu `TareaService` por un `TareaRepository`. El controlador no debería cambiar." },
+        { "tipo": "texto", "md": "Con `spring.jpa.show-sql=true`, mirá qué SQL sale con cada método." }
+      ],
+      "resultadoEsperado": "La API responde lo mismo que antes y en la consola aparece un \"select ... where\" al filtrar."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Quién escribe el código de `findByEmail`?",
+      "opciones": [
+        { "texto": "Spring Data, a partir del nombre, cuando arranca la app.", "correcta": true, "explicacion": "Solo escribís la interfaz." },
+        { "texto": "Vos, en una clase aparte.", "correcta": false, "explicacion": "Solo si necesitás algo muy particular." },
+        { "texto": "La base de datos.", "correcta": false, "explicacion": "La base recibe el SQL ya armado." }
+      ]
+    },
+    {
+      "pregunta": "Escribiste `findByEstdo` por error. ¿Cuándo te enterás?",
+      "opciones": [
+        { "texto": "Al arrancar: la app no levanta.", "correcta": true, "explicacion": "Y también en los tests, si levantan el repositorio." },
+        { "texto": "Cuando alguien usa ese filtro.", "correcta": false, "explicacion": "Se revisa antes." },
+        { "texto": "Nunca: devuelve una lista vacía.", "correcta": false, "explicacion": "Spring no adivina nombres." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué hace `?page=1&size=20`?",
+      "opciones": [
+        { "texto": "Trae las filas 21 a 40", "correcta": true, "explicacion": "Las páginas empiezan en 0." },
+        { "texto": "Trae las primeras 20", "correcta": false, "explicacion": "Esa sería la página 0." },
+        { "texto": "Trae 1 fila de cada 20", "correcta": false, "explicacion": "`size` es cuántas entran por página." }
+      ]
+    }
+  ]
+}

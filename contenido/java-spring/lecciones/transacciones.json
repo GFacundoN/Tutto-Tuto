@@ -1,0 +1,101 @@
+{
+  "id": "transacciones",
+  "titulo": "Todo o nada con @Transactional",
+  "minutos": 12,
+  "objetivo": "hacer que varias escrituras se guarden juntas o no se guarde ninguna, y conocer las trampas de `@Transactional`.",
+  "explicacion": [
+    { "tipo": "texto", "md": "El equipo importa veinte tareas de una planilla. La número doce tiene un responsable que no existe. ¿Qué queda en la base? Sin transacción, once tareas guardadas, un error, y nadie sabe si volver a importar." },
+    { "tipo": "texto", "md": "Una **transacción** agrupa cambios: se guardan todos o ninguno. En Spring es una anotación:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "/** Todas o ninguna: si una falla, no se guarda nada. */\n@Transactional\npublic List<TareaRespuesta> importar(List<CrearTarea> lista) {\n  return lista.stream().map(this::crear).toList();\n}",
+      "archivo": "TareaService.java"
+    },
+    { "tipo": "texto", "md": "Spring abre la transacción al entrar al método. Si termina bien, confirma (**commit**). Si sale una excepción, deshace todo (**rollback**)." },
+    { "tipo": "texto", "md": "Este test lo comprueba contra la base:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Test\nvoid siUnaFallaNoQuedaNinguna() {\n  var antes = tareas.count();\n  var lista = List.of(\n      new CrearTarea(\"Primera\", null, \"ana@equipo.com\"),\n      new CrearTarea(\"Segunda\", null, \"nadie@equipo.com\"));\n\n  assertThatThrownBy(() -> servicio.importar(lista)).isInstanceOf(UsuarioNoEncontrado.class);\n\n  assertThat(tareas.count()).isEqualTo(antes);\n}",
+      "archivo": "ImportarTareasTest.java"
+    },
+    { "tipo": "texto", "md": "**Cambiar sin guardar.** Dentro de una transacción, Hibernate vigila las entidades que trajo. Si cambiás una, al terminar escribe el `update` solo:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Transactional\npublic TareaRespuesta cambiarEstado(Long id, EstadoTarea estado) {\n  var tarea = buscarPorId(id);\n  tarea.moverA(estado); // al terminar la transacción, Hibernate guarda el cambio\n  return TareaRespuesta.de(tarea);\n}",
+      "archivo": "TareaService.java"
+    },
+    { "tipo": "texto", "md": "No hay `save`, y no falta. Fuera de una transacción, ese cambio se perdería." },
+    { "tipo": "texto", "md": "**Dónde va.** En el servicio. La clase entera lleva `@Transactional(readOnly = true)` y los métodos que escriben, `@Transactional`:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Service\n@Transactional(readOnly = true)\npublic class TareaService {",
+      "archivo": "TareaService.java"
+    },
+    { "tipo": "texto", "md": "**Las tres trampas:**" },
+    { "tipo": "lista", "items": [ "**Llamarse a uno mismo.** Spring envuelve el servicio con otro objeto que abre la transacción. Si un método **sin** `@Transactional` llama a otro de la misma clase que sí la tiene, la llamada no pasa por el envoltorio y no hay transacción.", "**Las excepciones con `checked`.** Solo se deshace con `RuntimeException` y `Error`. Para una que hereda de `Exception`, como `IOException`, hay que pedirlo: `@Transactional(rollbackFor = IOException.class)`.", "**Atrapar la excepción** adentro del método. Si nadie la ve salir, Spring confirma." ] },
+    { "tipo": "nota", "variante": "error-comun", "md": "No llames a servicios externos (mandar un mail, cobrar) adentro de una transacción larga: ocupa una conexión mientras espera, y si después se deshace, el mail ya salió." },
+    { "tipo": "nota", "variante": "dato", "md": "Es la misma idea que `begin`, `commit` y `rollback` del curso de SQL. Acá los escribe Spring." }
+  ],
+  "recursos": {
+    "video": { "id": "6z-wlWjda80", "titulo": "Transacciones y rollback", "canal": "DavinchiCoder", "inicio": 0, "fin": 392, "idioma": "es" },
+    "docs": [
+      { "titulo": "Spring: @Transactional", "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html" },
+      { "titulo": "Spring: qué deshace una transacción", "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "ordenar",
+    "enunciado": "Beto se va del equipo y hay que pasarle sus tareas a Ana. O se pasan todas o ninguna. Ordená el método del servicio.",
+    "lenguaje": "java",
+    "lineas": [
+      "@Transactional",
+      "public int traspasar(String de, String a) {",
+      "  var destino = usuarios.findByEmail(a)",
+      "      .orElseThrow(() -> new UsuarioNoEncontrado(a));",
+      "  var pendientes = tareas.findByResponsableEmail(de);",
+      "  pendientes.forEach(tarea -> tarea.asignarA(destino));",
+      "  return pendientes.size();",
+      "}"
+    ],
+    "pistas": [
+      "Primero se busca a quién van las tareas: sin destino no hay nada que hacer.",
+      "No hace falta un `save`: las tareas se trajeron dentro de la transacción."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Agregá `importar` a tu servicio y mandá dos tareas, la segunda con un responsable que no existe. Después sacá los `@Transactional` del servicio y repetí." }
+      ],
+      "resultadoEsperado": "Con la anotación no queda ninguna. Sin ella, la primera queda guardada."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "En `importar`, falla la tarea 12 de 20. ¿Qué queda en la base?",
+      "opciones": [
+        { "texto": "Nada de esa importación.", "correcta": true, "explicacion": "La excepción hace que se deshagan las once anteriores." },
+        { "texto": "Las once primeras.", "correcta": false, "explicacion": "Eso pasaría sin transacción." },
+        { "texto": "Las 19 que estaban bien.", "correcta": false, "explicacion": "Una transacción es todo o nada." }
+      ]
+    },
+    {
+      "pregunta": "`cambiarEstado` no llama a `save`. ¿Por qué se guarda igual?",
+      "opciones": [
+        { "texto": "Hibernate detecta el cambio y lo escribe al confirmar.", "correcta": true, "explicacion": "Vale para entidades traídas dentro de esa transacción." },
+        { "texto": "Porque `moverA` guarda en la base.", "correcta": false, "explicacion": "Solo cambia un campo en memoria." },
+        { "texto": "No se guarda: falta el `save`.", "correcta": false, "explicacion": "Se guarda, gracias a `@Transactional`." }
+      ]
+    },
+    {
+      "pregunta": "Un método atrapa la excepción con `try/catch` y sigue. ¿Qué hace la transacción?",
+      "opciones": [
+        { "texto": "Confirma, porque no vio salir ningún error.", "correcta": true, "explicacion": "Si querés que se deshaga, dejala salir." },
+        { "texto": "Se deshace igual.", "correcta": false, "explicacion": "Spring mira lo que sale del método." },
+        { "texto": "Queda abierta.", "correcta": false, "explicacion": "Siempre se cierra al terminar el método." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "id": "http-y-json",
+  "titulo": "HTTP y JSON: cómo se hablan el front y la API",
+  "minutos": 12,
+  "objetivo": "leer un pedido y una respuesta HTTP, y elegir el verbo y el código que corresponden.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Cuando abrís el tablero de tareas, el navegador le hace un **pedido** a un servidor y recibe una **respuesta**. Las reglas de esa charla son **HTTP**. Lo que vas a programar en este curso es el que responde: una **API**." },
+    { "tipo": "texto", "md": "Un pedido dice qué querés hacer (el **verbo**), sobre qué (la **ruta**) y a veces lleva datos (el **cuerpo**):" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "text",
+      "codigo": "POST /api/tareas\nContent-Type: application/json\n\n{ \"titulo\": \"Probar la API\" }"
+    },
+    { "tipo": "texto", "md": "La respuesta trae un **código** que resume cómo salió, y sus datos:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "text",
+      "codigo": "HTTP/1.1 201\nLocation: /api/tareas/4\nContent-Type: application/json\n\n{ \"id\": 4, \"titulo\": \"Probar la API\", \"estado\": \"pendiente\" }"
+    },
+    { "tipo": "texto", "md": "Los datos van en **JSON**: texto con pares de nombre y valor. Lo entienden Java, JavaScript y casi cualquier lenguaje." },
+    { "tipo": "texto", "md": "**Los verbos:**" },
+    { "tipo": "lista", "items": [ "`GET`: leer. No cambia nada, así que se puede repetir sin miedo.", "`POST`: crear.", "`PUT`: reemplazar algo entero.", "`PATCH`: cambiar una parte, por ejemplo el estado.", "`DELETE`: borrar." ] },
+    { "tipo": "texto", "md": "**Los códigos** se leen por el primer número:" },
+    { "tipo": "lista", "items": [ "`2xx`, salió bien: `200` listo, `201` creado, `204` listo y sin nada para devolver.", "`4xx`, el pedido tiene un problema: `400` datos mal, `401` no dijiste quién sos, `403` no tenés permiso, `404` no existe, `409` choca con el estado actual.", "`5xx`, falló el servidor: `500` es casi siempre un error en nuestro código." ] },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Responder `200` con `{ \"error\": \"no existe\" }` engaña al front, que cree que salió bien. El código tiene que decir la verdad."
+    },
+    { "tipo": "nota", "variante": "dato", "md": "Las rutas nombran **cosas**, no acciones: `/api/tareas/4`, no `/api/borrarTarea?id=4`. La acción la pone el verbo. A ese estilo se lo llama REST." }
+  ],
+  "recursos": {
+    "video": { "id": "l2MihYAj0Iw", "titulo": "El protocolo HTTP", "canal": "TodoCode", "inicio": 0, "fin": 812, "idioma": "es" },
+    "docs": [
+      { "titulo": "MDN: Métodos de petición HTTP", "url": "https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Methods" },
+      { "titulo": "MDN: Códigos de estado HTTP", "url": "https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Status" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Completá estos pedidos y respuestas de la API de tareas.",
+    "lenguaje": "text",
+    "archivo": "pedidos.http",
+    "plantilla": "# Traer la tarea 7, que no existe\n{{0}} /api/tareas/7\n→ {{1}}\n\n# Crear una tarea\n{{2}} /api/tareas\n→ {{3}}\n\n# Cambiarle solo el estado\n{{4}} /api/tareas/3\n→ 200\n\n# Borrar sin haber iniciado sesión\n{{5}} /api/tareas/3\n→ {{6}}",
+    "huecos": [
+      {
+        "respuestas": [
+          "GET"
+        ],
+        "ancho": 4
+      },
+      {
+        "respuestas": [
+          "404"
+        ],
+        "ancho": 4
+      },
+      {
+        "respuestas": [
+          "POST"
+        ],
+        "ancho": 5
+      },
+      {
+        "respuestas": [
+          "201"
+        ],
+        "ancho": 4
+      },
+      {
+        "respuestas": [
+          "PATCH"
+        ],
+        "ancho": 6
+      },
+      {
+        "respuestas": [
+          "DELETE"
+        ],
+        "ancho": 7
+      },
+      {
+        "respuestas": [
+          "401"
+        ],
+        "ancho": 4
+      }
+    ],
+    "pistas": [
+      "El verbo dice qué se hace: leer, crear, cambiar una parte o borrar.",
+      "`401` es \"no sé quién sos\" y `403` es \"sé quién sos y no podés\"."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Mirá pedidos reales: abrí las herramientas de tu navegador (F12), pestaña **Red**, y recargá una página cualquiera. Tocá un pedido y buscá su verbo, su código y su respuesta." }
+      ],
+      "resultadoEsperado": "Encontraste al menos un GET con código 200 y pudiste ver su respuesta."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "El front pide cerrar una tarea sin responsable y las reglas no lo permiten. ¿Qué código queda mejor?",
+      "opciones": [
+        { "texto": "`500`", "correcta": false, "explicacion": "No falló el servidor: aplicó una regla." },
+        { "texto": "`200` con un mensaje de error", "correcta": false, "explicacion": "El front lo tomaría como que salió bien." },
+        { "texto": "`409`", "correcta": true, "explicacion": "El pedido está bien escrito, pero choca con el estado actual de la tarea." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué diferencia hay entre `401` y `403`?",
+      "opciones": [
+        { "texto": "Son lo mismo.", "correcta": false, "explicacion": "El front hace cosas distintas con cada uno." },
+        { "texto": "`401` es de la base de datos.", "correcta": false, "explicacion": "Los dos son de permisos." },
+        { "texto": "`401`: no se sabe quién sos. `403`: se sabe, y no tenés permiso.", "correcta": true, "explicacion": "Con 401 se vuelve a iniciar sesión; con 403 eso no ayuda." }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es la mejor ruta para borrar la tarea 5?",
+      "opciones": [
+        { "texto": "`POST /api/borrarTarea`", "correcta": false, "explicacion": "Repite en la ruta lo que ya dice el verbo." },
+        { "texto": "`DELETE /api/tareas/5`", "correcta": true, "explicacion": "La ruta nombra la cosa y el verbo, la acción." },
+        { "texto": "`GET /api/tareas/5/borrar`", "correcta": false, "explicacion": "Un GET no debería cambiar nada: un buscador podría seguir ese enlace." }
+      ]
+    }
+  ]
+}

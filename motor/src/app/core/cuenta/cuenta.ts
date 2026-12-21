@@ -93,7 +93,7 @@ export class Cuenta {
   /** El ingreso sale de la app hacia Google o GitHub. Se anota la pantalla actual para volver a ella. */
   recordarPantalla(): void {
     try {
-      sessionStorage.setItem(CLAVE_VOLVER, location.hash);
+      sessionStorage.setItem(CLAVE_VOLVER, location.pathname + location.hash);
     } catch {
       // Sin almacenamiento: vuelve al inicio.
     }
@@ -119,8 +119,7 @@ export class Cuenta {
 
   private recargar(): void {
     // Recargar y no solo navegar: todos los signals vuelven a leer desde cero.
-    history.replaceState(null, '', location.pathname);
-    location.reload();
+    location.assign(document.baseURI);
   }
 
   private volverDelIngreso(): void {
@@ -132,10 +131,11 @@ export class Cuenta {
     } catch {
       // Sin almacenamiento: queda en la pantalla que esté.
     }
-    // Con una pantalla en la URL no se vuelve: la persona abrió un enlace o recargó.
-    if (location.search || destino) {
-      history.replaceState(null, '', location.pathname + (location.hash.length > 2 ? location.hash : (destino ?? '')));
-    }
+    // El servidor siempre devuelve al inicio. Con otra pantalla en la URL no se vuelve: la persona abrió
+    // un enlace o recargó.
+    const enInicio = location.pathname === new URL(document.baseURI).pathname;
+    if (enInicio && destino?.startsWith(location.pathname)) history.replaceState(null, '', destino);
+    else if (location.search) history.replaceState(null, '', location.pathname + location.hash);
   }
 
   /** Si lo guardado acá es de otra cuenta, se descarta: no se mezcla el progreso de dos personas. */

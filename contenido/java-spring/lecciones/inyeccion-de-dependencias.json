@@ -1,0 +1,119 @@
+{
+  "id": "inyeccion-de-dependencias",
+  "titulo": "Servicios e inyección de dependencias",
+  "minutos": 13,
+  "objetivo": "separar las reglas en un servicio y dejar que Spring lo entregue al controlador.",
+  "explicacion": [
+    { "tipo": "texto", "md": "El controlador habla HTTP. Si además guarda datos y aplica reglas, crece sin control y no se puede probar sin levantar la web. Por eso la lógica va en un **servicio**." },
+    { "tipo": "texto", "md": "Por ahora las tareas viven en memoria. En unas lecciones pasan a una base, y el controlador no se va a enterar." },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Service\npublic class TareaService {\n\n  private final Map<Long, Tarea> tareas = new ConcurrentSkipListMap<>();\n  private final AtomicLong ultimoId = new AtomicLong();\n\n  public Tarea crear(String titulo) {\n    var tarea = new Tarea(ultimoId.incrementAndGet(), titulo, \"pendiente\");\n    tareas.put(tarea.id(), tarea);\n    return tarea;\n  }",
+      "archivo": "TareaService.java"
+    },
+    { "tipo": "texto", "md": "El controlador necesita un `TareaService`. No lo crea con `new`: lo **pide en el constructor**." },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@RestController\n@RequestMapping(\"/api/tareas\")\npublic class TareaController {\n\n  private final TareaService servicio;\n\n  public TareaController(TareaService servicio) {\n    this.servicio = servicio;\n  }",
+      "archivo": "TareaController.java"
+    },
+    { "tipo": "texto", "md": "Al arrancar, Spring encuentra las clases anotadas, crea **un objeto de cada una** y las conecta. A cada objeto que maneja Spring se lo llama **bean**, y a entregarlo por el constructor, **inyección de dependencias**." },
+    { "tipo": "texto", "md": "**Qué ganás:**" },
+    { "tipo": "lista", "items": [ "Un solo servicio para toda la app, y no uno por controlador.", "En un test le pasás un servicio falso al constructor.", "Podés cambiar cómo se guardan las tareas sin tocar el controlador." ] },
+    { "tipo": "texto", "md": "`@Service`, `@Repository` y `@RestController` registran un bean y dicen qué papel tiene. `@Component` es la general, para lo que no es ninguna de esas." },
+    { "tipo": "texto", "md": "`@RequestMapping(\"/api/tareas\")` en la clase es el comienzo de todas sus rutas: `@GetMapping` sin nada atiende `/api/tareas`." },
+    { "tipo": "nota", "variante": "error-comun", "md": "`required a bean of type 'TareaService' that could not be found`: a esa clase le falta `@Service`, o está fuera del paquete de la app." },
+    { "tipo": "nota", "variante": "dato", "md": "Como hay **un solo** servicio para todos los pedidos, y llegan varios a la vez, no guardes en sus campos datos de un pedido (\"el usuario actual\"): se mezclarían entre personas. Por eso el ejemplo usa un mapa y un contador preparados para varios hilos." },
+    { "tipo": "nota", "variante": "version", "md": "Vas a ver `@Autowired` sobre los campos. Funciona, pero hoy se usa el constructor: el campo puede ser `final` y el test no necesita trucos. Con un solo constructor no hace falta ninguna anotación." },
+    { "tipo": "nota", "variante": "comparacion", "md": "Es la misma idea que `inject(TareasApi)` en Angular: pedís lo que necesitás y el framework te lo da." }
+  ],
+  "recursos": {
+    "docs": [
+      { "titulo": "Spring: inyección de dependencias", "url": "https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html" },
+      { "titulo": "Spring Boot: beans e inyección", "url": "https://docs.spring.io/spring-boot/reference/using/spring-beans-and-dependency-injection.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Conectá el controlador con el servicio usando inyección por constructor.",
+    "lenguaje": "java",
+    "archivo": "TareaController.java",
+    "plantilla": "@{{0}}\npublic class TareaService {\n  public List<Tarea> listar() { /* ... */ }\n}\n\n@RestController\n@{{1}}(\"/api/tareas\")\npublic class TareaController {\n\n  private {{2}} TareaService servicio;\n\n  public TareaController({{3}} servicio) {\n    this.servicio = {{4}};\n  }\n\n  @GetMapping\n  public List<Tarea> listar() {\n    return servicio.{{5}}();\n  }\n}",
+    "huecos": [
+      {
+        "respuestas": [
+          "Service"
+        ],
+        "ancho": 8
+      },
+      {
+        "respuestas": [
+          "RequestMapping"
+        ],
+        "ancho": 15
+      },
+      {
+        "respuestas": [
+          "final"
+        ],
+        "ancho": 6
+      },
+      {
+        "respuestas": [
+          "TareaService"
+        ],
+        "ancho": 13
+      },
+      {
+        "respuestas": [
+          "servicio"
+        ],
+        "ancho": 9
+      },
+      {
+        "respuestas": [
+          "listar"
+        ],
+        "ancho": 7
+      }
+    ],
+    "pistas": [
+      "La clase con las reglas lleva su propia anotación para que Spring la encuentre.",
+      "El constructor pide el tipo que necesita y lo guarda en un campo que no cambia."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Separá tu controlador en `TareaController` y `TareaService`. Después sacale `@Service` al servicio, corré la app y leé el error: es uno de los más comunes, y conviene haberlo visto." }
+      ],
+      "resultadoEsperado": "Con @Service anda igual que antes. Sin @Service la app no arranca y el mensaje dice qué bean falta."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Quién crea el `TareaService` que usa el controlador?",
+      "opciones": [
+        { "texto": "El navegador, en cada pedido.", "correcta": false, "explicacion": "Todo esto pasa en el servidor." },
+        { "texto": "Spring, al arrancar la app.", "correcta": true, "explicacion": "Lo entrega en el constructor." },
+        { "texto": "El controlador, con `new`.", "correcta": false, "explicacion": "Justamente eso es lo que se evita." }
+      ]
+    },
+    {
+      "pregunta": "¿Cuántos `TareaService` hay si llegan cien pedidos a la vez?",
+      "opciones": [
+        { "texto": "Uno por controlador.", "correcta": false, "explicacion": "Todos reciben el mismo." },
+        { "texto": "Uno, compartido.", "correcta": true, "explicacion": "Por eso no se guardan en sus campos datos de un pedido." },
+        { "texto": "Cien.", "correcta": false, "explicacion": "Spring crea uno solo por defecto." }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué se prefiere el constructor y no `@Autowired` en el campo?",
+      "opciones": [
+        { "texto": "Porque arranca más rápido.", "correcta": false, "explicacion": "La diferencia no es de velocidad." },
+        { "texto": "El campo puede ser `final` y en un test se pasa a mano.", "correcta": true, "explicacion": "Y se ve de entrada qué necesita la clase." },
+        { "texto": "Porque `@Autowired` ya no existe.", "correcta": false, "explicacion": "Existe y funciona." }
+      ]
+    }
+  ]
+}

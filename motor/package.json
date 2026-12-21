@@ -7,8 +7,10 @@
     "start": "node scripts/copiar-contenido.mjs --watch -- ng serve",
     "prebuild": "npm run contenido",
     "build": "ng build",
+    "postbuild": "node scripts/armar-paginas.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "comparar-git": "node scripts/comparar-git.mjs",
     "validar-contenido": "node scripts/validar-contenido.mjs"
   },
   "private": true,

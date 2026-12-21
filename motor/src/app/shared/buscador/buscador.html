@@ -1,0 +1,57 @@
+<button type="button" class="abrir" (click)="abrir()" aria-label="Buscar una lección" aria-keyshortcuts="Control+K">
+  <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="5.5" /><path d="m13.2 13.2 4 4" /></svg>
+  <span class="texto">¿Qué querés aprender?</span>
+  <kbd aria-hidden="true">Ctrl K</kbd>
+</button>
+
+<!-- <dialog> es del navegador: atrapa el foco, se cierra con Escape y devuelve el foco al botón. -->
+<dialog #dialogo aria-label="Buscar una lección" (click)="$event.target === dialogo && cerrar()" (close)="texto.set('')" (keydown)="mover($event)">
+  <div class="caja">
+    <div class="campo">
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" /><path d="m13.2 13.2 4 4" /></svg>
+      <input
+        type="search"
+        placeholder="Un tema, un comando, un error…"
+        aria-label="Buscar en todas las lecciones"
+        [value]="texto()"
+        (input)="texto.set($any($event.target).value)"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        autofocus
+      />
+      <button type="button" class="cerrar" (click)="cerrar()">Cerrar</button>
+    </div>
+
+    <div class="resultados" aria-live="polite">
+      @if (indice.error()) {
+        <p class="nada">No pude cargar las lecciones. Revisá tu conexión y probá otra vez.</p>
+      } @else if (texto().trim()) {
+        <ul>
+          @for (l of resultados(); track l.curso + l.id) {
+            <li>
+              <a [routerLink]="['/', l.curso, 'leccion', l.id]" (click)="cerrar()">
+                @if (l.logo) {
+                  <img [src]="'contenido/' + l.logo" alt="" width="26" height="26" />
+                }
+                <span class="datos">
+                  <span class="titulo">{{ l.titulo }}</span>
+                  <span class="detalle">{{ l.nombreCurso }}, {{ l.minutos }} min</span>
+                </span>
+              </a>
+            </li>
+          } @empty {
+            <li class="nada">{{ indice.isLoading() ? 'Buscando…' : 'No hay lecciones sobre eso. Probá con otra palabra.' }}</li>
+          }
+        </ul>
+      } @else {
+        <p class="nada">Probá con:</p>
+        <div class="ideas">
+          @for (i of ideas; track i) {
+            <button type="button" (click)="texto.set(i)">{{ i }}</button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</dialog>

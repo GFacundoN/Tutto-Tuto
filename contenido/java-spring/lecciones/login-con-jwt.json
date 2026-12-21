@@ -1,0 +1,153 @@
+{
+  "id": "login-con-jwt",
+  "titulo": "Login con JWT",
+  "minutos": 15,
+  "objetivo": "crear un token firmado al iniciar sesión y hacer que Spring lo verifique en cada pedido.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Como el servidor no guarda sesiones, cada pedido tiene que decir quién lo hace. Se usa un **JWT**: un texto que el servidor entrega en el login, firmado, y que el front manda en cada pedido." },
+    {
+      "tipo": "codigo",
+      "lenguaje": "text",
+      "codigo": "1. POST /api/login  { email, clave }      →  { \"token\": \"eyJhbGciOi...\" }\n2. GET  /api/tareas\n   Authorization: Bearer eyJhbGciOi...    →  200"
+    },
+    { "tipo": "texto", "md": "Tiene tres partes separadas por puntos: cabecera, datos y firma. Los datos de uno de verdad:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "json",
+      "codigo": "{\n  \"sub\": \"ana@equipo.com\",\n  \"iat\": 1797827841,\n  \"exp\": 1797856641,\n  \"rol\": \"ADMIN\"\n}",
+      "archivo": "El contenido del token"
+    },
+    { "tipo": "texto", "md": "`sub` es de quién es, `iat` cuándo se creó y `exp` cuándo vence." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Un JWT está **firmado, no cifrado**: cualquiera puede leerlo. La firma garantiza que nadie lo cambió. No pongas adentro nada secreto." },
+    { "tipo": "texto", "md": "**1. La clave para firmar** y las dos piezas que la usan:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Bean\nJwtEncoder firmador(PropiedadesJwt jwt) {\n  return NimbusJwtEncoder.withSecretKey(clave(jwt)).build();\n}\n\n@Bean\nJwtDecoder verificador(PropiedadesJwt jwt) {\n  return NimbusJwtDecoder.withSecretKey(clave(jwt)).build();\n}",
+      "archivo": "ConfiguracionJwt.java"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "private SecretKey clave(PropiedadesJwt jwt) {\n  return new SecretKeySpec(jwt.secreto().getBytes(StandardCharsets.UTF_8), \"HmacSHA256\");\n}",
+      "archivo": "ConfiguracionJwt.java"
+    },
+    { "tipo": "texto", "md": "El secreto necesita **al menos 32 caracteres**: con menos, la app no arranca. El de producción tiene que ser al azar." },
+    { "tipo": "texto", "md": "**2. Crear el token:**" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "public String crear(Usuario usuario) {\n  var ahora = Instant.now();\n  var datos = JwtClaimsSet.builder()\n      .subject(usuario.getEmail())\n      .issuedAt(ahora)\n      .expiresAt(ahora.plus(jwt.duracion()))\n      .claim(\"rol\", usuario.getRol().name())\n      .build();\n  var cabecera = JwsHeader.with(MacAlgorithm.HS256).build();\n  return firmador.encode(JwtEncoderParameters.from(cabecera, datos)).getTokenValue();\n}",
+      "archivo": "TokenService.java"
+    },
+    { "tipo": "texto", "md": "**3. El login:**" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@PostMapping(\"/login\")\npublic Token entrar(@Valid @RequestBody Credenciales datos) {\n  return usuarios.findByEmail(datos.email())\n      .filter(usuario -> codificador.matches(datos.clave(), usuario.getClave()))\n      .map(usuario -> new Token(tokens.crear(usuario)))\n      .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, \"Email o clave incorrectos\"));\n}",
+      "archivo": "SesionController.java"
+    },
+    { "tipo": "texto", "md": "El mensaje es el mismo si falla el email o la clave. Si dijera \"ese email no existe\", cualquiera podría averiguar quién tiene cuenta." },
+    { "tipo": "texto", "md": "**4. Verificarlo en cada pedido.** Una línea más en la cadena de filtros:" },
+    { "tipo": "codigo", "lenguaje": "java", "codigo": ".oauth2ResourceServer(servidor -> servidor.jwt(Customizer.withDefaults()))", "archivo": "ConfiguracionSeguridad.java" },
+    { "tipo": "texto", "md": "Spring lee la cabecera, comprueba la firma y el vencimiento, y si algo falla responde `401`. En el controlador, el token ya verificado se pide así:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@GetMapping(\"/yo\")\npublic Yo yo(@AuthenticationPrincipal Jwt token) {\n  var usuario = usuarios.findByEmail(token.getSubject()).orElseThrow();\n  return new Yo(usuario.getNombre(), usuario.getEmail(), usuario.getRol().name());\n}",
+      "archivo": "SesionController.java"
+    },
+    { "tipo": "nota", "variante": "version", "md": "Muchos tutoriales, y varios videos, escriben a mano un filtro (`OncePerRequestFilter`) con la librería `jjwt`. Funciona, pero es código de seguridad propio que hay que mantener. Lo de acá ya viene en Spring Security." },
+    { "tipo": "nota", "variante": "dato", "md": "Un JWT vale hasta que vence, aunque la persona cierre sesión: el servidor no lleva una lista. Por eso dura poco. Si necesitás cortar el acceso al instante, usá sesiones en el servidor." }
+  ],
+  "recursos": {
+    "video": { "id": "P8i2ily6tyE", "titulo": "¿Qué es JWT?", "canal": "TodoCode", "inicio": 0, "fin": 604, "idioma": "es" },
+    "docs": [
+      { "titulo": "Spring Security: JWT en un resource server", "url": "https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html" },
+      { "titulo": "jwt.io: introducción", "url": "https://www.jwt.io/introduction" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Creá un token que vence en 15 minutos, a nombre del email de la persona y con su rol.",
+    "lenguaje": "java",
+    "archivo": "TokenService.java",
+    "plantilla": "public String crear(Usuario usuario) {\n  var ahora = Instant.{{0}}();\n  var datos = JwtClaimsSet.builder()\n      .{{1}}(usuario.getEmail())\n      .issuedAt(ahora)\n      .{{2}}(ahora.plus(Duration.{{3}}(15)))\n      .{{4}}(\"rol\", usuario.getRol().name())\n      .build();\n  var cabecera = JwsHeader.with(MacAlgorithm.HS256).build();\n  return firmador.{{5}}(JwtEncoderParameters.from(cabecera, datos)).getTokenValue();\n}",
+    "huecos": [
+      {
+        "respuestas": [
+          "now"
+        ],
+        "ancho": 4
+      },
+      {
+        "respuestas": [
+          "subject"
+        ],
+        "ancho": 8
+      },
+      {
+        "respuestas": [
+          "expiresAt"
+        ],
+        "ancho": 10
+      },
+      {
+        "respuestas": [
+          "ofMinutes"
+        ],
+        "ancho": 10
+      },
+      {
+        "respuestas": [
+          "claim"
+        ],
+        "ancho": 6
+      },
+      {
+        "respuestas": [
+          "encode"
+        ],
+        "ancho": 7
+      }
+    ],
+    "pistas": [
+      "De quién es el token se llama *subject*, y el vencimiento, *expires at*.",
+      "Un dato propio, que no es de los estándar, se agrega con `claim`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Sumá el login a tu proyecto con una persona de ejemplo. Entrá, copiá el token y usalo:" },
+        { "tipo": "comando", "comando": "curl -i http://localhost:8080/api/tareas -H \"Authorization: Bearer EL_TOKEN\"" },
+        { "tipo": "texto", "md": "Después cambiale una letra al token y repetí." }
+      ],
+      "resultadoEsperado": "Con el token, 200. Con una letra cambiada, 401: la firma ya no coincide."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "Alguien cambia `\"rol\":\"MIEMBRO\"` por `\"ADMIN\"` dentro de su token. ¿Qué pasa?",
+      "opciones": [
+        { "texto": "Pasa a ser administrador.", "correcta": false, "explicacion": "Sería así si el servidor no verificara la firma." },
+        { "texto": "El servidor corrige el rol.", "correcta": false, "explicacion": "Rechaza el token entero." },
+        { "texto": "`401`: la firma no coincide con los datos.", "correcta": true, "explicacion": "Para firmar de nuevo haría falta el secreto." }
+      ]
+    },
+    {
+      "pregunta": "¿Se puede poner el número de documento en el token?",
+      "opciones": [
+        { "texto": "Sí, si dura poco.", "correcta": false, "explicacion": "El vencimiento no lo vuelve secreto." },
+        { "texto": "No conviene: cualquiera que tenga el token lo puede leer.", "correcta": true, "explicacion": "Está firmado, no cifrado." },
+        { "texto": "Sí, porque está cifrado.", "correcta": false, "explicacion": "No lo está: es base64, que se lee sin clave." }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué el login dice \"Email o clave incorrectos\" sin aclarar cuál?",
+      "opciones": [
+        { "texto": "Para ahorrar un mensaje.", "correcta": false, "explicacion": "Es por seguridad." },
+        { "texto": "Para no revelar qué emails tienen cuenta.", "correcta": true, "explicacion": "Es información útil para quien quiere entrar." },
+        { "texto": "Porque el servidor no sabe cuál falló.", "correcta": false, "explicacion": "Lo sabe, y elige no decirlo." }
+      ]
+    }
+  ]
+}

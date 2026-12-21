@@ -1,0 +1,133 @@
+{
+  "id": "crear-y-responder",
+  "titulo": "Recibir datos y responder bien",
+  "minutos": 13,
+  "objetivo": "recibir JSON con `@RequestBody`, separar lo que entra de lo que sale con DTO y devolver el código correcto.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Para crear una tarea, el front manda un JSON en el cuerpo del pedido. `@RequestBody` lo convierte en un objeto:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "public record CrearTarea(String titulo) {}",
+      "archivo": "CrearTarea.java"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@PostMapping\npublic ResponseEntity<Tarea> crear(@RequestBody CrearTarea datos) {\n  var creada = servicio.crear(datos.titulo());\n  return ResponseEntity.created(URI.create(\"/api/tareas/\" + creada.id())).body(creada);\n}",
+      "archivo": "TareaController.java"
+    },
+    { "tipo": "texto", "md": "`ResponseEntity` te deja elegir el código y las cabeceras. `created(...)` responde `201` y pone en `Location` la dirección de lo nuevo:" },
+    {
+      "tipo": "comando",
+      "comando": "curl -i -X POST http://localhost:8080/api/tareas -H \"Content-Type: application/json\" -d '{\"titulo\":\"Probar la API\"}'",
+      "salida": "HTTP/1.1 201\nLocation: /api/tareas/1\nContent-Type: application/json"
+    },
+    { "tipo": "texto", "md": ">" },
+    {
+      "tipo": "texto",
+      "md": "> {\"id\":1,\"titulo\":\"Probar la API\",\"estado\":\"pendiente\"}"
+    },
+    { "tipo": "texto", "md": "**¿Por qué `CrearTarea` y no `Tarea`?** Porque lo que entra no es lo mismo que lo que sale. Si aceptaras una `Tarea` entera, cualquiera podría mandar el `id`, o crear una tarea ya cerrada. Un objeto hecho para viajar se llama **DTO**, y conviene tener uno por cada caso:" },
+    { "tipo": "lista", "items": [ "`CrearTarea`: lo que se puede mandar al crear.", "`CambiarEstado`: solo el estado.", "`TareaRespuesta`: lo que el front ve." ] },
+    { "tipo": "texto", "md": "Los DTO también evitan que se escape algo: si mañana la tarea tiene notas internas, no aparecen en la respuesta hasta que las pongas ahí." },
+    { "tipo": "texto", "md": "**Borrar** no devuelve nada: va `204`. Y si no existía, `404`:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@DeleteMapping(\"/{id}\")\npublic ResponseEntity<Void> borrar(@PathVariable Long id) {\n  return servicio.borrar(id)\n      ? ResponseEntity.noContent().build()\n      : ResponseEntity.notFound().build();\n}",
+      "archivo": "TareaController.java"
+    },
+    { "tipo": "nota", "variante": "error-comun", "md": "`415 Unsupported Media Type`: al pedido le falta la cabecera `Content-Type: application/json`. Pasa mucho con `curl` y con `fetch`. El `HttpClient` de Angular la pone solo." },
+    { "tipo": "nota", "variante": "dato", "md": "En PowerShell las comillas de ese `curl` se complican. Es más cómodo un archivo `.http` (IntelliJ, o la extensión *REST Client* de VS Code), Bruno o Postman." },
+    { "tipo": "nota", "variante": "version", "md": "`var` deduce el tipo de lo que está a la derecha: `creada` es una `Tarea`. Se usa cuando el tipo se entiende con leer la línea." }
+  ],
+  "recursos": {
+    "video": { "id": "6GWtSKQoliQ", "titulo": "DTO en Java", "canal": "Programando en JAVA", "inicio": 0, "fin": 597, "idioma": "es" },
+    "docs": [
+      { "titulo": "Spring MVC: @RequestBody", "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/requestbody.html" },
+      { "titulo": "Spring MVC: ResponseEntity", "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/responseentity.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Las tareas van a tener comentarios. Completá el alta: recibe `{\"texto\": \"...\"}`, responde `201` con la dirección del comentario y el comentario creado.",
+    "lenguaje": "java",
+    "archivo": "ComentarioController.java",
+    "plantilla": "public {{0}} CrearComentario(String texto) {}\n\n@{{1}}(\"/api/tareas/{id}/comentarios\")\npublic ResponseEntity<Comentario> comentar(\n    @PathVariable Long id, @{{2}} CrearComentario datos) {\n  var creado = servicio.comentar(id, datos.{{3}}());\n  var direccion = URI.create(\"/api/comentarios/\" + creado.id());\n  return ResponseEntity.{{4}}(direccion).{{5}}(creado);\n}",
+    "huecos": [
+      {
+        "respuestas": [
+          "record"
+        ],
+        "ancho": 7
+      },
+      {
+        "respuestas": [
+          "PostMapping"
+        ],
+        "ancho": 12
+      },
+      {
+        "respuestas": [
+          "RequestBody"
+        ],
+        "ancho": 12
+      },
+      {
+        "respuestas": [
+          "texto"
+        ],
+        "ancho": 6
+      },
+      {
+        "respuestas": [
+          "created"
+        ],
+        "ancho": 8
+      },
+      {
+        "respuestas": [
+          "body"
+        ],
+        "ancho": 5
+      }
+    ],
+    "pistas": [
+      "El dato del cuerpo del pedido lleva su propia anotación, distinta de la del id.",
+      "`ResponseEntity` tiene un método que ya pone el 201 y la cabecera `Location`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Agregá a tu proyecto el alta y la baja de tareas. Creá una, pedila por la dirección que devolvió `Location`, borrala y volvé a pedirla." }
+      ],
+      "resultadoEsperado": "201, 200, 204 y al final 404."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Por qué recibir un `CrearTarea` y no directamente una `Tarea`?",
+      "opciones": [
+        { "texto": "Para que el JSON pese menos.", "correcta": false, "explicacion": "El tamaño es el mismo." },
+        { "texto": "Para aceptar solo lo que se puede mandar.", "correcta": true, "explicacion": "Si no, alguien podría elegir el id o el estado." },
+        { "texto": "Porque Spring no puede convertir JSON a una clase.", "correcta": false, "explicacion": "Puede: el problema es otro." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué código y qué cabecera corresponden al crear algo?",
+      "opciones": [
+        { "texto": "`200` y nada más", "correcta": false, "explicacion": "No está mal del todo, pero no dice que se creó." },
+        { "texto": "`204`", "correcta": false, "explicacion": "Ese es para \"listo y sin nada que devolver\"." },
+        { "texto": "`201` y `Location` con la dirección de lo nuevo", "correcta": true, "explicacion": "El cliente sabe dónde quedó." }
+      ]
+    },
+    {
+      "pregunta": "El front recibe `415` al hacer un POST. ¿Qué falta?",
+      "opciones": [
+        { "texto": "La cabecera `Content-Type: application/json`", "correcta": true, "explicacion": "El servidor no sabe en qué formato vienen los datos." },
+        { "texto": "Iniciar sesión", "correcta": false, "explicacion": "Eso daría 401." },
+        { "texto": "Que la ruta exista", "correcta": false, "explicacion": "Eso daría 404." }
+      ]
+    }
+  ]
+}

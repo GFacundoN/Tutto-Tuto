@@ -25,6 +25,12 @@ const { outputFiles: salidaSql } = await build({ entryPoints: [sqlTs], bundle: t
 const { ejecutarScript, reiniciar, corregirSql } = await import(
   'data:text/javascript;base64,' + Buffer.from(salidaSql[0].text).toString('base64')
 );
+// Y para Git: cada ejemplo y cada ejercicio corre en el laboratorio.
+const gitTs = fileURLToPath(new URL('../src/app/ejercicios/git/correccion.ts', import.meta.url));
+const { outputFiles: salidaGit } = await build({ entryPoints: [gitTs], bundle: true, format: 'esm', write: false });
+const { corregirGit, fallasDe, preparar } = await import(
+  'data:text/javascript;base64,' + Buffer.from(salidaGit[0].text).toString('base64')
+);
 let postgres;
 async function abrirPostgres() {
   if (!postgres) {
@@ -60,6 +66,41 @@ function leerCarpeta(carpeta) {
     }
   })(carpeta);
   return archivos;
+}
+
+// Los ejemplos de estos cursos salen de un proyecto real, que compila y tiene tests.
+const PROYECTOS = { 'java-spring': fileURLToPath(new URL('../../ejemplos/tareas-api', import.meta.url)) };
+
+const leidos = new Map();
+/** Lee el proyecto una sola vez, sin la carpeta donde compila Maven. */
+function leerCarpetaDeCodigo(carpeta) {
+  if (!leidos.has(carpeta)) {
+    leidos.set(carpeta, { ...leerCarpeta(join(carpeta, 'src')), 'pom.xml': readFileSync(join(carpeta, 'pom.xml'), 'utf8') });
+  }
+  return leidos.get(carpeta);
+}
+
+const lineasUtiles = (codigo) =>
+  codigo
+    .split('\n')
+    .map((l) => l.replace(/\s*\/\/ .*$/, '').trim())
+    .filter(Boolean);
+
+/** Cada línea del ejemplo tiene que estar, en el mismo orden, en un archivo del proyecto con ese nombre. */
+function validarContraProyecto(donde, bloques, proyecto) {
+  for (const b of bloques) {
+    if (b.tipo !== 'codigo' || !/\.(java|properties|sql|xml)$/.test(b.archivo ?? '')) continue;
+    const candidatos = Object.entries(proyecto).filter(([ruta]) => ruta.split('/').at(-1) === b.archivo);
+    if (!candidatos.length) error(donde, `el proyecto de ejemplo no tiene ${b.archivo}`);
+    else if (!candidatos.some(([, texto]) => contieneEnOrden(lineasUtiles(texto), lineasUtiles(b.codigo)))) {
+      error(donde, `el ejemplo de ${b.archivo} no coincide con el proyecto: ${lineasUtiles(b.codigo)[0]}`);
+    }
+  }
+}
+function contieneEnOrden(lineas, buscadas) {
+  let i = 0;
+  for (const l of lineas) if (l === buscadas[i]) i++;
+  return i === buscadas.length;
 }
 
 function validarBloques(donde, bloques) {
@@ -123,6 +164,13 @@ function validarEjercicio(donde, ej, plantilla) {
     if (!ej.solucion?.trim() || !Array.isArray(ej.comprobaciones)) error(donde, 'ejercicio de SQL sin solución o sin comprobaciones');
     if (!ej.comprobaciones?.length && !ej.compararSalida) error(donde, 'ejercicio de SQL que no compara nada');
     revisionesSql.push({ donde, ejercicio: ej });
+  } else if (ej.tipo === 'git') {
+    if (!ej.solucion?.trim()) return error(donde, 'ejercicio de Git sin solución');
+    const terminado = preparar(`${ej.preparacion ?? ''}\n${ej.solucion}`);
+    corregirGit(terminado, ej).forEach((m) => error(donde, `la solución no aprueba: "${m}"`));
+    if (!corregirGit(preparar(ej.preparacion), ej).length) error(donde, 'el punto de partida ya aprueba el ejercicio');
+    revisarGit(`${donde} (preparación)`, ej.preparacion ?? '');
+    revisarGit(`${donde} (solución)`, ej.solucion, ej.preparacion);
   } else if (ej.tipo === 'terminal') {
     // Cada solución tiene que aprobar su propio paso, y un paso no puede resolverse con el comando de otro
     // (si dos pasos aceptan lo mismo se avisa: puede ser a propósito, como repetir docker ps).
@@ -144,6 +192,14 @@ function validarEjercicio(donde, ej, plantilla) {
   }
 }
 
+/** Los comandos que terminan en error tienen que ser a propósito: un conflicto o un push rechazado. */
+function revisarGit(donde, guion, previo = '', aProposito = false) {
+  const fallas = fallasDe(guion, previo).filter((f) => !/CONFLICT|\[rejected\]/.test(f.salida));
+  if (!aProposito || fallas.some((f) => /^laboratorio:|command not found/.test(f.salida))) {
+    fallas.forEach((f) => error(donde, `"${f.linea}" falla: ${f.salida.split('\n')[0]}`));
+  }
+}
+
 function validarLeccion(cursoId, id, plantilla, versiones) {
   const ruta = join(raiz, cursoId, 'lecciones', `${id}.json`);
   const donde = `${cursoId}/${id}`;
@@ -156,9 +212,21 @@ function validarLeccion(cursoId, id, plantilla, versiones) {
   }
   if (l.minutos < 5 || l.minutos > 15) avisos.push(`${donde}: dura ${l.minutos} min (el objetivo es 5 a 15)`);
   validarBloques(donde, l.explicacion);
+  if (PROYECTOS[cursoId]) validarContraProyecto(donde, l.explicacion, leerCarpetaDeCodigo(PROYECTOS[cursoId]));
   validarQuiz(donde, l.quiz);
   validarEjercicio(donde, l.ejercicio, plantilla);
-  const ejecutables = l.explicacion.filter((b) => b.tipo === 'codigo' && b.ejecutable);
+  const ejecutables = l.explicacion.filter((b) => b.tipo === 'codigo' && b.ejecutable && b.lenguaje !== 'git');
+  let previo = '';
+  l.explicacion
+    .filter((b) => b.ejecutable && b.lenguaje === 'git')
+    .forEach((b, i) => {
+      if (b.preparacion) {
+        revisarGit(`${donde} preparación del ejemplo ${i + 1}`, b.preparacion, previo);
+        previo += b.preparacion + '\n';
+      }
+      revisarGit(`${donde} ejemplo ${i + 1}`, b.codigo, previo, b.conErrores);
+      previo += b.codigo + '\n';
+    });
   if (ejecutables.length) revisionesSql.push({ donde, bloques: ejecutables });
   const v = l.recursos?.video;
   if (v && (!/^[\w-]{11}$/.test(v.id) || !(v.fin > v.inicio))) error(donde, 'video con id o tramo inválido');

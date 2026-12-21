@@ -12,7 +12,9 @@
       <p [innerHTML]="bloque.md | textoMd"></p>
     }
     @case ('codigo') {
-      @if (bloque.ejecutable) {
+      @if (bloque.ejecutable && bloque.lenguaje === 'git') {
+        <app-laboratorio-git [guion]="bloque.codigo" [titulo]="bloque.archivo ?? 'Probalo'" [previos]="previos()[$index]" />
+      } @else if (bloque.ejecutable) {
         <!-- SQL que se ejecuta de verdad en PostgreSQL, dentro del navegador. -->
         <app-consola-sql [codigo]="bloque.codigo" [titulo]="bloque.archivo ?? 'ejemplo.sql'" [previos]="previos()[$index]" />
       } @else {

@@ -1,0 +1,60 @@
+{
+  "id": "que-es-spring-boot",
+  "titulo": "Qué es Spring Boot y qué hace por vos",
+  "minutos": 10,
+  "objetivo": "explicar qué resuelve Spring, qué agrega Spring Boot y qué pasa cuando arranca la app.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Vas a construir la API del tablero del equipo: la que usa el front en los cursos de Angular y Cypress, y la que se pone en un contenedor en el de Docker. Toda API necesita lo mismo: escuchar pedidos, convertir JSON, conectarse a la base, revisar permisos. Nadie quiere escribir eso de nuevo en cada proyecto." },
+    { "tipo": "texto", "md": "**Spring Framework** es la base. Crea los objetos de tu app y los conecta entre sí, y trae piezas para la web, los datos y la seguridad." },
+    { "tipo": "texto", "md": "**Spring Boot** es lo que lo hace cómodo:" },
+    { "tipo": "lista", "items": [ "**Starters**: una dependencia que trae todo lo necesario para algo, con versiones que andan juntas. `spring-boot-starter-webmvc` incluye el servidor web y la conversión a JSON.", "**Auto-configuración**: mira qué tenés en el proyecto y configura lo habitual. ¿Está el driver de H2? Te arma la conexión.", "**Servidor adentro**: la app es un `.jar` que se corre con `java -jar`. No hay que instalar un servidor aparte." ] },
+    { "tipo": "texto", "md": "La app entera arranca con esta clase:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@SpringBootApplication\npublic class TareasApiApplication {\n\n\tpublic static void main(String[] args) {\n\t\tSpringApplication.run(TareasApiApplication.class, args);\n\t}",
+      "archivo": "TareasApiApplication.java"
+    },
+    { "tipo": "texto", "md": "`@SpringBootApplication` activa la auto-configuración y busca tus clases **en este paquete y en los de adentro**." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Si ponés un controlador en un paquete que no cuelga del de esta clase, Spring no lo encuentra y la ruta da 404, sin ningún error al arrancar. La clase principal va en el paquete de más arriba." },
+    { "tipo": "texto", "md": "Un pedido recorre siempre el mismo camino:" },
+    { "tipo": "codigo", "lenguaje": "text", "codigo": "Navegador ──▶ Controlador ──▶ Servicio ──▶ Repositorio ──▶ Base de datos\n              (HTTP)          (reglas)     (consultas)" },
+    { "tipo": "texto", "md": "Cada parte tiene un trabajo, y en ese orden las vas a ir armando." },
+    { "tipo": "nota", "variante": "version", "md": "Este curso usa **Spring Boot 4.2** con **Java 21**. Spring Boot 4 salió en noviembre de 2025 y cambió algunos nombres. Muchos videos y respuestas en internet son de la versión 2 o 3: cuando algo sea distinto, te lo marcamos." },
+    { "tipo": "nota", "variante": "comparacion", "md": "Si venís de Node: es parecido a NestJS, que tomó varias ideas de acá, como los controladores, los servicios y la inyección. Express se parece más a usar solo el servidor web." }
+  ],
+  "recursos": {
+    "video": { "id": "3vN2R00YUq4", "titulo": "Aprende Spring Boot en 5 minutos", "canal": "CodelyTV", "inicio": 0, "fin": 307, "idioma": "es" },
+    "docs": [
+      { "titulo": "Spring Boot: introducción", "url": "https://docs.spring.io/spring-boot/index.html" },
+      { "titulo": "Spring Boot: auto-configuración", "url": "https://docs.spring.io/spring-boot/reference/using/auto-configuration.html" }
+    ]
+  },
+  "ejercicio": { "tipo": "ordenar", "enunciado": "Ordená lo que pasa desde que el front pide las tareas hasta que las muestra.", "lenguaje": "text", "lineas": [ "El navegador manda GET /api/tareas", "El servidor web que viene en la app recibe el pedido", "Spring busca qué método del controlador atiende esa ruta", "El controlador le pide las tareas al servicio", "El servicio usa el repositorio para consultar la base", "Spring convierte la lista de objetos a JSON", "El navegador recibe un 200 con las tareas" ], "pistas": [ "El controlador está entre HTTP y las reglas. El repositorio es el único que habla con la base.", "La conversión a JSON es lo último que pasa del lado del servidor." ] },
+  "quiz": [
+    {
+      "pregunta": "¿Qué es un starter?",
+      "opciones": [
+        { "texto": "Una plantilla de proyecto.", "correcta": false, "explicacion": "Eso lo arma start.spring.io." },
+        { "texto": "Una dependencia que trae un grupo de librerías que andan bien juntas.", "correcta": true, "explicacion": "Agregás una línea y no diez." },
+        { "texto": "Un programa para arrancar la app.", "correcta": false, "explicacion": "La app arranca desde el método main." }
+      ]
+    },
+    {
+      "pregunta": "Creaste un controlador y su ruta da 404. La app arrancó bien. ¿Qué revisás primero?",
+      "opciones": [
+        { "texto": "Que esté en el paquete de la clase principal o en uno de adentro.", "correcta": true, "explicacion": "Spring solo busca ahí." },
+        { "texto": "Que Tomcat esté instalado en la PC.", "correcta": false, "explicacion": "El servidor viene dentro de la app." },
+        { "texto": "La contraseña de la base.", "correcta": false, "explicacion": "Con un problema de base la app no arrancaría, o daría 500." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué hace la auto-configuración?",
+      "opciones": [
+        { "texto": "Escribe código en tu proyecto.", "correcta": false, "explicacion": "No genera archivos: pasa cuando arranca la app." },
+        { "texto": "Elige las dependencias por vos.", "correcta": false, "explicacion": "Las dependencias las elegís vos en el pom.xml." },
+        { "texto": "Configura lo habitual según lo que encuentra en el proyecto.", "correcta": true, "explicacion": "Y cede si vos definís lo tuyo." }
+      ]
+    }
+  ]
+}

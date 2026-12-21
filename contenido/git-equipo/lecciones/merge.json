@@ -1,0 +1,68 @@
+{
+  "id": "merge",
+  "titulo": "Unir ramas con merge",
+  "minutos": 10,
+  "objetivo": "unir una rama terminada y reconocer un fast-forward y un commit de merge.",
+  "explicacion": [
+    { "tipo": "texto", "md": "`git merge` trae a **la rama en la que estás** los commits de otra. El orden es siempre el mismo: primero te parás en la que recibe y después unís." },
+    { "tipo": "texto", "md": "**Caso simple: main no avanzó.** Desde que saliste de `main` nadie agregó nada ahí. Entonces no hay nada que combinar: Git mueve la etiqueta hacia adelante." },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git switch main\ngit merge envios", "ejecutable": true, "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\ngit switch -c envios\necho \"Retiro en el local\" > envios.txt\ngit add .\ngit commit -m \"Agrega el retiro en el local\"" },
+    { "tipo": "texto", "md": "La salida dice **Fast-forward**. El historial sigue siendo una sola línea." },
+    { "tipo": "texto", "md": "**Las dos avanzaron.** Ahora hay commits en `main` y también en la otra rama. Git arma un commit nuevo que junta las dos líneas:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git switch -c ofertas\necho \"2x1 en yerba\" > ofertas.txt\ngit add .\ngit commit -m \"Agrega la oferta de yerba\"\ngit switch main\necho \"Mate 9500\" >> precios.txt\ngit commit -am \"Suma el mate\"\ngit merge ofertas\ngit log --oneline --graph", "ejecutable": true },
+    { "tipo": "texto", "md": "Ese **commit de merge** es el punto hueco del dibujo: tiene dos padres. No tuviste que elegir nada porque las ramas tocaron cosas distintas. Git compara cada una con el commit del que salieron las dos y suma los cambios." },
+    { "tipo": "texto", "md": "Una vez unida, la rama ya cumplió. Se borra con `-d`:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git branch --merged\ngit branch -d envios\ngit branch -d ofertas", "ejecutable": true },
+    { "tipo": "texto", "md": "Borrar una rama borra **la etiqueta**: los commits siguen en `main`. Y si la rama tiene commits que no están en ningún otro lado, `-d` se niega. Para forzarlo está `-D`." },
+    { "tipo": "nota", "variante": "dato", "md": "Algunos equipos quieren que siempre quede el commit de merge, para ver en el historial dónde empezó y terminó cada tarea. Se logra con `git merge --no-ff rama`." }
+  ],
+  "recursos": {
+    "video": { "id": "KKtXvgCquBI", "titulo": "¿Qué es un Fast Forward Merge en Git?", "canal": "Frank Peña", "inicio": 0, "fin": 430, "idioma": "es" },
+    "docs": [
+      { "titulo": "Pro Git: Procedimientos básicos para ramificar y fusionar", "url": "https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Procedimientos-B%C3%A1sicos-para-Ramificar-y-Fusionar" },
+      { "titulo": "git-scm.com: git merge", "url": "https://git-scm.com/docs/git-merge" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "git",
+    "enunciado": "La rama `pagos` está lista y `main` también avanzó. Uní `pagos` a `main` y después borrá la rama.",
+    "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\ngit switch -c pagos\necho \"Efectivo y transferencia\" > pagos.txt\ngit add .\ngit commit -m \"Agrega los medios de pago\"\ngit switch main\necho \"Lunes a sábado de 9 a 20\" > horarios.txt\ngit add .\ngit commit -m \"Agrega los horarios\"\ngit switch pagos",
+    "solucion": "git switch main\ngit merge pagos\ngit branch -d pagos",
+    "pistas": [
+      "Mirá en qué rama estás: hay que pararse en la que recibe los cambios.",
+      "`git switch main`, después `git merge pagos` y por último `git branch -d pagos`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "En tu repositorio, uní la rama que hiciste en la lección anterior." },
+        { "tipo": "comando", "comando": "git merge mi-rama" }
+      ],
+      "resultadoEsperado": "`git log --oneline --graph` muestra tus commits en main, y `git branch` ya no lista la rama borrada."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "Querés llevar `envios` a `main`. ¿Dónde tenés que estar parado al correr `git merge envios`?",
+      "opciones": [
+        { "texto": "En main.", "correcta": true, "explicacion": "El merge trae cambios a la rama actual." },
+        { "texto": "En envios.", "correcta": false, "explicacion": "Así traerías main a envios." },
+        { "texto": "Da lo mismo.", "correcta": false, "explicacion": "Cambia cuál de las dos ramas se mueve." }
+      ]
+    },
+    {
+      "pregunta": "¿Cuándo hay un fast-forward?",
+      "opciones": [
+        { "texto": "Cuando no hay conflictos.", "correcta": false, "explicacion": "Puede haber merge sin conflictos y sin fast-forward." },
+        { "texto": "Cuando la rama que recibe no avanzó desde que se separaron.", "correcta": true, "explicacion": "Alcanza con mover la etiqueta." },
+        { "texto": "Cuando hay pocos cambios.", "correcta": false, "explicacion": "No depende de la cantidad." }
+      ]
+    },
+    {
+      "pregunta": "Borrás con `git branch -d` una rama ya unida. ¿Qué se pierde?",
+      "opciones": [
+        { "texto": "Solo la etiqueta: los commits están en main.", "correcta": true, "explicacion": "Si no estuvieran, -d no te dejaría." },
+        { "texto": "Los commits de la rama.", "correcta": false, "explicacion": "Siguen siendo parte del historial de main." }
+      ]
+    }
+  ]
+}

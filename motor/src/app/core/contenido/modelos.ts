@@ -82,8 +82,13 @@ export type Bloque = (
       lenguaje: string;
       codigo: string;
       archivo?: string;
-      /** Solo SQL: el bloque se puede ejecutar (y editar) contra PostgreSQL en el navegador. */
+      /**
+       * Se puede ejecutar en el navegador. Con lenguaje "sql", contra PostgreSQL; con lenguaje "git",
+       * cada línea es un comando del laboratorio de Git ("@beto git push" lo corre otra persona).
+       */
       ejecutable?: boolean;
+      /** Solo Git: comandos que corren antes del ejemplo sin mostrarse (dejan el repositorio listo). */
+      preparacion?: string;
       /** El ejemplo muestra un error a propósito (el validador lo acepta). */
       conErrores?: boolean;
     }
@@ -211,7 +216,24 @@ export interface EjercicioSql extends EjercicioBase {
   compararSalida?: boolean;
 }
 
-export type Ejercicio = EjercicioCompletar | EjercicioOrdenar | EjercicioProyecto | EjercicioTerminal | EjercicioSql;
+/**
+ * Git que se ejecuta en el laboratorio (src/app/ejercicios/git). Se corrige comparando el repositorio
+ * con el que deja la solución: ramas, forma del historial y contenido, no los mensajes ni los hashes.
+ */
+export interface EjercicioGit extends EjercicioBase {
+  tipo: 'git';
+  /** Comandos que corren antes, sin mostrarse. */
+  preparacion?: string;
+  solucion: string;
+}
+
+export type Ejercicio =
+  | EjercicioCompletar
+  | EjercicioOrdenar
+  | EjercicioProyecto
+  | EjercicioTerminal
+  | EjercicioSql
+  | EjercicioGit;
 
 export interface Verificacion {
   archivo: string;

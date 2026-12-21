@@ -51,6 +51,11 @@ export class CatalogoPage {
   protected readonly disponibles = computed(() => this.lista().filter((c) => c.disponible).length);
   protected readonly totalLecciones = computed(() => this.lista().reduce((t, c) => t + c.lecciones, 0));
 
+  protected irACursos(): void {
+    const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('seccion-cursos')?.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth' });
+  }
+
   constructor() {
     // En el home no hay curso activo: el encabezado no muestra racha ni XP.
     inject(CursoActual).cursoId.set(null);

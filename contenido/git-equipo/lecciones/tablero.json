@@ -1,0 +1,77 @@
+{
+  "id": "tablero",
+  "titulo": "El tablero: que todos sepan qué falta",
+  "minutos": 9,
+  "objetivo": "armar un tablero, escribir tarjetas claras y unirlas con tus ramas y PR.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Git cuenta lo que ya se hizo. El **tablero** cuenta lo que falta, quién lo tiene y qué está trabado. Trello, GitHub Projects y Jira hacen lo mismo con distinto detalle: columnas y tarjetas que avanzan de izquierda a derecha." },
+    { "tipo": "texto", "md": "Cinco columnas alcanzan para empezar:" },
+    { "tipo": "lista", "items": [ "**Pendientes**: ideas y pedidos, ordenados por importancia.", "**Para hacer**: lo elegido para esta semana, listo para arrancar.", "**En curso**: lo que alguien está haciendo ahora.", "**En revisión**: tiene un PR abierto.", "**Hecho**: está en `main`." ] },
+    { "tipo": "texto", "md": "**Una tarjeta que cualquiera pueda tomar** dice qué tiene que pasar, no cómo programarlo:" },
+    { "tipo": "codigo", "lenguaje": "md", "codigo": "**Retiro en el local**\n\nComo cliente del barrio, quiero retirar mi compra\nen el local para no pagar el envío.\n\nEstá lista cuando:\n- [ ] En el checkout aparece \"Retiro en el local\".\n- [ ] Al elegirla, el envío cuesta 0.\n- [ ] El mail de confirmación muestra dirección y horario.", "archivo": "Tarjeta #42" },
+    { "tipo": "texto", "md": "La lista de \"está lista cuando\" es lo más importante: con eso, quien programa sabe cuándo terminó y quien revisa sabe qué probar." },
+    { "tipo": "texto", "md": "**Unir la tarjeta con el código.** Poné el número en el nombre de la rama y en el PR:" },
+    { "tipo": "codigo", "lenguaje": "text", "codigo": "Rama:   feature/42-retiro-en-local\nCommit: feat: agrega el retiro en el local\nPR:     Closes #42" },
+    { "tipo": "texto", "md": "Si la tarjeta es un *issue* de GitHub, escribir `Closes #42` en la descripción del PR la cierra sola cuando el PR entra a `main`. Con Trello, se pega el enlace del PR en la tarjeta, o se conecta el *Power-Up* de GitHub." },
+    { "tipo": "texto", "md": "**Poco a la vez.** Si hay nueve tarjetas en curso y son tres personas, hay seis paradas. Pónganse un límite, por ejemplo una o dos por persona. Cuando te trabás, ayudá a cerrar una que está en revisión antes de abrir otra." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Mover la tarjeta \"cuando me acuerde\". Si el tablero no refleja lo que pasa, la gente deja de mirarlo y vuelve a preguntar por chat. Movela cuando abrís la rama y cuando abrís el PR." },
+    { "tipo": "nota", "variante": "dato", "md": "Este curso no te pide pagar nada: Trello y GitHub Projects tienen planes gratuitos que alcanzan para un equipo chico." }
+  ],
+  "recursos": {
+    "video": { "id": "LxBSCvEQx10", "titulo": "Cómo CREAR un TABLERO KANBAN en TRELLO", "canal": "Pablo Asensi", "inicio": 0, "fin": 212, "idioma": "es" },
+    "docs": [
+      { "titulo": "Atlassian: Conceptos básicos de Trello (en inglés)", "url": "https://trello.com/guide" },
+      { "titulo": "GitHub Docs: Vincular un PR a una incidencia", "url": "https://docs.github.com/es/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "ordenar",
+    "enunciado": "Ordená la vida de una tarjeta, desde que alguien la escribe hasta que se cierra.",
+    "lenguaje": "text",
+    "lineas": [
+      "Alguien escribe la tarjeta con su lista de \"está lista cuando\"",
+      "El equipo la pasa a Para hacer",
+      "Me la asigno y la muevo a En curso",
+      "Creo la rama feature/42-retiro-en-local",
+      "Abro el PR con Closes #42 y la muevo a En revisión",
+      "Aprueban el PR y entra a main",
+      "La tarjeta queda en Hecho"
+    ],
+    "pistas": [
+      "Primero se decide qué hacer y después se programa: la rama aparece recién cuando la tarjeta está En curso.",
+      "En revisión significa que ya hay un PR. Hecho significa que ya está en main."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Armá un tablero con esas cinco columnas para un proyecto tuyo y escribí tres tarjetas con su lista de \"está lista cuando\"." }
+      ],
+      "resultadoEsperado": "Otra persona puede leer una tarjeta y saber qué hacer sin preguntarte."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué hace `Closes #42` en la descripción de un PR?",
+      "opciones": [
+        { "texto": "Cierra el issue 42 cuando el PR entra a la rama principal.", "correcta": true, "explicacion": "Y deja los dos enlazados." },
+        { "texto": "Cierra el PR 42.", "correcta": false, "explicacion": "El número es el del issue." },
+        { "texto": "Borra la rama 42.", "correcta": false, "explicacion": "No toca ramas." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué parte de la tarjeta ayuda más a saber si está terminada?",
+      "opciones": [
+        { "texto": "La cantidad de comentarios.", "correcta": false, "explicacion": "Puede estar terminada sin ninguno." },
+        { "texto": "La lista de \"está lista cuando\".", "correcta": true, "explicacion": "Se puede comprobar punto por punto." },
+        { "texto": "La fecha de creación.", "correcta": false, "explicacion": "No dice qué hay que lograr." }
+      ]
+    },
+    {
+      "pregunta": "Hay tres personas y nueve tarjetas En curso. ¿Qué conviene?",
+      "opciones": [
+        { "texto": "Pasar todas a Hecho.", "correcta": false, "explicacion": "Hecho quiere decir que está en main." },
+        { "texto": "Terminar lo que está abierto antes de empezar algo nuevo.", "correcta": true, "explicacion": "Lo que está a medias todavía no le sirve a nadie." },
+        { "texto": "Sumar una columna más.", "correcta": false, "explicacion": "No resuelve que haya demasiado abierto." }
+      ]
+    }
+  ]
+}

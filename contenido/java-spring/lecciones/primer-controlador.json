@@ -1,0 +1,123 @@
+{
+  "id": "primer-controlador",
+  "titulo": "Tu primer endpoint",
+  "minutos": 11,
+  "objetivo": "responder un pedido GET con JSON desde un controlador.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Un **controlador** recibe pedidos HTTP y devuelve la respuesta. Cada método que atiende una ruta es un **endpoint**. Creá `HolaController.java` en el paquete `com.equipo.tareas`:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@RestController\npublic class HolaController {\n\n  @GetMapping(\"/api/hola\")\n  public String hola() {\n    return \"Hola, equipo\";\n  }",
+      "archivo": "HolaController.java"
+    },
+    { "tipo": "lista", "items": [ "`@RestController` le dice a Spring que esta clase atiende pedidos y que lo que devuelve va directo a la respuesta.", "`@GetMapping(\"/api/hola\")` conecta esa ruta, con el verbo GET, con el método." ] },
+    { "tipo": "texto", "md": "Reiniciá la app y abrí `http://localhost:8080/api/hola`. O desde la terminal:" },
+    { "tipo": "comando", "comando": "curl http://localhost:8080/api/hola", "salida": "Hola, equipo" },
+    { "tipo": "texto", "md": "Cuando devolvés un objeto o una lista, Spring lo convierte a JSON:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "record Tarea(Long id, String titulo, String estado) {}",
+      "archivo": "HolaController.java"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@GetMapping(\"/api/tareas\")\npublic List<Tarea> listar() {\n  return List.of(\n      new Tarea(1L, \"Configurar el proxy\", \"pendiente\"),\n      new Tarea(2L, \"Dockerizar el front\", \"en-curso\"));\n}",
+      "archivo": "HolaController.java"
+    },
+    {
+      "tipo": "comando",
+      "comando": "curl http://localhost:8080/api/tareas",
+      "salida": "[{\"id\":1,\"titulo\":\"Configurar el proxy\",\"estado\":\"pendiente\"},{\"id\":2,\"titulo\":\"Dockerizar el front\",\"estado\":\"en-curso\"}]"
+    },
+    { "tipo": "texto", "md": "Los nombres del record son los nombres del JSON. Es la misma forma que espera el front del curso de Angular." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Con `@Controller` en vez de `@RestController`, Spring toma `\"Hola, equipo\"` como el nombre de una página para mostrar, no la encuentra y falla. Para una API va siempre `@RestController`." },
+    { "tipo": "nota", "variante": "dato", "md": "Para no reiniciar a mano, agregá la dependencia **Spring Boot DevTools**: la app se reinicia sola cada vez que compilás." },
+    { "tipo": "nota", "variante": "comparacion", "md": "En Express sería `app.get('/api/tareas', (req, res) => res.json(tareas))`. Acá la ruta es una anotación, y lo que devolvés con `return` es la respuesta." }
+  ],
+  "recursos": {
+    "video": { "id": "LjML3JTmGps", "titulo": "Mi primer API REST", "canal": "Mientras Compila", "inicio": 0, "fin": 320, "idioma": "es" },
+    "docs": [
+      { "titulo": "Spring: construir un servicio REST", "url": "https://spring.io/guides/gs/rest-service" },
+      { "titulo": "Spring MVC: controladores anotados", "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "El front quiere mostrar qué versión de la API está usando. Hacé que `GET /api/version` devuelva `{\"nombre\":\"tareas-api\",\"version\":\"1.0\"}`.",
+    "lenguaje": "java",
+    "archivo": "EstadoController.java",
+    "plantilla": "@{{0}}\npublic class VersionController {\n\n  {{1}} Version(String nombre, String version) {}\n\n  @{{2}}(\"{{3}}\")\n  public Version version() {\n    return {{4}} Version(\"tareas-api\", \"1.0\");\n  }\n}",
+    "huecos": [
+      {
+        "respuestas": [
+          "RestController"
+        ],
+        "ancho": 15
+      },
+      {
+        "respuestas": [
+          "record"
+        ],
+        "ancho": 7
+      },
+      {
+        "respuestas": [
+          "GetMapping"
+        ],
+        "ancho": 11
+      },
+      {
+        "respuestas": [
+          "/api/version"
+        ],
+        "ancho": 13
+      },
+      {
+        "respuestas": [
+          "new"
+        ],
+        "ancho": 4
+      }
+    ],
+    "pistas": [
+      "La clase necesita la anotación de los controladores que responden datos, no páginas.",
+      "`Version` es un paquete de datos en una línea, y para crear uno se usa `new`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Agregá este controlador a tu proyecto, reiniciá y pedilo:" },
+        { "tipo": "comando", "comando": "curl http://localhost:8080/api/version" }
+      ],
+      "resultadoEsperado": "{\"nombre\":\"tareas-api\",\"version\":\"1.0\"}"
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Quién convierte la lista de tareas a JSON?",
+      "opciones": [
+        { "texto": "Vos, con un método `toJson()`.", "correcta": false, "explicacion": "No hace falta escribir nada." },
+        { "texto": "Spring, cuando el método devuelve un objeto desde un `@RestController`.", "correcta": true, "explicacion": "Usa la librería Jackson, que viene en el starter web." },
+        { "texto": "El navegador.", "correcta": false, "explicacion": "Recibe el JSON ya hecho." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué indica `@GetMapping(\"/api/tareas\")`?",
+      "opciones": [
+        { "texto": "Que el método atiende los GET a esa ruta.", "correcta": true, "explicacion": "Un POST a la misma ruta daría 405." },
+        { "texto": "Que atiende cualquier pedido a esa ruta.", "correcta": false, "explicacion": "Solo los GET." },
+        { "texto": "La dirección completa del servidor.", "correcta": false, "explicacion": "Solo la ruta: el servidor y el puerto se configuran aparte." }
+      ]
+    },
+    {
+      "pregunta": "Cambiaste el controlador y la respuesta sigue igual. ¿Qué falta?",
+      "opciones": [
+        { "texto": "Borrar la base de datos.", "correcta": false, "explicacion": "Todavía no hay base." },
+        { "texto": "Cambiar el puerto.", "correcta": false, "explicacion": "El puerto no tiene que ver." },
+        { "texto": "Reiniciar la app, o usar DevTools.", "correcta": true, "explicacion": "Java corre el código compilado, no el archivo que editás." }
+      ]
+    }
+  ]
+}

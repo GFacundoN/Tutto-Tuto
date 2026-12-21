@@ -28,7 +28,7 @@ Cada push a `main` dispara `.github/workflows/publicar.yml`: valida, testea y pu
 Leelo en este orden. Cada archivo usa lo que explicaron los anteriores.
 
 1. **`src/main.ts`**: arranca la app con `bootstrapApplication`.
-2. **`src/app/app.config.ts`**: providers globales (`provideHttpClient`, `provideRouter` con `withComponentInputBinding` y `withHashLocation`).
+2. **`src/app/app.config.ts`**: providers globales (`provideHttpClient`, `provideRouter` con `withComponentInputBinding`).
 3. **`src/app/app.routes.ts`**: la tabla de rutas, `loadComponent` (lazy loading) y `canActivate`.
 4. **`src/app/core/curso.guards.ts`**: guards funcionales.
 5. **`src/app/core/contenido/modelos.ts`**: los tipos del JSON. Es el contrato entre el contenido y el motor. Si entendés este archivo, entendés qué puede tener un curso.
@@ -43,9 +43,9 @@ Leelo en este orden. Cada archivo usa lo que explicaron los anteriores.
 
 ## Cómo fluye una lección desde los datos hasta la pantalla
 
-Ejemplo: abrís `#/angular/leccion/signals`.
+Ejemplo: abrís `/angular/leccion/signals`.
 
-1. **URL → router.** Con `withHashLocation()`, el router lee lo que va después del `#`. Coincide con `:cursoId` → `leccion/:leccionId` en `app.routes.ts`.
+1. **URL → router.** El router lee la dirección. Coincide con `:cursoId` → `leccion/:leccionId` en `app.routes.ts`.
 2. **Guards, de padre a hijo.** `seleccionarCursoGuard` guarda `"angular"` en `CursoActual.cursoId` (un `signal`). Después `cursoElegidoGuard` verifica que ya hayas elegido un recorrido. Si no, redirige a `empezar`.
 3. **Carga del curso.** En `CursoActual`, `httpResource` depende de `cursoId()`. Al cambiar, pide `contenido/angular/curso.json`. Con eso se calculan `version()` (el recorrido elegido) y `ordenLecciones()` con `computed`.
 4. **Lazy loading.** El router descarga el chunk de `LeccionPage` (`loadComponent`).

@@ -14,6 +14,9 @@ import { Bloques } from '../shared/bloques/bloques';
         <p class="tinta-suave">Para el camino local de {{ curso.titulo }} ({{ curso.versionHerramienta }}).</p>
         <app-bloques [bloques]="curso.instalacion" />
         <a class="boton boton-principal" [routerLink]="['/', cursoId()]">Volver al recorrido</a>
+      } @else if (cursoActual.curso.error()) {
+        <h1>No encontré este curso</h1>
+        <a class="boton boton-principal" routerLink="/">Ver los cursos</a>
       } @else {
         <p class="tinta-suave" role="status">Cargando…</p>
       }
@@ -28,5 +31,6 @@ import { Bloques } from '../shared/bloques/bloques';
 })
 export class InstalacionPage {
   readonly cursoId = input.required<string>();
-  protected readonly curso = inject(CursoActual).datos;
+  protected readonly cursoActual = inject(CursoActual);
+  protected readonly curso = this.cursoActual.datos;
 }

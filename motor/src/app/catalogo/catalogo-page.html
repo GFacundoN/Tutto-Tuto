@@ -1,12 +1,15 @@
 <div class="contenedor">
   <section class="portada" aria-labelledby="titulo-home">
     <div class="portada-texto">
-    <p class="dato">Tutto-Tuto · Cursos interactivos en español</p>
     <h1 id="titulo-home">Aprendé haciendo, de a 10 minutos.</h1>
     <p class="bajada">
       Cada lección tiene una explicación corta con ejemplos de trabajo real, un video, un ejercicio que se corrige
       solo y un quiz. Tu progreso queda guardado.
     </p>
+    <div class="portada-acciones">
+      <button type="button" class="boton boton-principal" (click)="irACursos()">Elegir un curso</button>
+      <a class="boton boton-secundario" routerLink="/laboratorio">Probar el laboratorio de Git</a>
+    </div>
     <p class="meta">
       {{ disponibles() }} {{ disponibles() === 1 ? 'curso disponible' : 'cursos disponibles' }}, {{ totalLecciones() }} lecciones.
       Gratis, sin registrarte, y practicás en el navegador o en tu PC.

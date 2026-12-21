@@ -1,0 +1,71 @@
+{
+  "id": "flujo-de-equipo",
+  "titulo": "Cómo se organiza un equipo con Git",
+  "minutos": 12,
+  "objetivo": "elegir un flujo de ramas y proteger main para que siempre se pueda publicar.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Un **flujo de trabajo** es un acuerdo: qué ramas existen, cómo entra un cambio y cuándo se publica. Los tres que vas a encontrar:" },
+    { "tipo": "texto", "md": "**GitHub Flow.** Una sola rama fija, `main`, que siempre se puede publicar. Cada tarea sale de ahí en una rama corta y vuelve con un PR. Es el más simple y alcanza para casi cualquier web." },
+    { "tipo": "texto", "md": "**Trunk-based.** Parecido, con ramas de horas y no de días. Lo que no está terminado entra igual, apagado con un *feature flag*. Lo usan equipos que publican muchas veces por día y tienen muy buenos tests." },
+    { "tipo": "texto", "md": "**Git Flow.** Dos ramas fijas (`main` y `develop`) más ramas de versión y de urgencias. Tiene sentido si mantenés varias versiones a la vez, como una app de escritorio. Para una web suele ser demasiado." },
+    { "tipo": "texto", "md": "Si no tenés una razón para otra cosa, empezá con GitHub Flow. Un día de trabajo se ve así:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git switch main\ngit pull\ngit switch -c feature/horarios\necho \"Lunes a sábado de 9 a 20\" > horarios.txt\ngit add .\ngit commit -m \"feat: agrega los horarios\"\ngit push -u origin feature/horarios", "ejecutable": true, "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\ngit remote add origin https://github.com/mercadito/tienda.git\ngit push -u origin main\n@beto git clone https://github.com/mercadito/tienda.git\n@beto cd tienda" },
+    { "tipo": "texto", "md": "**Proteger main.** Que nadie rompa `main` no puede depender de la memoria. En GitHub, en *Settings → Rules → Rulesets* (o *Branches*), se puede exigir:" },
+    { "tipo": "lista", "items": [ "un pull request para cada cambio,", "al menos una aprobación,", "que los tests pasen,", "que nadie pueda hacer `push --force`." ] },
+    { "tipo": "texto", "md": "**Tests en cada PR.** Un archivo en el repositorio alcanza para que GitHub los corra solo:" },
+    { "tipo": "codigo", "lenguaje": "yaml", "codigo": "name: tests\non:\n  pull_request:\n  push:\n    branches: [main]\njobs:\n  tests:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v5\n      - uses: actions/setup-node@v5\n        with:\n          node-version: 24\n          cache: npm\n      - run: npm ci\n      - run: npm test", "archivo": ".github/workflows/tests.yml" },
+    { "tipo": "texto", "md": "**Dónde se acuerda todo esto.** En un `CONTRIBUTING.md` en la raíz: cómo se llaman las ramas, cómo se escriben los commits, qué tiene que tener un PR. Media página evita repetir la misma explicación a cada persona nueva." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Una rama que vive tres semanas. Mientras tanto `main` cambia, y el día que la unís te esperan todos los conflictos juntos. Partí la tarea o traé `main` a tu rama todos los días." },
+    { "tipo": "nota", "variante": "dato", "md": "Si necesitás aprobar con la cuenta de otra persona o saltear las reglas \"por esta vez\", el problema es la regla. Cámbienla entre todos." }
+  ],
+  "recursos": {
+    "video": { "id": "3FssKkNqUHE", "titulo": "La mejor estrategia de Git para trabajar con ramas y en equipo", "canal": "midulive", "inicio": 0, "fin": 399, "idioma": "es" },
+    "docs": [
+      { "titulo": "GitHub Docs: GitHub Flow", "url": "https://docs.github.com/es/get-started/using-github/github-flow" },
+      { "titulo": "GitHub Docs: Acerca de las ramas protegidas", "url": "https://docs.github.com/es/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "git",
+    "enunciado": "Empezá una tarea como en GitHub Flow. Tu `main` está atrasada: actualizala, creá la rama `feature/direccion` desde ahí, agregá `direccion.txt` con el texto `Av. Colón 1234` en un commit y subí la rama a GitHub.",
+    "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\ngit remote add origin https://github.com/mercadito/tienda.git\ngit push -u origin main\n@beto git clone https://github.com/mercadito/tienda.git\n@beto cd tienda\n@beto echo \"Mate 9500\" >> precios.txt\n@beto git commit -am \"feat: suma el mate\"\n@beto git push",
+    "solucion": "git pull\ngit switch -c feature/direccion\necho \"Av. Colón 1234\" > direccion.txt\ngit add .\ngit commit -m \"feat: agrega la dirección\"\ngit push -u origin feature/direccion",
+    "pistas": [
+      "Antes de crear la rama corré `git pull` en `main`. Si no, arrancás desde código viejo.",
+      "`git switch -c feature/direccion`, el commit, y para subir una rama nueva: `git push -u origin feature/direccion`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Protegé la rama main de un repositorio tuyo y tratá de subir directo." },
+        { "tipo": "comando", "comando": "git push origin main" }
+      ],
+      "resultadoEsperado": "GitHub lo rechaza y explica que los cambios tienen que entrar por un pull request."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "Un equipo de cuatro personas hace una web y publica varias veces por semana. ¿Qué flujo le conviene para empezar?",
+      "opciones": [
+        { "texto": "Git Flow, con develop, release y hotfix.", "correcta": false, "explicacion": "Agrega ramas que solo sirven si mantenés varias versiones." },
+        { "texto": "Todos directo a main, sin ramas.", "correcta": false, "explicacion": "Nadie revisa y main se rompe seguido." },
+        { "texto": "GitHub Flow: main siempre publicable y ramas cortas con PR.", "correcta": true, "explicacion": "Simple y suficiente." }
+      ]
+    },
+    {
+      "pregunta": "¿Para qué sirve proteger `main`?",
+      "opciones": [
+        { "texto": "Para que nadie pueda ver el código.", "correcta": false, "explicacion": "Eso es la visibilidad del repositorio." },
+        { "texto": "Para hacer copias de seguridad.", "correcta": false, "explicacion": "No guarda copias: pone condiciones para entrar." },
+        { "texto": "Para que ningún cambio entre sin PR, revisión y tests, aunque alguien se olvide.", "correcta": true, "explicacion": "La regla la aplica GitHub." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué problema trae una rama que vive tres semanas?",
+      "opciones": [
+        { "texto": "Se aleja de main y al unirla aparecen muchos conflictos juntos.", "correcta": true, "explicacion": "Ramas cortas, conflictos chicos." },
+        { "texto": "Git la borra por vieja.", "correcta": false, "explicacion": "Las ramas no vencen." },
+        { "texto": "Ocupa mucho espacio.", "correcta": false, "explicacion": "Una rama pesa unos pocos bytes." }
+      ]
+    }
+  ]
+}

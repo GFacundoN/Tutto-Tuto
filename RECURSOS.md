@@ -329,3 +329,153 @@ Verificados el 16/12/2026: cada video existe, se puede embeber, su idioma se con
 - [postgresql.org: Listas de SELECT](https://www.postgresql.org/docs/current/queries-select-lists.html)
 - [postgresql.org: Uniones entre tablas (tutorial)](https://www.postgresql.org/docs/current/tutorial-join.html)
 - [postgresql.org: Tipos de JOIN](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN)
+
+## Git en equipo
+
+Verificados en diciembre de 2026: cada video existe y cada enlace de documentación respondió 200. Los videos no se miraron enteros.
+
+### Videos
+
+| Lección | Video | Canal | Tramo | Idioma |
+|---|---|---|---|---|
+| Tu primer commit | [GIT ADD + GIT COMMIT + GIT PUSH TUTORIAL](https://www.youtube.com/watch?v=osO_eYMIKxM&t=0s) | TodoCode | 0:00–9:23 | es |
+| Qué entra en cada commit | [¿Cómo configuramos nuestro .gitignore?](https://www.youtube.com/watch?v=TLLzSvcoVQg&t=0s) | Carpi Coder | 0:00–4:12 | es |
+| Leer el historial | [Cómo Ver el Historial de Cambios (Commits) con git log](https://www.youtube.com/watch?v=h8FrNLDjmgc&t=0s) | TheHarryCode | 0:00–4:05 | es |
+| Deshacer sin miedo | [Guía definitiva para DESHACER en GIT (Reset, Revert, Rebase)](https://www.youtube.com/watch?v=MManOxBfrTQ&t=0s) | Camba Code Labs | 0:00–18:28 | es |
+| Ramas: trabajar sin romper lo que anda | [GIT: TODO LO QUE TENÉS QUE SABER SOBRE BRANCHES (RAMAS)](https://www.youtube.com/watch?v=gjKKtQVVCZU&t=0s) | TodoCode | 0:00–13:51 | es |
+| Unir ramas con merge | [¿Qué es un Fast Forward Merge en Git?](https://www.youtube.com/watch?v=KKtXvgCquBI&t=0s) | Frank Peña | 0:00–7:10 | es |
+| Resolver un conflicto | [¿Cómo usar GIT MERGE y RESOLVER CONFLICTOS?](https://www.youtube.com/watch?v=ufN38CUhfVU&t=0s) | Alpaca Tech | 0:00–6:10 | es |
+| Compartir con GitHub | [¿Cómo usar GIT PUSH & GIT PULL?](https://www.youtube.com/watch?v=9aNANviDFwQ&t=0s) | Alpaca Tech | 0:00–7:18 | es |
+| Cuando GitHub rechaza tu push | [git push rejected (non-fast-forward): por qué pasa y cómo solucionarlo](https://www.youtube.com/watch?v=Yz6XPwqIYYw&t=0s) | Cultura DevOps | 0:00–6:07 | es |
+| Pull requests | [CÓMO hacer tu primera PULL REQUEST a un proyecto en GITHUB](https://www.youtube.com/watch?v=BPns9r76vSI&t=0s) | midulive | 0:00–4:25 | es |
+| Rebase: ordenar antes de compartir | [Git merge vs Git rebase - ¿Cuál usar?](https://www.youtube.com/watch?v=NhLv3WHI_BI&t=0s) | codigofacilito | 0:00–5:36 | es |
+| Guardar algo a medias con stash | [Git Stash en 5 minutos](https://www.youtube.com/watch?v=lH3ZkwbVp5E&t=0s) | Colt Steele | 0:00–4:54 | en |
+| Rescatar lo que parecía perdido | [Tutorial de Git – 37. Cómo usar git reflog](https://www.youtube.com/watch?v=DaphRnz2pb0&t=0s) | makigas | 0:00–9:55 | es |
+| Un historial que se pueda leer | [Conventional Commits para ESCRIBIR BUENOS COMMITS](https://www.youtube.com/watch?v=pq4G31ojxPA&t=0s) | Alpaca Tech | 0:00–5:37 | es |
+| Publicar versiones: tags y cherry-pick | [Salva tu rama de git con cherry-pick](https://www.youtube.com/watch?v=odlxs6hnN2w&t=0s) | codigofacilito | 0:00–3:13 | es |
+| Revisar código (y que te lo revisen) | [Qué es el CODE REVIEW y cómo hacer uno de manera efectiva](https://www.youtube.com/watch?v=O4LehwVcVTo&t=0s) | Lazy Loading | 0:00–3:23 | es |
+| Cómo se organiza un equipo con Git | [La mejor estrategia de Git para trabajar con ramas y en equipo](https://www.youtube.com/watch?v=3FssKkNqUHE&t=0s) | midulive | 0:00–6:39 | es |
+| El tablero: que todos sepan qué falta | [Cómo CREAR un TABLERO KANBAN en TRELLO](https://www.youtube.com/watch?v=LxBSCvEQx10&t=0s) | Pablo Asensi | 0:00–3:32 | es |
+| Qué es Git y qué problema resuelve | [¿Qué es GIT? ¿Qué son los REPOSITORIOS?](https://www.youtube.com/watch?v=mCVQgSyjCkI&t=0s) | TodoCode | 0:00–5:24 | es |
+
+### Documentación
+
+- [Pro Git: Guardando cambios en el repositorio](https://git-scm.com/book/es/v2/Fundamentos-de-Git-Guardando-cambios-en-el-Repositorio)
+- [git-scm.com: git commit](https://git-scm.com/docs/git-commit)
+- [git-scm.com: gitignore](https://git-scm.com/docs/gitignore)
+- [Pro Git: Ver el historial de confirmaciones](https://git-scm.com/book/es/v2/Fundamentos-de-Git-Ver-el-Historial-de-Confirmaciones)
+- [git-scm.com: git log](https://git-scm.com/docs/git-log)
+- [Pro Git: Deshacer cosas](https://git-scm.com/book/es/v2/Fundamentos-de-Git-Deshacer-Cosas)
+- [git-scm.com: git reset](https://git-scm.com/docs/git-reset)
+- [git-scm.com: git revert](https://git-scm.com/docs/git-revert)
+- [Pro Git: ¿Qué es una rama?](https://git-scm.com/book/es/v2/Ramificaciones-en-Git-%C2%BFQu%C3%A9-es-una-rama%3F)
+- [git-scm.com: git switch](https://git-scm.com/docs/git-switch)
+- [Pro Git: Procedimientos básicos para ramificar y fusionar](https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Procedimientos-B%C3%A1sicos-para-Ramificar-y-Fusionar)
+- [git-scm.com: git merge](https://git-scm.com/docs/git-merge)
+- [GitHub Docs: Resolver un conflicto con la línea de comandos](https://docs.github.com/es/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-using-the-command-line)
+- [Pro Git: Trabajar con remotos](https://git-scm.com/book/es/v2/Fundamentos-de-Git-Trabajar-con-Remotos)
+- [GitHub Docs: Agregar código local a GitHub](https://docs.github.com/es/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)
+- [GitHub Docs: Errores non-fast-forward](https://docs.github.com/es/get-started/using-git/dealing-with-non-fast-forward-errors)
+- [git-scm.com: git pull](https://git-scm.com/docs/git-pull)
+- [GitHub Docs: Acerca de los pull requests](https://docs.github.com/es/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)
+- [GitHub Docs: Métodos de fusión](https://docs.github.com/es/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github)
+- [Pro Git: Reorganizar el trabajo realizado](https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Reorganizar-el-Trabajo-Realizado)
+- [git-scm.com: git rebase](https://git-scm.com/docs/git-rebase)
+- [Pro Git: Guardado rápido y limpieza](https://git-scm.com/book/es/v2/Herramientas-de-Git-Guardado-r%C3%A1pido-y-Limpieza)
+- [git-scm.com: git stash](https://git-scm.com/docs/git-stash)
+- [Pro Git: Mantenimiento y recuperación de datos](https://git-scm.com/book/es/v2/Los-entresijos-internos-de-Git-Mantenimiento-y-recuperaci%C3%B3n-de-datos)
+- [git-scm.com: git reflog](https://git-scm.com/docs/git-reflog)
+- [Conventional Commits en español](https://www.conventionalcommits.org/es/v1.0.0/)
+- [Pro Git: Reescribiendo la historia](https://git-scm.com/book/es/v2/Herramientas-de-Git-Reescribiendo-la-Historia)
+- [Pro Git: Etiquetado](https://git-scm.com/book/es/v2/Fundamentos-de-Git-Etiquetado)
+- [git-scm.com: git cherry-pick](https://git-scm.com/docs/git-cherry-pick)
+- [Versionado semántico en español](https://semver.org/lang/es/)
+- [GitHub Docs: Acerca de las revisiones](https://docs.github.com/es/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews)
+- [Google: Guía de code review (en inglés)](https://google.github.io/eng-practices/review/)
+- [GitHub Docs: GitHub Flow](https://docs.github.com/es/get-started/using-github/github-flow)
+- [GitHub Docs: Acerca de las ramas protegidas](https://docs.github.com/es/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
+- [Atlassian: Conceptos básicos de Trello (en inglés)](https://trello.com/guide)
+- [GitHub Docs: Vincular un PR a una incidencia](https://docs.github.com/es/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
+- [Pro Git: Acerca del control de versiones](https://git-scm.com/book/es/v2/Inicio---Sobre-el-Control-de-Versiones-Acerca-del-Control-de-Versiones)
+- [Pro Git: Fundamentos de Git](https://git-scm.com/book/es/v2/Inicio---Sobre-el-Control-de-Versiones-Fundamentos-de-Git)
+
+## Java y Spring Boot
+
+Verificados en diciembre de 2026: cada video existe y cada enlace de documentación respondió 200. Los videos no se miraron enteros.
+
+### Videos
+
+| Lección | Video | Canal | Tramo | Idioma |
+|---|---|---|---|---|
+| Qué es Spring Boot y qué hace por vos | [Aprende Spring Boot en 5 minutos](https://www.youtube.com/watch?v=3vN2R00YUq4&t=0s) | CodelyTV | 0:00–5:07 | es |
+| Crear el proyecto y correrlo | [¿Qué es Maven?](https://www.youtube.com/watch?v=rE7zLuQv2IU&t=0s) | TodoCode | 0:00–11:35 | es |
+| Tu primer endpoint | [Mi primer API REST](https://www.youtube.com/watch?v=LjML3JTmGps&t=0s) | Mientras Compila | 0:00–5:20 | es |
+| Servicios e inyección de dependencias | — (solo docs) | | | |
+| Datos en la ruta y filtros | [Crear un REST controller](https://www.youtube.com/watch?v=H_Bjxu0qb64&t=0s) | INFORMATICONFIG | 0:00–10:02 | es |
+| Recibir datos y responder bien | [DTO en Java](https://www.youtube.com/watch?v=6GWtSKQoliQ&t=0s) | Programando en JAVA | 0:00–9:57 | es |
+| Validar lo que llega | [Validaciones con @Valid](https://www.youtube.com/watch?v=Y_OItSikU4w&t=0s) | Programando en JAVA | 0:00–8:43 | es |
+| Guardar en una base: entidades JPA | [¿Qué es JPA?](https://www.youtube.com/watch?v=ppDv4N5A31E&t=0s) | TodoCode | 0:00–7:13 | es |
+| Repositorios: consultas sin escribir SQL | [Spring Data JPA con JpaRepository](https://www.youtube.com/watch?v=6Vy0rS9Obog&t=0s) | Programando en JAVA | 0:00–8:44 | es |
+| Cambiar la base sin miedo: Flyway | [Migraciones con Flyway](https://www.youtube.com/watch?v=pu379EL1kEI&t=0s) | DavinchiCoder | 0:00–19:33 | es |
+| Errores que se entienden | [ExceptionHandler y ControllerAdvice](https://www.youtube.com/watch?v=1irSMMj331o&t=0s) | INFORMATICONFIG | 0:00–13:44 | es |
+| Todo o nada con @Transactional | [Transacciones y rollback](https://www.youtube.com/watch?v=6z-wlWjda80&t=0s) | DavinchiCoder | 0:00–6:32 | es |
+| Relaciones y el problema N+1 | [El problema N+1 explicado](https://www.youtube.com/watch?v=T3zUdZGe7mk&t=0s) | TheDebugDuck | 0:00–7:23 | es |
+| Configuración, perfiles y secretos | [Perfiles y application.yml](https://www.youtube.com/watch?v=1ofOlsQzHqE&t=0s) | JAAX | 0:00–10:32 | es |
+| Spring Security: quién puede pasar | [Arquitectura de Spring Security](https://www.youtube.com/watch?v=2eWunG4z4jo&t=0s) | TodoCode | 0:00–11:21 | es |
+| Login con JWT | [¿Qué es JWT?](https://www.youtube.com/watch?v=P8i2ily6tyE&t=0s) | TodoCode | 0:00–10:04 | es |
+| Roles y permisos | [Roles para rutas](https://www.youtube.com/watch?v=DfQkeAhtHAE&t=0s) | DavinchiCoder | 0:00–6:01 | es |
+| Conectar el front: CORS | — (solo docs) | | | |
+| Probar las reglas: JUnit y Mockito | [Mockito y JUnit 5](https://www.youtube.com/watch?v=j9k3epjUgr8&t=0s) | Programando en JAVA | 0:00–8:54 | es |
+| Probar la web sin levantar todo | — (solo docs) | | | |
+| Probar todo junto | [Pruebas de integración](https://www.youtube.com/watch?v=fEv3AXFqLXg&t=0s) | Programando en JAVA | 0:00–8:43 | es |
+| Lista para producción | [Spring Boot 4 & Framework 7](https://www.youtube.com/watch?v=t4pua5nlOKo&t=0s) | Programando en JAVA | 0:00–10:43 | es |
+| El Java que vas a usar todos los días | [Records de Java](https://www.youtube.com/watch?v=TYtA8cJUzxA&t=0s) | makigas | 0:00–7:53 | es |
+| HTTP y JSON: cómo se hablan el front y la API | [El protocolo HTTP](https://www.youtube.com/watch?v=l2MihYAj0Iw&t=0s) | TodoCode | 0:00–13:32 | es |
+
+### Documentación
+
+- [Spring Boot: introducción](https://docs.spring.io/spring-boot/index.html)
+- [Spring Boot: auto-configuración](https://docs.spring.io/spring-boot/reference/using/auto-configuration.html)
+- [Spring Initializr](https://start.spring.io)
+- [Maven en 5 minutos](https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html)
+- [Spring: construir un servicio REST](https://spring.io/guides/gs/rest-service)
+- [Spring MVC: controladores anotados](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller.html)
+- [Spring: inyección de dependencias](https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html)
+- [Spring Boot: beans e inyección](https://docs.spring.io/spring-boot/reference/using/spring-beans-and-dependency-injection.html)
+- [Spring MVC: parámetros de los métodos](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/arguments.html)
+- [Spring MVC: @RequestParam](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/requestparam.html)
+- [Spring MVC: @RequestBody](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/requestbody.html)
+- [Spring MVC: ResponseEntity](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/responseentity.html)
+- [Spring MVC: validación](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html)
+- [Jakarta Validation: restricciones](https://jakarta.ee/specifications/bean-validation/3.1/jakarta-validation-spec-3.1.html)
+- [Spring: acceder a datos con JPA](https://spring.io/guides/gs/accessing-data-jpa)
+- [Spring Boot: bases de datos SQL](https://docs.spring.io/spring-boot/reference/data/sql.html)
+- [Spring Data JPA: métodos de consulta](https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html)
+- [Spring Data: soporte web y paginación](https://docs.spring.io/spring-data/commons/reference/repositories/core-extensions.html)
+- [Spring Boot: migraciones con Flyway](https://docs.spring.io/spring-boot/how-to/data-initialization.html)
+- [Flyway: migraciones versionadas](https://documentation.red-gate.com/fd/versioned-migrations-273973333.html)
+- [Spring MVC: respuestas de error](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html)
+- [RFC 9457: Problem Details](https://www.rfc-editor.org/rfc/rfc9457.html)
+- [Spring: @Transactional](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html)
+- [Spring: qué deshace una transacción](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html)
+- [Hibernate: asociaciones](https://docs.hibernate.org/orm/7.1/introduction/html_single/)
+- [Spring Boot: configuración externa](https://docs.spring.io/spring-boot/reference/features/external-config.html)
+- [Spring Boot: perfiles](https://docs.spring.io/spring-boot/reference/features/profiles.html)
+- [Spring Security: arquitectura](https://docs.spring.io/spring-security/reference/servlet/architecture.html)
+- [Spring Security: autorizar pedidos HTTP](https://docs.spring.io/spring-security/reference/servlet/authorization/authorize-http-requests.html)
+- [Spring Security: JWT en un resource server](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html)
+- [jwt.io: introducción](https://www.jwt.io/introduction)
+- [Spring Security: seguridad en métodos](https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html)
+- [MDN: CORS](https://developer.mozilla.org/es/docs/Web/HTTP/Guides/CORS)
+- [Spring Security: CORS](https://docs.spring.io/spring-security/reference/servlet/integrations/cors.html)
+- [JUnit: guía de uso](https://docs.junit.org/current/user-guide/)
+- [Mockito](https://site.mockito.org/)
+- [Spring Boot: tests de aplicaciones](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html)
+- [Spring: MockMvc con AssertJ](https://docs.spring.io/spring-framework/reference/testing/mockmvc/assertj.html)
+- [Testcontainers para Java](https://java.testcontainers.org/)
+- [Spring Boot: Actuator](https://docs.spring.io/spring-boot/reference/actuator/endpoints.html)
+- [Spring Boot: imágenes de contenedor](https://docs.spring.io/spring-boot/reference/packaging/container-images/dockerfiles.html)
+- [dev.java: Records](https://dev.java/learn/records/)
+- [dev.java: Streams](https://dev.java/learn/api/streams/)
+- [MDN: Métodos de petición HTTP](https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Methods)
+- [MDN: Códigos de estado HTTP](https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Status)

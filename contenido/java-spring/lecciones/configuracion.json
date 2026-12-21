@@ -1,0 +1,137 @@
+{
+  "id": "configuracion",
+  "titulo": "Configuración, perfiles y secretos",
+  "minutos": 11,
+  "objetivo": "leer configuración con tipos, separar desarrollo de producción y dejar los secretos fuera del código.",
+  "explicacion": [
+    { "tipo": "texto", "md": "El mismo `.jar` corre en tu PC y en el servidor. Lo que cambia (la base, las claves, la dirección del front) no va en el código: va en la **configuración**." },
+    { "tipo": "texto", "md": "Lo de todos los días está en `application.properties`:" },
+    { "tipo": "codigo", "lenguaje": "properties", "codigo": "spring.application.name=tareas-api\napp.jwt.duracion=8h\napp.origen-del-front=http://localhost:4200", "archivo": "application.properties" },
+    {
+      "tipo": "texto",
+      "md": "Lo que empieza con `spring.` lo define Spring. `app.` es nuestro. Para leer un valor suelto está `@Value(\"${app.origen-del-front}\")`. Para un grupo es mejor un record:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@ConfigurationProperties(\"app.jwt\")\npublic record PropiedadesJwt(String secreto, Duration duracion) {}",
+      "archivo": "PropiedadesJwt.java"
+    },
+    { "tipo": "texto", "md": "Spring convierte `8h` a una duración. Se activa con `@EnableConfigurationProperties(PropiedadesJwt.class)` en una clase de configuración, y después se pide en el constructor como cualquier bean." },
+    { "tipo": "texto", "md": "**Perfiles.** Con el perfil `prod` activo, Spring lee además `application-prod.properties`, que pisa lo anterior:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "properties",
+      "codigo": "# Sin valores por defecto: si falta una variable, la app no arranca.\nspring.datasource.url=${DB_URL}\nspring.datasource.username=${DB_USUARIO}\nspring.datasource.password=${DB_CLAVE}\n\napp.jwt.secreto=${JWT_SECRETO}",
+      "archivo": "application-prod.properties"
+    },
+    {
+      "tipo": "texto",
+      "md": "`${DB_CLAVE}` se lee de una **variable de entorno**. El archivo va a Git y la clave no. El perfil también se elige con una variable:"
+    },
+    { "tipo": "comando", "comando": "SPRING_PROFILES_ACTIVE=prod java -jar tareas-api.jar" },
+    { "tipo": "texto", "md": "**Algo que solo existe fuera de producción**, como los datos de ejemplo, se marca con `@Profile`:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Component\n@Profile(\"!prod\")\npublic class DatosDeEjemplo implements ApplicationRunner {",
+      "archivo": "DatosDeEjemplo.java"
+    },
+    { "tipo": "texto", "md": "`ApplicationRunner` corre una vez, cuando la app terminó de arrancar." },
+    { "tipo": "texto", "md": "**Quién gana**, de mayor a menor: argumentos del comando (`--server.port=9000`), variables de entorno, `application-prod.properties`, `application.properties`." },
+    { "tipo": "texto", "md": "Cualquier propiedad se puede pisar con una variable: se escribe en mayúsculas, con `_` en lugar del punto. `SPRING_DATASOURCE_URL` es `spring.datasource.url`. Es lo que usa el `compose.yaml` del curso de Docker." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Una clave que llegó a Git se da por perdida, aunque la borres en el commit siguiente: queda en el historial. Hay que **cambiarla**." },
+    { "tipo": "nota", "variante": "dato", "md": "`application.yml` es lo mismo con otra escritura. Elegí uno para todo el proyecto: si están los dos, gana el `.properties`." }
+  ],
+  "recursos": {
+    "video": { "id": "1ofOlsQzHqE", "titulo": "Perfiles y application.yml", "canal": "JAAX", "inicio": 0, "fin": 632, "idioma": "es" },
+    "docs": [
+      { "titulo": "Spring Boot: configuración externa", "url": "https://docs.spring.io/spring-boot/reference/features/external-config.html" },
+      { "titulo": "Spring Boot: perfiles", "url": "https://docs.spring.io/spring-boot/reference/features/profiles.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Prepará la configuración de producción: la base y el secreto salen del entorno, y la app escucha en el puerto que diga `PORT` o en el 8080 si no está definido.",
+    "lenguaje": "properties",
+    "archivo": "application-prod.properties",
+    "plantilla": "spring.datasource.url={{0}}\nspring.datasource.password={{1}}\napp.jwt.secreto={{2}}\nserver.port=${PORT{{3}}8080}\nspring.jpa.hibernate.ddl-auto={{4}}",
+    "huecos": [
+      {
+        "respuestas": [
+          "${DB_URL}"
+        ],
+        "ancho": 10
+      },
+      {
+        "respuestas": [
+          "${DB_CLAVE}"
+        ],
+        "ancho": 12
+      },
+      {
+        "respuestas": [
+          "${JWT_SECRETO}"
+        ],
+        "ancho": 15
+      },
+      {
+        "respuestas": [
+          ":"
+        ],
+        "ancho": 4
+      },
+      {
+        "respuestas": [
+          "validate"
+        ],
+        "ancho": 9
+      }
+    ],
+    "pistas": [
+      "Una variable de entorno se lee con `${NOMBRE}`. Los nombres son `DB_URL`, `DB_CLAVE` y `JWT_SECRETO`.",
+      "Entre el nombre y el valor por defecto van dos puntos. Y en producción Hibernate solo revisa las tablas."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Creá `application-prod.properties` en tu proyecto y corré con el perfil prod sin definir las variables. En PowerShell:" },
+        { "tipo": "comando", "comando": "$env:SPRING_PROFILES_ACTIVE=\"prod\"; .\\mvnw spring-boot:run" }
+      ],
+      "resultadoEsperado": "La app no arranca y el error dice qué variable falta. Para volver: Remove-Item Env:SPRING_PROFILES_ACTIVE"
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Dónde va la clave de la base de producción?",
+      "opciones": [
+        { "texto": "En `application-prod.properties`, escrita.", "correcta": false, "explicacion": "Quedaría en Git para siempre." },
+        { "texto": "En una constante de Java.", "correcta": false, "explicacion": "Es lo mismo, y además hay que recompilar para cambiarla." },
+        {
+          "texto": "En una variable de entorno del servidor.",
+          "correcta": true,
+          "explicacion": "El archivo en Git solo dice `${DB_CLAVE}`."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué conviene no poner un valor por defecto para el secreto en `prod`?",
+      "opciones": [
+        { "texto": "Para que arranque más rápido.", "correcta": false, "explicacion": "No cambia el arranque." },
+        { "texto": "Para que la app no arranque si falta.", "correcta": true, "explicacion": "Es mejor que quedar en línea con una clave que conoce cualquiera." },
+        {
+          "texto": "Porque Spring no acepta valores por defecto.",
+          "correcta": false,
+          "explicacion": "Los acepta: `${PORT:8080}`."
+        }
+      ]
+    },
+    {
+      "pregunta": "Está `server.port=8080` en el archivo y `SERVER_PORT=9000` en el entorno. ¿Qué puerto usa?",
+      "opciones": [
+        { "texto": "Los dos", "correcta": false, "explicacion": "La app escucha en uno solo." },
+        { "texto": "El 9000", "correcta": true, "explicacion": "Las variables de entorno pisan a los archivos." },
+        { "texto": "El 8080", "correcta": false, "explicacion": "El archivo tiene menos prioridad." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+<div class="contenedor">
+  <h1>Laboratorio de Git</h1>
+  <p class="bajada">
+    Escribí comandos y mirá cómo cambia el historial. Es un repositorio de práctica en tu navegador: podés romper todo.
+  </p>
+
+  @if (compartido(); as c) {
+    <div class="compartido">
+      <p>
+        <strong>Te compartieron {{ c.comandos.length === 1 ? 'un comando' : c.comandos.length + ' comandos' }}.</strong>
+        Correlos de a uno con el botón verde y mirá qué hace cada uno.
+      </p>
+      <a class="boton boton-secundario" routerLink="/laboratorio">Usar mi propio laboratorio</a>
+    </div>
+  } @else {
+    <fieldset>
+      <legend>¿Con qué querés empezar?</legend>
+      <div class="opciones">
+        @for (e of escenarios; track e.id) {
+          <label>
+            <input type="radio" name="escenario" [checked]="e.id === escenario().id" (change)="elegir(e.id)" />
+            <span>{{ e.titulo }}</span>
+          </label>
+        }
+      </div>
+    </fieldset>
+  }
+  <p class="idea" [innerHTML]="escenario().idea | textoMd"></p>
+
+  <h2 class="solo-lectores">Tu repositorio de práctica</h2>
+  <app-laboratorio-git titulo="mercadito" [previos]="previos()" [guion]="guion()" />
+
+  <div class="acciones">
+    <button type="button" class="boton boton-secundario" (click)="compartir()">Copiar enlace con mis comandos</button>
+    <p class="aviso" role="status">{{ aviso() }}</p>
+  </div>
+  <p class="mas">¿Querés entender qué hace cada uno? <a routerLink="/git-equipo">Empezá el curso de Git</a>.</p>
+</div>

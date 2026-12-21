@@ -37,6 +37,23 @@ function copiar() {
       writeFileSync(join(destino, curso, 'plantilla-proyecto.json'), JSON.stringify(empaquetar(plantilla)));
     }
   }
+  armarBuscador();
+}
+
+/** Junta título, objetivo y palabras clave de cada lección publicada, para el buscador del encabezado. */
+function armarBuscador() {
+  const leer = (ruta) => JSON.parse(readFileSync(join(origen, ruta), 'utf8'));
+  const cursos = leer('cursos.json').filter((c) => c.estado !== 'proximamente');
+  const indice = cursos.flatMap((c) => {
+    const ids = new Set(leer(`${c.id}/curso.json`).versiones.flatMap((v) => v.niveles.flatMap((n) => n.lecciones)));
+    return [...ids].map((id) => {
+      const l = leer(`${c.id}/lecciones/${id}.json`);
+      const textos = l.explicacion.flatMap((b) => [b.md, ...(b.items ?? [])]).filter(Boolean).join(' ');
+      const claves = new Set([...textos.matchAll(/`([^`]{2,40})`|\*\*([^*]{2,40})\*\*/g)].map((m) => m[1] ?? m[2]));
+      return { curso: c.id, nombreCurso: c.titulo, logo: c.logo, id, titulo: l.titulo, objetivo: l.objetivo, minutos: l.minutos, claves: [...claves].join(' ') };
+    });
+  });
+  writeFileSync(join(destino, 'buscador.json'), JSON.stringify(indice));
 }
 
 copiar();

@@ -1,0 +1,136 @@
+{
+  "id": "rutas-y-parametros",
+  "titulo": "Datos en la ruta y filtros",
+  "minutos": 11,
+  "objetivo": "leer un id de la ruta y un filtro opcional de la URL, y convertirlos al tipo que necesitás.",
+  "explicacion": [
+    { "tipo": "texto", "md": "La URL puede traer datos en dos lugares:" },
+    { "tipo": "codigo", "lenguaje": "text", "codigo": "/api/tareas/7                 →  parte de la ruta: QUÉ tarea\n/api/tareas?estado=en-curso   →  parámetro: CÓMO la quiero (filtrar, ordenar)" },
+    { "tipo": "texto", "md": "**`@PathVariable`** lee la parte de la ruta que está entre llaves:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@GetMapping(\"/{id}\")\npublic ResponseEntity<Tarea> obtener(@PathVariable Long id) {\n  return ResponseEntity.of(servicio.buscar(id));\n}",
+      "archivo": "TareaController.java"
+    },
+    { "tipo": "texto", "md": "Spring convierte el texto `7` a `Long`. Si llega `/api/tareas/abc`, responde `400` sin entrar a tu método." },
+    { "tipo": "texto", "md": "`ResponseEntity.of` recibe un `Optional`: si hay tarea responde `200` con ella, y si está vacío, `404`." },
+    { "tipo": "texto", "md": "**`@RequestParam`** lee lo que está después del `?`. Es obligatorio salvo que digas otra cosa:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@GetMapping\npublic List<Tarea> listar(@RequestParam(required = false) String estado) {\n  return servicio.listar(estado);\n}",
+      "archivo": "TareaController.java"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "public List<Tarea> listar(String estado) {\n  return tareas.values().stream()\n      .filter(tarea -> estado == null || tarea.estado().equals(estado))\n      .toList();\n}",
+      "archivo": "TareaService.java"
+    },
+    { "tipo": "texto", "md": "**Un enum para los estados.** Con un `String`, `?estado=volando` devuelve una lista vacía y nadie se entera del error. Un `enum` acepta solo los valores que existen:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "public enum EstadoTarea {\n  PENDIENTE(\"pendiente\"),\n  EN_CURSO(\"en-curso\"),\n  HECHA(\"hecha\");",
+      "archivo": "EstadoTarea.java"
+    },
+    { "tipo": "texto", "md": "En Java se escribe `EN_CURSO` y en el JSON tiene que decir `en-curso`. `@JsonValue` marca qué texto se usa en el JSON, tanto al leer como al escribir:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@JsonValue\npublic String texto() {\n  return texto;\n}",
+      "archivo": "EstadoTarea.java"
+    },
+    { "tipo": "texto", "md": "Eso vale para el JSON. Para la URL hay que enseñarle a Spring la conversión:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Configuration\npublic class ConfiguracionWeb implements WebMvcConfigurer {\n\n  @Override\n  public void addFormatters(FormatterRegistry registro) {\n    registro.addConverter(String.class, EstadoTarea.class, EstadoTarea::desde);\n  }\n}",
+      "archivo": "ConfiguracionWeb.java"
+    },
+    { "tipo": "texto", "md": "Ahora el método puede pedir un `EstadoTarea estado`, y un valor que no existe da `400`." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Si pedís `@RequestParam String estado` sin `required = false`, llamar a `/api/tareas` a secas da `400`: `Required parameter 'estado' is not present`." },
+    { "tipo": "nota", "variante": "dato", "md": "Para un valor por defecto: `@RequestParam(defaultValue = \"20\") int cantidad`." }
+  ],
+  "recursos": {
+    "video": { "id": "H_Bjxu0qb64", "titulo": "Crear un REST controller", "canal": "INFORMATICONFIG", "inicio": 0, "fin": 602, "idioma": "es" },
+    "docs": [
+      { "titulo": "Spring MVC: parámetros de los métodos", "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/arguments.html" },
+      { "titulo": "Spring MVC: @RequestParam", "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/requestparam.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Agregá dos endpoints: las tareas de una persona (`/api/personas/3/tareas`), y una búsqueda por texto donde el texto es obligatorio y el límite vale 10 si no lo mandan.",
+    "lenguaje": "java",
+    "archivo": "TareaController.java",
+    "plantilla": "@GetMapping(\"/api/personas/{{{0}}}/tareas\")\npublic List<Tarea> dePersona(@{{1}} Long id) {\n  return servicio.dePersona(id);\n}\n\n@GetMapping(\"/api/tareas/buscar\")\npublic List<Tarea> buscar(\n    @{{2}} String texto,\n    @RequestParam({{3}} = \"10\") int limite) {\n  return servicio.buscar(texto, limite);\n}",
+    "huecos": [
+      {
+        "respuestas": [
+          "id"
+        ],
+        "ancho": 4
+      },
+      {
+        "respuestas": [
+          "PathVariable"
+        ],
+        "ancho": 13
+      },
+      {
+        "respuestas": [
+          "RequestParam"
+        ],
+        "ancho": 13
+      },
+      {
+        "respuestas": [
+          "defaultValue"
+        ],
+        "ancho": 13
+      }
+    ],
+    "pistas": [
+      "Lo que va en la ruta y lo que va después del `?` usan anotaciones distintas.",
+      "El nombre entre llaves tiene que ser el mismo que el del parámetro del método."
+    ],
+    "local": {
+      "pasos": [
+        {
+          "tipo": "texto",
+          "md": "En tu proyecto, agregá `/{id}` y el filtro por estado. Probá los cuatro casos:"
+        },
+        { "tipo": "comando", "comando": "curl -i http://localhost:8080/api/tareas/1\ncurl -i http://localhost:8080/api/tareas/99\ncurl -i http://localhost:8080/api/tareas/abc\ncurl -i \"http://localhost:8080/api/tareas?estado=pendiente\"" }
+      ],
+      "resultadoEsperado": "200 con la tarea, 404, 400 y 200 con la lista filtrada."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Dónde va el filtro por estado?",
+      "opciones": [
+        { "texto": "Como parámetro: `/api/tareas?estado=hecha`", "correcta": true, "explicacion": "Es una forma de ver la misma lista." },
+        { "texto": "En el cuerpo del GET", "correcta": false, "explicacion": "Un GET no lleva cuerpo." },
+        { "texto": "En la ruta: `/api/tareas/hecha`", "correcta": false, "explicacion": "Se confundiría con el id de una tarea." }
+      ]
+    },
+    {
+      "pregunta": "Llega `GET /api/tareas/abc` y el método pide un `Long id`. ¿Qué pasa?",
+      "opciones": [
+        { "texto": "Llega un `null`.", "correcta": false, "explicacion": "Nunca entra al método." },
+        { "texto": "La app se cae.", "correcta": false, "explicacion": "Un pedido mal hecho no afecta a los demás." },
+        { "texto": "Spring responde `400` sin llamar a tu método.", "correcta": true, "explicacion": "No se puede convertir `abc` a número." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué ganás con un `enum` para el estado?",
+      "opciones": [
+        { "texto": "El JSON se genera más rápido.", "correcta": false, "explicacion": "No cambia nada en eso." },
+        { "texto": "Un valor que no existe se rechaza en la entrada.", "correcta": true, "explicacion": "Con String terminarías con \"hecha\", \"Hecha\" y \"echa\"." },
+        { "texto": "Ocupa menos memoria.", "correcta": false, "explicacion": "No es la razón." }
+      ]
+    }
+  ]
+}

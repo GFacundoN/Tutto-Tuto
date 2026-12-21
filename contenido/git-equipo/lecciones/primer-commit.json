@@ -1,0 +1,70 @@
+{
+  "id": "primer-commit",
+  "titulo": "Tu primer commit",
+  "minutos": 10,
+  "objetivo": "crear un repositorio y guardar cambios con add y commit.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Un repositorio nace con `git init`. Lo único que hace es crear una carpeta oculta, `.git`, donde vive todo el historial. Si la borrás, borrás el historial y te quedan los archivos." },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git init\ngit status", "ejecutable": true },
+    { "tipo": "texto", "md": "`git status` es el comando que más vas a usar: te dice en qué rama estás y qué pasa con tus archivos. Ante la duda, corrélo." },
+    { "tipo": "texto", "md": "Para guardar un cambio hay dos pasos. `git add` elige qué va a entrar en la foto y `git commit` la saca:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "echo \"# Mercadito\" > LEEME.md\ngit status\ngit add LEEME.md\ngit status\ngit commit -m \"Agrega el LEEME\"", "ejecutable": true },
+    { "tipo": "texto", "md": "Compará los dos `status`. Antes del `add`, el archivo está en **Untracked files**: Git lo ve pero no lo sigue. Después, está en **Changes to be committed**: entra en el próximo commit." },
+    { "tipo": "texto", "md": "Mirá también el panel **Tu carpeta**: ahí ves el mismo estado al lado de cada archivo." },
+    { "tipo": "texto", "md": "Cuando cambiás un archivo que Git ya sigue, el ciclo es el mismo:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "echo \"Almacén de barrio\" >> LEEME.md\ngit status\ngit add LEEME.md\ngit commit -m \"Explica qué es Mercadito\"\ngit status", "ejecutable": true },
+    { "tipo": "texto", "md": "Cuando el status dice **nothing to commit, working tree clean**, todo lo que hay en la carpeta está guardado." },
+    { "tipo": "texto", "md": "**El mensaje importa.** Dentro de seis meses, \"cambios\" no te va a decir nada. Escribí qué hace el commit, en una línea corta: \"Agrega el LEEME\", \"Corrige el precio del café\"." },
+    { "tipo": "nota", "variante": "error-comun", "md": "La primera vez en tu PC, `git commit` puede fallar con **Please tell me who you are**. Git necesita firmar cada commit. Se configura una sola vez: `git config --global user.name \"Tu nombre\"` y `git config --global user.email \"tu@email.com\"`." },
+    { "tipo": "nota", "variante": "comparacion", "md": "Con `svn commit` el cambio va directo al servidor. En Git se guarda en tu PC, y eso te deja hacer commits chicos y seguidos sin molestar a nadie.", "soloVersiones": [ "semana" ] }
+  ],
+  "recursos": {
+    "video": { "id": "osO_eYMIKxM", "titulo": "GIT ADD + GIT COMMIT + GIT PUSH TUTORIAL", "canal": "TodoCode", "inicio": 0, "fin": 563, "idioma": "es" },
+    "docs": [
+      { "titulo": "Pro Git: Guardando cambios en el repositorio", "url": "https://git-scm.com/book/es/v2/Fundamentos-de-Git-Guardando-cambios-en-el-Repositorio" },
+      { "titulo": "git-scm.com: git commit", "url": "https://git-scm.com/docs/git-commit" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "git",
+    "enunciado": "La carpeta está vacía. Creá un repositorio, hacé un archivo `horarios.txt` con el texto `Lunes a sábado de 9 a 20` y guardalo en un commit.",
+    "solucion": "git init\necho \"Lunes a sábado de 9 a 20\" > horarios.txt\ngit add horarios.txt\ngit commit -m \"Agrega los horarios\"",
+    "pistas": [
+      "Son cuatro pasos: crear el repositorio, crear el archivo, elegirlo con `git add` y guardarlo con `git commit`.",
+      "Para crear el archivo: `echo \"Lunes a sábado de 9 a 20\" > horarios.txt`. El commit lleva mensaje: `git commit -m \"...\"`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Hacé lo mismo en una carpeta nueva de tu PC, con la terminal o con el panel **Control de código fuente** de VS Code." },
+        { "tipo": "comando", "comando": "git log" }
+      ],
+      "resultadoEsperado": "`git log` muestra un commit con tu nombre, tu email y tu mensaje."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué hace `git add archivo.txt`?",
+      "opciones": [
+        { "texto": "Crea el archivo.", "correcta": false, "explicacion": "El archivo ya tiene que existir." },
+        { "texto": "Elige ese archivo, tal como está ahora, para el próximo commit.", "correcta": true, "explicacion": "Si lo cambiás después, hay que volver a agregarlo." },
+        { "texto": "Lo guarda en el historial.", "correcta": false, "explicacion": "Eso lo hace git commit." }
+      ]
+    },
+    {
+      "pregunta": "`git status` muestra un archivo en Untracked files. ¿Qué significa?",
+      "opciones": [
+        { "texto": "Git ve el archivo, pero nunca lo guardó en un commit ni lo agregaste.", "correcta": true, "explicacion": "Con git add empieza a seguirlo." },
+        { "texto": "El archivo tiene un error.", "correcta": false, "explicacion": "Git no mira si el contenido está bien." },
+        { "texto": "El archivo está ignorado.", "correcta": false, "explicacion": "Los ignorados no aparecen en el status." }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el mejor mensaje de commit?",
+      "opciones": [
+        { "texto": "\"arreglo final ahora sí\"", "correcta": false, "explicacion": "Al leer el historial nadie sabe qué se arregló." },
+        { "texto": "\"Corrige el total cuando el carrito está vacío\"", "correcta": true, "explicacion": "Dice qué cambia, sin tener que abrir el código." },
+        { "texto": "\"cambios\"", "correcta": false, "explicacion": "No dice nada: todos los commits son cambios." }
+      ]
+    }
+  ]
+}

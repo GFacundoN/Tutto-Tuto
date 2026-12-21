@@ -1,0 +1,126 @@
+{
+  "id": "tests-del-servicio",
+  "titulo": "Probar las reglas: JUnit y Mockito",
+  "minutos": 12,
+  "objetivo": "escribir tests rápidos del servicio usando repositorios falsos.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Un test es un método que prepara algo, lo ejecuta y comprueba el resultado. Los del servicio son los más rápidos: no levantan la web, ni la base, ni Spring." },
+    { "tipo": "texto", "md": "Pero `TareaService` necesita un repositorio. **Mockito** crea uno falso, al que le decís qué contestar:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@ExtendWith(MockitoExtension.class)\nclass TareaServiceTest {\n\n  @Mock TareaRepository tareas;\n  @Mock UsuarioRepository usuarios;\n  @InjectMocks TareaService servicio;",
+      "archivo": "TareaServiceTest.java"
+    },
+    { "tipo": "texto", "md": "`@Mock` crea el falso y `@InjectMocks` arma el servicio con ellos, por el constructor." },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Test\nvoid cierraUnaTareaConResponsable() {\n  var ana = new Usuario(\"Ana Gómez\", \"ana@equipo.com\", \"hash\", Rol.MIEMBRO);\n  given(tareas.findById(1L)).willReturn(Optional.of(new Tarea(\"Probar la API\", null, ana)));\n\n  var respuesta = servicio.cambiarEstado(1L, EstadoTarea.HECHA);\n\n  assertThat(respuesta.estado()).isEqualTo(EstadoTarea.HECHA);\n}",
+      "archivo": "TareaServiceTest.java"
+    },
+    { "tipo": "texto", "md": "Tres partes, separadas por una línea en blanco: **dado** que existe esta tarea, **cuando** la cierro, **entonces** queda hecha." },
+    { "tipo": "texto", "md": "**Los caminos que fallan** importan tanto como los otros:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Test\nvoid noCierraUnaTareaSinResponsable() {\n  given(tareas.findById(1L)).willReturn(Optional.of(new Tarea(\"Probar la API\", null, null)));\n\n  assertThatThrownBy(() -> servicio.cambiarEstado(1L, EstadoTarea.HECHA))\n      .isInstanceOf(TareaSinResponsable.class);\n}",
+      "archivo": "TareaServiceTest.java"
+    },
+    { "tipo": "texto", "md": "**Comprobar que algo no pasó:** si el responsable no existe, no se tiene que guardar nada." },
+    { "tipo": "codigo", "lenguaje": "java", "codigo": "assertThatThrownBy(() -> servicio.crear(datos)).isInstanceOf(UsuarioNoEncontrado.class);\nverify(tareas, never()).save(any());", "archivo": "TareaServiceTest.java" },
+    { "tipo": "comando", "comando": "./mvnw test -Dtest=TareaServiceTest", "salida": "Tests run: 4, Failures: 0, Errors: 0, Skipped: 0" },
+    { "tipo": "nota", "variante": "error-comun", "md": "No revises con `verify` cada llamada interna. Un test así repite el código línea por línea y se rompe cuando lo mejorás, aunque siga andando. Comprobá el **resultado**; dejá `verify` para los efectos que no se ven de otra forma, como mandar un mail." },
+    { "tipo": "nota", "variante": "dato", "md": "El nombre del test se lee en el reporte cuando falla. `noCierraUnaTareaSinResponsable` dice qué se rompió; `test2` no." },
+    { "tipo": "nota", "variante": "dato", "md": "Lo que conviene probar así es lo que tiene decisiones: reglas, cálculos, casos raros. Un método que solo llama al repositorio no necesita su propio test con mocks." }
+  ],
+  "recursos": {
+    "video": { "id": "j9k3epjUgr8", "titulo": "Mockito y JUnit 5", "canal": "Programando en JAVA", "inicio": 0, "fin": 534, "idioma": "es" },
+    "docs": [
+      { "titulo": "JUnit: guía de uso", "url": "https://docs.junit.org/current/user-guide/" },
+      { "titulo": "Mockito", "url": "https://site.mockito.org/" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Probá que pedir una tarea que no existe lanza `TareaNoEncontrada`.",
+    "lenguaje": "java",
+    "archivo": "TareaServiceTest.java",
+    "plantilla": "@{{0}}(MockitoExtension.class)\nclass TareaServiceTest {\n\n  @{{1}} TareaRepository tareas;\n  @Mock UsuarioRepository usuarios;\n  @{{2}} TareaService servicio;\n\n  @Test\n  void avisaSiLaTareaNoExiste() {\n    given(tareas.findById(99L)).{{3}}(Optional.{{4}}());\n\n    {{5}}(() -> servicio.obtener(99L))\n        .isInstanceOf(TareaNoEncontrada.class);\n  }\n}",
+    "huecos": [
+      {
+        "respuestas": [
+          "ExtendWith"
+        ],
+        "ancho": 11
+      },
+      {
+        "respuestas": [
+          "Mock"
+        ],
+        "ancho": 5
+      },
+      {
+        "respuestas": [
+          "InjectMocks"
+        ],
+        "ancho": 12
+      },
+      {
+        "respuestas": [
+          "willReturn"
+        ],
+        "ancho": 11
+      },
+      {
+        "respuestas": [
+          "empty"
+        ],
+        "ancho": 6
+      },
+      {
+        "respuestas": [
+          "assertThatThrownBy"
+        ],
+        "ancho": 19
+      }
+    ],
+    "pistas": [
+      "Los repositorios son falsos y el servicio es el de verdad: llevan anotaciones distintas.",
+      "Que no exista es un `Optional` vacío."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Escribí en tu proyecto los tests de `cambiarEstado`. Después rompé la regla a propósito (borrá el `if` de `moverA`) y corré de nuevo." },
+        { "tipo": "comando", "comando": "./mvnw test" }
+      ],
+      "resultadoEsperado": "Con la regla rota, el test falla y su nombre dice qué pasó. Un test que nunca viste fallar no se sabe si sirve."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Para qué sirve un mock en este test?",
+      "opciones": [
+        { "texto": "Para probar el servicio sin una base de datos.", "correcta": true, "explicacion": "Contesta lo que le decís, al instante." },
+        { "texto": "Para que la base ande más rápido.", "correcta": false, "explicacion": "No hay base." },
+        { "texto": "Para generar datos al azar.", "correcta": false, "explicacion": "Los datos los elegís vos." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué conviene comprobar en un test?",
+      "opciones": [
+        { "texto": "Que no tire errores, y nada más.", "correcta": false, "explicacion": "Podría devolver cualquier cosa." },
+        { "texto": "El resultado que le importa a quien usa el método.", "correcta": true, "explicacion": "Así podés mejorar el código sin tocar el test." },
+        { "texto": "Cada llamada interna, en orden.", "correcta": false, "explicacion": "El test se rompe con cualquier cambio." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué comprueba `verify(tareas, never()).save(any())`?",
+      "opciones": [
+        { "texto": "Que se guardó una vez.", "correcta": false, "explicacion": "`never()` es ninguna." },
+        { "texto": "Que no se guardó nada.", "correcta": true, "explicacion": "Es un efecto que no se ve en el resultado." },
+        { "texto": "Que `save` existe.", "correcta": false, "explicacion": "Eso lo revisa el compilador." }
+      ]
+    }
+  ]
+}

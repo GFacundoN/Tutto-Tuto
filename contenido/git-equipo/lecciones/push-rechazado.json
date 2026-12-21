@@ -1,0 +1,68 @@
+{
+  "id": "push-rechazado",
+  "titulo": "Cuando GitHub rechaza tu push",
+  "minutos": 11,
+  "objetivo": "entender un push rechazado y ponerte al día con pull --rebase.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Es el primer susto de todo el que trabaja en equipo. Hiciste un commit, corrés `git push` y sale una pared de texto en rojo. Leela con calma, porque dice exactamente qué pasa:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git push\ngit fetch\ngit status", "ejecutable": true, "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\ngit remote add origin https://github.com/mercadito/tienda.git\ngit push -u origin main\n@beto git clone https://github.com/mercadito/tienda.git\n@beto cd tienda\n@beto echo \"Lunes a sábado de 9 a 20\" > horarios.txt\n@beto git add .\n@beto git commit -m \"Agrega los horarios\"\n@beto git push\necho \"Av. Colón 1234\" > direccion.txt\ngit add .\ngit commit -m \"Agrega la dirección\"" },
+    { "tipo": "texto", "md": "**Updates were rejected because the remote contains work that you do not have locally**: en GitHub hay commits que vos no tenés. Si te dejara subir, se perdería el trabajo de Beto. Mirá el dibujo: tu `main` y `origin/main` se separaron." },
+    { "tipo": "texto", "md": "La salida es traer lo suyo y volver a intentar. Con `--rebase`, Git pone **tu commit arriba** del de Beto:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git pull --rebase\ngit push\ngit log --oneline", "ejecutable": true },
+    { "tipo": "texto", "md": "Quedó una sola línea. El hash de tu commit cambió, porque ahora tiene otro padre: es un commit nuevo con el mismo cambio." },
+    { "tipo": "texto", "md": "La otra opción es `git pull --no-rebase`, que une con un commit de merge. También es correcto, pero llena el historial de \"Merge branch 'main' of…\" que no cuentan nada." },
+    { "tipo": "texto", "md": "Si corrés `git pull` a secas con las ramas separadas, Git te pide que elijas: **Need to specify how to reconcile divergent branches**. Para dejar elegido el rebase en todos tus repositorios:" },
+    { "tipo": "codigo", "lenguaje": "git", "codigo": "git config --global pull.rebase true\ngit config pull.rebase", "ejecutable": true },
+    { "tipo": "texto", "md": "Si los dos tocaron las mismas líneas, el `pull --rebase` frena con un conflicto. Se resuelve como ya viste, pero se cierra con `git rebase --continue` en lugar de `git commit`. Para volver atrás, `git rebase --abort`." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Buscar el error en internet, encontrar `git push --force` y correrlo. Eso **borra de GitHub** los commits de Beto. En una rama compartida, nunca." }
+  ],
+  "recursos": {
+    "video": { "id": "Yz6XPwqIYYw", "titulo": "git push rejected (non-fast-forward): por qué pasa y cómo solucionarlo", "canal": "Cultura DevOps", "inicio": 0, "fin": 367, "idioma": "es" },
+    "docs": [
+      { "titulo": "GitHub Docs: Errores non-fast-forward", "url": "https://docs.github.com/es/get-started/using-git/dealing-with-non-fast-forward-errors" },
+      { "titulo": "git-scm.com: git pull", "url": "https://git-scm.com/docs/git-pull" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "git",
+    "enunciado": "Tu push fue rechazado porque Beto se adelantó. Poné tu commit arriba del suyo, sin commit de merge, y subilo.",
+    "preparacion": "git init\necho \"# Mercadito\" > LEEME.md\ngit add .\ngit commit -m \"Primer commit\"\necho \"Yerba 4500\" > precios.txt\necho \"Café 7800\" >> precios.txt\ngit add .\ngit commit -m \"Agrega la lista de precios\"\ngit remote add origin https://github.com/mercadito/tienda.git\ngit push -u origin main\n@beto git clone https://github.com/mercadito/tienda.git\n@beto cd tienda\n@beto echo \"Mate 9500\" >> precios.txt\n@beto git commit -am \"Suma el mate\"\n@beto git push\necho \"Efectivo y transferencia\" > pagos.txt\ngit add .\ngit commit -m \"Agrega los medios de pago\"",
+    "solucion": "git pull --rebase\ngit push",
+    "pistas": [
+      "Hacen falta dos comandos: uno trae lo de Beto y reubica lo tuyo, el otro sube.",
+      "`git pull` a secas te va a pedir que elijas. Sin commit de merge es `git pull --rebase`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Cloná tu repositorio dos veces en carpetas distintas y hacé de las dos personas. Subí desde una y después desde la otra." },
+        { "tipo": "comando", "comando": "git pull --rebase" }
+      ],
+      "resultadoEsperado": "El segundo push es rechazado, y después del pull --rebase entra."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Por qué GitHub rechaza un push?",
+      "opciones": [
+        { "texto": "Porque no tenés permisos.", "correcta": false, "explicacion": "Ese es otro mensaje (403 o permission denied)." },
+        { "texto": "Porque tiene commits que vos no tenés, y aceptarlo los borraría.", "correcta": true, "explicacion": "Primero hay que traerlos." },
+        { "texto": "Porque hay un conflicto.", "correcta": false, "explicacion": "Puede no haber ninguno: ni siquiera los comparó." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué hace `git pull --rebase`?",
+      "opciones": [
+        { "texto": "Une las dos ramas con un commit de merge.", "correcta": false, "explicacion": "Eso es git pull --no-rebase." },
+        { "texto": "Trae los commits nuevos y pone los tuyos arriba.", "correcta": true, "explicacion": "El historial queda en una sola línea." },
+        { "texto": "Borra tus commits y trae los del remoto.", "correcta": false, "explicacion": "Los tuyos se vuelven a aplicar." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué pasa si hacés `git push --force` en una rama compartida?",
+      "opciones": [
+        { "texto": "Git combina los cambios a la fuerza.", "correcta": false, "explicacion": "No combina nada: pisa." },
+        { "texto": "Reemplazás la rama de GitHub por la tuya y podés borrar trabajo ajeno.", "correcta": true, "explicacion": "Por eso main suele estar protegida." }
+      ]
+    }
+  ]
+}

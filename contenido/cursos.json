@@ -85,10 +85,10 @@
   {
     "id": "java-spring",
     "titulo": "Java y Spring Boot",
-    "descripcion": "La API que consume el frontend: controladores REST, servicios, JPA, validaciones y seguridad con JWT.",
+    "descripcion": "La API que consume el frontend: controladores REST, JPA, validaciones, login con JWT y tests. Con Spring Boot 4 y Java 21.",
     "color": "#3d8b37",
     "logo": "java-spring/logo.svg",
-    "estado": "proximamente",
+    "estado": "disponible",
     "area": "Backend",
     "usas": [
       "Spring Web",
@@ -96,30 +96,30 @@
       "Spring Security"
     ],
     "logros": [
-      "Endpoints REST con validaciones",
-      "Persistencia con Spring Data JPA",
+      "Endpoints REST con validaciones y errores claros",
+      "Guardar datos con Spring Data JPA y migraciones",
       "Login con JWT y roles",
-      "Tests de integración"
+      "Tests del servicio, de las rutas y de la app entera",
+      "Dejar la API lista para producción"
     ]
   },
   {
     "id": "git-equipo",
     "titulo": "Git y trabajo en equipo",
-    "descripcion": "Ramas, pull requests y revisiones de código, con el tablero de tareas del equipo en Trello.",
+    "descripcion": "Ramas, conflictos, pull requests y revisiones de código, con un Git de práctica que dibuja el historial mientras escribís.",
     "color": "#f05032",
     "logo": "git-equipo/logo.svg",
-    "estado": "proximamente",
     "area": "Equipo",
     "usas": [
       "Git",
-      "Pull requests",
-      "Trello"
+      "GitHub",
+      "Pull requests"
     ],
     "logros": [
-      "Ramas, merge y rebase sin miedo",
+      "Ramas, merge y rebase entendiendo qué pasa",
+      "Resolver conflictos y rescatar commits",
       "Pull requests y code review",
-      "Resolver conflictos",
-      "Organizar el trabajo en un tablero"
+      "Un tablero unido a tus ramas"
     ]
   }
 ]

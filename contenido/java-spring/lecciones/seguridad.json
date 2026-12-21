@@ -1,0 +1,94 @@
+{
+  "id": "seguridad",
+  "titulo": "Spring Security: quién puede pasar",
+  "minutos": 14,
+  "objetivo": "entender la cadena de filtros, decidir qué rutas son públicas y guardar claves con BCrypt.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Hoy cualquiera puede borrar las tareas del equipo. Son dos preguntas distintas:" },
+    { "tipo": "lista", "items": [ "**Autenticación**: ¿quién sos? Si no se sabe, `401`.", "**Autorización**: ¿podés hacer esto? Si no, `403`." ] },
+    { "tipo": "texto", "md": "Agregá el starter que vas a usar en esta lección y en la próxima:" },
+    { "tipo": "codigo", "lenguaje": "xml", "codigo": "<dependency>\n\t<groupId>org.springframework.boot</groupId>\n\t<artifactId>spring-boot-starter-security-oauth2-resource-server</artifactId>\n</dependency>", "archivo": "pom.xml" },
+    { "tipo": "texto", "md": "Trae Spring Security y el soporte para tokens. Con solo agregarlo, **todo queda cerrado**. Es una buena decisión: abrís lo que querés abrir, en lugar de acordarte de cerrar." },
+    { "tipo": "texto", "md": "Spring Security es una **cadena de filtros** que se para delante de tus controladores. Un pedido que no pasa nunca llega a tu código. La cadena se define con un bean:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Configuration\n@EnableMethodSecurity\npublic class ConfiguracionSeguridad {\n\n  @Bean\n  SecurityFilterChain filtros(HttpSecurity http) {\n    return http\n        .csrf(csrf -> csrf.disable()) // no hay cookies de sesión: el token viaja en un header\n        .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))\n        .authorizeHttpRequests(pedidos -> pedidos\n            .requestMatchers(HttpMethod.POST, \"/api/login\").permitAll()\n            .requestMatchers(\"/actuator/health/**\").permitAll()\n            .anyRequest().authenticated())",
+      "archivo": "ConfiguracionSeguridad.java"
+    },
+    { "tipo": "texto", "md": "Las reglas de `authorizeHttpRequests` se leen **de arriba hacia abajo y gana la primera que coincide**. Por eso `anyRequest()` va al final." },
+    { "tipo": "lista", "items": [ "`STATELESS`: el servidor no guarda sesiones. Cada pedido trae su credencial, y así cualquier copia de la API puede atenderlo.", "`csrf.disable()`: ese ataque se aprovecha de que el navegador manda las cookies solo. Acá no hay cookies. **Si algún día usás cookies de sesión, no lo desactives.**" ] },
+    { "tipo": "texto", "md": "**Las claves no se guardan: se guarda su huella.**" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Bean\nPasswordEncoder codificador() {\n  return new BCryptPasswordEncoder();\n}",
+      "archivo": "ConfiguracionSeguridad.java"
+    },
+    { "tipo": "texto", "md": "`codificador.encode(\"clave123\")` da algo como `$2a$10$N9qo8uLOickgx2ZMRZoMye...`. De ahí no se puede volver a la clave. Para comprobarla se usa `matches(escrita, guardada)`. Es lento a propósito: probar millones de claves robadas se vuelve carísimo." },
+    { "tipo": "nota", "variante": "error-comun", "md": "No compares con `encode(clave).equals(guardada)`: BCrypt mezcla un dato al azar en cada huella, así que dos veces la misma clave dan resultados distintos. Usá siempre `matches`." },
+    { "tipo": "nota", "variante": "version", "md": "La mitad de los tutoriales extienden `WebSecurityConfigurerAdapter` y usan `antMatchers` y `authorizeRequests`. Eso ya no existe. Hoy se define un bean `SecurityFilterChain`, con `requestMatchers` y `authorizeHttpRequests`." },
+    { "tipo": "nota", "variante": "dato", "md": "Cuando algo da 401 o 403 y no sabés por qué, poné `logging.level.org.springframework.security=TRACE`: muestra filtro por filtro qué decidió." }
+  ],
+  "recursos": {
+    "video": { "id": "2eWunG4z4jo", "titulo": "Arquitectura de Spring Security", "canal": "TodoCode", "inicio": 0, "fin": 681, "idioma": "es" },
+    "docs": [
+      { "titulo": "Spring Security: arquitectura", "url": "https://docs.spring.io/spring-security/reference/servlet/architecture.html" },
+      { "titulo": "Spring Security: autorizar pedidos HTTP", "url": "https://docs.spring.io/spring-security/reference/servlet/authorization/authorize-http-requests.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "ordenar",
+    "enunciado": "Armá la cadena: sin sesiones, el login abierto, la carpeta `/api/admin` solo para administradores y todo lo demás con sesión iniciada.",
+    "lenguaje": "java",
+    "lineas": [
+      "@Bean",
+      "SecurityFilterChain filtros(HttpSecurity http) {",
+      "  return http",
+      "      .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))",
+      "      .authorizeHttpRequests(pedidos -> pedidos",
+      "          .requestMatchers(HttpMethod.POST, \"/api/login\").permitAll()",
+      "          .requestMatchers(\"/api/admin/**\").hasRole(\"ADMIN\")",
+      "          .anyRequest().authenticated())",
+      "      .build();",
+      "}"
+    ],
+    "pistas": [
+      "Las reglas van de la más particular a la más general.",
+      "`anyRequest()` cierra las reglas y `build()` cierra la cadena."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Agregá el starter a tu proyecto **sin** configurar nada y pedí `/api/tareas`. Después sumá la cadena de filtros." },
+        { "tipo": "comando", "comando": "curl -i http://localhost:8080/api/tareas" }
+      ],
+      "resultadoEsperado": "401 en los dos casos: todavía no hay forma de iniciar sesión. Eso viene en la próxima lección."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "Un `anyRequest().authenticated()` está antes que el `permitAll()` del login. ¿Qué pasa?",
+      "opciones": [
+        { "texto": "Nada, el orden no importa.", "correcta": false, "explicacion": "Gana la primera regla que coincide." },
+        { "texto": "El login queda abierto igual.", "correcta": false, "explicacion": "No hay reglas válidas después de `anyRequest()`." },
+        { "texto": "No sirve: `anyRequest()` tiene que ir al final.", "correcta": true, "explicacion": "Spring Security directamente no arranca y te lo dice." }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué se guarda la huella de la clave y no la clave?",
+      "opciones": [
+        { "texto": "Porque ocupa menos.", "correcta": false, "explicacion": "Suele ocupar más." },
+        { "texto": "Para poder mandársela por mail a quien la olvidó.", "correcta": false, "explicacion": "No se puede recuperar: se crea una nueva." },
+        { "texto": "Si se filtra la base, no se conocen las claves.", "correcta": true, "explicacion": "Y mucha gente repite la misma en otros sitios." }
+      ]
+    },
+    {
+      "pregunta": "¿Cuándo es razonable desactivar CSRF?",
+      "opciones": [
+        { "texto": "Nunca.", "correcta": false, "explicacion": "En una API con tokens no aporta." },
+        { "texto": "Cuando la API no usa cookies para saber quién sos.", "correcta": true, "explicacion": "Con el token en una cabecera, el navegador no lo manda solo." },
+        { "texto": "Siempre: molesta.", "correcta": false, "explicacion": "Con cookies de sesión es una protección necesaria." }
+      ]
+    }
+  ]
+}
