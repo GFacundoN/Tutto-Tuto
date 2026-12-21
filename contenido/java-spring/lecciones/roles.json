@@ -1,0 +1,119 @@
+{
+  "id": "roles",
+  "titulo": "Roles y permisos",
+  "minutos": 11,
+  "objetivo": "limitar acciones por rol con `@PreAuthorize` y distinguir un 401 de un 403.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Beto es parte del equipo y puede crear y mover tareas. Borrarlas, solo Ana, que administra el tablero. Eso es un **rol**:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "public enum Rol {\n  MIEMBRO,\n  ADMIN\n}",
+      "archivo": "Rol.java"
+    },
+    { "tipo": "texto", "md": "El token ya trae `\"rol\": \"ADMIN\"`. Falta decirle a Spring que ese dato es el permiso:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Bean\nJwtAuthenticationConverter permisos() {\n  var roles = new JwtGrantedAuthoritiesConverter();\n  roles.setAuthoritiesClaimName(\"rol\");\n  roles.setAuthorityPrefix(\"ROLE_\");\n\n  var conversor = new JwtAuthenticationConverter();\n  conversor.setJwtGrantedAuthoritiesConverter(roles);\n  return conversor;\n}",
+      "archivo": "ConfiguracionJwt.java"
+    },
+    { "tipo": "texto", "md": "Por costumbre, Spring guarda los roles con `ROLE_` adelante. `hasRole(\"ADMIN\")` busca `ROLE_ADMIN`. Si no configurás el prefijo, los tokens quedan con `SCOPE_` y `hasRole` nunca coincide." },
+    { "tipo": "texto", "md": "La regla se escribe en el método:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@DeleteMapping(\"/{id}\")\n@ResponseStatus(HttpStatus.NO_CONTENT)\n@PreAuthorize(\"hasRole('ADMIN')\")\npublic void borrar(@PathVariable Long id) {\n  servicio.borrar(id);\n}",
+      "archivo": "TareaController.java"
+    },
+    { "tipo": "texto", "md": "`@PreAuthorize` funciona porque la configuración tiene `@EnableMethodSecurity`. Con el token de Beto:" },
+    { "tipo": "comando", "comando": "curl -i -X DELETE http://localhost:8080/api/tareas/1 -H \"Authorization: Bearer $TOKEN_DE_BETO\"", "salida": "HTTP/1.1 403" },
+    { "tipo": "texto", "md": "**¿En la ruta o en el método?** Las dos sirven:" },
+    { "tipo": "lista", "items": [ "En la cadena de filtros, lo que vale para un grupo de rutas: \"todo `/api/admin/**` es de administradores\".", "Con `@PreAuthorize`, lo particular de una acción: se lee al lado del código que protege." ] },
+    { "tipo": "texto", "md": "**Permisos sobre un dato.** \"Solo el responsable puede cerrar su tarea\" no es un rol: depende de la tarea. Se resuelve en el servicio, comparando el email del token con el del responsable." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Esconder el botón en el front **no es seguridad**. Quien sepa la ruta la llama igual. El front esconde por comodidad y la API decide." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Sin `@EnableMethodSecurity`, `@PreAuthorize` no hace nada y nadie avisa. Por eso un permiso siempre merece un test:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Test\nvoid soloUnAdminBorra() throws Exception {\n  assertThat(mvc.delete().uri(\"/api/tareas/1\").header(\"Authorization\", entrar(\"beto@equipo.com\")))\n      .hasStatus(HttpStatus.FORBIDDEN);\n  assertThat(mvc.delete().uri(\"/api/tareas/1\").header(\"Authorization\", entrar(\"ana@equipo.com\")))\n      .hasStatus(HttpStatus.NO_CONTENT);\n}",
+      "archivo": "ApiTest.java"
+    },
+    { "tipo": "nota", "variante": "dato", "md": "El rol viaja en el token: si a Ana le sacan el permiso, lo conserva hasta que venza. Es otra razón para que dure poco." }
+  ],
+  "recursos": {
+    "video": { "id": "DfQkeAhtHAE", "titulo": "Roles para rutas", "canal": "DavinchiCoder", "inicio": 0, "fin": 361, "idioma": "es" },
+    "docs": [
+      { "titulo": "Spring Security: seguridad en métodos", "url": "https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Listar a las personas lo puede hacer cualquiera con sesión iniciada. Cambiarle el rol a alguien, solo un ADMIN. Completá el controlador y lo que hace falta para que la regla se cumpla.",
+    "lenguaje": "java",
+    "archivo": "UsuarioController.java",
+    "plantilla": "@Configuration\n@{{0}}\npublic class ConfiguracionSeguridad { /* ... */ }\n\n@RestController\n@RequestMapping(\"/api/usuarios\")\npublic class UsuarioController {\n\n  @GetMapping\n  public List<UsuarioRespuesta> listar() {\n    return servicio.listar();\n  }\n\n  @PatchMapping(\"/{id}/rol\")\n  @{{1}}(\"{{2}}('{{3}}')\")\n  public UsuarioRespuesta cambiarRol(@PathVariable Long id, @Valid @RequestBody CambiarRol datos) {\n    return servicio.cambiarRol(id, datos.rol());\n  }\n}",
+    "huecos": [
+      {
+        "respuestas": [
+          "EnableMethodSecurity"
+        ],
+        "ancho": 21
+      },
+      {
+        "respuestas": [
+          "PreAuthorize"
+        ],
+        "ancho": 13
+      },
+      {
+        "respuestas": [
+          "hasRole"
+        ],
+        "ancho": 8
+      },
+      {
+        "respuestas": [
+          "ADMIN"
+        ],
+        "ancho": 6
+      }
+    ],
+    "pistas": [
+      "La anotación se fija en el permiso *antes* de ejecutar el método.",
+      "No lleva el prefijo `ROLE_`: `hasRole` lo agrega solo."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Agregá roles a tu proyecto y probá el borrado de tres formas: sin token, con el de una persona común y con el de un ADMIN." }
+      ],
+      "resultadoEsperado": "401, 403 y 204."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "Beto, con su sesión iniciada, intenta borrar. ¿Qué código recibe?",
+      "opciones": [
+        { "texto": "`401`", "correcta": false, "explicacion": "Ese es para quien no se identificó." },
+        { "texto": "`404`", "correcta": false, "explicacion": "La ruta existe." },
+        { "texto": "`403`", "correcta": true, "explicacion": "Se sabe quién es y no tiene permiso." }
+      ]
+    },
+    {
+      "pregunta": "Pusiste `@PreAuthorize(\"hasRole('ADMIN')\")` y cualquiera puede borrar. ¿Qué falta?",
+      "opciones": [
+        { "texto": "`@EnableMethodSecurity` en la configuración.", "correcta": true, "explicacion": "Sin eso, la anotación se ignora." },
+        { "texto": "Reiniciar la base.", "correcta": false, "explicacion": "No tiene que ver con los datos." },
+        { "texto": "Escribir `ROLE_ADMIN`.", "correcta": false, "explicacion": "`hasRole` ya agrega el prefijo." }
+      ]
+    },
+    {
+      "pregunta": "El front esconde el botón \"Borrar\" a quien no es ADMIN. ¿Alcanza?",
+      "opciones": [
+        { "texto": "No: el pedido se puede hacer sin el botón.", "correcta": true, "explicacion": "La API tiene que revisarlo siempre." },
+        { "texto": "Sí, nadie va a encontrar la ruta.", "correcta": false, "explicacion": "Se ve en la pestaña Red del navegador." },
+        { "texto": "Sí, si además se usa HTTPS.", "correcta": false, "explicacion": "HTTPS protege el viaje, no los permisos." }
+      ]
+    }
+  ]
+}

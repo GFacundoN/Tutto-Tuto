@@ -1,0 +1,116 @@
+{
+  "id": "java-lo-minimo",
+  "titulo": "El Java que vas a usar todos los días",
+  "minutos": 14,
+  "objetivo": "leer y escribir records, interfaces, listas con `stream()` y `Optional`, que aparecen en cualquier proyecto de Spring.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Java es un lenguaje con **tipos**: cada dato dice qué es, y el compilador revisa que todo encaje antes de correr el programa. No hace falta saberlo entero para trabajar con Spring. Con estas cuatro cosas leés casi cualquier proyecto." },
+    { "tipo": "texto", "md": "**1. Record.** Un paquete de datos que no cambia. En una línea te da el constructor, los métodos para leer cada campo y la comparación por valor." },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "record Tarea(Long id, String titulo, String estado) {}",
+      "archivo": "JavaMinimo.java"
+    },
+    { "tipo": "texto", "md": "Se crea con `new Tarea(1L, \"Configurar el proxy\", \"pendiente\")` y se lee con `tarea.titulo()`, sin `get`. La `L` indica que el número es de tipo `Long`." },
+    { "tipo": "texto", "md": "**2. Listas y streams.** `List.of` arma una lista fija. `stream()` la recorre paso a paso: filtrar, transformar y juntar el resultado." },
+    { "tipo": "codigo", "lenguaje": "java", "codigo": "List<String> pendientes = tareas.stream()\n    .filter(tarea -> tarea.estado().equals(\"pendiente\"))\n    .map(Tarea::titulo)\n    .toList();", "archivo": "JavaMinimo.java" },
+    { "tipo": "texto", "md": "`tarea -> ...` es una función corta, una **lambda**. `Tarea::titulo` es otra forma de escribir `tarea -> tarea.titulo()`." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Los textos se comparan con `equals`, no con `==`. `==` pregunta si son el mismo objeto en memoria, y a veces da `true` de casualidad." },
+    { "tipo": "texto", "md": "**3. Optional.** Una caja que puede estar vacía. Avisa en el tipo que el dato puede faltar, y te hace decidir qué hacer en ese caso." },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "static Optional<Tarea> buscar(List<Tarea> tareas, Long id) {\n  return tareas.stream().filter(tarea -> tarea.id().equals(id)).findFirst();\n}",
+      "archivo": "JavaMinimo.java"
+    },
+    { "tipo": "codigo", "lenguaje": "java", "codigo": "String titulo = buscar(tareas, 9L)\n    .map(Tarea::titulo)\n    .orElse(\"No existe\");", "archivo": "JavaMinimo.java" },
+    { "tipo": "texto", "md": "**4. Interfaz.** Dice qué se puede hacer, sin decir cómo. Una clase la cumple con `implements`." },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "interface Avisador {\n  void avisar(String mensaje);\n}\n\nstatic class AvisadorPorConsola implements Avisador {\n  @Override\n  public void avisar(String mensaje) {\n    System.out.println(\"Aviso: \" + mensaje);\n  }\n}",
+      "archivo": "JavaMinimo.java"
+    },
+    { "tipo": "texto", "md": "Quien usa un `Avisador` no sabe si avisa por consola o por mail. Spring se apoya mucho en esto." },
+    { "tipo": "nota", "variante": "dato", "md": "Lo que empieza con `@` es una **anotación**: una etiqueta que le deja información a otro programa. `@Override` es para el compilador. Las de Spring, como `@Service`, son para Spring." },
+    { "tipo": "nota", "variante": "comparacion", "md": "Si venís de JavaScript: `filter` y `map` son los mismos, pero el stream se termina con `toList()`. `var` existe en Java y no es como el de JavaScript: el tipo se deduce una vez y no cambia." }
+  ],
+  "recursos": {
+    "video": { "id": "TYtA8cJUzxA", "titulo": "Records de Java", "canal": "makigas", "inicio": 0, "fin": 473, "idioma": "es" },
+    "docs": [
+      { "titulo": "dev.java: Records", "url": "https://dev.java/learn/records/" },
+      { "titulo": "dev.java: Streams", "url": "https://dev.java/learn/api/streams/" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Completá el método para que devuelva los títulos de las tareas de un estado.",
+    "lenguaje": "java",
+    "archivo": "Pendientes.java",
+    "plantilla": "record Tarea(Long id, String titulo, String estado) {}\n\nList<String> titulosDe(List<Tarea> tareas, String estado) {\n  return tareas.{{0}}()\n      .{{1}}(tarea -> tarea.estado().{{2}}(estado))\n      .{{3}}(Tarea::titulo)\n      .toList();\n}",
+    "huecos": [
+      {
+        "respuestas": [
+          "stream"
+        ],
+        "ancho": 7
+      },
+      {
+        "respuestas": [
+          "filter"
+        ],
+        "ancho": 7
+      },
+      {
+        "respuestas": [
+          "equals"
+        ],
+        "ancho": 7
+      },
+      {
+        "respuestas": [
+          "map"
+        ],
+        "ancho": 4
+      }
+    ],
+    "pistas": [
+      "Primero se abre el recorrido de la lista, después se eligen algunas y al final se transforma cada una.",
+      "Los textos no se comparan con `==`."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Instalá el JDK 21 (está en **Instalación en tu PC**), guardá un archivo `Prueba.java` con un `main` que use tu método y corré:" },
+        { "tipo": "comando", "comando": "java Prueba.java" }
+      ],
+      "resultadoEsperado": "Se imprime la lista de títulos. Con un solo archivo no hace falta compilar antes."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué te da un `record` sin escribir más código?",
+      "opciones": [
+        { "texto": "Métodos para cambiar cada campo.", "correcta": false, "explicacion": "Un record no cambia: para otro valor se crea otro." },
+        { "texto": "Una tabla en la base de datos.", "correcta": false, "explicacion": "Eso lo hace una entidad de JPA, que es una clase común." },
+        { "texto": "Constructor, métodos para leer cada campo y comparación por valor.", "correcta": true, "explicacion": "Por eso se usa para mover datos." }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué un método devolvería `Optional<Tarea>` y no `Tarea`?",
+      "opciones": [
+        { "texto": "Para avisar que puede no haber ninguna.", "correcta": true, "explicacion": "Quien lo llama tiene que resolver ese caso." },
+        { "texto": "Porque es más rápido.", "correcta": false, "explicacion": "No tiene que ver con la velocidad." },
+        { "texto": "Para devolver varias tareas.", "correcta": false, "explicacion": "Para varias se usa una lista." }
+      ]
+    },
+    {
+      "pregunta": "`\"hecha\" == estado` a veces da `false` aunque el texto sea igual. ¿Por qué?",
+      "opciones": [
+        { "texto": "`==` compara si es el mismo objeto, no el contenido.", "correcta": true, "explicacion": "Con `equals` se compara el texto." },
+        { "texto": "Porque importa el orden de los operandos.", "correcta": false, "explicacion": "Al revés da lo mismo." },
+        { "texto": "Porque `==` no compila con textos.", "correcta": false, "explicacion": "Compila, y por eso el error es difícil de ver." }
+      ]
+    }
+  ]
+}

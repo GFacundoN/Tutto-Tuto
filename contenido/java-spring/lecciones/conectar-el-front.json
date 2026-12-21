@@ -1,0 +1,107 @@
+{
+  "id": "conectar-el-front",
+  "titulo": "Conectar el front: CORS",
+  "minutos": 10,
+  "objetivo": "entender por qué el navegador bloquea los pedidos a otro origen y permitir solo los que corresponden.",
+  "explicacion": [
+    { "tipo": "texto", "md": "El front corre en `http://localhost:4200` y la API en `http://localhost:8080`. Con `curl` todo anda, y en el navegador aparece esto:" },
+    { "tipo": "codigo", "lenguaje": "text", "codigo": "Access to fetch at 'http://localhost:8080/api/tareas' from origin\n'http://localhost:4200' has been blocked by CORS policy" },
+    { "tipo": "texto", "md": "Un **origen** es protocolo, dominio y puerto. Si cambia cualquiera de los tres, es otro. El navegador no deja que una página lea respuestas de otro origen, salvo que **ese servidor lo permita**. Ese permiso son las cabeceras **CORS**." },
+    { "tipo": "texto", "md": "Antes de un pedido con `Authorization` o con JSON, el navegador pregunta con un `OPTIONS` (el *preflight*). Tu API tiene que contestarle:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Bean\nCorsConfigurationSource corsConfigurationSource(@Value(\"${app.origen-del-front}\") String origen) {\n  var reglas = new CorsConfiguration();\n  reglas.setAllowedOrigins(List.of(origen));\n  reglas.setAllowedMethods(List.of(\"GET\", \"POST\", \"PATCH\", \"DELETE\"));\n  reglas.setAllowedHeaders(List.of(\"Authorization\", \"Content-Type\"));\n\n  var porRuta = new UrlBasedCorsConfigurationSource();\n  porRuta.registerCorsConfiguration(\"/api/**\", reglas);\n  return porRuta;\n}",
+      "archivo": "ConfiguracionSeguridad.java"
+    },
+    { "tipo": "texto", "md": "Y en la cadena de filtros, `.cors(Customizer.withDefaults())`, para que Spring Security conteste el `OPTIONS` antes de pedir un token." },
+    { "tipo": "nota", "variante": "error-comun", "md": "El método tiene que llamarse **`corsConfigurationSource`**: Spring Security busca ese bean por nombre. Con otro nombre todo compila, el `OPTIONS` responde 200 pero sin las cabeceras, y el navegador sigue bloqueando. Nos pasó al preparar este curso." },
+    { "tipo": "nota", "variante": "error-comun", "md": "`setAllowedOrigins(List.of(\"*\"))` hace desaparecer el error y abre tu API a las páginas de cualquiera. Poné los orígenes que usás." },
+    { "tipo": "texto", "md": "**O evitarlo.** Si el front y la API están en el mismo origen, no hay CORS:" },
+    { "tipo": "lista", "items": [ "En desarrollo, el **proxy** de Angular: el front pide `/api/tareas` a su propio servidor, que lo pasa al 8080. Está en el curso de Angular.", "En producción, nginx o Caddy sirven el front y pasan `/api` a Spring. Está en el curso de Docker." ] },
+    { "tipo": "texto", "md": "Es lo más simple cuando los dos son tuyos. CORS queda para cuando de verdad viven en dominios distintos." },
+    { "tipo": "nota", "variante": "dato", "md": "CORS protege a las personas que usan un navegador. No protege a tu API: `curl` y cualquier otro programa lo ignoran. Para eso están el login y los permisos." }
+  ],
+  "recursos": {
+    "docs": [
+      { "titulo": "MDN: CORS", "url": "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/CORS" },
+      { "titulo": "Spring Security: CORS", "url": "https://docs.spring.io/spring-security/reference/servlet/integrations/cors.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "La API pasó a `api.tablero.com` y el front está en `https://tablero.com`. Permití que lea y cree tareas mandando el token.",
+    "lenguaje": "java",
+    "archivo": "ConfiguracionSeguridad.java",
+    "plantilla": "@Bean\nCorsConfigurationSource {{0}}() {\n  var reglas = new CorsConfiguration();\n  reglas.setAllowedOrigins(List.of(\"{{1}}\"));\n  reglas.setAllowedMethods(List.of(\"{{2}}\", \"{{3}}\"));\n  reglas.setAllowedHeaders(List.of(\"{{4}}\", \"Content-Type\"));\n\n  var porRuta = new UrlBasedCorsConfigurationSource();\n  porRuta.registerCorsConfiguration(\"/api/**\", reglas);\n  return porRuta;\n}",
+    "huecos": [
+      {
+        "respuestas": [
+          "corsConfigurationSource"
+        ],
+        "ancho": 24
+      },
+      {
+        "respuestas": [
+          "https://tablero.com"
+        ],
+        "ancho": 20
+      },
+      {
+        "respuestas": [
+          "GET"
+        ],
+        "ancho": 4
+      },
+      {
+        "respuestas": [
+          "POST"
+        ],
+        "ancho": 5
+      },
+      {
+        "respuestas": [
+          "Authorization"
+        ],
+        "ancho": 14
+      }
+    ],
+    "pistas": [
+      "El origen que se permite es el del front, con el protocolo y sin barra al final.",
+      "El token viaja en una cabecera, y hay que permitirla por su nombre."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Conectá tu API con el front del curso de Angular, primero sin CORS para ver el error y después con esta configuración. También podés simular la pregunta del navegador:" },
+        { "tipo": "comando", "comando": "curl -i -X OPTIONS http://localhost:8080/api/tareas -H \"Origin: http://localhost:4200\" -H \"Access-Control-Request-Method: GET\"" }
+      ],
+      "resultadoEsperado": "La respuesta trae Access-Control-Allow-Origin: http://localhost:4200."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "Con `curl` anda y en el navegador aparece un error de CORS. ¿Por qué?",
+      "opciones": [
+        { "texto": "La regla la aplica el navegador.", "correcta": true, "explicacion": "curl no revisa orígenes." },
+        { "texto": "La API está caída.", "correcta": false, "explicacion": "Contesta: se ve con curl." },
+        { "texto": "Falta HTTPS.", "correcta": false, "explicacion": "Puede pasar igual con HTTPS." }
+      ]
+    },
+    {
+      "pregunta": "¿`http://localhost:4200` y `http://localhost:8080` son el mismo origen?",
+      "opciones": [
+        { "texto": "Sí: es la misma PC.", "correcta": false, "explicacion": "El origen no mira la máquina." },
+        { "texto": "Solo en desarrollo.", "correcta": false, "explicacion": "La regla es siempre la misma." },
+        { "texto": "No: cambia el puerto.", "correcta": true, "explicacion": "Protocolo, dominio y puerto tienen que coincidir." }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es la forma más simple de no lidiar con CORS?",
+      "opciones": [
+        { "texto": "Pedirle a cada persona que lo desactive en su navegador.", "correcta": false, "explicacion": "Las deja desprotegidas en todos los sitios." },
+        { "texto": "Servir el front y la API desde el mismo origen, con un proxy.", "correcta": true, "explicacion": "El navegador ve un solo sitio." },
+        { "texto": "Permitir `*`.", "correcta": false, "explicacion": "Lo resuelve abriendo la API a cualquier página." }
+      ]
+    }
+  ]
+}

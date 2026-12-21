@@ -1,0 +1,108 @@
+{
+  "id": "crear-el-proyecto",
+  "titulo": "Crear el proyecto y correrlo",
+  "minutos": 12,
+  "objetivo": "generar un proyecto con Spring Initializr, entender sus archivos y manejarlo con Maven.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Los proyectos se crean en [start.spring.io](https://start.spring.io), la página oficial. Elegí:" },
+    { "tipo": "lista", "items": [ "**Project**: Maven. **Language**: Java. **Java**: 21.", "**Group**: `com.equipo`. **Artifact**: `tareas-api`. **Package name**: `com.equipo.tareas`.", "**Dependencies**: solo *Spring Web*. El resto lo sumás cuando haga falta, así ves qué trae cada cosa." ] },
+    { "tipo": "texto", "md": "**Generate** descarga un `.zip`. Adentro está esto:" },
+    { "tipo": "codigo", "lenguaje": "text", "codigo": "tareas-api/\n├── mvnw, mvnw.cmd          Maven, sin tener que instalarlo\n├── pom.xml                 dependencias y versión de Java\n└── src/\n    ├── main/java/          tu código\n    ├── main/resources/     application.properties\n    └── test/java/          los tests" },
+    { "tipo": "texto", "md": "El `pom.xml` lista lo que usa el proyecto:" },
+    { "tipo": "codigo", "lenguaje": "xml", "codigo": "<dependency>\n\t<groupId>org.springframework.boot</groupId>\n\t<artifactId>spring-boot-starter-webmvc</artifactId>\n</dependency>", "archivo": "pom.xml" },
+    { "tipo": "texto", "md": "No lleva `<version>`: la decide `spring-boot-starter-parent`, que está más arriba en el archivo. Así todas las piezas son compatibles." },
+    { "tipo": "texto", "md": "Para correr la app, parate en la carpeta del proyecto:" },
+    { "tipo": "comando", "comando": "./mvnw spring-boot:run", "salida": ":: Spring Boot ::                (v4.2.1)\nTomcat started on port 8080 (http) with context path '/'\nStarted TareasApiApplication in 2.6 seconds" },
+    { "tipo": "texto", "md": "En PowerShell es `.\\mvnw spring-boot:run`. Se frena con `Ctrl + C`." },
+    { "tipo": "texto", "md": "Los comandos que se usan todos los días:" },
+    { "tipo": "lista", "items": [ "`./mvnw spring-boot:run`: corre la app.", "`./mvnw test`: corre los tests.", "`./mvnw package`: corre los tests y arma el `.jar` en `target/`.", "`./mvnw clean`: borra `target/` para empezar de cero." ] },
+    { "tipo": "nota", "variante": "error-comun", "md": "`Port 8080 was already in use`: otra app ocupa el puerto, muchas veces la tuya de antes. Frenala, o usá otro puerto con `server.port=8081` en `application.properties`." },
+    { "tipo": "nota", "variante": "version", "md": "Hasta Spring Boot 3 el starter se llamaba `spring-boot-starter-web`. En el 4 es `spring-boot-starter-webmvc`. En la página se sigue eligiendo como *Spring Web*." },
+    { "tipo": "nota", "variante": "dato", "md": "La carpeta `target/` se genera sola: no va a Git. El `.gitignore` del proyecto ya la excluye." }
+  ],
+  "recursos": {
+    "video": { "id": "rE7zLuQv2IU", "titulo": "¿Qué es Maven?", "canal": "TodoCode", "inicio": 0, "fin": 695, "idioma": "es" },
+    "docs": [
+      { "titulo": "Spring Initializr", "url": "https://start.spring.io" },
+      { "titulo": "Maven en 5 minutos", "url": "https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "terminal",
+    "enunciado": "Acabás de clonar la API del equipo en tu PC. Manejala con el Maven que trae el proyecto.",
+    "pasos": [
+      {
+        "consigna": "Corré la aplicación.",
+        "soluciones": [
+          "./mvnw spring-boot:run",
+          ".\\mvnw spring-boot:run",
+          "mvnw spring-boot:run"
+        ],
+        "salida": "Tomcat started on port 8080 (http) with context path '/'\nStarted TareasApiApplication in 2.6 seconds\n^C"
+      },
+      {
+        "consigna": "Corré los tests.",
+        "soluciones": [
+          "./mvnw test",
+          ".\\mvnw test",
+          "mvnw test"
+        ],
+        "salida": "Tests run: 23, Failures: 0, Errors: 0, Skipped: 0\nBUILD SUCCESS"
+      },
+      {
+        "consigna": "Armá el archivo .jar para llevarlo al servidor.",
+        "soluciones": [
+          "./mvnw package",
+          ".\\mvnw package",
+          "mvnw package"
+        ],
+        "salida": "Building jar: target/tareas-api-0.0.1-SNAPSHOT.jar\nBUILD SUCCESS"
+      },
+      {
+        "consigna": "Corré ese .jar, que quedó en la carpeta `target`, solo con Java.",
+        "soluciones": [
+          "java -jar target/tareas-api-0.0.1-SNAPSHOT.jar",
+          "java -jar target\\tareas-api-0.0.1-SNAPSHOT.jar"
+        ],
+        "salida": "Started TareasApiApplication in 3.1 seconds"
+      }
+    ],
+    "pistas": [
+      "Los tres primeros empiezan con `./mvnw` y siguen con lo que querés hacer.",
+      "Para un .jar: `java -jar` y la ruta del archivo que mostró el paso anterior."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Generá el proyecto en start.spring.io con las opciones de la lectura, descomprimilo y abrilo en tu editor (IntelliJ IDEA o VS Code con *Extension Pack for Java*)." },
+        { "tipo": "comando", "comando": "./mvnw spring-boot:run" }
+      ],
+      "resultadoEsperado": "La consola termina con \"Started TareasApiApplication\". En http://localhost:8080 ves una página de error 404: es lo correcto, porque todavía no hay ninguna ruta."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Para qué sirve `mvnw`?",
+      "opciones": [
+        { "texto": "Para descargar Spring Initializr.", "correcta": false, "explicacion": "Initializr es una página web." },
+        { "texto": "Para usar la versión de Maven del proyecto sin instalarla.", "correcta": true, "explicacion": "Todo el equipo compila con la misma." },
+        { "texto": "Para actualizar Java.", "correcta": false, "explicacion": "El JDK se instala aparte." }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué las dependencias de Spring no llevan versión en el `pom.xml`?",
+      "opciones": [
+        { "texto": "Es un error del generador.", "correcta": false, "explicacion": "Es a propósito." },
+        { "texto": "La pone `spring-boot-starter-parent`, con versiones probadas juntas.", "correcta": true, "explicacion": "Para actualizar todo, se cambia esa sola versión." },
+        { "texto": "Porque Maven usa siempre la última.", "correcta": false, "explicacion": "Eso haría que el proyecto cambie solo." }
+      ]
+    },
+    {
+      "pregunta": "Recién generado, http://localhost:8080 muestra un 404. ¿Está mal?",
+      "opciones": [
+        { "texto": "Sí, hay que crear un index.html.", "correcta": false, "explicacion": "Es una API: va a responder JSON." },
+        { "texto": "No: la app anda y todavía no tiene rutas.", "correcta": true, "explicacion": "Si no anduviera, el navegador no podría conectarse." },
+        { "texto": "Sí, falta instalar Tomcat.", "correcta": false, "explicacion": "Viene dentro de la app." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "id": "tests-de-integracion",
+  "titulo": "Probar todo junto",
+  "minutos": 13,
+  "objetivo": "escribir tests que recorren la app entera, del pedido a la base, y elegir cuántos tener de cada tipo.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Cada parte puede andar por separado y fallar junta: una migración que no coincide, un permiso mal conectado. `@SpringBootTest` levanta **la app completa**, con su base:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@SpringBootTest\n@AutoConfigureMockMvc\n@Transactional // cada test deshace sus cambios en la base\nclass ApiTest {\n\n  @Autowired MockMvcTester mvc;",
+      "archivo": "ApiTest.java"
+    },
+    { "tipo": "texto", "md": "Nada es falso: hay login de verdad, token de verdad y consultas de verdad." },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Test\nvoid creaUnaTareaYLaEncuentra() throws Exception {\n  var token = entrar(\"beto@equipo.com\");\n\n  var creada = mvc.post().uri(\"/api/tareas\")\n      .header(\"Authorization\", token)\n      .contentType(MediaType.APPLICATION_JSON)\n      .content(\"\"\"\n          { \"titulo\": \"Probar la API\", \"responsable\": \"ana@equipo.com\" }\n          \"\"\")\n      .exchange();\n\n  assertThat(creada).hasStatus(HttpStatus.CREATED);\n  assertThat(mvc.get().uri(creada.getResponse().getHeader(\"Location\")).header(\"Authorization\", token))\n      .hasStatusOk()\n      .bodyJson()\n      .extractingPath(\"$.responsable\")\n      .isEqualTo(\"Ana Gómez\");\n}",
+      "archivo": "ApiTest.java"
+    },
+    { "tipo": "texto", "md": "`entrar` es un método del test que hace el login y devuelve la cabecera lista." },
+    { "tipo": "texto", "md": "**Solo la base.** Para una consulta propia alcanza con `@DataJpaTest`, que levanta los repositorios y nada más. También deshace los cambios de cada test:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Test\nvoid filtraPorEstado() {\n  var tarea = new Tarea(\"Dockerizar el front\", null, null);\n  tarea.moverA(EstadoTarea.EN_CURSO);\n  tareas.save(tarea);\n  tareas.save(new Tarea(\"Escribir el README\", null, null));\n\n  assertThat(tareas.findByEstadoOrderById(EstadoTarea.EN_CURSO))\n      .extracting(Tarea::getTitulo)\n      .containsExactly(\"Dockerizar el front\");\n}",
+      "archivo": "TareaRepositoryTest.java"
+    },
+    { "tipo": "texto", "md": "**¿Cuántos de cada uno?**" },
+    { "tipo": "lista", "items": [ "**Muchos** del servicio: tardan milésimas y cubren las reglas.", "**Algunos** del controlador y de los repositorios: rutas, validaciones y consultas propias.", "**Pocos** de la app entera: los caminos que no pueden fallar, como entrar, crear o que solo un ADMIN borre." ] },
+    { "tipo": "texto", "md": "**La misma base que en producción.** H2 se parece a PostgreSQL, pero no es igual. **Testcontainers** levanta un PostgreSQL de verdad en Docker mientras duran los tests:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@SpringBootTest\n@Testcontainers\nclass ApiConPostgresTest {\n\n  @Container\n  @ServiceConnection\n  static PostgreSQLContainer base = new PostgreSQLContainer(\"postgres:18\");\n}",
+      "archivo": "Con Testcontainers"
+    },
+    { "tipo": "texto", "md": "`@ServiceConnection` le pasa a Spring la dirección y la clave. Necesita Docker andando, y las dependencias se agregan desde start.spring.io eligiendo *Testcontainers*." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Con `@Transactional` en el test no se ve si **falta** el `@Transactional` del servicio, porque el del test lo tapa. Por eso `ImportarTareasTest`, el que comprueba el \"todo o nada\", no lo lleva." },
+    { "tipo": "nota", "variante": "dato", "md": "Spring guarda la app levantada y la reusa entre clases de test con la misma configuración. Muchas combinaciones distintas de `@MockitoBean` obligan a levantarla de nuevo, y ahí se va el tiempo." }
+  ],
+  "recursos": {
+    "video": { "id": "fEv3AXFqLXg", "titulo": "Pruebas de integración", "canal": "Programando en JAVA", "inicio": 0, "fin": 523, "idioma": "es" },
+    "docs": [
+      { "titulo": "Spring Boot: tests con la app en marcha", "url": "https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html" },
+      { "titulo": "Testcontainers para Java", "url": "https://java.testcontainers.org/" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "ordenar",
+    "enunciado": "Ordená este test: Ana cierra la tarea 1 y después aparece en la lista de tareas hechas.",
+    "lenguaje": "java",
+    "lineas": [
+      "@Test",
+      "void alCerrarlaPasaAHechas() throws Exception {",
+      "  var token = entrar(\"ana@equipo.com\");",
+      "  assertThat(mvc.patch().uri(\"/api/tareas/1\").header(\"Authorization\", token)",
+      "      .contentType(MediaType.APPLICATION_JSON)",
+      "      .content(\"{ \\\"estado\\\": \\\"hecha\\\" }\"))",
+      "      .hasStatusOk();",
+      "  assertThat(mvc.get().uri(\"/api/tareas?estado=hecha\").header(\"Authorization\", token))",
+      "      .bodyJson().extractingPath(\"$[0].id\").isEqualTo(1);",
+      "}"
+    ],
+    "pistas": [
+      "Primero hay que entrar: los dos pedidos usan el token.",
+      "El cambio va antes que la consulta que lo comprueba."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Escribí en tu proyecto un test que recorra: entrar, crear una tarea, cerrarla y encontrarla en las hechas." },
+        { "tipo": "comando", "comando": "./mvnw test" }
+      ],
+      "resultadoEsperado": "Todos los tests en verde. Fijate cuánto tarda cada clase: vas a ver por qué se escriben pocos de este tipo."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué diferencia hay entre `@WebMvcTest` y `@SpringBootTest`?",
+      "opciones": [
+        { "texto": "El segundo no necesita Spring.", "correcta": false, "explicacion": "Lo levanta completo." },
+        { "texto": "Ninguna.", "correcta": false, "explicacion": "Cargan cosas muy distintas." },
+        { "texto": "El primero levanta solo la web; el segundo, la app entera.", "correcta": true, "explicacion": "Uno es rápido y el otro cubre todo el recorrido." }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué no hacer todos los tests con `@SpringBootTest`?",
+      "opciones": [
+        { "texto": "Son más lentos, y cuando uno falla cuesta más saber dónde.", "correcta": true, "explicacion": "Conviene tener pocos y elegidos." },
+        { "texto": "Porque no pueden usar la base.", "correcta": false, "explicacion": "La usan." },
+        { "texto": "Porque están en desuso.", "correcta": false, "explicacion": "Se usan en todos los proyectos." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué aporta Testcontainers?",
+      "opciones": [
+        { "texto": "Tests más rápidos que con H2.", "correcta": false, "explicacion": "Son algo más lentos: levantan un contenedor." },
+        { "texto": "Reemplazar a JUnit.", "correcta": false, "explicacion": "Se usan juntos." },
+        { "texto": "Probar contra la misma base que en producción.", "correcta": true, "explicacion": "H2 acepta o rechaza cosas que PostgreSQL no." }
+      ]
+    }
+  ]
+}

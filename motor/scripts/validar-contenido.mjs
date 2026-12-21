@@ -68,6 +68,41 @@ function leerCarpeta(carpeta) {
   return archivos;
 }
 
+// Los ejemplos de estos cursos salen de un proyecto real, que compila y tiene tests.
+const PROYECTOS = { 'java-spring': fileURLToPath(new URL('../../ejemplos/tareas-api', import.meta.url)) };
+
+const leidos = new Map();
+/** Lee el proyecto una sola vez, sin la carpeta donde compila Maven. */
+function leerCarpetaDeCodigo(carpeta) {
+  if (!leidos.has(carpeta)) {
+    leidos.set(carpeta, { ...leerCarpeta(join(carpeta, 'src')), 'pom.xml': readFileSync(join(carpeta, 'pom.xml'), 'utf8') });
+  }
+  return leidos.get(carpeta);
+}
+
+const lineasUtiles = (codigo) =>
+  codigo
+    .split('\n')
+    .map((l) => l.replace(/\s*\/\/ .*$/, '').trim())
+    .filter(Boolean);
+
+/** Cada línea del ejemplo tiene que estar, en el mismo orden, en un archivo del proyecto con ese nombre. */
+function validarContraProyecto(donde, bloques, proyecto) {
+  for (const b of bloques) {
+    if (b.tipo !== 'codigo' || !/\.(java|properties|sql|xml)$/.test(b.archivo ?? '')) continue;
+    const candidatos = Object.entries(proyecto).filter(([ruta]) => ruta.split('/').at(-1) === b.archivo);
+    if (!candidatos.length) error(donde, `el proyecto de ejemplo no tiene ${b.archivo}`);
+    else if (!candidatos.some(([, texto]) => contieneEnOrden(lineasUtiles(texto), lineasUtiles(b.codigo)))) {
+      error(donde, `el ejemplo de ${b.archivo} no coincide con el proyecto: ${lineasUtiles(b.codigo)[0]}`);
+    }
+  }
+}
+function contieneEnOrden(lineas, buscadas) {
+  let i = 0;
+  for (const l of lineas) if (l === buscadas[i]) i++;
+  return i === buscadas.length;
+}
+
 function validarBloques(donde, bloques) {
   if (!Array.isArray(bloques) || bloques.length === 0) return error(donde, 'no tiene bloques');
   for (const b of bloques) {
@@ -177,6 +212,7 @@ function validarLeccion(cursoId, id, plantilla, versiones) {
   }
   if (l.minutos < 5 || l.minutos > 15) avisos.push(`${donde}: dura ${l.minutos} min (el objetivo es 5 a 15)`);
   validarBloques(donde, l.explicacion);
+  if (PROYECTOS[cursoId]) validarContraProyecto(donde, l.explicacion, leerCarpetaDeCodigo(PROYECTOS[cursoId]));
   validarQuiz(donde, l.quiz);
   validarEjercicio(donde, l.ejercicio, plantilla);
   const ejecutables = l.explicacion.filter((b) => b.tipo === 'codigo' && b.ejecutable && b.lenguaje !== 'git');

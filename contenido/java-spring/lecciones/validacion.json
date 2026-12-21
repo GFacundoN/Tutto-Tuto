@@ -1,0 +1,127 @@
+{
+  "id": "validacion",
+  "titulo": "Validar lo que llega",
+  "minutos": 11,
+  "objetivo": "rechazar datos incorrectos con anotaciones en el DTO y `@Valid`.",
+  "explicacion": [
+    { "tipo": "texto", "md": "El front valida el formulario, pero a la API le puede hablar cualquiera: otro programa, un `curl`, alguien con malas intenciones. **La API valida siempre.** La del front es para ayudar a la persona; la de la API, para cuidar los datos." },
+    { "tipo": "texto", "md": "Agregá la dependencia:" },
+    { "tipo": "codigo", "lenguaje": "xml", "codigo": "<dependency>\n\t<groupId>org.springframework.boot</groupId>\n\t<artifactId>spring-boot-starter-validation</artifactId>\n</dependency>", "archivo": "pom.xml" },
+    { "tipo": "texto", "md": "Las reglas van en el DTO, al lado de cada campo:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "public record CrearTarea(\n    @NotBlank(message = \"El título es obligatorio\")\n    @Size(max = 80, message = \"Hasta 80 caracteres\")\n    String titulo,\n\n    @Size(max = 500, message = \"Hasta 500 caracteres\")\n    String descripcion,\n\n    @Email(message = \"Tiene que ser un email\")\n    String responsable) {}",
+      "archivo": "CrearTarea.java"
+    },
+    { "tipo": "texto", "md": "Y en el controlador, `@Valid` las hace cumplir:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@PostMapping\npublic ResponseEntity<TareaRespuesta> crear(@Valid @RequestBody CrearTarea datos) {",
+      "archivo": "TareaController.java"
+    },
+    { "tipo": "texto", "md": "Si algo no cumple, Spring responde `400` y **tu método ni se ejecuta**." },
+    { "tipo": "texto", "md": "**Las más usadas:**" },
+    { "tipo": "lista", "items": [ "`@NotNull`: tiene que venir. `\"\"` pasa.", "`@NotBlank`: un texto con algo más que espacios. Es la que querés para un título.", "`@Size(min, max)`: largo de un texto o de una lista.", "`@Email`, `@Positive`, `@Min`, `@Max`, `@Pattern`.", "`@Future`, `@PastOrPresent`: para fechas." ] },
+    { "tipo": "texto", "md": "Salvo las `@Not…`, **todas dejan pasar `null`**. Por eso `responsable` puede faltar y, si viene, tiene que ser un email." },
+    { "tipo": "texto", "md": "Si el DTO tiene adentro otro objeto, poné `@Valid` también ahí. En una lista va sobre el tipo:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@PostMapping(\"/importar\")\npublic List<TareaRespuesta> importar(@RequestBody List<@Valid CrearTarea> lista) {",
+      "archivo": "TareaController.java"
+    },
+    { "tipo": "texto", "md": "**Dos clases de reglas.** Que el título no esté vacío se sabe mirando el pedido: va en el DTO. Que el responsable exista, o que la tarea se pueda cerrar, necesita la base o el estado actual: va en el servicio o en la entidad." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Las anotaciones sin `@Valid` en el controlador **no hacen nada**, y tampoco avisan. Si una validación \"no anda\", es lo primero que hay que mirar." },
+    { "tipo": "nota", "variante": "dato", "md": "Que los largos coincidan con los de la base. Si el DTO acepta 200 letras y la columna es de 80, el error aparece al guardar, como un `500`." }
+  ],
+  "recursos": {
+    "video": { "id": "Y_OItSikU4w", "titulo": "Validaciones con @Valid", "canal": "Programando en JAVA", "inicio": 0, "fin": 523, "idioma": "es" },
+    "docs": [
+      { "titulo": "Spring MVC: validación", "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html" },
+      { "titulo": "Jakarta Validation: restricciones", "url": "https://jakarta.ee/specifications/bean-validation/3.1/jakarta-validation-spec-3.1.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Completá el alta de personas: nombre obligatorio de hasta 80 letras, email obligatorio y válido, y clave de al menos 8 caracteres.",
+    "lenguaje": "java",
+    "archivo": "CrearUsuario.java",
+    "plantilla": "public record CrearUsuario(\n    @{{0}}(message = \"El nombre es obligatorio\")\n    @Size({{1}} = 80)\n    String nombre,\n\n    @NotBlank\n    @{{2}}\n    String email,\n\n    @NotBlank\n    @Size({{3}} = {{4}}, message = \"Al menos 8 caracteres\")\n    String clave) {}\n\n@PostMapping(\"/api/usuarios\")\npublic ResponseEntity<UsuarioRespuesta> crear(@{{5}} @RequestBody CrearUsuario datos) {",
+    "huecos": [
+      {
+        "respuestas": [
+          "NotBlank"
+        ],
+        "ancho": 9
+      },
+      {
+        "respuestas": [
+          "max"
+        ],
+        "ancho": 4
+      },
+      {
+        "respuestas": [
+          "Email"
+        ],
+        "ancho": 6
+      },
+      {
+        "respuestas": [
+          "min"
+        ],
+        "ancho": 4
+      },
+      {
+        "respuestas": [
+          "8"
+        ],
+        "ancho": 4
+      },
+      {
+        "respuestas": [
+          "Valid"
+        ],
+        "ancho": 6
+      }
+    ],
+    "pistas": [
+      "`@NotNull` dejaría pasar un nombre vacío o con espacios.",
+      "Las reglas no se aplican solas: el controlador tiene que pedirlo con una anotación."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Agregá las validaciones a tu `CrearTarea`. Mandá un título vacío, uno de 100 letras y un responsable que no sea un email. Después sacá `@Valid` y repetí." }
+      ],
+      "resultadoEsperado": "Con @Valid, los tres dan 400. Sin @Valid, el título vacío se guarda."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "El front ya valida el formulario. ¿Hace falta validar en la API?",
+      "opciones": [
+        { "texto": "Sí: a la API se le puede hablar sin pasar por el front.", "correcta": true, "explicacion": "Con un `curl` alcanza." },
+        { "texto": "No, sería repetir trabajo.", "correcta": false, "explicacion": "Son dos objetivos distintos: ayudar y proteger." },
+        { "texto": "Solo si la app es pública.", "correcta": false, "explicacion": "En una interna también hay errores y otros programas." }
+      ]
+    },
+    {
+      "pregunta": "`@Size(max = 500) String descripcion`. ¿Qué pasa si no la mandan?",
+      "opciones": [
+        { "texto": "Da 400.", "correcta": false, "explicacion": "Solo si tuviera una `@Not…`." },
+        { "texto": "Se guarda un texto de 500 espacios.", "correcta": false, "explicacion": "No se completa nada." },
+        { "texto": "Pasa: `null` se acepta.", "correcta": true, "explicacion": "Para exigirla se suma `@NotNull` o `@NotBlank`." }
+      ]
+    },
+    {
+      "pregunta": "¿Dónde va la regla \"el responsable tiene que existir\"?",
+      "opciones": [
+        { "texto": "En el front.", "correcta": false, "explicacion": "El front puede ayudar, pero la API decide." },
+        { "texto": "En el servicio, que puede consultar la base.", "correcta": true, "explicacion": "El DTO solo ve lo que llegó." },
+        { "texto": "En el DTO, con `@Email`.", "correcta": false, "explicacion": "Eso revisa la forma, no que exista." }
+      ]
+    }
+  ]
+}

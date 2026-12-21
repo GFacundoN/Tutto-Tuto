@@ -1,0 +1,140 @@
+{
+  "id": "errores",
+  "titulo": "Errores que se entienden",
+  "minutos": 13,
+  "objetivo": "convertir excepciones en respuestas claras con `@RestControllerAdvice` y `ProblemDetail`.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Alguien pide la tarea 99, que no existe. El servicio no sabe de HTTP, así que no devuelve un 404: **lanza una excepción** que dice qué pasó." },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "public class TareaNoEncontrada extends RuntimeException {\n  public TareaNoEncontrada(Long id) {\n    super(\"No existe la tarea \" + id);\n  }\n}",
+      "archivo": "TareaNoEncontrada.java"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "private Tarea buscarPorId(Long id) {\n  return tareas.findById(id).orElseThrow(() -> new TareaNoEncontrada(id));\n}",
+      "archivo": "TareaService.java"
+    },
+    { "tipo": "texto", "md": "Si nadie la atrapa, el front recibe un `500` sin explicación. En un solo lugar, para toda la app, se decide qué respuesta corresponde a cada una:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@RestControllerAdvice\npublic class ManejadorDeErrores extends ResponseEntityExceptionHandler {\n\n  @ExceptionHandler(TareaNoEncontrada.class)\n  public ProblemDetail noEncontrada(TareaNoEncontrada e) {\n    return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());\n  }\n\n  @ExceptionHandler(TareaSinResponsable.class)\n  public ProblemDetail sinResponsable(TareaSinResponsable e) {\n    return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());\n  }",
+      "archivo": "ManejadorDeErrores.java"
+    },
+    { "tipo": "texto", "md": "**`ProblemDetail`** es un formato estándar para errores. Todas las respuestas tienen la misma forma:" },
+    { "tipo": "comando", "comando": "curl -i http://localhost:8080/api/tareas/99", "salida": "HTTP/1.1 404\nContent-Type: application/problem+json" },
+    { "tipo": "texto", "md": ">" },
+    {
+      "tipo": "texto",
+      "md": "> {\"detail\":\"No existe la tarea 99\",\"status\":404,\"title\":\"Not Found\"}"
+    },
+    { "tipo": "texto", "md": "Heredar de `ResponseEntityExceptionHandler` hace que los errores de Spring (un id que no es número, un JSON roto) salgan con el mismo formato." },
+    { "tipo": "texto", "md": "**Los de validación** necesitan un poco más, para que el front sepa qué campo marcar:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Override\nprotected ResponseEntity<Object> handleMethodArgumentNotValid(\n    MethodArgumentNotValidException e, HttpHeaders headers, HttpStatusCode status, WebRequest pedido) {\n  Map<String, String> campos = new LinkedHashMap<>();\n  e.getBindingResult().getFieldErrors()\n      .forEach(error -> campos.putIfAbsent(error.getField(), error.getDefaultMessage()));\n\n  var problema = ProblemDetail.forStatusAndDetail(status, \"Revisá los datos enviados\");\n  problema.setProperty(\"campos\", campos);\n  return handleExceptionInternal(e, problema, headers, status, pedido);\n}",
+      "archivo": "ManejadorDeErrores.java"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "json",
+      "codigo": "{\n  \"title\": \"Bad Request\",\n  \"status\": 400,\n  \"detail\": \"Revisá los datos enviados\",\n  \"campos\": {\n    \"titulo\": \"El título es obligatorio\",\n    \"responsable\": \"Tiene que ser un email\"\n  }\n}",
+      "archivo": "respuesta"
+    },
+    { "tipo": "texto", "md": "Con eso, el controlador queda sin ningún `try`: llama al servicio y devuelve." },
+    { "tipo": "nota", "variante": "error-comun", "md": "No pongas un `@ExceptionHandler(Exception.class)` que devuelva `e.getMessage()`. Los mensajes de la base o de Java muestran tablas, rutas y versiones a cualquiera. Lo inesperado se registra en el log y afuera sale un 500 genérico." },
+    { "tipo": "nota", "variante": "dato", "md": "`ResponseStatusException` sirve para un caso suelto: `throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, \"Email o clave incorrectos\")`. Si el mismo error aparece en varios lados, conviene una excepción propia." }
+  ],
+  "recursos": {
+    "video": { "id": "1irSMMj331o", "titulo": "ExceptionHandler y ControllerAdvice", "canal": "INFORMATICONFIG", "inicio": 0, "fin": 824, "idioma": "es" },
+    "docs": [
+      { "titulo": "Spring MVC: respuestas de error", "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html" },
+      { "titulo": "RFC 9457: Problem Details", "url": "https://www.rfc-editor.org/rfc/rfc9457.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Al crear una persona, el email puede estar repetido. Hacé que `EmailRepetido` responda `409` con su mensaje.",
+    "lenguaje": "java",
+    "archivo": "ManejadorDeErrores.java",
+    "plantilla": "public class EmailRepetido extends {{0}} {\n  public EmailRepetido(String email) {\n    {{1}}(\"Ya hay una cuenta con \" + email);\n  }\n}\n\n@{{2}}\npublic class ManejadorDeErrores extends ResponseEntityExceptionHandler {\n\n  @{{3}}(EmailRepetido.class)\n  public {{4}} emailRepetido(EmailRepetido e) {\n    return ProblemDetail.forStatusAndDetail(HttpStatus.{{5}}, e.getMessage());\n  }\n}",
+    "huecos": [
+      {
+        "respuestas": [
+          "RuntimeException"
+        ],
+        "ancho": 17
+      },
+      {
+        "respuestas": [
+          "super"
+        ],
+        "ancho": 6
+      },
+      {
+        "respuestas": [
+          "RestControllerAdvice"
+        ],
+        "ancho": 21
+      },
+      {
+        "respuestas": [
+          "ExceptionHandler"
+        ],
+        "ancho": 17
+      },
+      {
+        "respuestas": [
+          "ProblemDetail"
+        ],
+        "ancho": 14
+      },
+      {
+        "respuestas": [
+          "CONFLICT"
+        ],
+        "ancho": 9
+      }
+    ],
+    "pistas": [
+      "La clase que atrapa los errores de todos los controladores tiene una anotación que termina en `Advice`.",
+      "`409` en inglés es *Conflict*."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Agregá el manejador a tu proyecto y probá: una tarea que no existe, un título vacío y un JSON mal cerrado." }
+      ],
+      "resultadoEsperado": "404, 400 con \"campos\" y 400. Los tres con Content-Type application/problem+json."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Por qué el servicio lanza una excepción y no devuelve un 404?",
+      "opciones": [
+        { "texto": "Porque los servicios no pueden devolver objetos.", "correcta": false, "explicacion": "Pueden: devuelven la tarea cuando existe." },
+        { "texto": "Porque no sabe de HTTP: dice qué pasó y otro lo traduce.", "correcta": true, "explicacion": "El mismo servicio puede usarse desde un proceso sin web." },
+        { "texto": "Porque es más rápido.", "correcta": false, "explicacion": "No es por velocidad." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué ventaja tiene `ProblemDetail`?",
+      "opciones": [
+        { "texto": "Todos los errores tienen la misma forma.", "correcta": true, "explicacion": "El front escribe una sola vez cómo leerlos." },
+        { "texto": "Oculta los errores.", "correcta": false, "explicacion": "Los explica, con lo que vos decidas contar." },
+        { "texto": "Evita que la app falle.", "correcta": false, "explicacion": "El error ocurre igual: cambia la respuesta." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué problema tiene devolver `e.getMessage()` para cualquier excepción?",
+      "opciones": [
+        { "texto": "Que no se puede convertir a JSON.", "correcta": false, "explicacion": "Es un texto: se puede." },
+        { "texto": "Ninguno.", "correcta": false, "explicacion": "Es una fuga de información muy común." },
+        { "texto": "Puede mostrar detalles internos, como nombres de tablas.", "correcta": true, "explicacion": "Para lo inesperado: log adentro y un mensaje genérico afuera." }
+      ]
+    }
+  ]
+}

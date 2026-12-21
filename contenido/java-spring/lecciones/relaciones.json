@@ -1,0 +1,117 @@
+{
+  "id": "relaciones",
+  "titulo": "Relaciones y el problema N+1",
+  "minutos": 14,
+  "objetivo": "relacionar entidades con `@ManyToOne`, detectar el problema N+1 y resolverlo.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Cada tarea tiene un responsable, y una persona tiene muchas tareas. En la tabla es una columna con el id de la persona. En la entidad, un objeto:" },
+    { "tipo": "codigo", "lenguaje": "java", "codigo": "@ManyToOne(fetch = FetchType.LAZY)\n@JoinColumn(name = \"responsable_id\")\nprivate Usuario responsable;", "archivo": "Tarea.java" },
+    { "tipo": "texto", "md": "Se lee \"**muchas** tareas a **un** usuario\". `LAZY` quiere decir que el usuario no se trae hasta que alguien lo usa." },
+    { "tipo": "texto", "md": "Al armar la respuesta, el front quiere el nombre y no la persona entera:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "static TareaRespuesta de(Tarea tarea) {\n  var responsable = tarea.getResponsable();\n  return new TareaRespuesta(\n      tarea.getId(),\n      tarea.getTitulo(),\n      tarea.getDescripcion(),\n      tarea.getEstado(),\n      responsable == null ? null : responsable.getNombre());\n}",
+      "archivo": "TareaRespuesta.java"
+    },
+    { "tipo": "texto", "md": "Y acá está la trampa. Listar tres tareas de tres personas hace esto:" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select * from tareas;\nselect * from usuarios where id = 1;\nselect * from usuarios where id = 2;\nselect * from usuarios where id = 3;", "archivo": "Lo que corre Hibernate" },
+    { "tipo": "texto", "md": "Una consulta por la lista, más **una por cada** responsable distinto. Es el problema **N+1**. Con tres tareas no se nota; con quinientas personas son 501 idas a la base por pedido." },
+    { "tipo": "texto", "md": "**La solución:** pedir que venga todo junto. `@EntityGraph` hace el `join` por vos:" },
+    { "tipo": "codigo", "lenguaje": "java", "codigo": "@EntityGraph(attributePaths = \"responsable\")\nList<Tarea> findAllByOrderById();", "archivo": "TareaRepository.java" },
+    { "tipo": "codigo", "lenguaje": "sql", "codigo": "select * from tareas t left join usuarios u on u.id = t.responsable_id order by t.id;", "archivo": "Lo que corre ahora" },
+    { "tipo": "texto", "md": "Se puede escribir un test que cuente las consultas, para que nadie lo rompa sin darse cuenta:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Test\nvoid conEntityGraphHaceUnaSola() {\n  tareas.findAllByOrderById().forEach(tarea -> tarea.getResponsable().getNombre());\n\n  assertThat(medidas.getPrepareStatementCount()).isEqualTo(1);\n}",
+      "archivo": "ConsultasTest.java"
+    },
+    { "tipo": "texto", "md": "**Cómo detectarlo:** poné `spring.jpa.show-sql=true` mientras desarrollás y mirá cuántas líneas salen por pedido. Si crecen con los datos, es N+1." },
+    { "tipo": "nota", "variante": "error-comun", "md": "`@ManyToOne` es `EAGER` por defecto: trae siempre al responsable, aunque no lo uses, y con `findAll()` también hace N+1. Poné `LAZY` siempre y pedí lo que necesites en cada consulta." },
+    { "tipo": "nota", "variante": "error-comun", "md": "`LazyInitializationException: could not initialize proxy`: se usó una relación `LAZY` cuando la transacción ya había terminado. Armá el DTO **dentro** del servicio." },
+    { "tipo": "nota", "variante": "dato", "md": "Existe el otro lado, `@OneToMany List<Tarea>` en `Usuario`. No lo agregues por las dudas: para las tareas de alguien alcanza un `findByResponsableEmail`, que además se puede paginar." }
+  ],
+  "recursos": {
+    "video": { "id": "T3zUdZGe7mk", "titulo": "El problema N+1 explicado", "canal": "TheDebugDuck", "inicio": 0, "fin": 443, "idioma": "es" },
+    "docs": [
+      { "titulo": "Spring Data JPA: EntityGraph", "url": "https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html" },
+      { "titulo": "Hibernate: asociaciones", "url": "https://docs.hibernate.org/orm/7.1/introduction/html_single/" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Un comentario pertenece a una tarea y tiene un autor. Completá la relación y la consulta que trae los comentarios con su autor en un solo viaje a la base.",
+    "lenguaje": "java",
+    "archivo": "Comentario.java",
+    "plantilla": "@Entity\npublic class Comentario {\n  @Id\n  @GeneratedValue(strategy = GenerationType.IDENTITY)\n  private Long id;\n\n  @{{0}}(fetch = FetchType.{{1}})\n  @{{2}}(name = \"autor_id\")\n  private Usuario autor;\n}\n\npublic interface ComentarioRepository extends JpaRepository<Comentario, Long> {\n\n  @{{3}}(attributePaths = \"{{4}}\")\n  List<Comentario> findByTareaId(Long tareaId);\n}",
+    "huecos": [
+      {
+        "respuestas": [
+          "ManyToOne"
+        ],
+        "ancho": 10
+      },
+      {
+        "respuestas": [
+          "LAZY"
+        ],
+        "ancho": 5
+      },
+      {
+        "respuestas": [
+          "JoinColumn"
+        ],
+        "ancho": 11
+      },
+      {
+        "respuestas": [
+          "EntityGraph"
+        ],
+        "ancho": 12
+      },
+      {
+        "respuestas": [
+          "autor"
+        ],
+        "ancho": 6
+      }
+    ],
+    "pistas": [
+      "Muchos comentarios, un autor. La anotación se lee desde la clase en la que estás.",
+      "En `attributePaths` va el nombre del campo de Java, no el de la columna."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Con `spring.jpa.show-sql=true`, creá tres tareas con responsables distintos y listalas con y sin `@EntityGraph`." }
+      ],
+      "resultadoEsperado": "Sin @EntityGraph hay una consulta por cada responsable. Con @EntityGraph, una sola."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "Un listado de 50 tareas de 50 personas hace 51 consultas. ¿Qué es?",
+      "opciones": [
+        { "texto": "Lo normal en JPA.", "correcta": false, "explicacion": "Es común, pero se puede evitar." },
+        { "texto": "N+1: una por la lista y una más por cada responsable.", "correcta": true, "explicacion": "Se arregla trayendo todo en una consulta." },
+        { "texto": "Un error de la base.", "correcta": false, "explicacion": "La base responde lo que le piden." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué hace `FetchType.LAZY`?",
+      "opciones": [
+        { "texto": "No trae la relación hasta que se usa.", "correcta": true, "explicacion": "Y en cada consulta decidís si la querés de entrada." },
+        { "texto": "Hace más lenta la consulta.", "correcta": false, "explicacion": "La hace más liviana." },
+        { "texto": "Borra los datos relacionados.", "correcta": false, "explicacion": "No tiene nada que ver con borrar." }
+      ]
+    },
+    {
+      "pregunta": "Aparece `LazyInitializationException`. ¿Cuál es la causa típica?",
+      "opciones": [
+        { "texto": "Se usó una relación después de terminar la transacción.", "correcta": true, "explicacion": "Convertí a DTO dentro del servicio." },
+        { "texto": "Falta un índice en la tabla.", "correcta": false, "explicacion": "Eso la haría lenta, no la haría fallar." },
+        { "texto": "La base está apagada.", "correcta": false, "explicacion": "El error sería de conexión." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "tests-del-controlador",
+  "titulo": "Probar la web sin levantar todo",
+  "minutos": 12,
+  "objetivo": "probar rutas, códigos, JSON y permisos con `@WebMvcTest` y `MockMvcTester`.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Los tests del servicio no ven si la ruta está bien escrita, si el JSON dice `en-curso` o si falta `@Valid`. Para eso está `@WebMvcTest`: levanta **solo la parte web**, con un controlador y un servicio falso." },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@WebMvcTest(TareaController.class)\n@Import({ConfiguracionSeguridad.class, ConfiguracionJwt.class})\nclass TareaControllerTest {\n\n  @Autowired MockMvcTester mvc;\n  @MockitoBean TareaService servicio;",
+      "archivo": "TareaControllerTest.java"
+    },
+    { "tipo": "lista", "items": [ "`MockMvcTester` hace pedidos sin abrir un puerto.", "`@MockitoBean` pone un servicio falso en lugar del verdadero.", "`@Import` suma nuestras reglas de seguridad: `@WebMvcTest` no carga las clases `@Configuration` comunes." ] },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Test\nvoid listaLasTareas() {\n  given(servicio.listar(null))\n      .willReturn(List.of(new TareaRespuesta(1L, \"Dockerizar el front\", null, EstadoTarea.EN_CURSO, \"Ana Gómez\")));\n\n  assertThat(mvc.get().uri(\"/api/tareas\").with(jwt()))\n      .hasStatusOk()\n      .bodyJson()\n      .extractingPath(\"$[0].estado\")\n      .isEqualTo(\"en-curso\");\n}",
+      "archivo": "TareaControllerTest.java"
+    },
+    { "tipo": "texto", "md": "`with(jwt())` simula un token válido. `$[0].estado` es un camino dentro del JSON: el campo `estado` del primer elemento." },
+    { "tipo": "texto", "md": "**La validación**, con el mensaje que va a leer el front:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Test\nvoid rechazaUnTituloVacio() {\n  assertThat(mvc.post().uri(\"/api/tareas\").with(jwt())\n          .contentType(MediaType.APPLICATION_JSON)\n          .content(\"\"\"\n              { \"titulo\": \"\" }\n              \"\"\"))\n      .hasStatus(HttpStatus.BAD_REQUEST)\n      .bodyJson()\n      .extractingPath(\"$.campos.titulo\")\n      .isEqualTo(\"El título es obligatorio\");\n}",
+      "archivo": "TareaControllerTest.java"
+    },
+    { "tipo": "texto", "md": "Las tres comillas son un **bloque de texto**: varias líneas sin escapar las comillas de adentro." },
+    { "tipo": "texto", "md": "**Y que la puerta esté cerrada:**" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Test\nvoid sinTokenResponde401() {\n  assertThat(mvc.get().uri(\"/api/tareas\")).hasStatus(HttpStatus.UNAUTHORIZED);\n}",
+      "archivo": "TareaControllerTest.java"
+    },
+    { "tipo": "texto", "md": "Para un rol en particular: `jwt().authorities(new SimpleGrantedAuthority(\"ROLE_ADMIN\"))`." },
+    { "tipo": "nota", "variante": "version", "md": "En Spring Boot 4 se usa `@MockitoBean`. `@MockBean`, que está en casi todos los tutoriales, se sacó. También vas a ver `mockMvc.perform(get(...)).andExpect(status().isOk())`: sigue andando, es la forma anterior de escribir lo mismo." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Si olvidás `with(jwt())`, el test da 401 y parece que la ruta está mal. Leé el código de la respuesta antes de tocar el controlador." }
+  ],
+  "recursos": {
+    "docs": [
+      { "titulo": "Spring Boot: tests de aplicaciones", "url": "https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html" },
+      { "titulo": "Spring: MockMvc con AssertJ", "url": "https://docs.spring.io/spring-framework/reference/testing/mockmvc/assertj.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Probá que pedir una tarea que no existe responde `404` y explica cuál.",
+    "lenguaje": "java",
+    "archivo": "TareaControllerTest.java",
+    "plantilla": "@{{0}}(TareaController.class)\n@Import({ConfiguracionSeguridad.class, ConfiguracionJwt.class})\nclass TareaControllerTest {\n\n  @Autowired {{1}} mvc;\n  @{{2}} TareaService servicio;\n\n  @Test\n  void avisaSiNoExiste() {\n    given(servicio.obtener(99L)).willThrow(new TareaNoEncontrada(99L));\n\n    assertThat(mvc.get().uri(\"/api/tareas/99\").with({{3}}()))\n        .hasStatus(HttpStatus.{{4}})\n        .bodyJson()\n        .extractingPath(\"{{5}}\")\n        .isEqualTo(\"No existe la tarea 99\");\n  }\n}",
+    "huecos": [
+      {
+        "respuestas": [
+          "WebMvcTest"
+        ],
+        "ancho": 11
+      },
+      {
+        "respuestas": [
+          "MockMvcTester"
+        ],
+        "ancho": 14
+      },
+      {
+        "respuestas": [
+          "MockitoBean"
+        ],
+        "ancho": 12
+      },
+      {
+        "respuestas": [
+          "jwt"
+        ],
+        "ancho": 4
+      },
+      {
+        "respuestas": [
+          "NOT_FOUND"
+        ],
+        "ancho": 10
+      },
+      {
+        "respuestas": [
+          "$.detail"
+        ],
+        "ancho": 9
+      }
+    ],
+    "pistas": [
+      "El mensaje de un `ProblemDetail` está en el campo `detail`, en la raíz del JSON.",
+      "Hace falta un token simulado, o la respuesta es 401 antes de llegar al controlador."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Escribí estos tests en tu proyecto. Después sacale `@Valid` al controlador y corré de nuevo." }
+      ],
+      "resultadoEsperado": "Sin @Valid falla rechazaUnTituloVacio, que es justo para lo que está."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué levanta `@WebMvcTest(TareaController.class)`?",
+      "opciones": [
+        { "texto": "Solo la parte web de ese controlador.", "correcta": true, "explicacion": "Sin base ni servicios de verdad: arranca rápido." },
+        { "texto": "La aplicación entera.", "correcta": false, "explicacion": "Eso es `@SpringBootTest`." },
+        { "texto": "Un navegador.", "correcta": false, "explicacion": "No hay navegador ni puerto." }
+      ]
+    },
+    {
+      "pregunta": "¿Qué error encuentra este test que el del servicio no ve?",
+      "opciones": [
+        { "texto": "Que falta `@Valid` en el controlador.", "correcta": true, "explicacion": "El servicio no pasa por la validación del pedido." },
+        { "texto": "Que una regla del servicio está mal.", "correcta": false, "explicacion": "El servicio acá es falso." },
+        { "texto": "Que la consulta SQL está mal.", "correcta": false, "explicacion": "No hay base." }
+      ]
+    },
+    {
+      "pregunta": "Copiaste un test con `@MockBean` y no compila en Spring Boot 4. ¿Qué hacés?",
+      "opciones": [
+        { "texto": "Vuelvo a Spring Boot 3.", "correcta": false, "explicacion": "Alcanza con cambiar la anotación y el import." },
+        { "texto": "Uso `@Mock`.", "correcta": false, "explicacion": "Crea el falso, pero no lo pone en Spring." },
+        { "texto": "Lo cambio por `@MockitoBean`.", "correcta": true, "explicacion": "Hace lo mismo y ahora vive en Spring Framework." }
+      ]
+    }
+  ]
+}

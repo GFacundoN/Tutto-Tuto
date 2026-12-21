@@ -1,0 +1,128 @@
+{
+  "id": "entidades",
+  "titulo": "Guardar en una base: entidades JPA",
+  "minutos": 13,
+  "objetivo": "convertir una clase en una tabla con JPA y entender quién hace cada cosa.",
+  "explicacion": [
+    { "tipo": "texto", "md": "Hasta ahora, al reiniciar se pierden las tareas. Es hora de una base de datos. Los nombres que vas a escuchar:" },
+    { "tipo": "lista", "items": [ "**JPA**: el estándar de Java para guardar objetos en tablas. Son las anotaciones.", "**Hibernate**: el programa que lo cumple. Escribe y corre el SQL.", "**Spring Data JPA**: lo que agrega Spring para no escribir casi nada de código de acceso a datos." ] },
+    { "tipo": "texto", "md": "Sumá dos dependencias al `pom.xml`:" },
+    { "tipo": "codigo", "lenguaje": "xml", "codigo": "<dependency>\n\t<groupId>org.springframework.boot</groupId>\n\t<artifactId>spring-boot-starter-data-jpa</artifactId>\n</dependency>\n<dependency>\n\t<groupId>com.h2database</groupId>\n\t<artifactId>h2</artifactId>\n\t<scope>runtime</scope>\n</dependency>", "archivo": "pom.xml" },
+    { "tipo": "texto", "md": "**H2** es una base chica que corre adentro de la app: no hay que instalar nada y arranca vacía cada vez. Sirve para aprender y para los tests. En producción va PostgreSQL o MySQL, y tu código no cambia." },
+    { "tipo": "codigo", "lenguaje": "properties", "codigo": "spring.datasource.url=jdbc:h2:mem:tareas\nspring.jpa.open-in-view=false", "archivo": "application.properties" },
+    { "tipo": "texto", "md": "Una **entidad** es una clase que se guarda en una tabla. Cada objeto es una fila:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "@Entity\n@Table(name = \"tareas\")\npublic class Tarea {\n\n  @Id\n  @GeneratedValue(strategy = GenerationType.IDENTITY)\n  private Long id;\n\n  @Column(nullable = false, length = 80)\n  private String titulo;\n\n  private String descripcion;\n\n  @Enumerated(EnumType.STRING)\n  private EstadoTarea estado = EstadoTarea.PENDIENTE;\n\n  protected Tarea() {} // lo usa JPA",
+      "archivo": "Tarea.java"
+    },
+    { "tipo": "lista", "items": [ "`@Id` y `@GeneratedValue`: la clave primaria, que la pone la base.", "`@Enumerated(EnumType.STRING)`: guarda `EN_CURSO` como texto.", "El constructor vacío lo usa Hibernate cuando lee una fila. Es `protected` para que el resto de la app use el otro, que pide los datos obligatorios." ] },
+    { "tipo": "texto", "md": "Una entidad **no es un record**: Hibernate necesita poder cambiar sus campos." },
+    { "tipo": "texto", "md": "La entidad puede cuidar sus propias reglas. En vez de un `setEstado` que acepta cualquier cosa:" },
+    {
+      "tipo": "codigo",
+      "lenguaje": "java",
+      "codigo": "public void moverA(EstadoTarea nuevo) {\n  if (nuevo == EstadoTarea.HECHA && responsable == null) {\n    throw new TareaSinResponsable(id);\n  }\n  this.estado = nuevo;\n}",
+      "archivo": "Tarea.java"
+    },
+    { "tipo": "texto", "md": "Nadie puede cerrar una tarea sin responsable, se llame desde donde se llame." },
+    { "tipo": "nota", "variante": "error-comun", "md": "Sin `EnumType.STRING` se guarda el **número de orden** (0, 1, 2). El día que alguien agrega un estado en el medio, todas las tareas viejas cambian de estado sin que nadie las toque." },
+    { "tipo": "nota", "variante": "version", "md": "En ejemplos viejos los imports son `javax.persistence`. Desde Spring Boot 3 son `jakarta.persistence`. Si copiás código y no compila, mirá eso primero." },
+    { "tipo": "nota", "variante": "dato", "md": "`spring.jpa.open-in-view=false` cierra la conexión cuando termina el servicio y no cuando termina la respuesta. Spring avisa al arrancar si no lo definís. Con `false`, los problemas de consultas aparecen temprano." }
+  ],
+  "recursos": {
+    "video": { "id": "ppDv4N5A31E", "titulo": "¿Qué es JPA?", "canal": "TodoCode", "inicio": 0, "fin": 433, "idioma": "es" },
+    "docs": [
+      { "titulo": "Spring: acceder a datos con JPA", "url": "https://spring.io/guides/gs/accessing-data-jpa" },
+      { "titulo": "Spring Boot: bases de datos SQL", "url": "https://docs.spring.io/spring-boot/reference/data/sql.html" }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "enunciado": "Creá la entidad `Etiqueta` (urgente, bug, idea), con un nombre obligatorio de hasta 30 letras y un tipo que se guarda como texto.",
+    "lenguaje": "java",
+    "archivo": "Etiqueta.java",
+    "plantilla": "@{{0}}\n@Table(name = \"etiquetas\")\npublic class Etiqueta {\n\n  @{{1}}\n  @{{2}}(strategy = GenerationType.IDENTITY)\n  private Long id;\n\n  @Column(nullable = {{3}}, length = {{4}})\n  private String nombre;\n\n  @Enumerated(EnumType.{{5}})\n  private TipoEtiqueta tipo;\n\n  {{6}} Etiqueta() {}\n\n  public Etiqueta(String nombre, TipoEtiqueta tipo) {\n    this.nombre = nombre;\n    this.tipo = tipo;\n  }\n}",
+    "huecos": [
+      {
+        "respuestas": [
+          "Entity"
+        ],
+        "ancho": 7
+      },
+      {
+        "respuestas": [
+          "Id"
+        ],
+        "ancho": 4
+      },
+      {
+        "respuestas": [
+          "GeneratedValue"
+        ],
+        "ancho": 15
+      },
+      {
+        "respuestas": [
+          "false"
+        ],
+        "ancho": 6
+      },
+      {
+        "respuestas": [
+          "30"
+        ],
+        "ancho": 4
+      },
+      {
+        "respuestas": [
+          "STRING"
+        ],
+        "ancho": 7
+      },
+      {
+        "respuestas": [
+          "protected"
+        ],
+        "ancho": 10
+      }
+    ],
+    "pistas": [
+      "La clase, la clave primaria y el valor que pone la base tienen una anotación cada uno.",
+      "El constructor vacío existe solo para JPA, así que no hace falta que sea público."
+    ],
+    "local": {
+      "pasos": [
+        { "tipo": "texto", "md": "Pasá tu `Tarea` de record a entidad, agregá las dependencias y corré la app con `spring.jpa.show-sql=true` en `application.properties`." }
+      ],
+      "resultadoEsperado": "En la consola aparece un \"create table tareas (...)\": con H2 y sin migraciones, Hibernate arma la tabla sola."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué relación hay entre JPA y Hibernate?",
+      "opciones": [
+        { "texto": "JPA es el estándar y Hibernate, el que lo hace funcionar.", "correcta": true, "explicacion": "Usás anotaciones de JPA y trabaja Hibernate." },
+        { "texto": "Son dos bases de datos.", "correcta": false, "explicacion": "Ninguna guarda datos: hablan con la base." },
+        { "texto": "Hibernate es la versión vieja de JPA.", "correcta": false, "explicacion": "Se usan juntos." }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué `@Enumerated(EnumType.STRING)`?",
+      "opciones": [
+        { "texto": "Para que el JSON salga en minúsculas.", "correcta": false, "explicacion": "Eso lo hace `@JsonValue`." },
+        { "texto": "Para guardar el nombre y no su posición.", "correcta": true, "explicacion": "La posición cambia si se reordena el enum." },
+        { "texto": "Porque la base no acepta números.", "correcta": false, "explicacion": "Los acepta, y ese es el problema." }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué la entidad no es un record?",
+      "opciones": [
+        { "texto": "Hibernate necesita un constructor vacío y poder cambiar los campos.", "correcta": true, "explicacion": "Los DTO, que solo llevan datos, sí son records." },
+        { "texto": "Los records no aceptan anotaciones.", "correcta": false, "explicacion": "Las aceptan: se usan para validar." },
+        { "texto": "Es solo una costumbre.", "correcta": false, "explicacion": "Con un record no funciona." }
+      ]
+    }
+  ]
+}
