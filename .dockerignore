@@ -1,0 +1,10 @@
+# Lo que no hace falta para armar la imagen de la web (la del servidor usa su propia carpeta).
+**
+!motor
+!contenido
+!despliegue/Caddyfile
+motor/node_modules
+motor/dist
+motor/.angular
+motor/public/contenido
+motor/public/vendor
