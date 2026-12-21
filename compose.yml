@@ -8,6 +8,10 @@ x-comun: &comun
       max-size: 10m
       max-file: "3"
 
+# Vincula las imágenes con el repositorio: sin esto, ghcr.io no deja que Actions las publique.
+x-etiquetas: &etiquetas
+  org.opencontainers.image.source: https://github.com/GFacundoN/Tutto-Tuto
+
 services:
   web:
     <<: *comun
@@ -15,6 +19,7 @@ services:
     build:
       context: .
       dockerfile: despliegue/web.Dockerfile
+      labels: *etiquetas
     environment:
       DOMINIO: ${DOMINIO:?falta DOMINIO en .env}
     ports:
@@ -30,7 +35,9 @@ services:
   servidor:
     <<: *comun
     image: ghcr.io/gfacundon/tutto-tuto-servidor:latest
-    build: ./servidor
+    build:
+      context: ./servidor
+      labels: *etiquetas
     environment:
       BASE_URL: jdbc:postgresql://base:5432/tutto
       BASE_CLAVE: ${BASE_CLAVE:?falta BASE_CLAVE en .env}
