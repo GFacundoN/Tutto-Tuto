@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: tutto-tuto
+  datasource:
+    url: ${BASE_URL:jdbc:postgresql://localhost:5432/tutto}
+    username: ${BASE_USUARIO:tutto}
+    password: ${BASE_CLAVE:tutto}
+    hikari:
+      maximum-pool-size: 5
+  session:
+    # Mientras alguien va y vuelve del proveedor. Al ingresar pasa a tutto.duracion-sesion.
+    timeout: 30m
+    jdbc:
+      initialize-schema: never # las tablas las crea Flyway
+
+server:
+  port: 8080
+  shutdown: graceful
+  # Detrás de Caddy: usa X-Forwarded-* para saber que afuera es https y armar bien la vuelta del OAuth.
+  forward-headers-strategy: framework
+  servlet:
+    session:
+      cookie:
+        name: sesion
+        http-only: true
+        # lax y no strict: la vuelta desde Google o GitHub llega desde otro sitio y necesita la cookie.
+        same-site: lax
+        max-age: 90d
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+tutto:
+  # Días sin usar la cuenta hasta que hay que volver a ingresar.
+  duracion-sesion: 30d
+  # Un proveedor sin id queda apagado y su botón no aparece.
+  google:
+    id: ${GOOGLE_ID:}
+    secreto: ${GOOGLE_SECRETO:}
+  github:
+    id: ${GITHUB_ID:}
+    secreto: ${GITHUB_SECRETO:}
