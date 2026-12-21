@@ -1,0 +1,133 @@
+:host {
+  display: contents;
+}
+
+.ingresar {
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  white-space: nowrap;
+}
+.ingresar svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+@media (max-width: 760px) {
+  .ingresar {
+    width: 44px;
+    padding: 0;
+  }
+  .ingresar span {
+    display: none;
+  }
+}
+
+.foto {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--borde-control);
+  border-radius: 50%;
+  background: none;
+  color: var(--tinta);
+  cursor: pointer;
+}
+.foto img,
+.inicial {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.inicial {
+  display: grid;
+  place-items: center;
+  background: var(--acento-suave);
+  color: var(--acento);
+  font-weight: 700;
+}
+.punto {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--fondo);
+  border-radius: 50%;
+  background: #f59e0b;
+}
+
+[popover] {
+  /* Debajo de la barra y alineado con su borde derecho. */
+  inset: calc(76px + env(safe-area-inset-top)) max(var(--gutter), (100vw - var(--ancho-pagina)) / 2) auto auto;
+  width: min(320px, 100vw - 2 * var(--gutter));
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  color: var(--tinta);
+  box-shadow: var(--sombra);
+}
+.titulo {
+  margin: 0 0 4px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.detalle,
+.error {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  color: var(--tinta-suave);
+}
+.error {
+  color: var(--error);
+}
+.opcion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  border: 1px solid var(--borde-control);
+  border-radius: 999px;
+  background: none;
+  color: var(--tinta);
+  font: 600 0.95rem var(--fuente-texto);
+  text-decoration: none;
+  cursor: pointer;
+}
+.opcion:hover {
+  background: color-mix(in oklab, var(--tinta) 6%, transparent);
+}
+.opcion:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.chico {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 8px 0 -8px;
+  font-size: 0.88rem;
+  color: var(--tinta-suave);
+}
+
+/* Adentro de un curso la barra tiene más cosas: queda solo el ícono para que entre el nombre del curso. */
+@media (max-width: 1360px) {
+  :host-context(.con-curso) .ingresar {
+    width: 44px;
+    padding: 0;
+  }
+  :host-context(.con-curso) .ingresar span {
+    display: none;
+  }
+}

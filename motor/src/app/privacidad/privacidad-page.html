@@ -1,0 +1,53 @@
+<article>
+  <h1>Privacidad</h1>
+
+  <h2>Sin cuenta</h2>
+  <p>
+    Tu progreso se guarda solo en tu navegador. Si borrás los datos del sitio, se pierde.
+  </p>
+
+  @if (cuenta.disponible) {
+    <h2>Con cuenta</h2>
+    <p>Si ingresás con Google o GitHub, guardamos en nuestro servidor:</p>
+    <ul>
+      <li>el nombre y la foto públicos de esa cuenta, y su número de identificación;</li>
+      <li>tu progreso: lecciones, XP, días de práctica, repasos y el recorrido que elegiste.</li>
+    </ul>
+    <p>
+      No pedimos tu correo, no vemos tu contraseña y no guardamos permisos para usar tu cuenta de Google o GitHub. No
+      vendemos ni compartimos estos datos.
+    </p>
+    <p>Usamos dos cookies, las necesarias para mantener tu sesión abierta y protegerla. No hay cookies de publicidad.</p>
+  }
+
+  <h2>Servicios de terceros</h2>
+  <p>
+    Los videos son de YouTube, algunos ejercicios se abren en StackBlitz y las tipografías vienen de Google Fonts. Al
+    usarlos, esos servicios reciben tu dirección IP y aplican sus propias políticas.
+  </p>
+
+  @if (cuenta.usuario()) {
+    <section>
+      <h2>Borrar tu cuenta</h2>
+      <p>
+        Se borran del servidor tu cuenta y todo tu progreso. No se puede deshacer. En este navegador te queda una copia
+        del progreso.
+      </p>
+      @if (error()) {
+        <p class="error" role="alert">No pudimos borrar la cuenta. Revisá la conexión y probá de nuevo.</p>
+      }
+      @if (confirmando()) {
+        <div class="botones">
+          <button type="button" class="boton peligro" (click)="borrar()" [disabled]="borrando()">
+            {{ borrando() ? 'Borrando…' : 'Sí, borrar todo' }}
+          </button>
+          <button type="button" class="boton boton-secundario" (click)="confirmando.set(false)" [disabled]="borrando()">
+            Cancelar
+          </button>
+        </div>
+      } @else {
+        <button type="button" class="boton boton-secundario" (click)="confirmando.set(true)">Borrar mi cuenta</button>
+      }
+    </section>
+  }
+</article>

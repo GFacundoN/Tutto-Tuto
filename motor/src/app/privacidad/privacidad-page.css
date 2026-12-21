@@ -1,0 +1,31 @@
+article {
+  max-width: var(--ancho-lectura);
+  margin-inline: auto;
+  padding: 40px var(--gutter);
+}
+h1 {
+  margin: 0 0 8px;
+  font-size: var(--t-5);
+}
+h2 {
+  margin: 32px 0 8px;
+  font-size: var(--t-2);
+}
+section {
+  margin-top: 40px;
+  padding-top: 8px;
+  border-top: 1px solid var(--borde);
+}
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.peligro {
+  border: 1px solid var(--error);
+  background: var(--error-fondo);
+  color: var(--error);
+}
+.error {
+  color: var(--error);
+}

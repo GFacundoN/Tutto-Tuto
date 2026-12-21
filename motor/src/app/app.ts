@@ -5,8 +5,10 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter } from 'rxjs';
 import { claveDe, leer } from './core/almacenamiento';
 import { CursoResumen } from './core/contenido/modelos';
+import { Cuenta } from './core/cuenta/cuenta';
 import { CursoActual } from './core/curso-actual';
 import { Progreso } from './core/progreso/progreso';
+import { MenuCuenta } from './shared/menu-cuenta/menu-cuenta';
 import { SelectorTema } from './shared/selector-tema/selector-tema';
 
 // @Component: convierte una clase en un componente (una pieza de interfaz).
@@ -17,7 +19,7 @@ import { SelectorTema } from './shared/selector-tema/selector-tema';
 //   no afecta a otros componentes).
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, SelectorTema],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, MenuCuenta, SelectorTema],
   templateUrl: './app.html',
   styleUrl: './app.css',
   // host: atributos y eventos de la propia etiqueta <app-root>. Escape cierra el menú en celular.
@@ -26,6 +28,7 @@ import { SelectorTema } from './shared/selector-tema/selector-tema';
 export class App {
   protected readonly cursoActual = inject(CursoActual);
   protected readonly progreso = inject(Progreso);
+  protected readonly cuenta = inject(Cuenta);
   private readonly router = inject(Router);
 
   // "protected": el template puede leerlo, pero no queda expuesto como API pública de la clase.

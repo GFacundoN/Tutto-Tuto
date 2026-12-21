@@ -11,6 +11,11 @@ export const routes: Routes = [
     loadComponent: () => import('./catalogo/catalogo-page').then((m) => m.CatalogoPage),
   },
   {
+    path: 'privacidad',
+    title: 'Privacidad',
+    loadComponent: () => import('./privacidad/privacidad-page').then((m) => m.PrivacidadPage),
+  },
+  {
     // :cursoId es un parámetro: /angular, /docker, etc.
     path: ':cursoId',
     // Este guard no bloquea nada: registra qué curso se está viendo para que el resto
