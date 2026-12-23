@@ -38,3 +38,5 @@ Si tocás el Git del navegador (`motor/src/app/ejercicios/git/`), corré tambié
 ## El pull request
 
 Uno por tema y chico. Contá qué cambia y cómo lo probaste.
+
+Lo que sumes queda bajo la misma [licencia MIT](LICENSE) que el resto del proyecto.

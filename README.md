@@ -59,3 +59,9 @@ El build arma una página por lección para los buscadores. Las direcciones comp
 Cada push a `main` valida el contenido (incluido correr en PostgreSQL cada ejemplo y ejercicio de SQL), corre los tests y publica en GitHub Pages (`.github/workflows/publicar.yml`).
 
 En paralelo, `.github/workflows/servidor.yml` prueba la API, levanta todo con Docker y publica las imágenes que usa el servidor.
+
+## Licencia
+
+El código y las lecciones están bajo la [licencia MIT](LICENSE): podés usarlos, modificarlos y compartirlos mientras mantengas el aviso de copyright.
+
+Los logos de los cursos son marcas de sus dueños, y los videos enlazados son de sus autores. La licencia no los incluye.
