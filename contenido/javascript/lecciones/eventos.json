@@ -1,0 +1,187 @@
+{
+  "id": "eventos",
+  "titulo": "Responder a la persona",
+  "minutos": 11,
+  "objetivo": "hacer que la página reaccione a clics, teclas y cambios.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Un **evento** es algo que pasó: un clic, una tecla, un cambio en un campo. Con `addEventListener` decís qué función corre cuando pase:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const boton = document.querySelector('button');\nconst cuenta = document.querySelector('#cuenta');\nlet cantidad = 0;\n\nboton.addEventListener('click', () => {\n  cantidad++;\n  cuenta.textContent = cantidad;\n});",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<button>Agregar</button>\n<p>En el carrito: <strong id=\"cuenta\">0</strong></p>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "Tocá el botón en la vista previa. El programa ya terminó de correr, pero la función queda **esperando**. La función recibe un objeto con los datos del evento:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const campo = document.querySelector('input');\nconst eco = document.querySelector('p');\n\ncampo.addEventListener('input', (evento) => {\n  eco.textContent = `Buscás: ${evento.target.value}`;\n});\n\ncampo.addEventListener('keydown', (evento) => {\n  if (evento.key === 'Escape') {\n    campo.value = '';\n    eco.textContent = '';\n  }\n});",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<label>Buscar <input></label>\n<p></p>"
+      }
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`evento.target`: el elemento donde pasó.",
+        "`evento.key`: qué tecla fue.",
+        "`evento.preventDefault()`: cancela lo que el navegador haría solo, como enviar el formulario."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "Los que más vas a usar son `click`, `input` (cada letra), `change` (al terminar), `submit`, `keydown` y `focus`. **Un solo oído para muchos.** Los eventos **suben**: un clic en un botón también le llega a la lista que lo contiene. En vez de poner uno por botón, escuchás en el padre y preguntás de dónde vino:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "document.querySelector('ul').addEventListener('click', (evento) => {\n  const boton = evento.target.closest('button');\n  if (!boton) return;\n  console.log('Quitar', boton.dataset.id);\n  boton.closest('li').remove();\n});",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<ul>\n  <li>Yerba <button data-id=\"1\">Quitar</button></li>\n  <li>Termo <button data-id=\"2\">Quitar</button></li>\n</ul>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "`closest` busca hacia arriba el primero que coincide. Se llama **delegación**, y tiene una ventaja grande: funciona también con los elementos que agregues después."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "`boton.addEventListener('click', sumar())` corre `sumar` en ese momento y no con el clic. Va **sin paréntesis**: `addEventListener('click', sumar)`."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "Escuchá `click` en un `button` de verdad. Funciona con mouse, con el dedo y con Enter, sin escribir nada más."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "koiPxFFiqJ4",
+      "titulo": "JavaScript para Manipulación del DOM - Curso con Proyectos",
+      "canal": "freeCodeCamp Español",
+      "inicio": 8246,
+      "fin": 10728,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Introducción a los eventos",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events"
+      },
+      {
+        "titulo": "javascript.info: Delegación de eventos",
+        "url": "https://es.javascript.info/event-delegation"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Hacé funcionar el contador: `+` suma uno, `−` resta uno pero **nunca baja de 0**, y con la cantidad en 0 el botón `−` tiene que estar deshabilitado.",
+    "archivos": {
+      "index.html": "<button id=\"menos\" disabled>−</button>\n<output id=\"cantidad\">0</output>\n<button id=\"mas\">+</button>",
+      "app.js": "const menos = document.querySelector('#menos');\nconst mas = document.querySelector('#mas');\nconst salidaCantidad = document.querySelector('#cantidad');\nlet cantidad = 0;\n\nfunction mostrar() {\n  salidaCantidad.textContent = cantidad;\n}"
+    },
+    "solucion": {
+      "app.js": "const menos = document.querySelector('#menos');\nconst mas = document.querySelector('#mas');\nconst salidaCantidad = document.querySelector('#cantidad');\nlet cantidad = 0;\n\nfunction mostrar() {\n  salidaCantidad.textContent = cantidad;\n  menos.disabled = cantidad === 0;\n}\n\nmas.addEventListener('click', () => {\n  cantidad++;\n  mostrar();\n});\n\nmenos.addEventListener('click', () => {\n  cantidad = Math.max(0, cantidad - 1);\n  mostrar();\n});"
+    },
+    "soloLectura": [
+      "index.html"
+    ],
+    "comprobaciones": [
+      {
+        "prueba": "(clic('#mas'), clic('#mas'), buscar('#cantidad').textContent.trim() === '2')",
+        "mensaje": "Dos clics en + tienen que dar 2."
+      },
+      {
+        "prueba": "!buscar('#menos').disabled",
+        "mensaje": "Con cantidad mayor a 0, el botón − tiene que estar habilitado."
+      },
+      {
+        "prueba": "(clic('#menos'), buscar('#cantidad').textContent.trim() === '1')",
+        "mensaje": "Un clic en − tiene que bajar a 1."
+      },
+      {
+        "prueba": "(clic('#menos'), buscar('#cantidad').textContent.trim() === '0' && buscar('#menos').disabled && (clic('#mas'), !buscar('#menos').disabled))",
+        "mensaje": "Al volver a 0, el botón − se deshabilita otra vez."
+      }
+    ],
+    "pistas": [
+      "En los dos clics: cambiás `cantidad` y llamás a `mostrar()`.",
+      "La regla del botón va en `mostrar`: `menos.disabled = cantidad === 0`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Cuál es correcta?",
+      "opciones": [
+        {
+          "texto": "`boton.addEventListener('click', guardar())`",
+          "correcta": false,
+          "explicacion": "La corre ahora."
+        },
+        {
+          "texto": "`boton.addEventListener('click', guardar)`",
+          "correcta": true,
+          "explicacion": "Se pasa la función, sin correrla."
+        },
+        {
+          "texto": "`boton.addEventListener('onclick', guardar)`",
+          "correcta": false,
+          "explicacion": "El evento se llama click."
+        }
+      ]
+    },
+    {
+      "pregunta": "Agregás elementos a una lista todo el tiempo. ¿Dónde escuchás los clics?",
+      "opciones": [
+        {
+          "texto": "En la lista, con delegación.",
+          "correcta": true,
+          "explicacion": "Sirve también para los que todavía no existen."
+        },
+        {
+          "texto": "En cada elemento, al cargar la página.",
+          "correcta": false,
+          "explicacion": "Los nuevos quedarían sin escuchar."
+        },
+        {
+          "texto": "En window, sin mirar el origen.",
+          "correcta": false,
+          "explicacion": "Hay que saber de dónde vino."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué hace `evento.preventDefault()` en un submit?",
+      "opciones": [
+        {
+          "texto": "Borra los campos.",
+          "correcta": false,
+          "explicacion": "Eso es form.reset()."
+        },
+        {
+          "texto": "Frena que el evento suba.",
+          "correcta": false,
+          "explicacion": "Eso es stopPropagation."
+        },
+        {
+          "texto": "Evita que el navegador envíe el formulario y recargue.",
+          "correcta": true,
+          "explicacion": "Así lo manejás vos."
+        }
+      ]
+    }
+  ]
+}

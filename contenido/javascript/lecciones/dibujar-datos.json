@@ -1,0 +1,194 @@
+{
+  "id": "dibujar-datos",
+  "titulo": "De los datos a la pantalla",
+  "minutos": 12,
+  "objetivo": "mostrar una lista desde los datos y volver a dibujarla cuando cambian.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Escribir el HTML de cada producto a mano no escala. La idea que usan todas las aplicaciones es esta: **los datos mandan**, y la pantalla se dibuja a partir de ellos."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const productos = [\n  { id: 1, nombre: 'Yerba', precio: 4200 },\n  { id: 2, nombre: 'Termo', precio: 28000 },\n];\n\nconst lista = document.querySelector('ul');\n\nfunction dibujar() {\n  lista.replaceChildren(\n    ...productos.map((p) => {\n      const li = document.createElement('li');\n      li.textContent = `${p.nombre}: $${p.precio}`;\n      return li;\n    }),\n  );\n}\n\ndibujar();\n\ndocument.querySelector('button').addEventListener('click', () => {\n  productos.push({ id: 3, nombre: 'Azúcar', precio: 1100 });\n  dibujar();\n});",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<ul></ul>\n<button>Agregar azúcar</button>"
+      }
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`document.createElement('li')` crea un elemento que todavía no está en la página.",
+        "`replaceChildren(...)` vacía la lista y pone los nuevos.",
+        "El clic no toca la pantalla: **cambia los datos y vuelve a dibujar**."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "Con más partes, conviene un molde. `<template>` es HTML que no se ve, listo para copiar:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const productos = [\n  { nombre: 'Yerba', precio: 4200 },\n  { nombre: 'Termo', precio: 28000 },\n];\nconst molde = document.querySelector('template');\n\nfor (const p of productos) {\n  const tarjeta = molde.content.cloneNode(true);\n  tarjeta.querySelector('h3').textContent = p.nombre;\n  tarjeta.querySelector('p').textContent = `$${p.precio}`;\n  document.querySelector('main').append(tarjeta);\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<main></main>\n<template>\n  <article>\n    <h3></h3>\n    <p></p>\n  </article>\n</template>",
+        "estilos.css": "article { border: 1px solid #ccc; padding: 4px 16px; margin-bottom: 8px; }"
+      }
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "`innerHTML` convierte un texto en HTML, y es la puerta de entrada más común para un ataque. Si el nombre de un producto o un comentario lo escribió una persona, puede traer código que corra en la pantalla de los demás. Con `textContent` siempre es texto."
+    },
+    {
+      "tipo": "texto",
+      "md": "Ejecutá este ejemplo: el \"nombre\" trae una imagen con código adentro."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const nombre = '<img src=\"\" onerror=\"console.log(\\'corrió código ajeno\\')\">';\n\ndocument.querySelector('#mal').innerHTML = nombre;\ndocument.querySelector('#bien').textContent = nombre;",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<p id=\"mal\"></p>\n<p id=\"bien\"></p>"
+      }
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "Esto de \"datos → dibujar\" es lo que hacen Angular y React por vos, sin volver a crear lo que no cambió. Entenderlo a mano es la mitad del camino para aprenderlos."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "koiPxFFiqJ4",
+      "titulo": "JavaScript para Manipulación del DOM - Curso con Proyectos",
+      "canal": "freeCodeCamp Español",
+      "inicio": 7259,
+      "fin": 8246,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: replaceChildren",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/replaceChildren"
+      },
+      {
+        "titulo": "MDN: El elemento template",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template"
+      },
+      {
+        "titulo": "MDN: Ataques XSS",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Completá `dibujar()`: un `li` por tarea con su texto, la clase `hecha` en las terminadas, y en `#faltan` cuántas quedan. Al tocar una tarea, tiene que cambiar entre hecha y pendiente.",
+    "archivos": {
+      "index.html": "<h1>Pendientes: <span id=\"faltan\"></span></h1>\n<ul></ul>",
+      "estilos.css": "li { cursor: pointer; }\n.hecha { text-decoration: line-through; color: gray; }",
+      "app.js": "const tareas = [\n  { id: 1, texto: 'Comprar yerba', hecha: false },\n  { id: 2, texto: 'Pagar la luz', hecha: true },\n  { id: 3, texto: 'Llamar a <Ana>', hecha: false },\n];\n\nconst lista = document.querySelector('ul');\n\nfunction dibujar() {\n  // un li por tarea, con data-id\n\n}\n\nlista.addEventListener('click', (evento) => {\n  // cambiar la tarea y volver a dibujar\n\n});\n\ndibujar();"
+    },
+    "solucion": {
+      "app.js": "const tareas = [\n  { id: 1, texto: 'Comprar yerba', hecha: false },\n  { id: 2, texto: 'Pagar la luz', hecha: true },\n  { id: 3, texto: 'Llamar a <Ana>', hecha: false },\n];\n\nconst lista = document.querySelector('ul');\n\nfunction dibujar() {\n  lista.replaceChildren(\n    ...tareas.map((t) => {\n      const li = document.createElement('li');\n      li.textContent = t.texto;\n      li.dataset.id = t.id;\n      li.classList.toggle('hecha', t.hecha);\n      return li;\n    }),\n  );\n  document.querySelector('#faltan').textContent = tareas.filter((t) => !t.hecha).length;\n}\n\nlista.addEventListener('click', (evento) => {\n  const li = evento.target.closest('li');\n  if (!li) return;\n  const tarea = tareas.find((t) => t.id === Number(li.dataset.id));\n  tarea.hecha = !tarea.hecha;\n  dibujar();\n});\n\ndibujar();"
+    },
+    "soloLectura": [
+      "index.html",
+      "estilos.css"
+    ],
+    "comprobaciones": [
+      {
+        "prueba": "todos('ul li').length === 3",
+        "mensaje": "Tiene que haber tres li, uno por tarea."
+      },
+      {
+        "prueba": "todos('ul li')[2]?.textContent.includes('Llamar a <Ana>')",
+        "mensaje": "El texto con < y > tiene que verse tal cual: usá textContent."
+      },
+      {
+        "prueba": "todos('ul li').map((l) => l.classList.contains('hecha')).join() === 'false,true,false' && buscar('#faltan').textContent.trim() === '2'",
+        "mensaje": "Solo la segunda empieza con la clase hecha, y faltan 2."
+      },
+      {
+        "prueba": "(clic('ul li:first-child'), buscar('ul li:first-child').classList.contains('hecha') && buscar('#faltan').textContent.trim() === '1')",
+        "mensaje": "Al tocar la primera, pasa a hecha y falta 1."
+      },
+      {
+        "prueba": "(clic('ul li:first-child'), !buscar('ul li:first-child').classList.contains('hecha') && buscar('#faltan').textContent.trim() === '2' && todos('ul li').length === 3)",
+        "mensaje": "Al tocarla otra vez, vuelve a pendiente, sin duplicar la lista."
+      }
+    ],
+    "pistas": [
+      "`li.classList.toggle('hecha', t.hecha)` pone la clase si el segundo dato es verdadero y la saca si no.",
+      "En el clic: `closest('li')`, buscás la tarea con ese `data-id`, das vuelta `hecha` y llamás a `dibujar()`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "La persona agrega un producto. ¿Qué hacés?",
+      "opciones": [
+        {
+          "texto": "Agregás el li y después, si hace falta, los datos.",
+          "correcta": false,
+          "explicacion": "Tarde o temprano quedan distintos."
+        },
+        {
+          "texto": "Lo sumás a los datos y volvés a dibujar.",
+          "correcta": true,
+          "explicacion": "La pantalla siempre refleja los datos."
+        },
+        {
+          "texto": "Recargás la página.",
+          "correcta": false,
+          "explicacion": "Se perdería lo que no esté guardado."
+        }
+      ]
+    },
+    {
+      "pregunta": "Un comentario escrito por alguien se muestra con `innerHTML`. ¿Qué riesgo hay?",
+      "opciones": [
+        {
+          "texto": "Puede traer código que corra en el navegador de los demás.",
+          "correcta": true,
+          "explicacion": "Se llama XSS."
+        },
+        {
+          "texto": "Que se vea sin acentos.",
+          "correcta": false,
+          "explicacion": "No tiene que ver."
+        },
+        {
+          "texto": "Ninguno, si es un sitio chico.",
+          "correcta": false,
+          "explicacion": "El tamaño no lo evita."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué hace `replaceChildren()` sin nada adentro?",
+      "opciones": [
+        {
+          "texto": "Da error.",
+          "correcta": false,
+          "explicacion": "Es válido."
+        },
+        {
+          "texto": "Deja todo igual.",
+          "correcta": false,
+          "explicacion": "Reemplaza por cero elementos."
+        },
+        {
+          "texto": "Vacía el elemento.",
+          "correcta": true,
+          "explicacion": "Lo reemplaza por nada."
+        }
+      ]
+    }
+  ]
+}

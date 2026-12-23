@@ -1,0 +1,165 @@
+{
+  "id": "primer-programa",
+  "titulo": "Tu primer programa",
+  "minutos": 9,
+  "objetivo": "guardar datos en variables, mostrarlos en la consola y leer un error sin asustarte.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Un programa es una lista de instrucciones. JavaScript las cumple de arriba abajo, una por una. `console.log` muestra algo en la **consola**, que acá aparece debajo del código:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const producto = 'Yerba';\nlet cantidad = 2;\n\nconsole.log(producto);\nconsole.log('Cantidad:', cantidad);\n\ncantidad = 3;\nconsole.log('Ahora hay', cantidad);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Una **variable** es un nombre para un dato. Hay dos formas de crearla:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "**`const`**: el nombre queda atado a ese dato y no se puede volver a asignar. Usala siempre que puedas.",
+        "**`let`**: se puede cambiar después. Para contadores y cosas que se van actualizando."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "variante": "version",
+      "md": "En código viejo vas a ver `var`. Hace algo parecido a `let`, con reglas más confusas. Hoy no se usa en código nuevo."
+    },
+    {
+      "tipo": "texto",
+      "md": "Los nombres van sin espacios y con mayúscula en cada palabra nueva: `precioFinal`, `cantidadDeProductos`. JavaScript distingue mayúsculas: `total` y `Total` son dos variables distintas. **Los errores te dicen dónde mirar.** Este programa se rompe. Ejecutalo y leé el mensaje:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const total = 4200;\nconsole.log('El total es', totla);\nconsole.log('Esta línea no llega a correr');",
+      "ejecutable": true,
+      "conErrores": true
+    },
+    {
+      "tipo": "texto",
+      "md": "`totla is not defined` quiere decir \"no existe nada con ese nombre\", y `línea 2` es dónde. Nueve de cada diez veces es un error de tipeo. Corregilo y volvé a ejecutar."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "Lo que va después de `//` es un **comentario**: JavaScript lo ignora. Sirve para explicar por qué hiciste algo."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "ivdTnPl1ND0",
+      "titulo": "Aprende JavaScript - Curso Completo desde Cero",
+      "canal": "freeCodeCamp Español",
+      "inicio": 483,
+      "fin": 1596,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Un primer acercamiento a JavaScript",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/A_first_splash"
+      },
+      {
+        "titulo": "javascript.info: Variables",
+        "url": "https://es.javascript.info/variables"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Este programa tiene dos errores: un nombre mal escrito y una variable que cambia pero se creó para no cambiar. Arreglalos para que muestre `Quedan 4 termos`.",
+    "archivos": {
+      "app.js": "const producto = 'termos';\nconst stock = 5;\n\nstock = stock - 1;\n\nconsole.log('Quedan', stock, prodcuto);"
+    },
+    "solucion": {
+      "app.js": "const producto = 'termos';\nlet stock = 5;\n\nstock = stock - 1;\n\nconsole.log('Quedan', stock, producto);"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "salida.join('|') === 'Quedan 4 termos'",
+        "mensaje": "Tiene que mostrar: Quedan 4 termos."
+      },
+      {
+        "prueba": "stock === 4 && /=\\s*5/.test(archivos['app.js']) && /-\\s*1|--|-=/.test(archivos['app.js'])",
+        "mensaje": "stock tiene que arrancar en 5 y bajar a 4 con la resta."
+      },
+      {
+        "prueba": "/const\\s+producto/.test(archivos['app.js']) && producto === 'termos'",
+        "mensaje": "producto no cambia: dejala como const."
+      }
+    ],
+    "pistas": [
+      "El primer mensaje de la consola te dice qué variable no se puede volver a asignar.",
+      "`stock` tiene que ser `let`. Y compará letra por letra `producto` con lo que está en el `console.log`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué usás para un dato que no vas a reasignar?",
+      "opciones": [
+        {
+          "texto": "const",
+          "correcta": true,
+          "explicacion": "Y si después hace falta cambiarlo, el error te avisa."
+        },
+        {
+          "texto": "let",
+          "correcta": false,
+          "explicacion": "Funciona, pero deja abierta la puerta a cambiarlo sin querer."
+        },
+        {
+          "texto": "var",
+          "correcta": false,
+          "explicacion": "Es la forma vieja."
+        }
+      ]
+    },
+    {
+      "pregunta": "`Uncaught ReferenceError: precio is not defined`. ¿Qué pasó?",
+      "opciones": [
+        {
+          "texto": "precio está vacía.",
+          "correcta": false,
+          "explicacion": "Si existiera vacía, valdría undefined, sin error."
+        },
+        {
+          "texto": "precio no es un número.",
+          "correcta": false,
+          "explicacion": "El mensaje habla del nombre, no del contenido."
+        },
+        {
+          "texto": "No existe ninguna variable llamada precio en ese lugar.",
+          "correcta": true,
+          "explicacion": "O está mal escrita, o se crea más abajo, o no se creó."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué muestra?",
+      "opciones": [
+        {
+          "texto": "1",
+          "correcta": false,
+          "explicacion": "La segunda línea cambió el valor."
+        },
+        {
+          "texto": "2",
+          "correcta": true,
+          "explicacion": "Primero se calcula a + 1 y después se guarda en a."
+        },
+        {
+          "texto": "a + 1",
+          "correcta": false,
+          "explicacion": "Se hace la cuenta, no se guarda la fórmula."
+        }
+      ],
+      "codigo": "let a = 1;\na = a + 1;\nconsole.log(a);"
+    }
+  ]
+}

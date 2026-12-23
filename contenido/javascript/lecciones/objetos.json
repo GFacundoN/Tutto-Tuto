@@ -1,0 +1,180 @@
+{
+  "id": "objetos",
+  "titulo": "Objetos",
+  "minutos": 11,
+  "objetivo": "agrupar los datos de una cosa y sacar justo los que necesitás.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Un **objeto** junta datos que van juntos y le pone nombre a cada uno:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const producto = {\n  nombre: 'Termo',\n  precio: 28000,\n  enOferta: true,\n  medidas: { alto: 32, ancho: 10 },\n};\n\nconsole.log(producto.nombre);\nconsole.log(producto.medidas.alto);\n\nproducto.precio = 25000;\nproducto.color = 'verde';\ndelete producto.enOferta;\nconsole.log(producto);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Se lee con un punto. Los corchetes sirven cuando el nombre está en una variable:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const precios = { yerba: 4200, termo: 28000 };\nconst elegido = 'yerba';\n\nconsole.log(precios[elegido]);\nconsole.log(precios.elegido);\n\nfor (const [nombre, precio] of Object.entries(precios)) {\n  console.log(`${nombre}: ${precio}`);\n}",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "`precios.elegido` busca una propiedad que se llame literalmente \"elegido\", y da `undefined`. **Desarmar** (*destructuring*) saca varias propiedades de una vez, cada una a su variable. Vas a verlo en todo el código actual:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const cliente = { nombre: 'Ana', ciudad: 'Mendoza' };\n\nconst { nombre, ciudad, puntos = 0 } = cliente;\nconsole.log(nombre, ciudad, puntos);\n\nfunction etiqueta({ nombre, precio }) {\n  return `${nombre}: $${precio}`;\n}\nconsole.log(etiqueta({ nombre: 'Mate', precio: 12000 }));",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "**Abrir** con tres puntos (*spread*) copia lo de adentro en uno nuevo:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const base = { nombre: 'Yerba', precio: 4200 };\nconst enOferta = { ...base, precio: 3500, oferta: true };\n\nconsole.log(enOferta);\nconsole.log(base);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Si una propiedad se repite, gana la última. Y `base` queda como estaba. Lo más común es una **lista de objetos**: así llegan los productos, los usuarios, los mensajes."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "Cuando la propiedad y la variable se llaman igual, se escribe una vez: `{ nombre, precio }` es lo mismo que `{ nombre: nombre, precio: precio }`."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "\"Cannot read properties of undefined (reading 'nombre')\" es el error más visto de JavaScript. Quiere decir que lo que está **antes** del punto es `undefined`. No falta `nombre`: falta el objeto."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "aBcYXgtlH4E",
+      "titulo": "JavaScript moderno: Desestructuración y Operador Spread 👨‍💻",
+      "canal": "Programación en español",
+      "inicio": 0,
+      "fin": 660,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Objetos, lo básico",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object_basics"
+      },
+      {
+        "titulo": "javascript.info: Objetos",
+        "url": "https://es.javascript.info/object"
+      },
+      {
+        "titulo": "javascript.info: Asignación desestructurante",
+        "url": "https://es.javascript.info/destructuring-assignment"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Escribí `ficha(producto)`, que devuelve un texto como `Termo ($28000) - verde`. Si el producto no tiene color, tiene que decir `sin color`. Y `conPrecio(producto, precio)`, que devuelve una **copia** con el precio nuevo, sin tocar el original.",
+    "archivos": {
+      "app.js": "function ficha(producto) {\n\n}\n\nfunction conPrecio(producto, precio) {\n  producto.precio = precio;\n  return producto;\n}\n\nconst termo = { nombre: 'Termo', precio: 28000, color: 'verde' };\nconsole.log(ficha(termo));\nconsole.log(conPrecio(termo, 25000).precio);\nconsole.log(termo.precio); // tiene que seguir en 28000"
+    },
+    "solucion": {
+      "app.js": "function ficha({ nombre, precio, color = 'sin color' }) {\n  return `${nombre} ($${precio}) - ${color}`;\n}\n\nfunction conPrecio(producto, precio) {\n  return { ...producto, precio };\n}\n\nconst termo = { nombre: 'Termo', precio: 28000, color: 'verde' };\nconsole.log(ficha(termo));\nconsole.log(conPrecio(termo, 25000).precio);\nconsole.log(termo.precio); // tiene que seguir en 28000"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "ficha({ nombre: 'Termo', precio: 28000, color: 'verde' }) === 'Termo ($28000) - verde'",
+        "mensaje": "ficha(termo) tiene que devolver: Termo ($28000) - verde."
+      },
+      {
+        "prueba": "ficha({ nombre: 'Mate', precio: 9 }) === 'Mate ($9) - sin color'",
+        "mensaje": "Sin color, tiene que decir \"sin color\"."
+      },
+      {
+        "prueba": "((c) => c.nombre === 'A' && c.precio === 2 && c.color === 'rojo')(conPrecio({ nombre: 'A', precio: 1, color: 'rojo' }, 2))",
+        "mensaje": "conPrecio tiene que devolver todo el producto con el precio nuevo."
+      },
+      {
+        "prueba": "((o) => (conPrecio(o, 2), o.precio === 1))({ nombre: 'A', precio: 1 })",
+        "mensaje": "conPrecio no puede cambiar el original."
+      }
+    ],
+    "pistas": [
+      "Podés desarmar en el parámetro, y ahí mismo dar el valor por defecto: `{ nombre, precio, color = 'sin color' }`.",
+      "La copia es `{ ...producto, precio }`: primero todo lo de antes y después lo que cambia."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "`const clave = 'precio';` ¿Cómo leés esa propiedad de `p`?",
+      "opciones": [
+        {
+          "texto": "`p.clave`",
+          "correcta": false,
+          "explicacion": "Busca una propiedad llamada \"clave\"."
+        },
+        {
+          "texto": "`p[clave]`",
+          "correcta": true,
+          "explicacion": "Los corchetes usan el valor de la variable."
+        },
+        {
+          "texto": "`p.'precio'`",
+          "correcta": false,
+          "explicacion": "No es una sintaxis válida."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué queda en `x`? `const x = { ...{ a: 1, b: 2 }, a: 5 };`",
+      "opciones": [
+        {
+          "texto": "`{ a: 5, b: 2 }`",
+          "correcta": true,
+          "explicacion": "Gana lo que está último."
+        },
+        {
+          "texto": "`{ a: 1, b: 2 }`",
+          "correcta": false,
+          "explicacion": "El a: 5 viene después y lo pisa."
+        },
+        {
+          "texto": "`{ a: 1, b: 2, a: 5 }`",
+          "correcta": false,
+          "explicacion": "No puede haber dos propiedades iguales."
+        }
+      ]
+    },
+    {
+      "pregunta": "\"Cannot read properties of undefined (reading 'email')\". ¿Qué está mal?",
+      "opciones": [
+        {
+          "texto": "El email está vacío.",
+          "correcta": false,
+          "explicacion": "Un email vacío no da error."
+        },
+        {
+          "texto": "Falta escribir el email.",
+          "correcta": false,
+          "explicacion": "El problema es el objeto que lo contiene."
+        },
+        {
+          "texto": "Lo que está antes de `.email` vale undefined.",
+          "correcta": true,
+          "explicacion": "Por ejemplo, usuario no existe."
+        }
+      ]
+    }
+  ]
+}

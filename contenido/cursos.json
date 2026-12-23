@@ -41,6 +41,26 @@
     ]
   },
   {
+    "id": "javascript",
+    "titulo": "JavaScript",
+    "descripcion": "El lenguaje que hace andar la web: variables, funciones, listas, eventos, datos de un servidor. Todo se ejecuta en la página, sin instalar nada.",
+    "color": "#f7df1e",
+    "logo": "javascript/logo.svg",
+    "estado": "disponible",
+    "area": "Frontend",
+    "usas": [
+      "DOM y eventos",
+      "async y await",
+      "Módulos"
+    ],
+    "logros": [
+      "Escribir programas que toman decisiones y transforman datos",
+      "Páginas que responden a lo que hace la persona",
+      "Traer datos de un servidor y mostrar bien la carga y los errores",
+      "Encontrar un error leyendo el mensaje, sin adivinar"
+    ]
+  },
+  {
     "id": "angular",
     "titulo": "Angular",
     "descripcion": "Del primer componente a una app que consume tu API de Spring Boot. Angular 22 con signals y componentes standalone.",

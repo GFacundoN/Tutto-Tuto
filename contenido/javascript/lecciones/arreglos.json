@@ -1,0 +1,179 @@
+{
+  "id": "arreglos",
+  "titulo": "Listas de datos",
+  "minutos": 10,
+  "objetivo": "guardar varios datos en orden y recorrerlos.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Un **arreglo** (*array*) es una lista ordenada. Cada elemento tiene una posición, y se cuenta **desde cero**:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const carrito = ['Yerba', 'Azúcar', 'Termo'];\n\nconsole.log(carrito[0]);\nconsole.log(carrito.length);\nconsole.log(carrito.at(-1));\nconsole.log(carrito[10]);\n\ncarrito.push('Bombilla');\ncarrito[1] = 'Edulcorante';\nconsole.log(carrito);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`carrito[0]` es el primero. `at(-1)`, el último.",
+        "Pedir una posición que no existe da `undefined`, no un error.",
+        "`push` agrega al final, `pop` saca el último, `includes` dice si algo está."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "`const` no impide cambiar **lo de adentro**. Lo que no se puede es apuntar `carrito` a otra lista. **Recorrer** es hacer algo con cada elemento. Lo más claro es `for…of`:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const precios = [4200, 1100, 28000];\nlet total = 0;\n\nfor (const precio of precios) {\n  total += precio;\n}\n\nconsole.log('Total:', total);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "`total += precio` es lo mismo que `total = total + precio`. Este dibujo —una variable afuera que se va llenando adentro— aparece en todos lados. Cuando necesitás la posición, `entries()` te la da:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const podio = ['Ana', 'Beto', 'Caro'];\n\nfor (const [posicion, nombre] of podio.entries()) {\n  console.log(`${posicion + 1}. ${nombre}`);\n}",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "También están el `for` clásico, `for (let i = 0; i < 3; i++)`, y `while`, que repite mientras algo sea verdad:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "let ahorro = 0;\nlet meses = 0;\n\nwhile (ahorro < 100000) {\n  ahorro += 15000;\n  meses++;\n}\n\nconsole.log(`Llegás en ${meses} meses`);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Si la condición de un `while` nunca se vuelve falsa, el programa no termina y la pestaña se cuelga. Acá lo cortamos y te avisamos; probá de borrar `ahorro += 15000`."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "ivdTnPl1ND0",
+      "titulo": "Aprende JavaScript - Curso Completo desde Cero",
+      "canal": "freeCodeCamp Español",
+      "inicio": 6324,
+      "fin": 8321,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Arreglos",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Arrays"
+      },
+      {
+        "titulo": "MDN: Bucles",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Loops"
+      },
+      {
+        "titulo": "javascript.info: Arrays",
+        "url": "https://es.javascript.info/array"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Escribí `resumen(precios)`: recorre la lista y devuelve un texto con la cantidad, el total y el más caro, así: `3 productos, $33300, el más caro $28000`. Con una lista vacía devuelve `El carrito está vacío`.",
+    "archivos": {
+      "app.js": "function resumen(precios) {\n\n}\n\nconsole.log(resumen([4200, 1100, 28000]));\nconsole.log(resumen([]));"
+    },
+    "solucion": {
+      "app.js": "function resumen(precios) {\n  if (precios.length === 0) {\n    return 'El carrito está vacío';\n  }\n  let total = 0;\n  let caro = 0;\n  for (const precio of precios) {\n    total += precio;\n    if (precio > caro) {\n      caro = precio;\n    }\n  }\n  return `${precios.length} productos, $${total}, el más caro $${caro}`;\n}\n\nconsole.log(resumen([4200, 1100, 28000]));\nconsole.log(resumen([]));"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "resumen([4200, 1100, 28000]) === '3 productos, $33300, el más caro $28000'",
+        "mensaje": "Con [4200, 1100, 28000] tiene que dar \"3 productos, $33300, el más caro $28000\"."
+      },
+      {
+        "prueba": "resumen([900, 500]) === '2 productos, $1400, el más caro $900'",
+        "mensaje": "Tiene que funcionar con otra lista, y con el más caro en cualquier lugar."
+      },
+      {
+        "prueba": "resumen([]) === 'El carrito está vacío'",
+        "mensaje": "Con la lista vacía: El carrito está vacío."
+      },
+      {
+        "prueba": "((l) => (resumen(l), l.join() === '3,1,2' && resumen(l)))([3, 1, 2])",
+        "mensaje": "La lista que recibe no tiene que cambiar."
+      }
+    ],
+    "pistas": [
+      "Resolvé primero el caso vacío con un `if` y un `return`.",
+      "Dos variables antes del bucle, `total` y `caro`. Adentro, sumás a una, y a la otra la cambiás solo si `precio > caro`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "`const l = ['a', 'b', 'c'];` ¿Cómo pedís la `'b'`?",
+      "opciones": [
+        {
+          "texto": "`l[2]`",
+          "correcta": false,
+          "explicacion": "Es la 'c'."
+        },
+        {
+          "texto": "`l.b`",
+          "correcta": false,
+          "explicacion": "No hay una propiedad con ese nombre."
+        },
+        {
+          "texto": "`l[1]`",
+          "correcta": true,
+          "explicacion": "Se cuenta desde cero."
+        }
+      ]
+    },
+    {
+      "pregunta": "`const l = [1]; l.push(2);` ¿Da error?",
+      "opciones": [
+        {
+          "texto": "Sí, l es const.",
+          "correcta": false,
+          "explicacion": "No se reasignó l, se cambió la lista."
+        },
+        {
+          "texto": "No: const no congela lo de adentro.",
+          "correcta": true,
+          "explicacion": "Solo impide volver a asignar l."
+        },
+        {
+          "texto": "Sí, push devuelve una lista nueva.",
+          "correcta": false,
+          "explicacion": "push cambia la misma y devuelve el largo."
+        }
+      ]
+    },
+    {
+      "pregunta": "Una lista tiene 5 elementos. ¿Qué da `lista[5]`?",
+      "opciones": [
+        {
+          "texto": "undefined",
+          "correcta": true,
+          "explicacion": "La última posición es la 4."
+        },
+        {
+          "texto": "El último.",
+          "correcta": false,
+          "explicacion": "Es lista[4] o lista.at(-1)."
+        },
+        {
+          "texto": "Un error.",
+          "correcta": false,
+          "explicacion": "JavaScript no se queja."
+        }
+      ]
+    }
+  ]
+}

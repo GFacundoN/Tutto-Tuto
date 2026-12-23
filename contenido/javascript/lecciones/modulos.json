@@ -1,0 +1,170 @@
+{
+  "id": "modulos",
+  "titulo": "Dividir el programa en archivos",
+  "minutos": 9,
+  "objetivo": "separar el código en módulos que se importan entre sí.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Cuando un archivo pasa las 200 líneas, cuesta encontrar las cosas. Un **módulo** es un archivo que elige qué comparte con los demás:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "import { total, formatear } from './carrito.js';\nimport productos from './productos.js';\n\nconsole.log(productos.length, 'productos');\nconsole.log(formatear(total(productos)));",
+      "ejecutable": true,
+      "acompanan": {
+        "carrito.js": "const IVA = 1.21;\n\nexport function total(items) {\n  return items.reduce((suma, i) => suma + i.precio, 0) * IVA;\n}\n\nexport const formatear = (n) => `$${Math.round(n)}`;",
+        "productos.js": "export default [\n  { nombre: 'Yerba', precio: 4200 },\n  { nombre: 'Termo', precio: 28000 },\n];"
+      }
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "**`export`** adelante de algo lo comparte. Lo que no lo lleva, como `IVA`, es privado del archivo.",
+        "**`import { total }`** lo trae por su nombre.",
+        "**`export default`** es \"lo principal\" del archivo. Se importa sin llaves y con el nombre que quieras.",
+        "La ruta empieza con `./` y lleva la extensión."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "En el HTML se enlaza **solo el primero**, con `type=\"module\"`. Los demás los pide él:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<script src=\"app.js\" type=\"module\"></script>"
+    },
+    {
+      "tipo": "texto",
+      "md": "Si dos archivos exportan algo con el mismo nombre, se renombra al importar: `import { total as totalCarrito } from './carrito.js'`. Cada módulo corre **una sola vez**, aunque lo importen desde diez lugares. Todos reciben lo mismo."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Los módulos no andan abriendo el archivo con doble clic: la consola dice \"blocked by CORS policy\". Necesitan un servidor, como el de la extensión Live Server."
+    },
+    {
+      "tipo": "texto",
+      "md": "**¿Cómo dividir?** Por tema, no por tipo. `carrito.js` con todo lo del carrito es más fácil de seguir que `funciones.js` y `variables.js`. Una buena señal: las cuentas en un archivo que no toca la página, y lo que dibuja en otro. Las cuentas solas son fáciles de probar."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "Los paquetes de npm se importan sin `./`: `import { format } from 'date-fns'`. Eso necesita una herramienta como Vite, que los busca en `node_modules`."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "9asefcSD2iA",
+      "titulo": "Módulos: Import y export en Javascript",
+      "canal": "DesarrolloWeb.com",
+      "inicio": 0,
+      "fin": 1320,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Módulos de JavaScript",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+      },
+      {
+        "titulo": "javascript.info: Introducción a los módulos",
+        "url": "https://es.javascript.info/modules-intro"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "`app.js` ya sabe qué necesita, pero en `precios.js` nada está compartido y falta la línea que lo trae. Compartí **solo** las dos funciones que usa `app.js`, e importalas.",
+    "archivos": {
+      "app.js": "console.log(formatear(conDescuento(10000)));",
+      "precios.js": "const DESCUENTO = 0.2;\n\nfunction conDescuento(precio) {\n  return precio - precio * DESCUENTO;\n}\n\nfunction formatear(n) {\n  return `$${n}`;\n}"
+    },
+    "solucion": {
+      "app.js": "import { conDescuento, formatear } from './precios.js';\n\nconsole.log(formatear(conDescuento(10000)));",
+      "precios.js": "const DESCUENTO = 0.2;\n\nexport function conDescuento(precio) {\n  return precio - precio * DESCUENTO;\n}\n\nexport function formatear(n) {\n  return `$${n}`;\n}"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "salida.join() === '$8000'",
+        "mensaje": "Tiene que mostrar $8000."
+      },
+      {
+        "prueba": "/import\\s*\\{[^}]*\\}\\s*from\\s*['\"]\\.\\/precios(\\.js)?['\"]/.test(archivos['app.js'])",
+        "mensaje": "Las dos funciones se importan desde ./precios.js."
+      },
+      {
+        "prueba": "salida.length === 1 && !/export\\s+(const|let)\\s+DESCUENTO|export\\s*\\{[^}]*DESCUENTO/.test(archivos['precios.js'])",
+        "mensaje": "DESCUENTO es un detalle interno: no hay que compartirlo."
+      }
+    ],
+    "pistas": [
+      "En `precios.js`, la palabra `export` va adelante de `function`.",
+      "En `app.js`, arriba de todo: `import { conDescuento, formatear } from './precios.js';`"
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "`export default function sumar() {}` ¿Cómo se importa?",
+      "opciones": [
+        {
+          "texto": "`import { sumar } from './x.js'`",
+          "correcta": false,
+          "explicacion": "Con llaves busca una exportación con nombre."
+        },
+        {
+          "texto": "`import sumar from './x.js'`",
+          "correcta": true,
+          "explicacion": "Lo principal va sin llaves."
+        },
+        {
+          "texto": "`import './sumar'`",
+          "correcta": false,
+          "explicacion": "Eso corre el archivo sin traer nada."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué pasa con una constante sin `export`?",
+      "opciones": [
+        {
+          "texto": "Queda privada de ese archivo.",
+          "correcta": true,
+          "explicacion": "Nadie más la ve."
+        },
+        {
+          "texto": "Se comparte igual.",
+          "correcta": false,
+          "explicacion": "Hay que pedirlo."
+        },
+        {
+          "texto": "Da error al importar el archivo.",
+          "correcta": false,
+          "explicacion": "Es lo más normal del mundo."
+        }
+      ]
+    },
+    {
+      "pregunta": "Abriste la página con doble clic y el import falla. ¿Por qué?",
+      "opciones": [
+        {
+          "texto": "Falta instalar algo en el navegador.",
+          "correcta": false,
+          "explicacion": "Funciona en todos los actuales."
+        },
+        {
+          "texto": "Hay que usar require.",
+          "correcta": false,
+          "explicacion": "Es de Node, y del estilo viejo."
+        },
+        {
+          "texto": "Los módulos necesitan un servidor.",
+          "correcta": true,
+          "explicacion": "Desde file:// el navegador los bloquea."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "id": "formularios-js",
+  "titulo": "Formularios con JavaScript",
+  "minutos": 10,
+  "objetivo": "leer un formulario, validarlo a tu manera y mostrar los errores al lado de cada campo.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Escuchá el `submit` **del formulario**, no el clic del botón: así también funciona con Enter."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const formulario = document.querySelector('form');\n\nformulario.addEventListener('submit', (evento) => {\n  evento.preventDefault();\n\n  const datos = Object.fromEntries(new FormData(formulario));\n  console.log(datos);\n\n  formulario.reset();\n});",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<form>\n  <p><label>Nombre <input name=\"nombre\" required></label></p>\n  <p><label>Cantidad <input name=\"cantidad\" type=\"number\" value=\"1\" min=\"1\"></label></p>\n  <button>Pedir</button>\n</form>"
+      }
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`preventDefault()` evita que la página se recargue.",
+        "`new FormData(formulario)` junta todos los campos que tengan `name`.",
+        "`Object.fromEntries(...)` lo convierte en un objeto común. Todos los valores son **texto**."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "Las reglas de HTML (`required`, `min`, `pattern`) siguen corriendo: si algo no cumple, el `submit` ni llega a dispararse. **Reglas propias.** Para lo que HTML no sabe, como que dos claves coincidan, está `setCustomValidity`. Con un texto, el campo queda inválido; con `''`, válido:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const clave = document.querySelector('[name=clave]');\nconst repetir = document.querySelector('[name=repetir]');\n\nfunction comparar() {\n  const iguales = clave.value === repetir.value;\n  repetir.setCustomValidity(iguales ? '' : 'Las claves no coinciden');\n}\n\nclave.addEventListener('input', comparar);\nrepetir.addEventListener('input', comparar);\n\ndocument.querySelector('form').addEventListener('submit', (e) => {\n  e.preventDefault();\n  console.log('Cuenta creada');\n});",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<form>\n  <p><label>Clave <input type=\"password\" name=\"clave\" required></label></p>\n  <p><label>Repetila <input type=\"password\" name=\"repetir\" required></label></p>\n  <button>Crear cuenta</button>\n</form>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "**Mostrar el error en la página** es más claro que el globito del navegador, que se va solo. Apagás los mensajes con `novalidate` y los escribís vos, usando `campo.checkValidity()` y `campo.validationMessage`."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "No borres lo que la persona escribió cuando algo falla. `reset()` va solo cuando salió todo bien."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "Un buen mensaje dice cómo arreglarlo: \"Escribí los 8 números del DNI, sin puntos\" sirve; \"Dato inválido\", no."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "4J_2M06oxZk",
+      "titulo": "👉 Cómo VALIDAR Formularios HTML con JAVASCRIPT (Fácil y sin errores)",
+      "canal": "JAB: Programación👍🏼",
+      "inicio": 0,
+      "fin": 1380,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Validación con JavaScript",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation"
+      },
+      {
+        "titulo": "MDN: FormData",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/FormData"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Al enviar, si el nombre tiene menos de 2 letras (sin contar espacios de los bordes), mostrá `Escribí tu nombre completo` en `#error` y no agregues nada. Si está bien, agregá un `li` con el nombre a la lista, vaciá el formulario y borrá el error.",
+    "archivos": {
+      "index.html": "<form novalidate>\n  <label>Nombre <input name=\"nombre\" aria-describedby=\"error\"></label>\n  <button>Anotarme</button>\n  <p id=\"error\" role=\"alert\"></p>\n</form>\n<h2>Anotados</h2>\n<ul></ul>",
+      "app.js": "const formulario = document.querySelector('form');\nconst error = document.querySelector('#error');\nconst lista = document.querySelector('ul');\n\nformulario.addEventListener('submit', (evento) => {\n\n});"
+    },
+    "solucion": {
+      "app.js": "const formulario = document.querySelector('form');\nconst error = document.querySelector('#error');\nconst lista = document.querySelector('ul');\n\nformulario.addEventListener('submit', (evento) => {\n  evento.preventDefault();\n  const nombre = new FormData(formulario).get('nombre').trim();\n\n  if (nombre.length < 2) {\n    error.textContent = 'Escribí tu nombre completo';\n    return;\n  }\n\n  const li = document.createElement('li');\n  li.textContent = nombre;\n  lista.append(li);\n  error.textContent = '';\n  formulario.reset();\n});"
+    },
+    "soloLectura": [
+      "index.html"
+    ],
+    "comprobaciones": [
+      {
+        "prueba": "(cargar('[name=nombre]', '  A  '), enviar('form'), buscar('#error').textContent.trim() === 'Escribí tu nombre completo' && todos('li').length === 0)",
+        "mensaje": "Con \"  A  \" tiene que aparecer el error y no agregarse nada."
+      },
+      {
+        "prueba": "buscar('[name=nombre]').value.includes('A') && buscar('#error').textContent !== ''",
+        "mensaje": "Cuando falla, no tiene que borrar lo escrito."
+      },
+      {
+        "prueba": "(cargar('[name=nombre]', ' Ana '), enviar('form'), todos('li').map((l) => l.textContent).join() === 'Ana')",
+        "mensaje": "Con \" Ana \" se agrega Ana, sin los espacios."
+      },
+      {
+        "prueba": "todos('li').length === 1 && buscar('[name=nombre]').value === '' && buscar('#error').textContent === ''",
+        "mensaje": "Al salir bien, se vacía el campo y se borra el error."
+      },
+      {
+        "prueba": "/preventDefault\\(\\)/.test(archivos['app.js'])",
+        "mensaje": "La página no se tiene que recargar: falta preventDefault."
+      }
+    ],
+    "pistas": [
+      "Empezá por `evento.preventDefault()` y sacá el nombre con `new FormData(formulario).get('nombre').trim()`.",
+      "Primero el caso malo: escribís el error y salís con `return`. Abajo queda solo el caso bueno."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Por qué escuchar `submit` y no el clic del botón?",
+      "opciones": [
+        {
+          "texto": "Porque el botón no tiene evento click.",
+          "correcta": false,
+          "explicacion": "Lo tiene, pero no cubre el teclado en los campos."
+        },
+        {
+          "texto": "Porque es más rápido.",
+          "correcta": false,
+          "explicacion": "La diferencia es que cubre todos los casos."
+        },
+        {
+          "texto": "Porque también se envía con Enter.",
+          "correcta": true,
+          "explicacion": "Y corre después de las validaciones de HTML."
+        }
+      ]
+    },
+    {
+      "pregunta": "`Object.fromEntries(new FormData(form))` da `{ cantidad: '3' }`. ¿Qué tenés que hacer para sumar?",
+      "opciones": [
+        {
+          "texto": "Nada, el campo es de tipo number.",
+          "correcta": false,
+          "explicacion": "Igual llega como texto."
+        },
+        {
+          "texto": "`Number(datos.cantidad)`",
+          "correcta": true,
+          "explicacion": "Los formularios siempre dan texto."
+        },
+        {
+          "texto": "Cambiar el name.",
+          "correcta": false,
+          "explicacion": "No tiene relación."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el mejor mensaje?",
+      "opciones": [
+        {
+          "texto": "\"El email necesita un @, como ana@correo.com\"",
+          "correcta": true,
+          "explicacion": "Dice qué falta y muestra cómo."
+        },
+        {
+          "texto": "\"Error 422\"",
+          "correcta": false,
+          "explicacion": "No le sirve a quien está llenando el formulario."
+        },
+        {
+          "texto": "\"Campo inválido\"",
+          "correcta": false,
+          "explicacion": "No dice cómo arreglarlo."
+        }
+      ]
+    }
+  ]
+}

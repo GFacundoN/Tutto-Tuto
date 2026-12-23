@@ -1,0 +1,182 @@
+{
+  "id": "transformar-listas",
+  "titulo": "Transformar listas",
+  "minutos": 12,
+  "objetivo": "filtrar, convertir, buscar y sumar sin escribir bucles.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Casi todo lo que se hace con una lista es una de estas cinco cosas. Cada método recibe una función y la usa con cada elemento:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const productos = [\n  { nombre: 'Yerba', precio: 4200, stock: 12 },\n  { nombre: 'Termo', precio: 28000, stock: 0 },\n  { nombre: 'Azúcar', precio: 1100, stock: 40 },\n];\n\nconst nombres = productos.map((p) => p.nombre);\nconsole.log(nombres);\n\nconst hayStock = productos.filter((p) => p.stock > 0);\nconsole.log(hayStock.length);\n\nconst termo = productos.find((p) => p.nombre === 'Termo');\nconsole.log(termo.precio);\n\nconsole.log(productos.some((p) => p.stock === 0));\nconsole.log(productos.every((p) => p.precio > 0));",
+      "ejecutable": true
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "**`map`**: convierte cada uno. Sale una lista **del mismo largo**.",
+        "**`filter`**: se queda con los que cumplen.",
+        "**`find`**: el primero que cumple, o `undefined`.",
+        "**`some`** y **`every`**: ¿alguno?, ¿todos?"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "Para llegar a un solo resultado está **`reduce`**. Recibe lo acumulado y el elemento, y devuelve lo acumulado nuevo:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const carrito = [\n  { precio: 4200, cantidad: 2 },\n  { precio: 1100, cantidad: 1 },\n];\n\nconst total = carrito.reduce((suma, item) => suma + item.precio * item.cantidad, 0);\nconsole.log(total);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "El `0` del final es desde dónde arranca. Como `filter` y `map` devuelven listas, se encadenan. Se lee como una receta:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const productos = [\n  { nombre: 'Yerba', precio: 4200 },\n  { nombre: 'Termo', precio: 28000 },\n  { nombre: 'Azúcar', precio: 1100 },\n];\n\nconst baratos = productos\n  .filter((p) => p.precio < 10000)\n  .toSorted((a, b) => a.precio - b.precio)\n  .map((p) => `${p.nombre} $${p.precio}`);\n\nconsole.log(baratos);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "`toSorted` ordena con una función que compara de a dos: si da negativo, `a` va primero. Para textos, `a.nombre.localeCompare(b.nombre)`, que entiende acentos y eñes."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "`sort()` sin función ordena **como texto**: `[10, 9, 1].sort()` da `[1, 10, 9]`. Además cambia la lista original; `toSorted()` devuelve una nueva."
+    },
+    {
+      "tipo": "nota",
+      "variante": "comparacion",
+      "md": "Si venís de otro lenguaje: `map`, `filter` y `reduce` son los `Select`, `Where` y `Aggregate` de LINQ, o los de Streams en Java. La diferencia es que acá corren enseguida, uno por uno, sin esperar a un cierre.",
+      "soloVersiones": [
+        "semana"
+      ]
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "5yPf74sCu2k",
+      "titulo": "7 MÉTODOS DE ARRAYS en JAVASCRIPT QUE DEBES CONOCER",
+      "canal": "Carlos Azaustre - AprendiendoDEV",
+      "inicio": 0,
+      "fin": 480,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Array",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+      },
+      {
+        "titulo": "javascript.info: Métodos de arrays",
+        "url": "https://es.javascript.info/array-methods"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Completá las tres funciones usando métodos de listas, sin `for`: los nombres de los productos con stock ordenados del más barato al más caro, el total de un carrito, y el producto que tiene cierto `id`.",
+    "archivos": {
+      "app.js": "const productos = [\n  { id: 1, nombre: 'Termo', precio: 28000, stock: 3 },\n  { id: 2, nombre: 'Yerba', precio: 4200, stock: 12 },\n  { id: 3, nombre: 'Bombilla', precio: 6000, stock: 0 },\n  { id: 4, nombre: 'Azúcar', precio: 1100, stock: 40 },\n];\n\nconst disponibles = (lista) => [];\n\nconst total = (carrito) => 0;\n\nconst porId = (lista, id) => null;\n\nconsole.log(disponibles(productos)); // ['Azúcar', 'Yerba', 'Termo']\nconsole.log(total([{ precio: 100, cantidad: 3 }, { precio: 50, cantidad: 1 }])); // 350\nconsole.log(porId(productos, 2)?.nombre); // Yerba"
+    },
+    "solucion": {
+      "app.js": "const productos = [\n  { id: 1, nombre: 'Termo', precio: 28000, stock: 3 },\n  { id: 2, nombre: 'Yerba', precio: 4200, stock: 12 },\n  { id: 3, nombre: 'Bombilla', precio: 6000, stock: 0 },\n  { id: 4, nombre: 'Azúcar', precio: 1100, stock: 40 },\n];\n\nconst disponibles = (lista) =>\n  lista\n    .filter((p) => p.stock > 0)\n    .toSorted((a, b) => a.precio - b.precio)\n    .map((p) => p.nombre);\n\nconst total = (carrito) => carrito.reduce((suma, i) => suma + i.precio * i.cantidad, 0);\n\nconst porId = (lista, id) => lista.find((p) => p.id === id);\n\nconsole.log(disponibles(productos)); // ['Azúcar', 'Yerba', 'Termo']\nconsole.log(total([{ precio: 100, cantidad: 3 }, { precio: 50, cantidad: 1 }])); // 350\nconsole.log(porId(productos, 2)?.nombre); // Yerba"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "disponibles(productos).join() === 'Azúcar,Yerba,Termo'",
+        "mensaje": "disponibles tiene que dar Azúcar, Yerba y Termo, en ese orden."
+      },
+      {
+        "prueba": "disponibles([{ nombre: 'b', precio: 10000, stock: 1 }, { nombre: 'a', precio: 900, stock: 1 }]).join() === 'a,b'",
+        "mensaje": "Ojo con ordenar como texto: 900 va antes que 10000."
+      },
+      {
+        "prueba": "(disponibles(productos), productos[0].nombre === 'Termo' && disponibles(productos).length === 3)",
+        "mensaje": "La lista original no tiene que cambiar de orden."
+      },
+      {
+        "prueba": "total([{ precio: 100, cantidad: 3 }, { precio: 50, cantidad: 1 }]) === 350 && total([]) === 0",
+        "mensaje": "total tiene que sumar precio por cantidad, y dar 0 con el carrito vacío."
+      },
+      {
+        "prueba": "porId(productos, 2)?.nombre === 'Yerba'",
+        "mensaje": "porId tiene que devolver el producto entero."
+      }
+    ],
+    "pistas": [
+      "Encadená `filter`, `toSorted` y `map`, en ese orden: el nombre se saca al final porque para ordenar hace falta el precio.",
+      "En `reduce`, no te olvides del `0` del final."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "Tenés 10 productos y usás `map`. ¿Cuántos elementos salen?",
+      "opciones": [
+        {
+          "texto": "10",
+          "correcta": true,
+          "explicacion": "map convierte cada uno, no saca ninguno."
+        },
+        {
+          "texto": "Los que cumplan la condición.",
+          "correcta": false,
+          "explicacion": "Eso es filter."
+        },
+        {
+          "texto": "Uno.",
+          "correcta": false,
+          "explicacion": "Eso es reduce o find."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué da `[1, 2, 3].find((n) => n > 5)`?",
+      "opciones": [
+        {
+          "texto": "[]",
+          "correcta": false,
+          "explicacion": "Eso daría filter."
+        },
+        {
+          "texto": "Un error.",
+          "correcta": false,
+          "explicacion": "Avisa con undefined."
+        },
+        {
+          "texto": "undefined",
+          "correcta": true,
+          "explicacion": "Ninguno cumple."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué `toSorted` en vez de `sort`?",
+      "opciones": [
+        {
+          "texto": "Porque ordena bien los números sin función.",
+          "correcta": false,
+          "explicacion": "Los dos comparan como texto si no les pasás una."
+        },
+        {
+          "texto": "Porque no cambia la lista original.",
+          "correcta": true,
+          "explicacion": "Devuelve una nueva."
+        },
+        {
+          "texto": "Porque es más corto.",
+          "correcta": false,
+          "explicacion": "Es al revés."
+        }
+      ]
+    }
+  ]
+}

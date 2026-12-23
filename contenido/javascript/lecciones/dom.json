@@ -1,0 +1,179 @@
+{
+  "id": "dom",
+  "titulo": "Cambiar la página con código",
+  "minutos": 11,
+  "objetivo": "encontrar elementos de la página y cambiar su texto, sus clases y sus atributos.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Cuando el navegador lee el HTML, arma en memoria un árbol con todos los elementos: el **DOM**. JavaScript puede leerlo y cambiarlo, y la página se actualiza sola."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const titulo = document.querySelector('h1');\ntitulo.textContent = 'Mercadito, abierto';\n\nconst estado = document.querySelector('.estado');\nestado.classList.add('abierto');\n\nconst enlace = document.querySelector('a');\nenlace.href = 'https://mercadito.example/ofertas';\nconsole.log(enlace.textContent);",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<h1>Mercadito</h1>\n<p class=\"estado\">Hoy atendemos hasta las 22.</p>\n<a href=\"#\">Ver ofertas</a>",
+        "estilos.css": ".estado { padding: 8px; background: #eee; }\n.abierto { background: palegreen; }"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "**Buscar.** `querySelector` recibe un selector de CSS y devuelve el **primero** que coincide, o `null`. `querySelectorAll` devuelve todos, y se recorren con `for…of`:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "for (const precio of document.querySelectorAll('.precio')) {\n  const numero = Number(precio.dataset.valor);\n  precio.textContent = `$${numero * 0.9}`;\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<p>Yerba <strong class=\"precio\" data-valor=\"4000\">$4000</strong></p>\n<p>Termo <strong class=\"precio\" data-valor=\"28000\">$28000</strong></p>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "Los atributos `data-…` son para guardar datos propios en el HTML. Se leen con `dataset`, y siempre llegan como texto. **Cambiar.**"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`elemento.textContent`: el texto.",
+        "`elemento.classList`: `add`, `remove`, `toggle` y `contains`.",
+        "`elemento.hidden = true`: lo esconde.",
+        "`elemento.value`: lo que hay escrito en un campo.",
+        "`elemento.setAttribute('aria-expanded', 'true')`: cualquier atributo."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "\"Cannot set properties of null\" quiere decir que `querySelector` no encontró nada. O el selector está mal, o el script corrió antes de que existiera el elemento. Con `<script type=\"module\">` lo segundo no pasa: espera a que la página esté lista."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "No cambies estilos uno por uno con `elemento.style.color = 'red'`. Poné y sacá **clases**, y dejá que el CSS decida cómo se ven. Cuando cambie el diseño, no vas a tener que tocar JavaScript."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "koiPxFFiqJ4",
+      "titulo": "JavaScript para Manipulación del DOM - Curso con Proyectos",
+      "canal": "freeCodeCamp Español",
+      "inicio": 5093,
+      "fin": 7259,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Manipular documentos",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/DOM_scripting"
+      },
+      {
+        "titulo": "javascript.info: Buscar elementos",
+        "url": "https://es.javascript.info/searching-elements-dom"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Completá el programa: que `#cantidad` muestre cuántos productos hay en la lista, que los que tienen `data-stock=\"0\"` reciban la clase `agotado`, y que el aviso `#aviso` deje de estar escondido **solo si** hay alguno agotado.",
+    "archivos": {
+      "index.html": "<h1>Productos (<span id=\"cantidad\">?</span>)</h1>\n<ul>\n  <li data-stock=\"12\">Yerba</li>\n  <li data-stock=\"0\">Bombilla</li>\n  <li data-stock=\"3\">Termo</li>\n  <li data-stock=\"0\">Mate</li>\n</ul>\n<p id=\"aviso\" hidden>Hay productos agotados.</p>",
+      "estilos.css": ".agotado { text-decoration: line-through; opacity: 0.5; }",
+      "app.js": "const productos = document.querySelectorAll('li');"
+    },
+    "solucion": {
+      "app.js": "const productos = document.querySelectorAll('li');\n\ndocument.querySelector('#cantidad').textContent = productos.length;\n\nfor (const producto of productos) {\n  if (producto.dataset.stock === '0') {\n    producto.classList.add('agotado');\n    document.querySelector('#aviso').hidden = false;\n  }\n}"
+    },
+    "soloLectura": [
+      "index.html",
+      "estilos.css"
+    ],
+    "comprobaciones": [
+      {
+        "prueba": "buscar('#cantidad').textContent.trim() === '4'",
+        "mensaje": "#cantidad tiene que mostrar 4."
+      },
+      {
+        "prueba": "todos('li.agotado').map((l) => l.textContent).join() === 'Bombilla,Mate'",
+        "mensaje": "Bombilla y Mate tienen que quedar con la clase agotado."
+      },
+      {
+        "prueba": "!buscar('#aviso').hidden && css('#aviso', 'display') !== 'none'",
+        "mensaje": "El aviso se tiene que ver."
+      },
+      {
+        "prueba": "/\\.length/.test(archivos['app.js'])",
+        "mensaje": "La cantidad sale de contar los productos, no de escribir un 4."
+      }
+    ],
+    "pistas": [
+      "`productos.length` te da la cantidad. Va en el `textContent` de `#cantidad`.",
+      "`dataset.stock` es un texto: comparalo con `'0'`, o convertilo con `Number`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "`document.querySelector('.no-existe')` ¿Qué devuelve?",
+      "opciones": [
+        {
+          "texto": "null",
+          "correcta": true,
+          "explicacion": "Y si le pedís .textContent, ahí sí da error."
+        },
+        {
+          "texto": "[]",
+          "correcta": false,
+          "explicacion": "Eso se parece a lo que da querySelectorAll."
+        },
+        {
+          "texto": "Un error.",
+          "correcta": false,
+          "explicacion": "El error aparece al usar el resultado."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo pintás de rojo un campo con error?",
+      "opciones": [
+        {
+          "texto": "`campo.style = 'red'`",
+          "correcta": false,
+          "explicacion": "No es un valor válido, y mezcla el aspecto con el código."
+        },
+        {
+          "texto": "`campo.textContent = 'red'`",
+          "correcta": false,
+          "explicacion": "Cambia el texto."
+        },
+        {
+          "texto": "`campo.classList.add('con-error')` y el color en el CSS.",
+          "correcta": true,
+          "explicacion": "Cada lenguaje en su trabajo."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué tipo tiene `li.dataset.precio`?",
+      "opciones": [
+        {
+          "texto": "number",
+          "correcta": false,
+          "explicacion": "Hay que convertirlo con Number."
+        },
+        {
+          "texto": "string",
+          "correcta": true,
+          "explicacion": "Todo lo que sale del HTML es texto."
+        },
+        {
+          "texto": "Depende de lo que diga.",
+          "correcta": false,
+          "explicacion": "Siempre es texto."
+        }
+      ]
+    }
+  ]
+}

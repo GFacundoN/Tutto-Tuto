@@ -1,0 +1,195 @@
+{
+  "id": "decisiones",
+  "titulo": "Tomar decisiones",
+  "minutos": 10,
+  "objetivo": "hacer que el programa siga caminos distintos según los datos.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "`if` corre un bloque **solo si** la condición es verdadera. Cambiá el total y mirá qué camino toma:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const total = 18000;\n\nif (total >= 20000) {\n  console.log('Envío gratis');\n} else if (total >= 10000) {\n  console.log('Envío a mitad de precio');\n} else {\n  console.log('Envío: $3000');\n}",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Las comparaciones son `>`, `<`, `>=`, `<=`, `===` (igual) y `!==` (distinto). Para combinarlas:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`&&` (y): las dos tienen que ser verdaderas.",
+        "`||` (o): alcanza con una.",
+        "`!` (no): da vuelta el resultado."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "`=` guarda, `===` compara. Y usá siempre tres iguales: con dos, JavaScript convierte los tipos antes de comparar y dice que `'' == 0` es verdadero."
+    },
+    {
+      "tipo": "texto",
+      "md": "Para elegir entre dos valores está el **ternario**, que es un `if` que devuelve algo:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const cantidad = 1;\nconst texto = cantidad === 1 ? 'producto' : 'productos';\nconsole.log(`${cantidad} ${texto}`);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "**Valores que cuentan como falso.** En una condición, JavaScript trata como falsos a `false`, `0`, `''`, `null`, `undefined` y `NaN`. Todo lo demás es verdadero, incluso `[]` y `'0'`."
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`undefined`: no se le dio ningún valor.",
+        "`null`: vacío a propósito."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "Dos operadores ayudan cuando un dato puede faltar:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const cliente = { nombre: 'Ana', descuento: 0 };\n\nconsole.log(cliente.descuento || 10);\nconsole.log(cliente.descuento ?? 10);\nconsole.log(cliente.direccion?.calle);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`??` usa el reemplazo solo si el valor es `null` o `undefined`. Con `||`, el descuento de 0 se pierde: toma el 10.",
+        "`?.` corta y da `undefined` si lo anterior no existe, en vez de romper el programa."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "**Salir temprano.** En vez de meter un `if` adentro de otro, resolvé primero los casos raros. Lo vas a usar en cuanto veas funciones."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "QoC4RxNIs5M",
+      "titulo": "Aprende JavaScript Ahora! curso completo desde cero para principiantes",
+      "canal": "HolaMundo",
+      "inicio": 5709,
+      "fin": 7301,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Tomar decisiones en el código",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Conditionals"
+      },
+      {
+        "titulo": "javascript.info: Comparaciones",
+        "url": "https://es.javascript.info/comparison"
+      },
+      {
+        "titulo": "MDN: Operador ??",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Completá la función `envio(total, esSocio)`, que devuelve el costo del envío: **0** si es socio o si el total llega a 20000; **1500** si llega a 10000; si no, **3000**.",
+    "archivos": {
+      "app.js": "function envio(total, esSocio) {\n  // Escribí acá las condiciones\n  return 3000;\n}\n\nconsole.log(envio(25000, false)); // 0\nconsole.log(envio(12000, false)); // 1500\nconsole.log(envio(500, true));    // 0\nconsole.log(envio(500, false));   // 3000"
+    },
+    "solucion": {
+      "app.js": "function envio(total, esSocio) {\n  if (esSocio || total >= 20000) {\n    return 0;\n  }\n  if (total >= 10000) {\n    return 1500;\n  }\n  return 3000;\n}\n\nconsole.log(envio(25000, false)); // 0\nconsole.log(envio(12000, false)); // 1500\nconsole.log(envio(500, true));    // 0\nconsole.log(envio(500, false));   // 3000"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "envio(500, true) === 0 && envio(12000, true) === 0",
+        "mensaje": "Un socio no paga envío, compre lo que compre."
+      },
+      {
+        "prueba": "envio(20000, false) === 0 && envio(50000, false) === 0",
+        "mensaje": "Desde 20000 es gratis, y 20000 justo también."
+      },
+      {
+        "prueba": "envio(10000, false) === 1500 && envio(19999, false) === 1500",
+        "mensaje": "Desde 10000 cuesta 1500, y 10000 justo también."
+      },
+      {
+        "prueba": "envio(9999, false) === 3000 && envio(0, false) === 3000 && envio(20000, false) === 0",
+        "mensaje": "Por menos de 10000 cuesta 3000."
+      }
+    ],
+    "pistas": [
+      "`return` devuelve el resultado y corta la función ahí mismo.",
+      "Primero el caso gratis: `if (esSocio || total >= 20000)`. Lo que sigue solo corre si ese no se cumplió."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "`const stock = 0;` ¿Qué da `stock ?? 5`?",
+      "opciones": [
+        {
+          "texto": "5",
+          "correcta": false,
+          "explicacion": "Eso daría con ||."
+        },
+        {
+          "texto": "0",
+          "correcta": true,
+          "explicacion": "?? solo reemplaza null y undefined."
+        },
+        {
+          "texto": "true",
+          "correcta": false,
+          "explicacion": "Devuelve uno de los dos valores, no un booleano."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué `===` y no `==`?",
+      "opciones": [
+        {
+          "texto": "Porque `==` convierte los tipos y da resultados raros.",
+          "correcta": true,
+          "explicacion": "'' == 0 es verdadero."
+        },
+        {
+          "texto": "Porque `==` guarda un valor.",
+          "correcta": false,
+          "explicacion": "El que guarda es un solo =."
+        },
+        {
+          "texto": "Porque es más rápido.",
+          "correcta": false,
+          "explicacion": "La razón es que no sorprende."
+        }
+      ]
+    },
+    {
+      "pregunta": "`if (carrito.length)` ¿Cuándo entra?",
+      "opciones": [
+        {
+          "texto": "Siempre.",
+          "correcta": false,
+          "explicacion": "0 cuenta como falso."
+        },
+        {
+          "texto": "Nunca, falta comparar con algo.",
+          "correcta": false,
+          "explicacion": "Cualquier valor sirve de condición."
+        },
+        {
+          "texto": "Cuando el carrito tiene al menos un elemento.",
+          "correcta": true,
+          "explicacion": "Con 0, la condición es falsa."
+        }
+      ]
+    }
+  ]
+}

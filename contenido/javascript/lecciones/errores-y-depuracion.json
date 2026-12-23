@@ -1,0 +1,169 @@
+{
+  "id": "errores-y-depuracion",
+  "titulo": "Encontrar qué se rompió",
+  "minutos": 10,
+  "objetivo": "leer un error, seguir el rastro y frenar el programa para mirar adentro.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Programar es, en buena parte, buscar por qué algo no anda. Con método, lleva minutos. **1. Leé el mensaje.** Los cuatro de siempre:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`ReferenceError: x is not defined`: el nombre no existe. Tipeo o falta de `import`.",
+        "`TypeError: Cannot read properties of undefined`: lo de antes del punto no tiene nada.",
+        "`TypeError: x is not a function`: le pusiste paréntesis a algo que no es una función.",
+        "`SyntaxError`: falta una llave, un paréntesis o una coma. El programa ni arranca."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "**2. Achicá el lugar.** Mostrá los datos en el medio del camino, con nombre. El truco es ponerlos entre llaves:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const carrito = [\n  { nombre: 'Yerba', precio: 4200, cantidad: 2 },\n  { nombre: 'Termo', precio: '28000', cantidad: 1 },\n];\n\nlet total = 0;\nfor (const { nombre, precio, cantidad } of carrito) {\n  total = total + precio * cantidad;\n  console.log({ nombre, precio, total });\n}\n\nconsole.table(carrito);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "**3. Frená el programa.** En el navegador, F12 → **Fuentes**, y un clic en el número de línea pone un **punto de interrupción**. Al llegar ahí se detiene: podés ver todas las variables y avanzar de a un paso. También sirve escribir `debugger;` en el código. **4. Probá una sola cosa por vez.** Si cambiás tres y anda, no sabés cuál era. **Lanzar tus propios errores.** Cuando una función recibe algo que no puede usar, es mejor cortar ahí que seguir con datos malos:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "function porcentaje(parte, total) {\n  if (total === 0) {\n    throw new Error('El total no puede ser cero');\n  }\n  return (parte / total) * 100;\n}\n\ntry {\n  porcentaje(5, 0);\n} catch (error) {\n  console.log(error.name, '-', error.message);\n}",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "`throw` corta y sube, de función en función, hasta el primer `catch`. Si no hay ninguno, llega a la consola en rojo."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Un `catch` vacío esconde el problema. Si atrapás un error, hacé algo: avisale a la persona, usá un valor de reemplazo o volvé a lanzarlo con `throw error`."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "¿Dónde va el `try`? Donde puedas **hacer algo** con el error, que suele ser arriba, cerca de la pantalla. Las funciones de abajo que lo dejen pasar."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "D0VBtZPpEjg",
+      "titulo": "Control de Excepciones (Errores) en JavaScript | Try - Catch - Finally ✅ | Curso JavaScript # 44",
+      "canal": "UskoKruM2010",
+      "inicio": 0,
+      "fin": 530,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: ¿Qué salió mal?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_went_wrong"
+      },
+      {
+        "titulo": "Chrome: Depurar JavaScript",
+        "url": "https://developer.chrome.com/docs/devtools/javascript?hl=es-419"
+      },
+      {
+        "titulo": "javascript.info: Manejo de errores",
+        "url": "https://es.javascript.info/try-catch"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Esta función tiene **tres** errores y ninguno salta a la vista. Usá la consola para encontrarlos. Tiene que devolver el promedio de las notas, y lanzar un error con el mensaje `Sin notas` si la lista viene vacía.",
+    "archivos": {
+      "app.js": "function promedio(notas) {\n  let suma;\n  for (let i = 1; i < notas.length; i++) {\n    suma = suma + notas[i];\n  }\n  return suma / notas.length;\n}\n\nconsole.log(promedio([10, 8, 6])); // tendría que dar 8"
+    },
+    "solucion": {
+      "app.js": "function promedio(notas) {\n  if (notas.length === 0) {\n    throw new Error('Sin notas');\n  }\n  let suma = 0;\n  for (let i = 0; i < notas.length; i++) {\n    suma = suma + notas[i];\n  }\n  return suma / notas.length;\n}\n\nconsole.log(promedio([10, 8, 6])); // tendría que dar 8"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "promedio([10, 8, 6]) === 8",
+        "mensaje": "promedio([10, 8, 6]) tiene que dar 8."
+      },
+      {
+        "prueba": "promedio([5]) === 5",
+        "mensaje": "promedio([5]) tiene que dar 5: fijate qué notas recorre."
+      },
+      {
+        "prueba": "(() => { try { promedio([]); return false; } catch (e) { return e.message === 'Sin notas'; } })()",
+        "mensaje": "Con la lista vacía tiene que lanzar el error \"Sin notas\"."
+      }
+    ],
+    "pistas": [
+      "Da `NaN`. Mostrá `suma` antes del bucle: ¿cuánto vale algo que no se inició?",
+      "Los tres: `suma` arranca sin valor, el bucle empieza en la posición equivocada y falta el caso vacío."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "`TypeError: carrito.sumar is not a function`. ¿Qué pasó?",
+      "opciones": [
+        {
+          "texto": "`carrito` no existe.",
+          "correcta": false,
+          "explicacion": "Sería otro mensaje."
+        },
+        {
+          "texto": "`sumar` devolvió algo mal.",
+          "correcta": false,
+          "explicacion": "Ni siquiera llegó a correr."
+        },
+        {
+          "texto": "`carrito` existe, pero no tiene una función llamada `sumar`.",
+          "correcta": true,
+          "explicacion": "Tipeo, o carrito no es lo que creías."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué tiene de malo `catch (e) {}`?",
+      "opciones": [
+        {
+          "texto": "No compila.",
+          "correcta": false,
+          "explicacion": "Es válido, y ese es el peligro."
+        },
+        {
+          "texto": "Esconde el error y nadie se entera.",
+          "correcta": true,
+          "explicacion": "Vas a buscar a ciegas."
+        },
+        {
+          "texto": "Atrapa solo algunos errores.",
+          "correcta": false,
+          "explicacion": "Atrapa todos."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Para qué sirve un punto de interrupción?",
+      "opciones": [
+        {
+          "texto": "Para frenar el programa en una línea y mirar las variables.",
+          "correcta": true,
+          "explicacion": "Y seguir de a un paso."
+        },
+        {
+          "texto": "Para que el programa no pase de ahí nunca.",
+          "correcta": false,
+          "explicacion": "Podés continuar cuando quieras."
+        },
+        {
+          "texto": "Para borrar un error.",
+          "correcta": false,
+          "explicacion": "Ayuda a encontrarlo."
+        }
+      ]
+    }
+  ]
+}

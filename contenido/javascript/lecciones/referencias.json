@@ -1,0 +1,175 @@
+{
+  "id": "referencias",
+  "titulo": "Copias que no son copias",
+  "minutos": 9,
+  "objetivo": "saber cuándo dos variables apuntan a lo mismo y evitar cambios que nadie esperaba.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Con números y textos, copiar es copiar. Con objetos y listas, no:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const carrito = ['Yerba'];\nconst respaldo = carrito;\n\ncarrito.push('Termo');\n\nconsole.log(respaldo);\nconsole.log(respaldo === carrito);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Una variable no guarda la lista adentro: guarda **dónde está**. `respaldo = carrito` copia la dirección, y ahora hay dos nombres para la misma lista. Por la misma razón, dos objetos iguales no son \"el mismo\":"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "console.log({ a: 1 } === { a: 1 });\n\nconst uno = { a: 1 };\nconst otro = uno;\nconsole.log(uno === otro);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "**Las funciones reciben la dirección**, así que pueden cambiar tu lista sin que te enteres:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "function agregar(lista, producto) {\n  lista.push(producto);\n  return lista;\n}\n\nfunction agregarBien(lista, producto) {\n  return [...lista, producto];\n}\n\nconst original = ['Yerba'];\nconst nueva = agregarBien(original, 'Termo');\nconsole.log(original, nueva);\n\nagregar(original, 'Azúcar');\nconsole.log(original);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "La costumbre sana es **no modificar lo que te pasaron**: devolvés algo nuevo. Así se hace cada operación:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Agregar: `[...lista, nuevo]`",
+        "Sacar: `lista.filter((x) => x.id !== id)`",
+        "Cambiar uno: `lista.map((x) => (x.id === id ? { ...x, cantidad: 2 } : x))`",
+        "Cambiar un objeto: `{ ...objeto, precio: 10 }`"
+      ]
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Los tres puntos copian **un solo nivel**. En `{ ...cliente }`, la dirección de adentro sigue siendo la misma en los dos. Para copiar todo, hasta el fondo, está `structuredClone(cliente)`."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "Angular, React y las demás comparan con `===` para saber si algo cambió. Si modificás la lista en vez de crear una nueva, para ellas es la misma, y la pantalla no se entera."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "ivdTnPl1ND0",
+      "titulo": "Aprende JavaScript - Curso Completo desde Cero",
+      "canal": "freeCodeCamp Español",
+      "inicio": 29552,
+      "fin": 31581,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "javascript.info: Referencias y copia de objetos",
+        "url": "https://es.javascript.info/object-copy"
+      },
+      {
+        "titulo": "MDN: structuredClone",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Estas funciones cambian el carrito que reciben. Reescribilas para que devuelvan uno nuevo y dejen el original igual, **incluidos los objetos de adentro**.",
+    "archivos": {
+      "app.js": "function agregar(carrito, item) {\n  carrito.push(item);\n  return carrito;\n}\n\nfunction quitar(carrito, id) {\n  const i = carrito.findIndex((x) => x.id === id);\n  carrito.splice(i, 1);\n  return carrito;\n}\n\nfunction sumarUno(carrito, id) {\n  const item = carrito.find((x) => x.id === id);\n  item.cantidad++;\n  return carrito;\n}"
+    },
+    "solucion": {
+      "app.js": "function agregar(carrito, item) {\n  return [...carrito, item];\n}\n\nfunction quitar(carrito, id) {\n  return carrito.filter((x) => x.id !== id);\n}\n\nfunction sumarUno(carrito, id) {\n  return carrito.map((x) => (x.id === id ? { ...x, cantidad: x.cantidad + 1 } : x));\n}"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "((c) => { const r = agregar(c, { id: 9 }); return r.length === 2 && r[1].id === 9 && c.length === 1; })([{ id: 1, cantidad: 1 }])",
+        "mensaje": "agregar devuelve uno nuevo con el producto al final."
+      },
+      {
+        "prueba": "((c) => { const r = quitar(c, 1); return r.length === 1 && r[0].id === 2 && c.length === 2; })([{ id: 1 }, { id: 2 }])",
+        "mensaje": "quitar devuelve uno nuevo sin ese producto."
+      },
+      {
+        "prueba": "((r) => r[0].cantidad === 1 && r[1].cantidad === 6)(sumarUno([{ id: 1, cantidad: 1 }, { id: 2, cantidad: 5 }], 2))",
+        "mensaje": "sumarUno suma en el que corresponde y deja los demás igual."
+      },
+      {
+        "prueba": "((c) => (sumarUno(c, 1), c[0].cantidad === 1))([{ id: 1, cantidad: 1 }])",
+        "mensaje": "sumarUno no tiene que cambiar el objeto original."
+      }
+    ],
+    "pistas": [
+      "Las tres están en la lista de la explicación: abrir con tres puntos, `filter` y `map`.",
+      "En `sumarUno`, el que cambia es `{ ...x, cantidad: x.cantidad + 1 }` y los demás quedan como `x`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "`const a = [1, 2]; const b = a; b.push(3);` ¿Cuánto mide `a`?",
+      "opciones": [
+        {
+          "texto": "2",
+          "correcta": false,
+          "explicacion": "Haría falta const b = [...a]."
+        },
+        {
+          "texto": "Da error, a es const.",
+          "correcta": false,
+          "explicacion": "No se reasignó a."
+        },
+        {
+          "texto": "3",
+          "correcta": true,
+          "explicacion": "a y b son la misma lista."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál copia un objeto con otros objetos adentro, sin compartir nada?",
+      "opciones": [
+        {
+          "texto": "`{ ...x }`",
+          "correcta": false,
+          "explicacion": "Copia solo el primer nivel."
+        },
+        {
+          "texto": "`structuredClone(x)`",
+          "correcta": true,
+          "explicacion": "Copia todos los niveles."
+        },
+        {
+          "texto": "`const y = x`",
+          "correcta": false,
+          "explicacion": "No copia nada."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué da `[] === []`?",
+      "opciones": [
+        {
+          "texto": "false",
+          "correcta": true,
+          "explicacion": "Son dos listas distintas, aunque estén vacías."
+        },
+        {
+          "texto": "true",
+          "correcta": false,
+          "explicacion": "Se compara la dirección, no el contenido."
+        },
+        {
+          "texto": "undefined",
+          "correcta": false,
+          "explicacion": "Una comparación siempre da true o false."
+        }
+      ]
+    }
+  ]
+}

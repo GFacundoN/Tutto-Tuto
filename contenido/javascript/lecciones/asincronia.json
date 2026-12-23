@@ -1,0 +1,185 @@
+{
+  "id": "asincronia",
+  "titulo": "Esperar sin trabar la página",
+  "minutos": 12,
+  "objetivo": "usar promesas con async y await para tareas que tardan.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "JavaScript hace **una cosa a la vez**. Si se quedara esperando una respuesta del servidor, la página entera se congelaría. Por eso, lo que tarda se encarga y el programa sigue:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "console.log('1. Pido la pizza');\n\nsetTimeout(() => console.log('3. Llegó la pizza'), 800);\n\nconsole.log('2. Mientras, pongo la mesa');",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Una **promesa** es el comprobante de algo que va a llegar. Con `await` esperás a que se cumpla, sin trabar lo demás:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const esperar = (ms) => new Promise((listo) => setTimeout(listo, ms));\n\nasync function preparar() {\n  console.log('Caliento el agua');\n  await esperar(600);\n  console.log('Cebo el mate');\n  await esperar(400);\n  return 'Mate listo';\n}\n\nconst resultado = await preparar();\nconsole.log(resultado);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`await` va adelante de una promesa y te da lo que trae.",
+        "Solo se puede usar adentro de una función marcada con `async`, o suelto en un módulo.",
+        "Una función `async` **siempre devuelve una promesa**, aunque le pongas `return 'texto'`."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Olvidarse del `await` no da error: te queda la promesa en vez del dato. Si en la consola ves `Promise {…}` o en la página `[object Promise]`, falta un `await`."
+    },
+    {
+      "tipo": "texto",
+      "md": "**Una atrás de otra, o todas juntas.** Si no dependen entre sí, no esperes de a una:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const pedir = (nombre, ms) => new Promise((listo) => setTimeout(() => listo(nombre), ms));\n\nlet inicio = Date.now();\nawait pedir('productos', 500);\nawait pedir('ofertas', 500);\nconsole.log('De a una:', Math.round((Date.now() - inicio) / 100) / 10, 's');\n\ninicio = Date.now();\nconst [productos, ofertas] = await Promise.all([pedir('productos', 500), pedir('ofertas', 500)]);\nconsole.log('Juntas:', Math.round((Date.now() - inicio) / 100) / 10, 's');",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "**Cuando falla.** Una promesa puede cumplirse o **rechazarse**. Con `await`, el rechazo se atrapa con `try` y `catch`:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const cobrar = async (monto) => {\n  if (monto > 1000) throw new Error('Fondos insuficientes');\n  return 'Pago aprobado';\n};\n\ntry {\n  console.log(await cobrar(500));\n  console.log(await cobrar(5000));\n} catch (error) {\n  console.log('No se pudo:', error.message);\n} finally {\n  console.log('Esto corre siempre');\n}",
+      "ejecutable": true
+    },
+    {
+      "tipo": "nota",
+      "variante": "version",
+      "md": "En código anterior vas a leer `.then(...)` y `.catch(...)`. Es lo mismo escrito de otra forma: `pedir().then((dato) => …)`."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "6O8ax3JYboc",
+      "titulo": "Así funcionan las PROMESAS y ASYNC/AWAIT en JAVASCRIPT || Entiende la Asincronía",
+      "canal": "Carlos Azaustre - AprendiendoDEV",
+      "inicio": 0,
+      "fin": 760,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Introducción a lo asincrónico",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing"
+      },
+      {
+        "titulo": "javascript.info: Async/await",
+        "url": "https://es.javascript.info/async-await"
+      },
+      {
+        "titulo": "MDN: Promise.all",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "`buscarPrecio` tarda un rato y falla si el producto no existe. Escribí `sumar(nombres)`: pide todos los precios **a la vez** y devuelve el total. Si alguno falla, devuelve `null`.",
+    "archivos": {
+      "app.js": "const precios = { yerba: 4200, termo: 28000, azucar: 1100 };\n\nfunction buscarPrecio(nombre) {\n  return new Promise((listo, fallar) => {\n    setTimeout(() => {\n      if (nombre in precios) listo(precios[nombre]);\n      else fallar(new Error(`No existe ${nombre}`));\n    }, 300);\n  });\n}\n\nasync function sumar(nombres) {\n\n}\n\nconsole.log(await sumar(['yerba', 'termo', 'azucar'])); // 33300\nconsole.log(await sumar(['yerba', 'auto']));            // null"
+    },
+    "solucion": {
+      "app.js": "const precios = { yerba: 4200, termo: 28000, azucar: 1100 };\n\nfunction buscarPrecio(nombre) {\n  return new Promise((listo, fallar) => {\n    setTimeout(() => {\n      if (nombre in precios) listo(precios[nombre]);\n      else fallar(new Error(`No existe ${nombre}`));\n    }, 300);\n  });\n}\n\nasync function sumar(nombres) {\n  try {\n    const encontrados = await Promise.all(nombres.map((n) => buscarPrecio(n)));\n    return encontrados.reduce((a, b) => a + b, 0);\n  } catch {\n    return null;\n  }\n}\n\nconsole.log(await sumar(['yerba', 'termo', 'azucar'])); // 33300\nconsole.log(await sumar(['yerba', 'auto']));            // null"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "(await sumar(['yerba', 'termo', 'azucar'])) === 33300",
+        "mensaje": "Los tres productos suman 33300."
+      },
+      {
+        "prueba": "(await sumar(['yerba', 'auto'])) === null",
+        "mensaje": "Si uno no existe, devuelve null."
+      },
+      {
+        "prueba": "await (async () => { const t = performance.now(); const r = await sumar(['yerba', 'termo', 'azucar']); return r === 33300 && performance.now() - t < 650; })()",
+        "mensaje": "Tienen que pedirse a la vez: los tres juntos no pueden tardar 900 ms."
+      },
+      {
+        "prueba": "(await sumar([])) === 0",
+        "mensaje": "Con la lista vacía, el total es 0."
+      }
+    ],
+    "pistas": [
+      "`nombres.map((n) => buscarPrecio(n))` te da una lista de promesas. `await Promise.all(...)` la convierte en una lista de precios.",
+      "Todo eso adentro de un `try`, y en el `catch`, `return null`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿En qué orden salen?",
+      "opciones": [
+        {
+          "texto": "A, B, C",
+          "correcta": false,
+          "explicacion": "setTimeout nunca corre en el momento."
+        },
+        {
+          "texto": "A, C, B",
+          "correcta": true,
+          "explicacion": "Aunque sean 0 ms, B espera a que termine lo que está corriendo."
+        },
+        {
+          "texto": "B, A, C",
+          "correcta": false,
+          "explicacion": "Primero va lo que ya está en marcha."
+        }
+      ],
+      "codigo": "console.log('A');\nsetTimeout(() => console.log('B'), 0);\nconsole.log('C');"
+    },
+    {
+      "pregunta": "En la pantalla dice `[object Promise]`. ¿Qué falta?",
+      "opciones": [
+        {
+          "texto": "Un `await`",
+          "correcta": true,
+          "explicacion": "Estás mostrando el comprobante, no el dato."
+        },
+        {
+          "texto": "Un `JSON.parse`",
+          "correcta": false,
+          "explicacion": "No es un texto."
+        },
+        {
+          "texto": "Un `return`",
+          "correcta": false,
+          "explicacion": "Entonces dirías undefined."
+        }
+      ]
+    },
+    {
+      "pregunta": "Tres pedidos de un segundo que no dependen entre sí. ¿Cuánto tardan con `Promise.all`?",
+      "opciones": [
+        {
+          "texto": "Tres segundos.",
+          "correcta": false,
+          "explicacion": "Eso sería con un await por renglón."
+        },
+        {
+          "texto": "Nada, corren en el momento.",
+          "correcta": false,
+          "explicacion": "Igual hay que esperar al más lento."
+        },
+        {
+          "texto": "Alrededor de un segundo.",
+          "correcta": true,
+          "explicacion": "Salen todos juntos."
+        }
+      ]
+    }
+  ]
+}

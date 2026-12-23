@@ -1,0 +1,194 @@
+{
+  "id": "pedir-datos",
+  "titulo": "Pedirle datos a un servidor",
+  "minutos": 12,
+  "objetivo": "traer datos con fetch y mostrar bien los tres momentos: cargando, listo y error.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Los datos de una aplicación viven en un servidor. `fetch` los pide. En estos ejemplos hay una API de práctica: contesta con el archivo que ves en la otra pestaña."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const respuesta = await fetch('/api/productos');\nconsole.log(respuesta.status, respuesta.ok);\n\nconst productos = await respuesta.json();\nconsole.log(productos[0].nombre);",
+      "ejecutable": true,
+      "acompanan": {
+        "api/productos.json": "[\n  { \"id\": 1, \"nombre\": \"Yerba\", \"precio\": 4200 },\n  { \"id\": 2, \"nombre\": \"Termo\", \"precio\": 28000 }\n]"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "Son **dos esperas**: la primera es la respuesta, la segunda es leer su contenido. El `status` es un número que cuenta cómo salió: `200` bien, `201` creado, `404` no existe, `401` falta iniciar sesión, `500` se rompió el servidor."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "`fetch` **no falla con un 404 ni con un 500**. Para él, si el servidor contestó, salió bien. Falla solo si no hay conexión. Siempre hay que mirar `respuesta.ok`."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "async function traer(url) {\n  const respuesta = await fetch(url);\n  if (!respuesta.ok) {\n    throw new Error(`El servidor contestó ${respuesta.status}`);\n  }\n  return respuesta.json();\n}\n\ntry {\n  console.log(await traer('/api/no-existe'));\n} catch (error) {\n  console.log(error.message);\n}",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "**Mandar datos** lleva tres cosas más: el método, el tipo de contenido y el cuerpo en JSON:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const respuesta = await fetch('/api/pedidos', {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ producto: 'Yerba', cantidad: 2 }),\n});\n\nconsole.log(respuesta.status, await respuesta.json());",
+      "ejecutable": true,
+      "acompanan": {
+        "api/pedidos.json": "[]"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "**Los tres momentos.** Entre que pedís y llega, la persona mira la pantalla. Siempre hay que decidir qué ve mientras carga, qué ve si falla, y qué ve si no hay resultados:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const estado = document.querySelector('#estado');\nconst lista = document.querySelector('ul');\n\nestado.textContent = 'Cargando…';\ntry {\n  const respuesta = await fetch('/api/productos');\n  if (!respuesta.ok) throw new Error(respuesta.status);\n  const productos = await respuesta.json();\n  estado.textContent = productos.length ? '' : 'Todavía no hay productos.';\n  lista.replaceChildren(\n    ...productos.map((p) => Object.assign(document.createElement('li'), { textContent: p.nombre })),\n  );\n} catch {\n  estado.textContent = 'No pudimos traer los productos. Probá de nuevo.';\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<p id=\"estado\" role=\"status\"></p>\n<ul></ul>",
+        "api/productos.json": "[{ \"nombre\": \"Yerba\" }, { \"nombre\": \"Termo\" }]"
+      }
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "Si un servidor de otro sitio no te deja leer su respuesta, vas a ver un error de **CORS**. No se arregla desde tu código: es el otro servidor el que tiene que autorizar a tu página."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "FJ-w0tf3d_w",
+      "titulo": "Cómo CONSUMIR una API REST con JAVASCRIPT y Fetch + Promises con gestión de Errores",
+      "canal": "midulive",
+      "inicio": 0,
+      "fin": 460,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Usar Fetch",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+      },
+      {
+        "titulo": "javascript.info: Fetch",
+        "url": "https://es.javascript.info/fetch"
+      },
+      {
+        "titulo": "MDN: Códigos de estado HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Escribí `cargarClientes(url)`: pone `Cargando…` en `#estado`, trae los clientes y dibuja un `li` por nombre. Si la lista viene vacía, `#estado` dice `Sin clientes`. Si algo falla —un 404 incluido—, dice `No se pudo cargar`. Si sale bien, queda vacío.",
+    "archivos": {
+      "index.html": "<p id=\"estado\" role=\"status\"></p>\n<ul></ul>",
+      "api/clientes.json": "[{ \"nombre\": \"Ana\" }, { \"nombre\": \"Beto\" }]",
+      "api/vacia.json": "[]",
+      "app.js": "const estado = document.querySelector('#estado');\nconst lista = document.querySelector('ul');\n\nasync function cargarClientes(url) {\n\n}\n\nawait cargarClientes('/api/clientes');"
+    },
+    "solucion": {
+      "app.js": "const estado = document.querySelector('#estado');\nconst lista = document.querySelector('ul');\n\nasync function cargarClientes(url) {\n  estado.textContent = 'Cargando…';\n  try {\n    const respuesta = await fetch(url);\n    if (!respuesta.ok) {\n      throw new Error(`Contestó ${respuesta.status}`);\n    }\n    const clientes = await respuesta.json();\n    lista.replaceChildren(\n      ...clientes.map((c) => {\n        const li = document.createElement('li');\n        li.textContent = c.nombre;\n        return li;\n      }),\n    );\n    estado.textContent = clientes.length ? '' : 'Sin clientes';\n  } catch {\n    estado.textContent = 'No se pudo cargar';\n  }\n}\n\nawait cargarClientes('/api/clientes');"
+    },
+    "soloLectura": [
+      "index.html",
+      "api/clientes.json",
+      "api/vacia.json"
+    ],
+    "comprobaciones": [
+      {
+        "prueba": "(await cargarClientes('/api/clientes'), todos('li').map((l) => l.textContent).join() === 'Ana,Beto' && buscar('#estado').textContent === '')",
+        "mensaje": "Con /api/clientes se ven Ana y Beto, y el estado queda vacío."
+      },
+      {
+        "prueba": "await (async () => { const p = cargarClientes('/api/clientes'); const t = buscar('#estado').textContent; await p; return /^Cargando(…|\\.\\.\\.)$/.test(t); })()",
+        "mensaje": "Mientras espera, tiene que decir Cargando…"
+      },
+      {
+        "prueba": "(await cargarClientes('/api/vacia'), buscar('#estado').textContent === 'Sin clientes' && todos('li').length === 0)",
+        "mensaje": "Con una lista vacía dice Sin clientes, y no quedan los de antes."
+      },
+      {
+        "prueba": "(await cargarClientes('/api/nada'), buscar('#estado').textContent === 'No se pudo cargar')",
+        "mensaje": "Con un 404 dice No se pudo cargar. Acordate de mirar respuesta.ok."
+      }
+    ],
+    "pistas": [
+      "El orden: \"Cargando…\", `try`, `fetch`, mirar `ok`, `json()`, dibujar, estado final. Y en el `catch`, el mensaje de error.",
+      "`replaceChildren` vacía la lista antes de poner los nuevos, así que el caso vacío sale solo."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "El servidor contesta 500. ¿Qué hace `await fetch(url)`?",
+      "opciones": [
+        {
+          "texto": "Salta al catch.",
+          "correcta": false,
+          "explicacion": "Solo si no hubo conexión."
+        },
+        {
+          "texto": "Reintenta.",
+          "correcta": false,
+          "explicacion": "Nunca reintenta solo."
+        },
+        {
+          "texto": "Sigue normal, con `respuesta.ok` en false.",
+          "correcta": true,
+          "explicacion": "Hay que mirarlo a mano."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué hay un `await` en `respuesta.json()`?",
+      "opciones": [
+        {
+          "texto": "Porque convertir JSON es lento.",
+          "correcta": false,
+          "explicacion": "Es la descarga lo que tarda."
+        },
+        {
+          "texto": "Porque el contenido puede no haber terminado de llegar.",
+          "correcta": true,
+          "explicacion": "fetch se cumple apenas llega el encabezado."
+        },
+        {
+          "texto": "No hace falta.",
+          "correcta": false,
+          "explicacion": "Sin él te queda una promesa."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué tiene que ver la persona mientras carga?",
+      "opciones": [
+        {
+          "texto": "Algo que diga que está cargando.",
+          "correcta": true,
+          "explicacion": "Una pantalla en blanco parece rota."
+        },
+        {
+          "texto": "Nada, tarda poco.",
+          "correcta": false,
+          "explicacion": "En tu conexión."
+        },
+        {
+          "texto": "El mensaje de error, y después se saca.",
+          "correcta": false,
+          "explicacion": "Asusta sin motivo."
+        }
+      ]
+    }
+  ]
+}

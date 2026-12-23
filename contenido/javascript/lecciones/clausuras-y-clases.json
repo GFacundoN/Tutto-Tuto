@@ -1,0 +1,184 @@
+{
+  "id": "clausuras-y-clases",
+  "titulo": "Funciones con memoria y clases",
+  "minutos": 11,
+  "objetivo": "crear cosas que guardan su propio estado, con una clausura o con una clase.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Una función recuerda las variables del lugar donde **nació**, aunque ese lugar ya haya terminado. Eso es una **clausura** (*closure*):"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "function crearContador() {\n  let cuenta = 0;\n  return () => {\n    cuenta++;\n    return cuenta;\n  };\n}\n\nconst visitas = crearContador();\nconst ventas = crearContador();\n\nconsole.log(visitas(), visitas(), visitas());\nconsole.log(ventas());",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Cada contador tiene **su** `cuenta`, y desde afuera nadie la puede tocar. Ya las venías usando: la función de un `addEventListener` que cambia una variable de afuera es una clausura. Un uso de todos los días: esperar a que la persona deje de escribir antes de buscar."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "function conPausa(funcion, ms) {\n  let reloj;\n  return (...datos) => {\n    clearTimeout(reloj);\n    reloj = setTimeout(() => funcion(...datos), ms);\n  };\n}\n\nconst buscar = conPausa((texto) => console.log('Busco', texto), 300);\nbuscar('y');\nbuscar('ye');\nbuscar('yerba');",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Tres llamadas, una sola búsqueda. Una **clase** es un molde para crear objetos con datos y funciones:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "class Carrito {\n  #items = [];\n\n  agregar(nombre, precio) {\n    this.#items.push({ nombre, precio });\n    return this;\n  }\n\n  get total() {\n    return this.#items.reduce((suma, i) => suma + i.precio, 0);\n  }\n}\n\nconst carrito = new Carrito();\ncarrito.agregar('Yerba', 4200).agregar('Azúcar', 1100);\n\nconsole.log(carrito.total);\nconsole.log(carrito);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`new Carrito()` crea uno. Podés tener los que quieras.",
+        "`this` es **el objeto sobre el que se llamó** la función.",
+        "`#items` es privado: solo se ve adentro de la clase.",
+        "`get total()` se usa como si fuera una propiedad, sin paréntesis.",
+        "Si hace falta recibir datos al crear, van en `constructor(datos) { … }`."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Si le pasás un método a otro (`boton.addEventListener('click', carrito.vaciar)`), se pierde el `this`: ya no hay objeto adelante del punto. Envolvelo en una flecha: `() => carrito.vaciar()`."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "¿Clase o función? Si son datos con operaciones que van juntas, una clase se lee bien. Si es una sola acción con algo que recordar, alcanza con una clausura. Y si no hay nada que recordar, una función común."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "v8Evfd6AFpw",
+      "titulo": "Curso de JavaScript desde Cero - Aprende JavaScript",
+      "canal": "freeCodeCamp Español",
+      "inicio": 5696,
+      "fin": 6204,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "javascript.info: Clausuras",
+        "url": "https://es.javascript.info/closure"
+      },
+      {
+        "titulo": "MDN: Clases",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_classes"
+      },
+      {
+        "titulo": "MDN: this",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Escribí la clase `Cuenta`: arranca en 0, `depositar(monto)` suma, `extraer(monto)` resta, y `saldo` se puede leer pero **no cambiar desde afuera**. Si no alcanza la plata, `extraer` lanza un error con el mensaje `Saldo insuficiente` y no descuenta nada.",
+    "archivos": {
+      "app.js": "class Cuenta {\n\n}\n\nconst cuenta = new Cuenta();\ncuenta.depositar(1000);\ncuenta.extraer(300);\nconsole.log(cuenta.saldo); // 700"
+    },
+    "solucion": {
+      "app.js": "class Cuenta {\n  #saldo = 0;\n\n  get saldo() {\n    return this.#saldo;\n  }\n\n  depositar(monto) {\n    this.#saldo += monto;\n  }\n\n  extraer(monto) {\n    if (monto > this.#saldo) {\n      throw new Error('Saldo insuficiente');\n    }\n    this.#saldo -= monto;\n  }\n}\n\nconst cuenta = new Cuenta();\ncuenta.depositar(1000);\ncuenta.extraer(300);\nconsole.log(cuenta.saldo); // 700"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "new Cuenta().saldo === 0",
+        "mensaje": "Una cuenta nueva arranca en 0."
+      },
+      {
+        "prueba": "((c) => (c.depositar(1000), c.extraer(300), c.saldo === 700))(new Cuenta())",
+        "mensaje": "Depositar 1000 y extraer 300 deja 700."
+      },
+      {
+        "prueba": "((c) => (c.depositar(50), c.extraer(50), c.saldo === 0))(new Cuenta())",
+        "mensaje": "Se tiene que poder extraer todo."
+      },
+      {
+        "prueba": "((c) => { c.depositar(10); try { c.extraer(11); return false; } catch (e) { return e.message === 'Saldo insuficiente' && c.saldo === 10; } })(new Cuenta())",
+        "mensaje": "Si no alcanza, lanza \"Saldo insuficiente\" y el saldo no cambia."
+      },
+      {
+        "prueba": "((c) => { c.depositar(5); try { c.saldo = 999; } catch {} return c.saldo === 5; })(new Cuenta())",
+        "mensaje": "El saldo no se puede cambiar desde afuera."
+      },
+      {
+        "prueba": "((a, b) => (a.depositar(5), b.saldo === 0 && a.saldo === 5))(new Cuenta(), new Cuenta())",
+        "mensaje": "Cada cuenta tiene su propio saldo."
+      }
+    ],
+    "pistas": [
+      "El dato es privado (`#saldo = 0`) y se lee con `get saldo()`.",
+      "En `extraer`, primero el control con `throw`. Lo que sigue solo corre si alcanza."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué es una clausura?",
+      "opciones": [
+        {
+          "texto": "Una función que recuerda las variables de donde se creó.",
+          "correcta": true,
+          "explicacion": "Aunque ese lugar ya haya terminado."
+        },
+        {
+          "texto": "Una función que se cierra sola.",
+          "correcta": false,
+          "explicacion": "No se cierra nada."
+        },
+        {
+          "texto": "Una clase sin métodos.",
+          "correcta": false,
+          "explicacion": "Son cosas distintas."
+        }
+      ]
+    },
+    {
+      "pregunta": "`#precio` en una clase, ¿desde dónde se lee?",
+      "opciones": [
+        {
+          "texto": "Desde cualquier lado con `obj.#precio`.",
+          "correcta": false,
+          "explicacion": "Justamente eso está prohibido."
+        },
+        {
+          "texto": "Solo desde el mismo archivo.",
+          "correcta": false,
+          "explicacion": "Es la clase, no el archivo."
+        },
+        {
+          "texto": "Solo desde adentro de la clase.",
+          "correcta": true,
+          "explicacion": "Afuera es un error de sintaxis."
+        }
+      ]
+    },
+    {
+      "pregunta": "`setTimeout(carrito.vaciar, 100)` falla con \"Cannot read properties of undefined\". ¿Por qué?",
+      "opciones": [
+        {
+          "texto": "100 ms es muy poco.",
+          "correcta": false,
+          "explicacion": "El tiempo no influye."
+        },
+        {
+          "texto": "Se perdió el `this`: hay que usar `() => carrito.vaciar()`.",
+          "correcta": true,
+          "explicacion": "La función viaja sin su objeto."
+        },
+        {
+          "texto": "vaciar tiene que ser async.",
+          "correcta": false,
+          "explicacion": "No tiene relación."
+        }
+      ]
+    }
+  ]
+}

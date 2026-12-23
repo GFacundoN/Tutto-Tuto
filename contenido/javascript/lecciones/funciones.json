@@ -1,0 +1,190 @@
+{
+  "id": "funciones",
+  "titulo": "Funciones",
+  "minutos": 11,
+  "objetivo": "guardar un procedimiento con nombre para usarlo muchas veces.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Una **función** es un pedazo de programa con nombre. Recibe datos (**parámetros**), hace algo y devuelve un resultado con `return`:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "function conDescuento(precio, porcentaje = 10) {\n  const rebaja = (precio * porcentaje) / 100;\n  return precio - rebaja;\n}\n\nconsole.log(conDescuento(1000));\nconsole.log(conDescuento(1000, 25));\n\nconst final = conDescuento(8000, 50);\nconsole.log(final + 500);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Se crea una vez y se usa cuando quieras, con paréntesis.",
+        "`porcentaje = 10` es el valor que toma si no se lo pasás.",
+        "`return` devuelve **y termina**: lo que está abajo no corre."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "`console.log` muestra, `return` devuelve. Una función sin `return` da `undefined`: podés verla andar en la consola y aun así no poder usar su resultado."
+    },
+    {
+      "tipo": "texto",
+      "md": "Hay una forma más corta, la **función flecha**. Si es una sola expresión, no lleva llaves ni `return`:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const conIva = (precio) => precio * 1.21;\n\nconst saludar = (nombre) => {\n  const hora = 9;\n  return hora < 12 ? `Buen día, ${nombre}` : `Hola, ${nombre}`;\n};\n\nconsole.log(conIva(1000));\nconsole.log(saludar('Ana'));",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "**Dónde vive cada variable.** Lo que se crea entre llaves existe solo entre esas llaves. De adentro se ve lo de afuera, pero no al revés:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const tienda = 'Mercadito';\n\nfunction mostrar() {\n  const mensaje = `Bienvenida a ${tienda}`;\n  console.log(mensaje);\n}\n\nmostrar();\nconsole.log(mensaje);",
+      "ejecutable": true,
+      "conErrores": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Eso es bueno: podés usar `mensaje` en diez funciones sin que se pisen. **Una función también es un dato.** Se puede guardar y pasarle a otra. `setTimeout` recibe una función y la corre más tarde:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const avisar = () => console.log('Pasó medio segundo');\n\nsetTimeout(avisar, 500);\nconsole.log('Esto sale primero');",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Fijate que se pasa `avisar`, **sin paréntesis**. Con paréntesis la estarías corriendo en ese momento."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "Una buena función hace una sola cosa y su nombre es un verbo que la cuenta: `calcularTotal`, `buscarCliente`. Si para nombrarla necesitás una \"y\", son dos."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "ivdTnPl1ND0",
+      "titulo": "Aprende JavaScript - Curso Completo desde Cero",
+      "canal": "freeCodeCamp Español",
+      "inicio": 8321,
+      "fin": 10565,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Funciones",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Functions"
+      },
+      {
+        "titulo": "javascript.info: Funciones flecha",
+        "url": "https://es.javascript.info/arrow-functions-basics"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Escribí dos funciones. `subtotal(precio, cantidad)` devuelve la multiplicación, y si no le pasan la cantidad, vale 1. `ticket(nombre, precio, cantidad)` usa a la primera y devuelve un texto como `Yerba x2: $8400`.",
+    "archivos": {
+      "app.js": "// 1. subtotal\n\n// 2. ticket\n\nconsole.log(ticket('Yerba', 4200, 2)); // Yerba x2: $8400"
+    },
+    "solucion": {
+      "app.js": "const subtotal = (precio, cantidad = 1) => precio * cantidad;\n\nfunction ticket(nombre, precio, cantidad) {\n  return `${nombre} x${cantidad}: $${subtotal(precio, cantidad)}`;\n}\n\nconsole.log(ticket('Yerba', 4200, 2)); // Yerba x2: $8400"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "subtotal(4200, 2) === 8400",
+        "mensaje": "subtotal(4200, 2) tiene que devolver 8400."
+      },
+      {
+        "prueba": "subtotal(500) === 500",
+        "mensaje": "Sin cantidad, subtotal(500) tiene que devolver 500."
+      },
+      {
+        "prueba": "ticket('Yerba', 4200, 2) === 'Yerba x2: $8400'",
+        "mensaje": "ticket('Yerba', 4200, 2) tiene que devolver el texto, no solo mostrarlo."
+      },
+      {
+        "prueba": "ticket('Termo', 100, 3) === 'Termo x3: $300'",
+        "mensaje": "ticket tiene que funcionar con otros datos."
+      },
+      {
+        "prueba": "/subtotal\\s*\\(/.test(String(ticket))",
+        "mensaje": "ticket tiene que usar a subtotal para la cuenta."
+      }
+    ],
+    "pistas": [
+      "El valor por defecto va en el parámetro: `(precio, cantidad = 1)`.",
+      "Dentro de una plantilla se puede llamar a una función: `${subtotal(precio, cantidad)}`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué muestra?",
+      "opciones": [
+        {
+          "texto": "undefined",
+          "correcta": true,
+          "explicacion": "Falta el return."
+        },
+        {
+          "texto": "8",
+          "correcta": false,
+          "explicacion": "La cuenta se hace y se pierde."
+        },
+        {
+          "texto": "4",
+          "correcta": false,
+          "explicacion": "n no se devuelve."
+        }
+      ],
+      "codigo": "function doble(n) { n * 2; }\nconsole.log(doble(4));"
+    },
+    {
+      "pregunta": "¿Cuál pasa la función para que corra después de un segundo?",
+      "opciones": [
+        {
+          "texto": "`setTimeout(avisar(), 1000)`",
+          "correcta": false,
+          "explicacion": "La corre ahora y pasa su resultado."
+        },
+        {
+          "texto": "`avisar(setTimeout, 1000)`",
+          "correcta": false,
+          "explicacion": "Está al revés."
+        },
+        {
+          "texto": "`setTimeout(avisar, 1000)`",
+          "correcta": true,
+          "explicacion": "Sin paréntesis: se pasa la función."
+        }
+      ]
+    },
+    {
+      "pregunta": "Una variable creada dentro de una función, ¿se ve afuera?",
+      "opciones": [
+        {
+          "texto": "Sí, si usaste const.",
+          "correcta": false,
+          "explicacion": "const y let respetan las llaves."
+        },
+        {
+          "texto": "No.",
+          "correcta": true,
+          "explicacion": "Vive entre las llaves donde se creó."
+        },
+        {
+          "texto": "Sí, después de llamar a la función.",
+          "correcta": false,
+          "explicacion": "Al terminar, deja de existir para los de afuera."
+        }
+      ]
+    }
+  ]
+}

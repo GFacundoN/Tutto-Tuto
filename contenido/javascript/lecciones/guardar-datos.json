@@ -1,0 +1,190 @@
+{
+  "id": "guardar-datos",
+  "titulo": "Guardar datos en el navegador",
+  "minutos": 9,
+  "objetivo": "hacer que lo que la persona hizo siga ahí cuando vuelve.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Las variables se pierden al recargar. `localStorage` guarda textos en el navegador, y siguen ahí mañana:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const visitas = Number(localStorage.getItem('visitas') ?? 0) + 1;\nlocalStorage.setItem('visitas', visitas);\n\nconsole.log(`Entraste ${visitas} veces`);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Ejecutalo varias veces: la cuenta sigue. Solo guarda **texto**. Para objetos y listas se usa **JSON**, un formato para escribir datos como texto:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const carrito = [{ nombre: 'Yerba', cantidad: 2 }];\n\nconst texto = JSON.stringify(carrito);\nconsole.log(typeof texto, texto);\n\nlocalStorage.setItem('carrito', texto);\n\nconst recuperado = JSON.parse(localStorage.getItem('carrito'));\nconsole.log(recuperado[0].nombre);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`JSON.stringify(dato)`: de dato a texto.",
+        "`JSON.parse(texto)`: de texto a dato."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "JSON se parece a un objeto de JavaScript, con reglas más estrictas: los nombres van entre comillas dobles y no hay coma al final. Es el mismo formato en el que contestan los servidores. **Lo que puede fallar.** La primera vez no hay nada guardado, y otro día lo guardado puede estar roto. Conviene una sola función que lo resuelva:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "function leer(clave, porDefecto) {\n  try {\n    return JSON.parse(localStorage.getItem(clave)) ?? porDefecto;\n  } catch {\n    return porDefecto;\n  }\n}\n\nlocalStorage.setItem('roto', '{esto no es JSON');\n\nconsole.log(leer('no-existe', []));\nconsole.log(leer('roto', []));",
+      "ejecutable": true
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "No guardes contraseñas ni datos de tarjetas. Cualquier script que corra en tu página puede leer `localStorage`, y también quien use esa computadora."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "Es de **ese** navegador en **esa** computadora. Para que el carrito aparezca también en el celular, hay que guardarlo en un servidor. Esta página usa `localStorage` para tu progreso."
+    },
+    {
+      "tipo": "nota",
+      "variante": "version",
+      "md": "Una práctica como esta corre en un recuadro aislado, así que usa un `localStorage` propio que imita al real. En tu PC es el de verdad: lo ves con F12, en la pestaña **Aplicación**."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "vJ4Y6EvucF4",
+      "titulo": "JavaScript 53 - localStorage( ) & sessionStorage( )",
+      "canal": "AMazaing Code",
+      "inicio": 0,
+      "fin": 640,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: localStorage",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage"
+      },
+      {
+        "titulo": "javascript.info: LocalStorage, sessionStorage",
+        "url": "https://es.javascript.info/localstorage"
+      },
+      {
+        "titulo": "MDN: Trabajar con JSON",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Hacé que las notas sobrevivan a una recarga: al arrancar se leen de `localStorage` (clave `notas`) y se dibujan, y cada nota nueva se guarda. Si no hay nada guardado o está roto, empieza vacía.",
+    "archivos": {
+      "index.html": "<form>\n  <label>Nota <input name=\"nota\" required></label>\n  <button>Guardar</button>\n</form>\n<ul></ul>",
+      "app.js": "const formulario = document.querySelector('form');\n\nfunction leerNotas() {\n  return [];\n}\n\nfunction dibujar(notas) {\n  document.querySelector('ul').replaceChildren(\n    ...notas.map((n) => {\n      const li = document.createElement('li');\n      li.textContent = n;\n      return li;\n    }),\n  );\n}\n\nformulario.addEventListener('submit', (evento) => {\n  evento.preventDefault();\n  const nota = new FormData(formulario).get('nota');\n\n  formulario.reset();\n});"
+    },
+    "solucion": {
+      "app.js": "const formulario = document.querySelector('form');\n\nfunction leerNotas() {\n  try {\n    return JSON.parse(localStorage.getItem('notas')) ?? [];\n  } catch {\n    return [];\n  }\n}\n\nfunction dibujar(notas) {\n  document.querySelector('ul').replaceChildren(\n    ...notas.map((n) => {\n      const li = document.createElement('li');\n      li.textContent = n;\n      return li;\n    }),\n  );\n}\n\nformulario.addEventListener('submit', (evento) => {\n  evento.preventDefault();\n  const nota = new FormData(formulario).get('nota');\n  const notas = [...leerNotas(), nota];\n  localStorage.setItem('notas', JSON.stringify(notas));\n  dibujar(notas);\n  formulario.reset();\n});\n\ndibujar(leerNotas());"
+    },
+    "soloLectura": [
+      "index.html"
+    ],
+    "comprobaciones": [
+      {
+        "prueba": "(localStorage.clear(), Array.isArray(leerNotas()) && leerNotas().length === 0)",
+        "mensaje": "Sin nada guardado, leerNotas() devuelve una lista vacía."
+      },
+      {
+        "prueba": "(cargar('[name=nota]', 'Pagar luz'), enviar('form'), JSON.parse(localStorage.getItem('notas')).join() === 'Pagar luz')",
+        "mensaje": "Al enviar, la nota se guarda como JSON en la clave notas."
+      },
+      {
+        "prueba": "(cargar('[name=nota]', 'Regar'), enviar('form'), JSON.parse(localStorage.getItem('notas')).join() === 'Pagar luz,Regar' && todos('li').length === 2)",
+        "mensaje": "La segunda nota se suma a la primera, y se ven las dos."
+      },
+      {
+        "prueba": "(localStorage.setItem('notas', '[\"x\",\"y\"]'), leerNotas().join() === 'x,y')",
+        "mensaje": "leerNotas() tiene que traer lo guardado."
+      },
+      {
+        "prueba": "(localStorage.setItem('notas', '{roto'), leerNotas().length === 0 && /JSON\\.parse/.test(archivos['app.js']))",
+        "mensaje": "Si lo guardado está roto, devuelve una lista vacía en vez de cortarse."
+      },
+      {
+        "prueba": "/^\\s*dibujar\\(/m.test(archivos['app.js'].split(/\\n\\}\\);?\\s*\\n/).at(-1)) || /^dibujar\\(/m.test(archivos['app.js'])",
+        "mensaje": "Falta dibujar lo guardado al arrancar."
+      }
+    ],
+    "pistas": [
+      "`leerNotas` es la función `leer` de la explicación, con la clave `notas` y una lista vacía de reemplazo.",
+      "En el envío: lista nueva con `[...leerNotas(), nota]`, la guardás con `JSON.stringify` y la dibujás. Y al final del archivo, `dibujar(leerNotas())`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "Guardás `{ a: 1 }` con `setItem` sin `JSON.stringify`. ¿Qué queda?",
+      "opciones": [
+        {
+          "texto": "El objeto.",
+          "correcta": false,
+          "explicacion": "Solo guarda textos."
+        },
+        {
+          "texto": "El texto `[object Object]`",
+          "correcta": true,
+          "explicacion": "Se convierte en texto a la fuerza y se pierden los datos."
+        },
+        {
+          "texto": "Nada, da error.",
+          "correcta": false,
+          "explicacion": "No avisa: por eso confunde."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué devuelve `localStorage.getItem('x')` si no existe?",
+      "opciones": [
+        {
+          "texto": "null",
+          "correcta": true,
+          "explicacion": "Por eso conviene un reemplazo con ??."
+        },
+        {
+          "texto": "undefined",
+          "correcta": false,
+          "explicacion": "Es null."
+        },
+        {
+          "texto": "''",
+          "correcta": false,
+          "explicacion": "Un texto vacío sí sería algo guardado."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué NO va en localStorage?",
+      "opciones": [
+        {
+          "texto": "El tema claro u oscuro.",
+          "correcta": false,
+          "explicacion": "Es un uso ideal."
+        },
+        {
+          "texto": "El borrador de un comentario.",
+          "correcta": false,
+          "explicacion": "También está bien."
+        },
+        {
+          "texto": "La contraseña de la persona.",
+          "correcta": true,
+          "explicacion": "Cualquier script de la página la puede leer."
+        }
+      ]
+    }
+  ]
+}

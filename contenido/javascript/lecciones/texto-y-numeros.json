@@ -1,0 +1,190 @@
+{
+  "id": "texto-y-numeros",
+  "titulo": "Textos y números",
+  "minutos": 10,
+  "objetivo": "armar mensajes con datos adentro y hacer cuentas sin sorpresas.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Cada dato tiene un **tipo**. Los tres primeros que vas a usar son texto (`string`), número (`number`) y verdadero o falso (`boolean`)."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const nombre = 'Ana';\nconst precio = 4200;\nconst cantidad = 3;\n\nconsole.log(`Hola, ${nombre}. Son $${precio * cantidad}.`);\nconsole.log(typeof nombre, typeof precio, typeof true);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Las comillas invertidas (`` ` ``) arman una **plantilla**: lo que está dentro de `${ }` se calcula y se mete en el texto. Es más claro que pegar pedazos con `+`. Las cuentas son `+`, `-`, `*`, `/`, y dos menos conocidas:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`%` es el **resto** de una división: `7 % 2` da `1`. Sirve para saber si algo es par.",
+        "`**` es la potencia: `2 ** 3` da `8`."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "Los textos traen herramientas propias:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const email = '  Ana@Mercadito.example ';\n\nconst limpio = email.trim().toLowerCase();\nconsole.log(limpio);\nconsole.log(limpio.length);\nconsole.log(limpio.includes('@'));\nconsole.log(limpio.split('@'));\nconsole.log(limpio.replace('ana', 'beto'));",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Ninguna cambia el texto original: devuelven uno nuevo. Por eso hay que guardar el resultado. **El error clásico: sumar textos.** Todo lo que viene de un formulario es texto, aunque parezca un número:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const escrito = '5';\n\nconsole.log(escrito + 1);\nconsole.log(Number(escrito) + 1);\nconsole.log(Number('cinco'));\nconsole.log(0.1 + 0.2);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Con un texto de por medio, `+` pega en vez de sumar: `'51'`.",
+        "`Number()` convierte. Si no puede, da `NaN` (\"no es un número\").",
+        "`0.1 + 0.2` no da `0.3` justo. Le pasa a casi todos los lenguajes, por cómo la computadora guarda decimales."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Para plata, no acumules decimales: trabajá en **centavos**, con números enteros, y dividí por 100 recién al mostrar."
+    },
+    {
+      "tipo": "texto",
+      "md": "Para mostrar precios como se escriben en tu país está `Intl.NumberFormat`:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const pesos = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' });\nconsole.log(pesos.format(12600.5));",
+      "ejecutable": true
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "ivdTnPl1ND0",
+      "titulo": "Aprende JavaScript - Curso Completo desde Cero",
+      "canal": "freeCodeCamp Español",
+      "inicio": 1596,
+      "fin": 3873,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Plantillas de texto",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals"
+      },
+      {
+        "titulo": "javascript.info: Strings",
+        "url": "https://es.javascript.info/string"
+      },
+      {
+        "titulo": "MDN: Intl.NumberFormat",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "De un formulario llegan tres textos con espacios de más. Creá `total` (precio por cantidad, como **número**) y `mensaje`, que tiene que quedar exactamente así: `Ana compró 3 y paga $12600`.",
+    "archivos": {
+      "app.js": "const nombre = ' Ana ';\nconst precio = '4200';\nconst cantidad = ' 3 ';\n\nconst total = 0;\nconst mensaje = '';\n\nconsole.log(total);\nconsole.log(mensaje);"
+    },
+    "solucion": {
+      "app.js": "const nombre = ' Ana ';\nconst precio = '4200';\nconst cantidad = ' 3 ';\n\nconst total = Number(precio) * Number(cantidad);\nconst mensaje = `${nombre.trim()} compró ${Number(cantidad)} y paga $${total}`;\n\nconsole.log(total);\nconsole.log(mensaje);"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "total == 12600",
+        "mensaje": "total tiene que ser 12600."
+      },
+      {
+        "prueba": "typeof total === 'number' && total > 0",
+        "mensaje": "total tiene que ser un número, no un texto."
+      },
+      {
+        "prueba": "mensaje === 'Ana compró 3 y paga $12600'",
+        "mensaje": "El mensaje no es igual: revisá espacios y signos."
+      },
+      {
+        "prueba": "nombre === ' Ana ' && cantidad === ' 3 ' && mensaje.length > 0",
+        "mensaje": "Los tres textos del principio no se tocan."
+      }
+    ],
+    "pistas": [
+      "`Number(' 3 ')` ignora los espacios y da 3.",
+      "En la plantilla, el signo pesos del precio va antes del `${total}`: `$${total}`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Cuánto da `'10' + 5`?",
+      "opciones": [
+        {
+          "texto": "`'105'`",
+          "correcta": true,
+          "explicacion": "Con un texto, el + pega."
+        },
+        {
+          "texto": "`15`",
+          "correcta": false,
+          "explicacion": "Habría que convertir antes con Number."
+        },
+        {
+          "texto": "Un error.",
+          "correcta": false,
+          "explicacion": "JavaScript convierte el 5 en texto y sigue."
+        }
+      ]
+    },
+    {
+      "pregunta": "`const t = ' hola '; t.trim(); console.log(t.length);` ¿Qué muestra?",
+      "opciones": [
+        {
+          "texto": "4",
+          "correcta": false,
+          "explicacion": "Eso daría si hicieras t = t.trim() con let."
+        },
+        {
+          "texto": "undefined",
+          "correcta": false,
+          "explicacion": "length siempre es un número."
+        },
+        {
+          "texto": "6",
+          "correcta": true,
+          "explicacion": "trim devuelve un texto nuevo y nadie lo guardó."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo sabés si `n` es par?",
+      "opciones": [
+        {
+          "texto": "`n / 2 === 0`",
+          "correcta": false,
+          "explicacion": "Eso solo pasa si n es 0."
+        },
+        {
+          "texto": "`n % 2 === 0`",
+          "correcta": true,
+          "explicacion": "El resto de dividir por 2 es cero."
+        },
+        {
+          "texto": "`n.par()`",
+          "correcta": false,
+          "explicacion": "No existe."
+        }
+      ]
+    }
+  ]
+}

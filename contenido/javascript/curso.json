@@ -1,0 +1,441 @@
+{
+  "id": "javascript",
+  "titulo": "JavaScript",
+  "descripcion": "El lenguaje que hace andar la web: variables, funciones, listas, eventos, datos de un servidor. Todo se ejecuta en la página, sin instalar nada.",
+  "color": "#f7df1e",
+  "logo": "javascript/logo.svg",
+  "versionHerramienta": "JavaScript actual",
+  "tituloComparacion": "Si ya programás",
+  "caminos": {
+    "navegador": "Sin instalar nada. Escribís el código y ves la página y la consola ahí mismo.",
+    "local": "Usás VS Code y la consola de tu navegador, con una carpeta propia para los ejercicios."
+  },
+  "versiones": [
+    {
+      "id": "semana",
+      "titulo": "En una semana",
+      "descripcion": "Para quien ya programa en otro lenguaje. Lo básico pasa rápido y el tiempo se va en lo que JavaScript hace distinto: referencias, clausuras, asincronía y el DOM. Alrededor de 40 minutos por día.",
+      "niveles": [
+        {
+          "id": "n0",
+          "dia": "Día 1",
+          "titulo": "El lenguaje, rápido",
+          "descripcion": "Variables, tipos y decisiones.",
+          "lecciones": [
+            "primer-programa",
+            "texto-y-numeros",
+            "decisiones"
+          ]
+        },
+        {
+          "id": "n1",
+          "dia": "Día 2",
+          "titulo": "Funciones y datos",
+          "descripcion": "Funciones, listas y objetos.",
+          "lecciones": [
+            "funciones",
+            "arreglos",
+            "objetos"
+          ]
+        },
+        {
+          "id": "n2",
+          "dia": "Día 3",
+          "titulo": "Trabajar con datos",
+          "descripcion": "Transformar sin romper lo que ya estaba.",
+          "lecciones": [
+            "transformar-listas",
+            "referencias"
+          ]
+        },
+        {
+          "id": "n3",
+          "dia": "Día 4",
+          "titulo": "La página",
+          "descripcion": "El DOM, los eventos y dibujar desde los datos.",
+          "lecciones": [
+            "dom",
+            "eventos",
+            "dibujar-datos"
+          ]
+        },
+        {
+          "id": "n4",
+          "dia": "Día 5",
+          "titulo": "Aplicaciones chicas",
+          "descripcion": "Formularios, guardar y dividir en archivos.",
+          "lecciones": [
+            "formularios-js",
+            "guardar-datos",
+            "modulos"
+          ]
+        },
+        {
+          "id": "n5",
+          "dia": "Día 6",
+          "titulo": "Servidores",
+          "descripcion": "Esperar, pedir datos y manejar lo que falla.",
+          "lecciones": [
+            "asincronia",
+            "pedir-datos"
+          ]
+        },
+        {
+          "id": "n6",
+          "dia": "Día 7",
+          "titulo": "Oficio",
+          "descripcion": "Depurar, clausuras y clases.",
+          "lecciones": [
+            "errores-y-depuracion",
+            "clausuras-y-clases"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "principiantes",
+      "titulo": "Desde cero",
+      "descripcion": "Para quien nunca programó. Conviene saber algo de HTML y CSS. Una idea por lección, con ejemplos que podés cambiar y ejecutar. A tu ritmo.",
+      "niveles": [
+        {
+          "id": "n0",
+          "titulo": "Tus primeros programas",
+          "descripcion": "Guardar datos, hacer cuentas y decidir.",
+          "lecciones": [
+            "primer-programa",
+            "texto-y-numeros",
+            "decisiones"
+          ]
+        },
+        {
+          "id": "n1",
+          "titulo": "Funciones y listas",
+          "descripcion": "Repetir sin copiar y pegar.",
+          "lecciones": [
+            "funciones",
+            "arreglos"
+          ]
+        },
+        {
+          "id": "n2",
+          "titulo": "Datos de verdad",
+          "descripcion": "Objetos y listas de objetos.",
+          "lecciones": [
+            "objetos",
+            "transformar-listas",
+            "referencias"
+          ]
+        },
+        {
+          "id": "n3",
+          "titulo": "La página cobra vida",
+          "descripcion": "Cambiar lo que se ve y escuchar a la persona.",
+          "lecciones": [
+            "dom",
+            "eventos",
+            "dibujar-datos"
+          ]
+        },
+        {
+          "id": "n4",
+          "titulo": "Aplicaciones chicas",
+          "descripcion": "Formularios que guardan.",
+          "lecciones": [
+            "formularios-js",
+            "guardar-datos",
+            "modulos"
+          ]
+        },
+        {
+          "id": "n5",
+          "titulo": "Datos de un servidor",
+          "descripcion": "Pedir, esperar y mostrar.",
+          "lecciones": [
+            "asincronia",
+            "pedir-datos"
+          ]
+        },
+        {
+          "id": "n6",
+          "titulo": "Oficio",
+          "descripcion": "Buscar errores y organizar el código.",
+          "lecciones": [
+            "errores-y-depuracion",
+            "clausuras-y-clases"
+          ]
+        }
+      ]
+    }
+  ],
+  "instalacion": [
+    {
+      "tipo": "texto",
+      "md": "Para seguir en tu PC alcanza con un navegador y un editor. Los dos son gratuitos."
+    },
+    {
+      "tipo": "texto",
+      "md": "**1. Instalá VS Code** desde [code.visualstudio.com](https://code.visualstudio.com/) o desde PowerShell:"
+    },
+    {
+      "tipo": "comando",
+      "comando": "winget install --id Microsoft.VisualStudioCode -e --source winget"
+    },
+    {
+      "tipo": "texto",
+      "md": "**2. Creá una carpeta** llamada `mercadito` y abrila en VS Code con **Archivo → Abrir carpeta**. Todos los archivos del curso van ahí."
+    },
+    {
+      "tipo": "texto",
+      "md": "**3. Instalá la extensión Live Server** (de Ritwick Dey). Con clic derecho sobre `index.html` y **Open with Live Server**, la página se abre en el navegador y se recarga sola cada vez que guardás."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "También podés abrir el archivo con doble clic. La diferencia aparece con JavaScript: los módulos y `fetch` no funcionan desde `file://`, necesitan un servidor como el que levanta esa extensión."
+    },
+    {
+      "tipo": "texto",
+      "md": "**4. Conocé las herramientas del navegador.** Apretá F12: en **Elementos** ves el HTML y el CSS de cualquier página y los podés cambiar ahí mismo; en **Consola**, los errores y los `console.log`."
+    },
+    {
+      "tipo": "texto",
+      "md": "**5. Enlazá tu script** desde el `head` con `<script src=\"app.js\" type=\"module\"></script>` y abrí la consola con F12: ahí aparecen tus `console.log` y los errores."
+    }
+  ],
+  "proyectoFinal": {
+    "titulo": "El carrito del negocio",
+    "descripcion": [
+      {
+        "tipo": "texto",
+        "md": "Hacé que la página de tu negocio funcione: un catálogo que sale de un archivo `productos.json`, un buscador y un carrito que sigue ahí al volver mañana. **Sin ninguna librería.**"
+      },
+      {
+        "tipo": "texto",
+        "md": "Empezá por los datos: escribí las funciones que agregan, quitan y suman, y probalas en la consola antes de dibujar nada."
+      },
+      {
+        "tipo": "texto",
+        "md": "La prueba final: cortá internet desde las herramientas del navegador, recargá y fijate si la página le explica a la persona lo que pasó."
+      }
+    ],
+    "criterios": [
+      {
+        "id": "datos",
+        "texto": "El catálogo se dibuja desde un JSON pedido con fetch.",
+        "leccion": "pedir-datos"
+      },
+      {
+        "id": "estados",
+        "texto": "Se ve algo distinto mientras carga, si falla y si no hay resultados.",
+        "leccion": "pedir-datos"
+      },
+      {
+        "id": "buscador",
+        "texto": "El buscador filtra mientras escribís, sin distinguir mayúsculas.",
+        "leccion": "transformar-listas"
+      },
+      {
+        "id": "carrito",
+        "texto": "Se puede agregar, quitar y cambiar la cantidad, y el total siempre coincide.",
+        "leccion": "dibujar-datos"
+      },
+      {
+        "id": "sin-mutar",
+        "texto": "Las funciones del carrito devuelven uno nuevo y no tocan el que reciben.",
+        "leccion": "referencias"
+      },
+      {
+        "id": "guardar",
+        "texto": "El carrito sigue ahí al recargar, y no se rompe si lo guardado está mal.",
+        "leccion": "guardar-datos"
+      },
+      {
+        "id": "delegacion",
+        "texto": "Hay un solo addEventListener para todos los botones de la lista.",
+        "leccion": "eventos"
+      },
+      {
+        "id": "formulario",
+        "texto": "El pedido se valida y cada error se ve al lado de su campo.",
+        "leccion": "formularios-js"
+      },
+      {
+        "id": "seguro",
+        "texto": "No se usa innerHTML con datos.",
+        "leccion": "dibujar-datos"
+      },
+      {
+        "id": "modulos",
+        "texto": "Las cuentas están en un módulo que no toca la página.",
+        "leccion": "modulos"
+      },
+      {
+        "id": "consola",
+        "texto": "La consola queda sin errores en todo el recorrido.",
+        "leccion": "errores-y-depuracion"
+      }
+    ]
+  },
+  "referencia": [
+    {
+      "titulo": "Lo básico",
+      "items": [
+        {
+          "titulo": "Variables",
+          "codigo": "const fijo = 1;\nlet cambia = 2;"
+        },
+        {
+          "titulo": "Plantilla",
+          "codigo": "`Hola, ${nombre}`"
+        },
+        {
+          "titulo": "Decidir",
+          "codigo": "if (a === b) { … } else { … }\nconst x = condicion ? 1 : 2;"
+        },
+        {
+          "titulo": "Si falta un dato",
+          "codigo": "valor ?? 'reemplazo'\ncliente?.direccion?.calle"
+        },
+        {
+          "titulo": "Convertir",
+          "codigo": "Number('5')   String(5)   texto.trim()"
+        }
+      ]
+    },
+    {
+      "titulo": "Funciones",
+      "items": [
+        {
+          "titulo": "Con nombre",
+          "codigo": "function sumar(a, b = 0) {\n  return a + b;\n}"
+        },
+        {
+          "titulo": "Flecha",
+          "codigo": "const doble = (n) => n * 2;"
+        },
+        {
+          "titulo": "Más tarde",
+          "codigo": "setTimeout(() => …, 500);"
+        }
+      ]
+    },
+    {
+      "titulo": "Listas",
+      "items": [
+        {
+          "titulo": "Recorrer",
+          "codigo": "for (const x of lista) { … }\nfor (const [i, x] of lista.entries()) { … }"
+        },
+        {
+          "titulo": "Convertir, filtrar, buscar",
+          "codigo": "lista.map((x) => x.nombre)\nlista.filter((x) => x.stock > 0)\nlista.find((x) => x.id === 3)"
+        },
+        {
+          "titulo": "Sumar",
+          "codigo": "lista.reduce((total, x) => total + x.precio, 0)"
+        },
+        {
+          "titulo": "Ordenar",
+          "codigo": "lista.toSorted((a, b) => a.precio - b.precio)\nlista.toSorted((a, b) => a.nombre.localeCompare(b.nombre))"
+        }
+      ]
+    },
+    {
+      "titulo": "Objetos",
+      "items": [
+        {
+          "titulo": "Sacar partes",
+          "codigo": "const { nombre, precio = 0 } = producto;"
+        },
+        {
+          "titulo": "Copiar cambiando algo",
+          "codigo": "const nuevo = { ...producto, precio: 10 };"
+        },
+        {
+          "titulo": "Recorrer",
+          "codigo": "for (const [clave, valor] of Object.entries(obj)) { … }"
+        },
+        {
+          "titulo": "Copia completa",
+          "codigo": "structuredClone(obj)"
+        }
+      ]
+    },
+    {
+      "titulo": "La página",
+      "items": [
+        {
+          "titulo": "Buscar",
+          "codigo": "document.querySelector('.clase')\ndocument.querySelectorAll('li')"
+        },
+        {
+          "titulo": "Cambiar",
+          "codigo": "el.textContent = '…';\nel.classList.toggle('activo', condicion);\nel.hidden = true;"
+        },
+        {
+          "titulo": "Escuchar",
+          "codigo": "el.addEventListener('click', (e) => { … });"
+        },
+        {
+          "titulo": "Delegar",
+          "codigo": "const boton = e.target.closest('button');\nif (!boton) return;"
+        },
+        {
+          "titulo": "Dibujar de nuevo",
+          "codigo": "lista.replaceChildren(...elementos);"
+        }
+      ]
+    },
+    {
+      "titulo": "Formularios y datos",
+      "items": [
+        {
+          "titulo": "Leer un formulario",
+          "codigo": "form.addEventListener('submit', (e) => {\n  e.preventDefault();\n  const datos = Object.fromEntries(new FormData(form));\n});"
+        },
+        {
+          "titulo": "Guardar",
+          "codigo": "localStorage.setItem('x', JSON.stringify(dato));"
+        },
+        {
+          "titulo": "Leer",
+          "codigo": "JSON.parse(localStorage.getItem('x')) ?? []"
+        }
+      ]
+    },
+    {
+      "titulo": "Asincronía",
+      "items": [
+        {
+          "titulo": "Pedir datos",
+          "codigo": "const r = await fetch(url);\nif (!r.ok) throw new Error(r.status);\nconst datos = await r.json();"
+        },
+        {
+          "titulo": "Mandar",
+          "codigo": "await fetch(url, {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify(datos),\n});"
+        },
+        {
+          "titulo": "Varios a la vez",
+          "codigo": "const [a, b] = await Promise.all([pedirA(), pedirB()]);"
+        },
+        {
+          "titulo": "Atrapar",
+          "codigo": "try { … } catch (error) { … } finally { … }"
+        }
+      ]
+    },
+    {
+      "titulo": "Módulos y clases",
+      "items": [
+        {
+          "titulo": "Compartir",
+          "codigo": "export function total() { … }\nimport { total } from './carrito.js';"
+        },
+        {
+          "titulo": "Clase",
+          "codigo": "class Cuenta {\n  #saldo = 0;\n  get saldo() { return this.#saldo; }\n}"
+        }
+      ]
+    }
+  ]
+}
