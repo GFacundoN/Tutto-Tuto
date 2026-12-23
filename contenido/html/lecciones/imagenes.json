@@ -1,0 +1,180 @@
+{
+  "id": "imagenes",
+  "titulo": "Imágenes que cargan rápido y se entienden",
+  "minutos": 11,
+  "objetivo": "insertar imágenes con un texto alternativo útil y sin que la página salte al cargarlas.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Una imagen es la etiqueta `img`. No tiene cierre, porque no lleva contenido adentro."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<img src=\"mate.svg\" alt=\"Mate de calabaza con bombilla de acero\" width=\"160\" height=\"160\">",
+      "ejecutable": true
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`src`: dónde está el archivo. Las rutas funcionan igual que en los enlaces.",
+        "`alt`: el texto que la reemplaza. Lo lee el lector de pantalla y aparece si la imagen no carga.",
+        "`width` y `height`: el tamaño en píxeles. El navegador reserva el lugar antes de bajar la imagen, y así el texto no salta mientras estás leyendo."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "**Cómo escribir un buen alt**: contá lo que la imagen aporta, como si se la describieras a alguien por teléfono. No empieces con \"Imagen de\". Si es pura decoración, poné `alt=\"\"`: vacío, pero presente. Si falta el atributo, algunos lectores leen el nombre del archivo. Cambiá el `src` por `matee.svg` y mirá cómo aparece el texto. Cuando la imagen lleva un epígrafe, se agrupan con `figure`:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<figure>\n  <img src=\"termo.svg\" alt=\"Termo verde de un litro con pico cebador\" width=\"160\" height=\"160\">\n  <figcaption>Termo de 1 litro. Mantiene el agua 12 horas.</figcaption>\n</figure>",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Sobre los formatos: **SVG** para logos e íconos, porque es un dibujo y no pierde calidad al agrandarse. **AVIF** o **WebP** para fotos, que pesan mucho menos que un JPG con la misma calidad."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "Las imágenes que están más abajo en la página llevan `loading=\"lazy\"`: se bajan recién cuando la persona se acerca. No se lo pongas a la imagen principal, porque tardaría más en aparecer."
+    },
+    {
+      "tipo": "texto",
+      "md": "Si una foto se va a ver en pantallas muy distintas, `srcset` ofrece varios tamaños y el navegador elige cuál bajar:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<img\n  src=\"local-800.webp\"\n  srcset=\"local-400.webp 400w, local-800.webp 800w, local-1600.webp 1600w\"\n  sizes=\"(max-width: 600px) 100vw, 600px\"\n  alt=\"Frente del local, con cajones de fruta en la vereda\"\n  width=\"800\" height=\"533\"\n>"
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "XqFR2lqBYPs",
+      "titulo": "Aprende HTML y CSS - Curso Desde Cero",
+      "canal": "freeCodeCamp Español",
+      "inicio": 3072,
+      "fin": 3552,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Imágenes en HTML",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images"
+      },
+      {
+        "titulo": "MDN: El elemento img",
+        "url": "https://developer.mozilla.org/es/docs/Web/HTML/Reference/Elements/img"
+      },
+      {
+        "titulo": "web.dev: Texto alternativo",
+        "url": "https://web.dev/learn/images/descriptive"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Agregá las dos imágenes que faltan. La de la yerba (`yerba.svg`) es el producto: necesita un texto alternativo, 200 por 200 píxeles y el epígrafe \"Yerba con palo, 1 kg\" en una `figure`. La del separador (`separador.svg`, 300 por 20) es decoración.",
+    "archivos": {
+      "index.html": "<h1>Oferta de la semana</h1>\n\n<!-- acá va la yerba -->\n\n<!-- acá va el separador -->\n\n<p>Llevando dos, el segundo va a mitad de precio.</p>"
+    },
+    "solucion": {
+      "index.html": "<h1>Oferta de la semana</h1>\n\n<figure>\n  <img src=\"yerba.svg\" alt=\"Paquete verde de yerba mate de un kilo\" width=\"200\" height=\"200\">\n  <figcaption>Yerba con palo, 1 kg</figcaption>\n</figure>\n\n<img src=\"separador.svg\" alt=\"\" width=\"300\" height=\"20\">\n\n<p>Llevando dos, el segundo va a mitad de precio.</p>"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "buscar('figure img[src$=\"yerba.svg\"]')",
+        "mensaje": "Falta la imagen yerba.svg dentro de una figure."
+      },
+      {
+        "prueba": "((a) => a && a.length >= 5 && !/^(imagen|foto) de|\\.svg/i.test(a))(buscar('img[src$=\"yerba.svg\"]')?.getAttribute('alt'))",
+        "mensaje": "La yerba necesita un alt que la describa, sin \"imagen de\" ni el nombre del archivo."
+      },
+      {
+        "prueba": "buscar('img[src$=\"yerba.svg\"]')?.getAttribute('width') === '200' && buscar('img[src$=\"yerba.svg\"]').getAttribute('height') === '200'",
+        "mensaje": "La yerba mide 200 por 200: usá width y height."
+      },
+      {
+        "prueba": "/1 kg/.test(buscar('figure > figcaption')?.textContent)",
+        "mensaje": "El epígrafe va en un figcaption, dentro de la figure."
+      },
+      {
+        "prueba": "buscar('img[src$=\"separador.svg\"]')?.getAttribute('alt') === ''",
+        "mensaje": "El separador es decoración: alt vacío, pero escrito."
+      },
+      {
+        "prueba": "buscar('img[src$=\"separador.svg\"]')?.getAttribute('width') === '300' && buscar('img[src$=\"separador.svg\"]').getAttribute('height') === '20'",
+        "mensaje": "El separador también necesita su tamaño."
+      }
+    ],
+    "pistas": [
+      "La `figure` tiene dos cosas adentro: la `img` y el `figcaption`.",
+      "Decoración no es lo mismo que olvidarse del alt: se escribe `alt=\"\"`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Para qué sirven width y height si el tamaño también se cambia con CSS?",
+      "opciones": [
+        {
+          "texto": "Para que la imagen pese menos.",
+          "correcta": false,
+          "explicacion": "El archivo que se baja es el mismo."
+        },
+        {
+          "texto": "Son obligatorios: sin ellos no se ve.",
+          "correcta": false,
+          "explicacion": "Se ve igual, pero la página salta al cargar."
+        },
+        {
+          "texto": "Para que el navegador reserve el lugar antes de bajar la imagen.",
+          "correcta": true,
+          "explicacion": "Con eso calcula la proporción y el texto no salta."
+        }
+      ]
+    },
+    {
+      "pregunta": "Un ícono de lupa va al lado de la palabra \"Buscar\". ¿Qué alt lleva?",
+      "opciones": [
+        {
+          "texto": "`alt=\"Lupa\"`",
+          "correcta": false,
+          "explicacion": "Se leería \"Lupa Buscar\"."
+        },
+        {
+          "texto": "`alt=\"\"`",
+          "correcta": true,
+          "explicacion": "El texto ya dice todo; repetirlo molesta."
+        },
+        {
+          "texto": "Ninguno, se saca el atributo.",
+          "correcta": false,
+          "explicacion": "Algunos lectores leerían el nombre del archivo."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué formato conviene para un logo?",
+      "opciones": [
+        {
+          "texto": "SVG",
+          "correcta": true,
+          "explicacion": "Se ve nítido a cualquier tamaño."
+        },
+        {
+          "texto": "JPG",
+          "correcta": false,
+          "explicacion": "No admite transparencia y ensucia los bordes."
+        },
+        {
+          "texto": "GIF",
+          "correcta": false,
+          "explicacion": "Tiene 256 colores y pesa más."
+        }
+      ]
+    }
+  ]
+}

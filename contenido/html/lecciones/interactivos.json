@@ -1,0 +1,170 @@
+{
+  "id": "interactivos",
+  "titulo": "Desplegables y ventanas sin JavaScript",
+  "minutos": 9,
+  "objetivo": "mostrar y ocultar contenido con las etiquetas que ya trae HTML.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Un desplegable no necesita nada de JavaScript. `details` guarda el contenido y `summary` es lo que queda a la vista:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<h2>Preguntas frecuentes</h2>\n<details name=\"preguntas\">\n  <summary>¿Hacen envíos?</summary>\n  <p>Sí, en toda la ciudad y sin cargo desde $ 20.000.</p>\n</details>\n<details name=\"preguntas\">\n  <summary>¿Puedo devolver un producto?</summary>\n  <p>Tenés 10 días y no hace falta que expliques por qué.</p>\n</details>",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Como los dos tienen el mismo `name`, al abrir uno se cierra el otro. Funciona con teclado y los lectores de pantalla lo anuncian. Para algo que aparece **encima** de la página, como un menú, está el atributo `popover`. El botón dice cuál abre, con `popovertarget`:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<button popovertarget=\"menu\">Mi cuenta</button>\n<div id=\"menu\" popover>\n  <p><a href=\"/pedidos\">Mis pedidos</a></p>\n  <p><a href=\"/salir\">Salir</a></p>\n</div>",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Se cierra tocando afuera o con Escape, sin que escribas nada. Y cuando la persona **tiene que** responder antes de seguir, va una ventana modal: `dialog`. El navegador atrapa el foco adentro y bloquea lo de atrás."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<button commandfor=\"aviso\" command=\"show-modal\">Vaciar el carrito</button>\n\n<dialog id=\"aviso\">\n  <form method=\"dialog\">\n    <p>¿Vaciar el carrito? Tiene 3 productos.</p>\n    <button value=\"no\">Cancelar</button>\n    <button value=\"si\">Vaciar</button>\n  </form>\n</dialog>",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Los atributos `commandfor` y `command` abren la ventana sin JavaScript. Con `<form method=\"dialog\">`, cualquier botón la cierra."
+    },
+    {
+      "tipo": "nota",
+      "variante": "version",
+      "md": "`commandfor` llegó a todos los navegadores principales a fines de 2025. En código anterior vas a ver un poco de JavaScript: `dialog.showModal()`."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Un `div` con un clic no es un botón: no se llega con Tab ni responde a Enter. Si algo hace una acción, es un `button`. Si lleva a otra página, es un `a`."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "3nYLTiY5skU",
+      "titulo": "Curso COMPLETO de HTML GRATIS desde cero: SEO, semántica y más",
+      "canal": "midulive",
+      "inicio": 6340,
+      "fin": 6812,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: El elemento details",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details"
+      },
+      {
+        "titulo": "MDN: La API popover",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using"
+      },
+      {
+        "titulo": "MDN: El elemento dialog",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Convertí la ayuda en un desplegable cerrado, con la pregunta a la vista, y hacé que el botón **Compartir** abra la cajita de abajo como un popover.",
+    "archivos": {
+      "index.html": "<h3>¿Cuánto tarda el envío?</h3>\n<p>Entre 2 y 4 horas.</p>\n\n<button>Compartir</button>\n<div id=\"compartir\">\n  <a href=\"https://wa.me/\">WhatsApp</a>\n</div>"
+    },
+    "solucion": {
+      "index.html": "<details>\n  <summary>¿Cuánto tarda el envío?</summary>\n  <p>Entre 2 y 4 horas.</p>\n</details>\n\n<button popovertarget=\"compartir\">Compartir</button>\n<div id=\"compartir\" popover>\n  <a href=\"https://wa.me/\">WhatsApp</a>\n</div>"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "/envío/.test(buscar('details > summary')?.textContent)",
+        "mensaje": "La pregunta tiene que ser el summary de un details."
+      },
+      {
+        "prueba": "/2 y 4/.test(buscar('details')?.textContent) && !buscar('details').open",
+        "mensaje": "La respuesta va adentro del details, y tiene que empezar cerrado."
+      },
+      {
+        "prueba": "buscar('#compartir').popover && css('#compartir', 'display') === 'none'",
+        "mensaje": "La cajita de compartir tiene que empezar escondida, con popover."
+      },
+      {
+        "prueba": "clic('button') && buscar('#compartir').matches(':popover-open')",
+        "mensaje": "El botón Compartir tiene que abrirla."
+      }
+    ],
+    "pistas": [
+      "`details` envuelve todo; la pregunta pasa de `h3` a `summary`.",
+      "El `div` lleva el atributo `popover` y el botón, `popovertarget` con el `id` del `div`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "Un menú de usuario que se cierra al tocar afuera. ¿Qué usás?",
+      "opciones": [
+        {
+          "texto": "`popover`",
+          "correcta": true,
+          "explicacion": "Ese comportamiento viene incluido."
+        },
+        {
+          "texto": "`dialog` como modal.",
+          "correcta": false,
+          "explicacion": "Bloquea toda la página: es demasiado para un menú."
+        },
+        {
+          "texto": "`details`",
+          "correcta": false,
+          "explicacion": "Se abre empujando el contenido y no se cierra al tocar afuera."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuándo corresponde una ventana modal?",
+      "opciones": [
+        {
+          "texto": "Para mostrar una oferta al entrar.",
+          "correcta": false,
+          "explicacion": "Interrumpe a alguien que vino a otra cosa."
+        },
+        {
+          "texto": "Para cualquier texto largo.",
+          "correcta": false,
+          "explicacion": "Un texto largo es una página o un desplegable."
+        },
+        {
+          "texto": "Cuando hay que decidir algo antes de seguir.",
+          "correcta": true,
+          "explicacion": "Por ejemplo, confirmar que se borra algo."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué `<div onclick>` no reemplaza a un botón?",
+      "opciones": [
+        {
+          "texto": "Porque no se le puede dar estilo.",
+          "correcta": false,
+          "explicacion": "Se puede, y al button también."
+        },
+        {
+          "texto": "No recibe foco ni responde al teclado.",
+          "correcta": true,
+          "explicacion": "Habría que agregarle todo lo que button ya hace."
+        },
+        {
+          "texto": "Porque onclick no existe en los div.",
+          "correcta": false,
+          "explicacion": "Existe; el problema es el teclado y el lector de pantalla."
+        }
+      ]
+    }
+  ]
+}

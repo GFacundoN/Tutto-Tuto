@@ -1,0 +1,163 @@
+{
+  "id": "textos",
+  "titulo": "Títulos, párrafos y listas",
+  "minutos": 9,
+  "objetivo": "darle estructura a un texto con títulos, párrafos, listas y énfasis.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Hay seis niveles de título, de `h1` a `h6`. Forman un **índice**: el `h1` es el tema de la página, cada `h2` una sección, cada `h3` una parte de esa sección."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<h1>Cómo cebar un buen mate</h1>\n<p>Lleva cinco minutos y <strong>el agua nunca hervida</strong>.</p>\n\n<h2>Qué necesitás</h2>\n<ul>\n  <li>Mate y bombilla</li>\n  <li>Yerba</li>\n  <li>Agua a 75 u 80 grados</li>\n</ul>\n\n<h2>Paso a paso</h2>\n<ol>\n  <li>Llená el mate con yerba hasta <em>tres cuartos</em>.</li>\n  <li>Inclinalo y mojá la parte baja con agua tibia.</li>\n  <li>Esperá un minuto y clavá la bombilla.</li>\n</ol>",
+      "ejecutable": true
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`ul` es una lista donde el orden no importa. `ol`, una donde sí: se numera sola.",
+        "Adentro de `ul` y `ol` solo van `li`. Una lista dentro de otra va **adentro** de un `li`.",
+        "`strong` es algo importante. `em` es énfasis, lo que dirías con otro tono."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "No elijas el título por el tamaño. \"Pongo un `h4` porque el `h2` es muy grande\" rompe el índice. Los lectores de pantalla saltan de título en título, y Google los usa para entender la página. El tamaño se cambia con CSS."
+    },
+    {
+      "tipo": "texto",
+      "md": "El navegador junta todos los espacios y saltos de línea en uno solo. Para separar dos ideas se usan dos párrafos, no varios `<br>`. El `<br>` queda para cuando el corte es parte del texto, como en una dirección o un poema."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<p>\n  Mercadito\n  sigue    en el mismo\n  renglón.\n</p>\n<address>\n  Av. San Martín 1450<br>\n  Mendoza\n</address>",
+      "ejecutable": true
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "XqFR2lqBYPs",
+      "titulo": "Aprende HTML y CSS - Curso Desde Cero",
+      "canal": "freeCodeCamp Español",
+      "inicio": 4736,
+      "fin": 5366,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Títulos y párrafos",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Headings_and_paragraphs"
+      },
+      {
+        "titulo": "MDN: Listas",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Lists"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "A esta página la armaron a puro `<br>` y negrita. Dejala con estructura: un `h1`, dos `h2` (Ingredientes y Preparación), los ingredientes en una lista sin orden y los pasos en una numerada.",
+    "archivos": {
+      "index.html": "<strong>Chipá</strong><br><br>\n<strong>Ingredientes</strong><br>\n- Almidón de mandioca<br>\n- Queso<br>\n- Huevos<br><br>\n<strong>Preparación</strong><br>\n1. Mezclar todo<br>\n2. Armar bolitas<br>\n3. Hornear 15 minutos<br>"
+    },
+    "solucion": {
+      "index.html": "<h1>Chipá</h1>\n<h2>Ingredientes</h2>\n<ul>\n  <li>Almidón de mandioca</li>\n  <li>Queso</li>\n  <li>Huevos</li>\n</ul>\n<h2>Preparación</h2>\n<ol>\n  <li>Mezclar todo</li>\n  <li>Armar bolitas</li>\n  <li>Hornear 15 minutos</li>\n</ol>"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "todos('h1').length === 1 && buscar('h1').textContent.includes('Chipá')",
+        "mensaje": "Chipá tiene que ser el único h1."
+      },
+      {
+        "prueba": "todos('h2').map((h) => h.textContent.trim()).join() === 'Ingredientes,Preparación'",
+        "mensaje": "Ingredientes y Preparación tienen que ser h2."
+      },
+      {
+        "prueba": "todos('ul > li').length === 3",
+        "mensaje": "Los tres ingredientes van en una lista ul."
+      },
+      {
+        "prueba": "todos('ol > li').length === 3",
+        "mensaje": "Los tres pasos van en una lista ol."
+      },
+      {
+        "prueba": "todos('li').length && todos('li').every((l) => !/^\\s*(-|\\d+\\.)/.test(l.textContent))",
+        "mensaje": "La lista numerada ya pone los números: sacalos del texto."
+      },
+      {
+        "prueba": "!buscar('br') && buscar('h1')",
+        "mensaje": "No hace falta ningún br."
+      }
+    ],
+    "pistas": [
+      "Los guiones y los números escritos a mano se van: los pone la lista.",
+      "`<ul>` abre la lista, cada renglón va en su `<li>…</li>` y al final `</ul>`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Cuándo usás `ol` en vez de `ul`?",
+      "opciones": [
+        {
+          "texto": "Cuando cambiar el orden cambia el sentido.",
+          "correcta": true,
+          "explicacion": "Los pasos de una receta, un ranking."
+        },
+        {
+          "texto": "Cuando querés que se vean números.",
+          "correcta": false,
+          "explicacion": "Los números son la consecuencia; lo que importa es que el orden signifique algo."
+        },
+        {
+          "texto": "Cuando la lista es larga.",
+          "correcta": false,
+          "explicacion": "El largo no tiene que ver."
+        }
+      ]
+    },
+    {
+      "pregunta": "Después de un `h2` viene una parte de esa sección. ¿Qué título lleva?",
+      "opciones": [
+        {
+          "texto": "h4, si querés que sea más chico.",
+          "correcta": false,
+          "explicacion": "Te salteás un nivel y el tamaño es cosa de CSS."
+        },
+        {
+          "texto": "Otro h2.",
+          "correcta": false,
+          "explicacion": "Sería una sección nueva, no una parte de esta."
+        },
+        {
+          "texto": "h3",
+          "correcta": true,
+          "explicacion": "Un nivel más adentro."
+        }
+      ]
+    },
+    {
+      "pregunta": "Escribís diez espacios seguidos entre dos palabras. ¿Cuántos se ven?",
+      "opciones": [
+        {
+          "texto": "Diez.",
+          "correcta": false,
+          "explicacion": "Solo pasa dentro de una etiqueta pre."
+        },
+        {
+          "texto": "Uno.",
+          "correcta": true,
+          "explicacion": "El navegador junta los espacios."
+        },
+        {
+          "texto": "Ninguno.",
+          "correcta": false,
+          "explicacion": "Queda uno, para separar las palabras."
+        }
+      ]
+    }
+  ]
+}

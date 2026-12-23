@@ -1,0 +1,184 @@
+{
+  "id": "primera-pagina",
+  "titulo": "Tu primera página completa",
+  "minutos": 10,
+  "objetivo": "escribir una página HTML completa y explicar para qué está cada línea.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "HTML se escribe con **etiquetas**. Casi todas vienen de a dos: una abre y otra, con una barra, cierra. Lo que queda en el medio es el contenido."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<h1>Mercadito</h1>\n<p>Yerba, galletitas y todo lo que te olvidaste de comprar.</p>",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "La etiqueta, su contenido y el cierre juntos forman un **elemento**. Los elementos se meten unos adentro de otros, y se cierran en orden inverso: el último que abriste es el primero que cerrás. Algunas etiquetas llevan **atributos**, que son datos extra con la forma `nombre=\"valor\"`. En `<html lang=\"es\">`, el atributo `lang` dice que la página está en español. Lo de arriba es un pedazo. Una página completa tiene siempre este esqueleto:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<!doctype html>\n<html lang=\"es-AR\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Mercadito</title>\n  </head>\n  <body>\n    <h1>Mercadito</h1>\n    <p>Abierto de 8 a 22.</p>\n  </body>\n</html>",
+      "ejecutable": true
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`<!doctype html>`: avisa que es HTML actual. Sin esa línea, el navegador imita errores de los años 90.",
+        "`<html lang=\"es-AR\">`: envuelve todo. El idioma lo usan los lectores de pantalla para pronunciar bien, y el traductor del navegador.",
+        "`<head>`: datos **sobre** la página. No se ven.",
+        "`<meta charset=\"utf-8\">`: para que las eñes y los acentos salgan bien.",
+        "`<meta name=\"viewport\" …>`: para que en el celular se vea a tamaño normal y no como una página de escritorio achicada.",
+        "`<title>`: el texto de la pestaña y del resultado en Google.",
+        "`<body>`: todo lo que se ve."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Si te olvidás de cerrar una etiqueta, el navegador no avisa: adivina. A veces acierta y a veces media página queda en negrita. Cuando algo se ve raro, buscá primero una etiqueta sin cerrar."
+    },
+    {
+      "tipo": "nota",
+      "variante": "comparacion",
+      "md": "El navegador no compila HTML: lo repara. Por eso un error no corta nada, y por eso conviene pasar la página por el [validador del W3C](https://validator.w3.org/) antes de darla por buena.",
+      "soloVersiones": [
+        "semana"
+      ]
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "3nYLTiY5skU",
+      "titulo": "Curso COMPLETO de HTML GRATIS desde cero: SEO, semántica y más",
+      "canal": "midulive",
+      "inicio": 2185,
+      "fin": 2478,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Estructura de un documento HTML",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata"
+      },
+      {
+        "titulo": "MDN: El elemento html",
+        "url": "https://developer.mozilla.org/es/docs/Web/HTML/Reference/Elements/html"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Armá la página completa de Mercadito. Ya están el título y el texto que se ven: te falta el esqueleto alrededor, con el idioma en español, la codificación `utf-8`, el `viewport` y **Mercadito** como título de la pestaña.",
+    "archivos": {
+      "index.html": "<h1>Mercadito</h1>\n<p>Yerba, azúcar y ñoquis los 29.</p>"
+    },
+    "solucion": {
+      "index.html": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Mercadito</title>\n  </head>\n  <body>\n    <h1>Mercadito</h1>\n    <p>Yerba, azúcar y ñoquis los 29.</p>\n  </body>\n</html>"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "/^\\s*<!doctype html>/i.test(archivos['index.html'])",
+        "mensaje": "La primera línea tiene que ser <!doctype html>."
+      },
+      {
+        "prueba": "document.documentElement.lang.toLowerCase().startsWith('es')",
+        "mensaje": "Falta decir que la página está en español, con lang en la etiqueta html."
+      },
+      {
+        "prueba": "buscar('meta[charset=\"utf-8\" i]')",
+        "mensaje": "Falta la etiqueta meta con charset=\"utf-8\"."
+      },
+      {
+        "prueba": "buscar('meta[name=\"viewport\"]')?.content.includes('width=device-width')",
+        "mensaje": "Falta la etiqueta meta de viewport, con width=device-width."
+      },
+      {
+        "prueba": "document.title.trim() === 'Mercadito'",
+        "mensaje": "El título de la pestaña tiene que decir Mercadito."
+      },
+      {
+        "prueba": "buscar('body > h1') && buscar('body > p')",
+        "mensaje": "El título y el párrafo tienen que seguir en la página."
+      }
+    ],
+    "pistas": [
+      "Son siete etiquetas nuevas: el doctype, `html`, `head`, dos `meta`, `title` y `body`.",
+      "`head` y `body` van adentro de `html`, uno después del otro. El `h1` y el `p` que ya están quedan adentro de `body`."
+    ],
+    "local": {
+      "pasos": [
+        {
+          "tipo": "texto",
+          "md": "Creá una carpeta `mercadito`, abrila en VS Code y guardá un archivo `index.html`. Escribí `!` y apretá Tab: el editor te arma el esqueleto. Después abrí el archivo con doble clic."
+        }
+      ],
+      "resultadoEsperado": "La pestaña dice Mercadito y las eñes se ven bien."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "En la pestaña del navegador dice \"Document\". ¿Qué cambiás?",
+      "opciones": [
+        {
+          "texto": "El h1.",
+          "correcta": false,
+          "explicacion": "El h1 se ve dentro de la página, no en la pestaña."
+        },
+        {
+          "texto": "El nombre del archivo.",
+          "correcta": false,
+          "explicacion": "Solo se usa si la página no tiene title."
+        },
+        {
+          "texto": "El contenido de title, en el head.",
+          "correcta": true,
+          "explicacion": "Es el texto de la pestaña."
+        }
+      ]
+    },
+    {
+      "pregunta": "La página dice \"Ã±oquis\" en vez de \"ñoquis\". ¿Qué falta?",
+      "opciones": [
+        {
+          "texto": "`lang=\"es\"`",
+          "correcta": false,
+          "explicacion": "Eso dice el idioma, no cómo se guardan las letras."
+        },
+        {
+          "texto": "`<meta charset=\"utf-8\">`",
+          "correcta": true,
+          "explicacion": "Sin eso, el navegador puede leer mal los acentos y las eñes."
+        },
+        {
+          "texto": "`<!doctype html>`",
+          "correcta": false,
+          "explicacion": "Eso define cómo se dibuja la página, no cómo se leen las letras."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál está bien anidado?",
+      "opciones": [
+        {
+          "texto": "`<p>Hola <strong>Ana</strong></p>`",
+          "correcta": true,
+          "explicacion": "strong abrió último y cierra primero."
+        },
+        {
+          "texto": "`<p>Hola <strong>Ana</p></strong>`",
+          "correcta": false,
+          "explicacion": "Los cierres están cruzados."
+        },
+        {
+          "texto": "`<p>Hola <strong>Ana<strong></p>`",
+          "correcta": false,
+          "explicacion": "Al segundo strong le falta la barra: abre otro en vez de cerrar."
+        }
+      ]
+    }
+  ]
+}

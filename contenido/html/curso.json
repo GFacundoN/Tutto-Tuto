@@ -1,0 +1,377 @@
+{
+  "id": "html",
+  "titulo": "HTML",
+  "descripcion": "La estructura de cualquier página: textos, imágenes, formularios y ventanas, escritos para que los entiendan las personas, los buscadores y los lectores de pantalla.",
+  "color": "#e34f26",
+  "logo": "html/logo.svg",
+  "versionHerramienta": "HTML actual (Living Standard)",
+  "tituloComparacion": "Si ya programás",
+  "caminos": {
+    "navegador": "Sin instalar nada. Escribís el código y la página se dibuja al lado mientras escribís.",
+    "local": "Usás VS Code y tu navegador, con una carpeta propia. Cada ejercicio lo podés repetir ahí."
+  },
+  "versiones": [
+    {
+      "id": "semana",
+      "titulo": "En una semana",
+      "descripcion": "Para quien ya programa pero nunca se sentó a aprender HTML en serio. Va directo a lo que se suele hacer mal: semántica, formularios y accesibilidad. Unos 30 minutos por día.",
+      "niveles": [
+        {
+          "id": "n0",
+          "dia": "Día 1",
+          "titulo": "La base",
+          "descripcion": "El esqueleto de una página y el texto con estructura.",
+          "lecciones": [
+            "primera-pagina",
+            "textos"
+          ]
+        },
+        {
+          "id": "n1",
+          "dia": "Día 2",
+          "titulo": "Contenido",
+          "descripcion": "Enlaces e imágenes que funcionan en todos lados.",
+          "lecciones": [
+            "enlaces",
+            "imagenes"
+          ]
+        },
+        {
+          "id": "n2",
+          "dia": "Día 3",
+          "titulo": "Significado",
+          "descripcion": "La etiqueta que corresponde para cada parte, y tablas de datos.",
+          "lecciones": [
+            "semantica",
+            "tablas"
+          ]
+        },
+        {
+          "id": "n3",
+          "dia": "Día 4",
+          "titulo": "Formularios",
+          "descripcion": "Pedir datos sin frustrar a nadie.",
+          "lecciones": [
+            "formularios",
+            "tipos-de-campo",
+            "validacion"
+          ]
+        },
+        {
+          "id": "n4",
+          "dia": "Día 5",
+          "titulo": "Para todos",
+          "descripcion": "Ventanas nativas, accesibilidad y cómo se ve tu página desde afuera.",
+          "lecciones": [
+            "interactivos",
+            "accesibilidad",
+            "cabeza-y-seo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "principiantes",
+      "titulo": "Desde cero",
+      "descripcion": "Para quien nunca escribió una línea de código. Empieza por qué es una página web y llega a una página completa, con formularios. A tu ritmo.",
+      "niveles": [
+        {
+          "id": "n0",
+          "titulo": "Antes de empezar",
+          "descripcion": "Qué es una página y quién la dibuja.",
+          "lecciones": [
+            "como-funciona-la-web"
+          ]
+        },
+        {
+          "id": "n1",
+          "titulo": "Tu primera página",
+          "descripcion": "El esqueleto, los títulos y las listas.",
+          "lecciones": [
+            "primera-pagina",
+            "textos"
+          ]
+        },
+        {
+          "id": "n2",
+          "titulo": "Enlaces e imágenes",
+          "descripcion": "Conectar páginas y mostrar fotos.",
+          "lecciones": [
+            "enlaces",
+            "imagenes"
+          ]
+        },
+        {
+          "id": "n3",
+          "titulo": "Ordenar el contenido",
+          "descripcion": "Cada parte con su etiqueta.",
+          "lecciones": [
+            "semantica",
+            "tablas"
+          ]
+        },
+        {
+          "id": "n4",
+          "titulo": "Formularios",
+          "descripcion": "Que la persona te mande datos.",
+          "lecciones": [
+            "formularios",
+            "tipos-de-campo",
+            "validacion"
+          ]
+        },
+        {
+          "id": "n5",
+          "titulo": "Terminarla bien",
+          "descripcion": "Desplegables, accesibilidad y buscadores.",
+          "lecciones": [
+            "interactivos",
+            "accesibilidad",
+            "cabeza-y-seo"
+          ]
+        }
+      ]
+    }
+  ],
+  "instalacion": [
+    {
+      "tipo": "texto",
+      "md": "Para seguir en tu PC alcanza con un navegador y un editor. Los dos son gratuitos."
+    },
+    {
+      "tipo": "texto",
+      "md": "**1. Instalá VS Code** desde [code.visualstudio.com](https://code.visualstudio.com/) o desde PowerShell:"
+    },
+    {
+      "tipo": "comando",
+      "comando": "winget install --id Microsoft.VisualStudioCode -e --source winget"
+    },
+    {
+      "tipo": "texto",
+      "md": "**2. Creá una carpeta** llamada `mercadito` y abrila en VS Code con **Archivo → Abrir carpeta**. Todos los archivos del curso van ahí."
+    },
+    {
+      "tipo": "texto",
+      "md": "**3. Instalá la extensión Live Server** (de Ritwick Dey). Con clic derecho sobre `index.html` y **Open with Live Server**, la página se abre en el navegador y se recarga sola cada vez que guardás."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "También podés abrir el archivo con doble clic. La diferencia aparece con JavaScript: los módulos y `fetch` no funcionan desde `file://`, necesitan un servidor como el que levanta esa extensión."
+    },
+    {
+      "tipo": "texto",
+      "md": "**4. Conocé las herramientas del navegador.** Apretá F12: en **Elementos** ves el HTML y el CSS de cualquier página y los podés cambiar ahí mismo; en **Consola**, los errores y los `console.log`."
+    }
+  ],
+  "proyectoFinal": {
+    "titulo": "La página de un negocio de tu barrio",
+    "descripcion": [
+      {
+        "tipo": "texto",
+        "md": "Elegí un negocio real que conozcas: una panadería, un taller, el kiosco de la esquina. Armale la página en HTML, **sin nada de CSS**. Va a verse como un documento de los años 90, y está bien: si así ya se entiende, el estilo va a tener de dónde agarrarse. En el curso de CSS la vas a vestir."
+      },
+      {
+        "tipo": "texto",
+        "md": "Tiene que tener inicio, una página de productos o servicios y una de contacto, enlazadas entre sí."
+      },
+      {
+        "tipo": "texto",
+        "md": "La prueba final: pedile a alguien que la recorra usando solo el teclado y que complete el formulario."
+      }
+    ],
+    "criterios": [
+      {
+        "id": "esqueleto",
+        "texto": "Las tres páginas tienen doctype, idioma, codificación, viewport y un title distinto en cada una.",
+        "leccion": "primera-pagina"
+      },
+      {
+        "id": "titulos",
+        "texto": "Cada página tiene un solo h1 y los títulos no se saltean niveles.",
+        "leccion": "textos"
+      },
+      {
+        "id": "enlaces",
+        "texto": "Las tres se enlazan con rutas relativas y todos los enlaces se entienden leídos solos.",
+        "leccion": "enlaces"
+      },
+      {
+        "id": "imagenes",
+        "texto": "Todas las imágenes tienen alt, width y height; las decorativas, alt vacío.",
+        "leccion": "imagenes"
+      },
+      {
+        "id": "semantica",
+        "texto": "Hay header, nav, main y footer, y no queda ningún div que pueda ser otra cosa.",
+        "leccion": "semantica"
+      },
+      {
+        "id": "tabla",
+        "texto": "Los horarios o los precios están en una tabla con caption y scope.",
+        "leccion": "tablas"
+      },
+      {
+        "id": "formulario",
+        "texto": "El formulario de contacto tiene label y name en cada campo.",
+        "leccion": "formularios"
+      },
+      {
+        "id": "campos",
+        "texto": "Cada dato usa el tipo de campo que abre el teclado correcto en el celular.",
+        "leccion": "tipos-de-campo"
+      },
+      {
+        "id": "validacion",
+        "texto": "No se puede enviar vacío ni con un email mal escrito.",
+        "leccion": "validacion"
+      },
+      {
+        "id": "desplegable",
+        "texto": "Las preguntas frecuentes usan details y summary.",
+        "leccion": "interactivos"
+      },
+      {
+        "id": "teclado",
+        "texto": "Se puede recorrer y usar entera sin mouse.",
+        "leccion": "accesibilidad"
+      },
+      {
+        "id": "compartir",
+        "texto": "Al compartirla se ven título, descripción e imagen.",
+        "leccion": "cabeza-y-seo"
+      },
+      {
+        "id": "validador",
+        "texto": "Las tres páginas pasan el validador del W3C sin errores.",
+        "leccion": "primera-pagina"
+      }
+    ]
+  },
+  "referencia": [
+    {
+      "titulo": "Esqueleto",
+      "items": [
+        {
+          "titulo": "Página completa",
+          "codigo": "<!doctype html>\n<html lang=\"es-AR\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Título</title>\n  <link rel=\"stylesheet\" href=\"estilos.css\">\n  <script src=\"app.js\" type=\"module\"></script>\n</head>\n<body>…</body>\n</html>"
+        },
+        {
+          "titulo": "Vista previa al compartir",
+          "codigo": "<meta name=\"description\" content=\"…\">\n<meta property=\"og:title\" content=\"…\">\n<meta property=\"og:image\" content=\"https://…\">",
+          "nota": "La imagen, con la dirección completa."
+        }
+      ]
+    },
+    {
+      "titulo": "Texto",
+      "items": [
+        {
+          "titulo": "Títulos",
+          "codigo": "<h1>…</h1> a <h6>…</h6>",
+          "nota": "Un h1 por página, sin saltear niveles."
+        },
+        {
+          "titulo": "Listas",
+          "codigo": "<ul><li>…</li></ul>\n<ol><li>…</li></ol>"
+        },
+        {
+          "titulo": "Énfasis",
+          "codigo": "<strong>importante</strong> <em>énfasis</em>"
+        },
+        {
+          "titulo": "Fecha",
+          "codigo": "<time datetime=\"2026-12-31\">31 de diciembre</time>"
+        }
+      ]
+    },
+    {
+      "titulo": "Enlaces e imágenes",
+      "items": [
+        {
+          "titulo": "A otra página",
+          "codigo": "<a href=\"contacto.html\">Contacto</a>"
+        },
+        {
+          "titulo": "A una sección",
+          "codigo": "<a href=\"#precios\">Precios</a>\n<h2 id=\"precios\">…</h2>"
+        },
+        {
+          "titulo": "Correo y teléfono",
+          "codigo": "<a href=\"mailto:…\">…</a>\n<a href=\"tel:+54…\">…</a>"
+        },
+        {
+          "titulo": "Imagen",
+          "codigo": "<img src=\"…\" alt=\"…\" width=\"…\" height=\"…\" loading=\"lazy\">"
+        },
+        {
+          "titulo": "Con epígrafe",
+          "codigo": "<figure>\n  <img …>\n  <figcaption>…</figcaption>\n</figure>"
+        }
+      ]
+    },
+    {
+      "titulo": "Estructura",
+      "items": [
+        {
+          "titulo": "Partes de la página",
+          "codigo": "header, nav, main, article, section, aside, footer"
+        },
+        {
+          "titulo": "Cajas sin significado",
+          "codigo": "<div>…</div> <span>…</span>"
+        },
+        {
+          "titulo": "Tabla",
+          "codigo": "<table>\n  <caption>…</caption>\n  <thead><tr><th scope=\"col\">…</th></tr></thead>\n  <tbody><tr><th scope=\"row\">…</th><td>…</td></tr></tbody>\n</table>"
+        }
+      ]
+    },
+    {
+      "titulo": "Formularios",
+      "items": [
+        {
+          "titulo": "Campo",
+          "codigo": "<label for=\"email\">Email</label>\n<input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"email\" required>"
+        },
+        {
+          "titulo": "Una opción",
+          "codigo": "<fieldset>\n  <legend>…</legend>\n  <label><input type=\"radio\" name=\"x\" value=\"a\"> A</label>\n</fieldset>"
+        },
+        {
+          "titulo": "Lista",
+          "codigo": "<select name=\"zona\"><option value=\"…\">…</option></select>"
+        },
+        {
+          "titulo": "Reglas",
+          "codigo": "required minlength maxlength min max step pattern"
+        },
+        {
+          "titulo": "Botones",
+          "codigo": "<button>Enviar</button>\n<button type=\"button\">No envía</button>"
+        }
+      ]
+    },
+    {
+      "titulo": "Interactivos",
+      "items": [
+        {
+          "titulo": "Desplegable",
+          "codigo": "<details name=\"grupo\"><summary>…</summary>…</details>"
+        },
+        {
+          "titulo": "Flotante",
+          "codigo": "<button popovertarget=\"m\">…</button>\n<div id=\"m\" popover>…</div>"
+        },
+        {
+          "titulo": "Ventana modal",
+          "codigo": "<button commandfor=\"d\" command=\"show-modal\">…</button>\n<dialog id=\"d\"><form method=\"dialog\"><button>Cerrar</button></form></dialog>"
+        },
+        {
+          "titulo": "Nombre accesible",
+          "codigo": "aria-label=\"…\"  aria-describedby=\"id\""
+        }
+      ]
+    }
+  ]
+}

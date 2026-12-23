@@ -1,0 +1,144 @@
+{
+  "id": "como-funciona-la-web",
+  "titulo": "Qué pasa cuando abrís una página",
+  "minutos": 8,
+  "objetivo": "explicar qué hacen el navegador, el servidor y cada uno de los tres lenguajes de la web.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Una página web es un archivo de texto que está en otra computadora. Cuando escribís una dirección y apretás Enter, pasan tres cosas:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "El **navegador** (Chrome, Firefox, Safari) le pide esa página a la otra computadora, el **servidor**.",
+        "El servidor le contesta con un archivo **HTML**.",
+        "El navegador lo lee de arriba abajo y dibuja lo que dice. Si en el camino encuentra que necesita una imagen o un estilo, los pide también."
+      ],
+      "ordenada": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Una página usa hasta tres lenguajes, y cada uno tiene un solo trabajo:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "**HTML** dice qué es cada cosa: un título, un párrafo, un botón.",
+        "**CSS** dice cómo se ve: colores, tamaños, dónde va cada parte.",
+        "**JavaScript** dice qué hace: qué pasa cuando tocás el botón."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "Acá abajo tenés los tres trabajando juntos. A la izquierda está el código y al lado, la página. Cambiá el texto del botón o el color, apretá **Ejecutar** y mirá qué pasa. No podés romper nada: \"Volver al original\" lo deja como estaba."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<h1>Mercadito</h1>\n<p>Un kiosco de barrio, en internet.</p>\n<button>Tocame</button>\n<p id=\"mensaje\"></p>",
+      "ejecutable": true,
+      "acompanan": {
+        "estilos.css": "button {\n  background: rebeccapurple;\n  color: white;\n  padding: 12px 20px;\n  border: 0;\n  border-radius: 8px;\n}",
+        "app.js": "document.querySelector('button').addEventListener('click', () => {\n  document.querySelector('#mensaje').textContent = '¡Anduvo!';\n});"
+      }
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "HTML no es un lenguaje de programación: no calcula ni toma decisiones. Es un lenguaje de **marcado**, sirve para ponerle nombre a cada parte de un texto. Por eso es el mejor lugar para empezar."
+    },
+    {
+      "tipo": "texto",
+      "md": "Podés ver el HTML de cualquier página: clic derecho y **Inspeccionar**. Es la herramienta que vas a usar todos los días."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "3nYLTiY5skU",
+      "titulo": "Curso COMPLETO de HTML GRATIS desde cero: SEO, semántica y más",
+      "canal": "midulive",
+      "inicio": 57,
+      "fin": 453,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Cómo funciona la web",
+        "url": "https://developer.mozilla.org/es/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+      },
+      {
+        "titulo": "MDN: ¿Qué es HTML?",
+        "url": "https://developer.mozilla.org/es/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "ordenar",
+    "enunciado": "Ordená lo que pasa desde que escribís una dirección hasta que ves la página.",
+    "lenguaje": "text",
+    "lineas": [
+      "Escribís la dirección y apretás Enter",
+      "El navegador le pide la página al servidor",
+      "El servidor contesta con un archivo HTML",
+      "El navegador lee el HTML de arriba abajo",
+      "El navegador pide las imágenes y estilos que nombra el HTML",
+      "Ves la página completa"
+    ],
+    "pistas": [
+      "El navegador no sabe qué imágenes necesita hasta que lee el HTML.",
+      "Primero va el pedido y después la respuesta."
+    ],
+    "local": {
+      "pasos": [
+        {
+          "tipo": "texto",
+          "md": "Abrí cualquier sitio, apretá F12 y andá a la pestaña **Red** (Network). Recargá la página."
+        }
+      ],
+      "resultadoEsperado": "Ves una lista de pedidos: el primero es el HTML y después aparecen estilos, scripts e imágenes."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "Querés que el título de una página sea violeta. ¿Qué lenguaje se ocupa?",
+      "opciones": [
+        {
+          "texto": "HTML.",
+          "correcta": false,
+          "explicacion": "HTML dice que es un título, no de qué color va."
+        },
+        {
+          "texto": "JavaScript.",
+          "correcta": false,
+          "explicacion": "Podría hacerlo, pero su trabajo es el comportamiento."
+        },
+        {
+          "texto": "CSS.",
+          "correcta": true,
+          "explicacion": "El color es cómo se ve, y eso es trabajo de CSS."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué es un servidor?",
+      "opciones": [
+        {
+          "texto": "El programa con el que ves las páginas.",
+          "correcta": false,
+          "explicacion": "Ese es el navegador."
+        },
+        {
+          "texto": "Una computadora que contesta los pedidos de los navegadores.",
+          "correcta": true,
+          "explicacion": "Guarda las páginas y las manda cuando se las piden."
+        },
+        {
+          "texto": "El archivo donde se escribe la página.",
+          "correcta": false,
+          "explicacion": "Ese es el HTML."
+        }
+      ]
+    }
+  ]
+}

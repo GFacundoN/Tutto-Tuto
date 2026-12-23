@@ -1,0 +1,163 @@
+{
+  "id": "validacion",
+  "titulo": "Validar sin escribir JavaScript",
+  "minutos": 9,
+  "objetivo": "hacer que el navegador revise los datos antes de enviarlos y muestre qué está mal.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Alcanza con agregar atributos. El navegador frena el envío, lleva a la persona al primer campo con error y le muestra un mensaje:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<form>\n  <p>\n    <label for=\"nombre\">Nombre</label>\n    <input id=\"nombre\" name=\"nombre\" required minlength=\"2\">\n  </p>\n  <p>\n    <label for=\"email\">Email</label>\n    <input id=\"email\" name=\"email\" type=\"email\" required>\n  </p>\n  <p>\n    <label for=\"cp\">Código postal</label>\n    <input id=\"cp\" name=\"cp\" inputmode=\"numeric\" pattern=\"[0-9]{4}\" title=\"Cuatro números, por ejemplo 5500\" required>\n  </p>\n  <button>Enviar</button>\n</form>",
+      "ejecutable": true,
+      "acompanan": {
+        "estilos.css": "input:user-invalid {\n  border: 2px solid crimson;\n}"
+      }
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`required`: no puede quedar vacío.",
+        "`minlength` y `maxlength`: largo del texto.",
+        "`min`, `max` y `step`: para números y fechas.",
+        "`type=\"email\"` y `type=\"url\"`: revisan la forma.",
+        "`pattern`: una expresión regular que tiene que cumplir **todo** el texto. Explicá el formato en `title`."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "En CSS, `:user-invalid` se activa recién después de que la persona tocó el campo. Con `:invalid`, el formulario aparecería todo en rojo antes de empezar."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Esto ayuda a la persona, **no protege tu sistema**. Cualquiera puede borrar el `required` desde el inspector o mandar datos sin pasar por la página. El servidor tiene que volver a revisar todo."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "Con el atributo `novalidate` en el `form` se apagan estos mensajes. Se usa cuando vas a mostrar los errores a tu manera con JavaScript."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "3nYLTiY5skU",
+      "titulo": "Curso COMPLETO de HTML GRATIS desde cero: SEO, semántica y más",
+      "canal": "midulive",
+      "inicio": 5031,
+      "fin": 5273,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Validación de formularios",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation"
+      },
+      {
+        "titulo": "MDN: :user-invalid",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:user-invalid"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Agregá las reglas: el nombre es obligatorio, la cantidad va de 1 a 10 y el cupón es **opcional**, pero si lo escriben tiene que tener la forma de tres letras mayúsculas y dos números, como `SOL25`.",
+    "archivos": {
+      "index.html": "<form>\n  <p><label>Nombre <input name=\"nombre\"></label></p>\n  <p><label>Cantidad <input name=\"cantidad\" type=\"number\" value=\"1\"></label></p>\n  <p><label>Cupón <input name=\"cupon\"></label></p>\n  <button>Pedir</button>\n</form>"
+    },
+    "solucion": {
+      "index.html": "<form>\n  <p><label>Nombre <input name=\"nombre\" required></label></p>\n  <p><label>Cantidad <input name=\"cantidad\" type=\"number\" value=\"1\" min=\"1\" max=\"10\"></label></p>\n  <p><label>Cupón <input name=\"cupon\" pattern=\"[A-Z]{3}[0-9]{2}\" title=\"Tres letras y dos números, como SOL25\"></label></p>\n  <button>Pedir</button>\n</form>"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "!buscar('[name=nombre]').checkValidity()",
+        "mensaje": "El nombre no puede quedar vacío."
+      },
+      {
+        "prueba": "cargar('[name=cantidad]', '0') && !buscar('[name=cantidad]').checkValidity()",
+        "mensaje": "La cantidad no puede ser 0."
+      },
+      {
+        "prueba": "cargar('[name=cantidad]', '11') && !buscar('[name=cantidad]').checkValidity() && cargar('[name=cantidad]', '10') && buscar('[name=cantidad]').checkValidity()",
+        "mensaje": "La cantidad no puede ser 11, pero sí 10."
+      },
+      {
+        "prueba": "['SOL2', 'sol25', 'SOL255'].every((c) => cargar('[name=cupon]', c) && !buscar('[name=cupon]').checkValidity())",
+        "mensaje": "Un cupón como SOL2 o sol25 no tiene que pasar."
+      },
+      {
+        "prueba": "['SOL25', ''].every((c) => cargar('[name=cupon]', c) && buscar('[name=cupon]').checkValidity()) && buscar('[name=cupon]').pattern",
+        "mensaje": "SOL25 tiene que pasar, y también el cupón vacío."
+      }
+    ],
+    "pistas": [
+      "`pattern` no se fija en los campos vacíos: para que sea opcional alcanza con no poner `required`.",
+      "Tres mayúsculas es `[A-Z]{3}` y dos números, `[0-9]{2}`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "Validaste todo con atributos de HTML. ¿El servidor tiene que validar?",
+      "opciones": [
+        {
+          "texto": "No, el navegador ya lo hizo.",
+          "correcta": false,
+          "explicacion": "Cualquiera puede mandar datos sin usar tu página."
+        },
+        {
+          "texto": "Sí, siempre.",
+          "correcta": true,
+          "explicacion": "Los atributos se pueden saltear con dos clics."
+        },
+        {
+          "texto": "Solo si hay contraseñas.",
+          "correcta": false,
+          "explicacion": "Cualquier dato puede venir mal."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué ventaja tiene `:user-invalid` sobre `:invalid`?",
+      "opciones": [
+        {
+          "texto": "Espera a que la persona use el campo.",
+          "correcta": true,
+          "explicacion": "Nadie ve errores antes de empezar."
+        },
+        {
+          "texto": "Funciona con más tipos de campo.",
+          "correcta": false,
+          "explicacion": "Los dos miran lo mismo; cambia cuándo."
+        },
+        {
+          "texto": "Muestra el mensaje de error.",
+          "correcta": false,
+          "explicacion": "El mensaje lo pone el navegador."
+        }
+      ]
+    },
+    {
+      "pregunta": "`pattern=\"[0-9]{4}\"` y la persona escribe 55001. ¿Pasa?",
+      "opciones": [
+        {
+          "texto": "Sí, porque contiene cuatro números.",
+          "correcta": false,
+          "explicacion": "pattern mira el texto entero."
+        },
+        {
+          "texto": "Sí, el patrón es solo una sugerencia.",
+          "correcta": false,
+          "explicacion": "Frena el envío."
+        },
+        {
+          "texto": "No, tiene que coincidir todo el texto.",
+          "correcta": true,
+          "explicacion": "Son cinco números y el patrón pide cuatro exactos."
+        }
+      ]
+    }
+  ]
+}

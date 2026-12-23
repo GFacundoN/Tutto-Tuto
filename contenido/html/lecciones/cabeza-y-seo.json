@@ -1,0 +1,141 @@
+{
+  "id": "cabeza-y-seo",
+  "titulo": "El head: buscadores y vistas previas",
+  "minutos": 9,
+  "objetivo": "completar el head para que la página se vea bien en Google, en WhatsApp y en la pestaña.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Lo que está en el `head` no se ve en la página, pero decide cómo se ve **afuera** de ella."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\n  <title>Yerba orgánica 1 kg | Mercadito</title>\n  <meta name=\"description\" content=\"Yerba sin humo, estacionada 18 meses. Envío en el día en Mendoza.\">\n  <link rel=\"canonical\" href=\"https://mercadito.example/yerba-organica\">\n\n  <meta property=\"og:title\" content=\"Yerba orgánica 1 kg\">\n  <meta property=\"og:description\" content=\"Sin humo, estacionada 18 meses.\">\n  <meta property=\"og:image\" content=\"https://mercadito.example/img/yerba.jpg\">\n  <meta property=\"og:url\" content=\"https://mercadito.example/yerba-organica\">\n\n  <link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">\n  <link rel=\"stylesheet\" href=\"estilos.css\">\n  <script src=\"app.js\" type=\"module\"></script>\n</head>",
+      "archivo": "index.html"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "**`title`**: distinto en cada página, lo importante adelante y después el nombre del sitio. Es el título del resultado en Google.",
+        "**`description`**: una o dos frases. No mejora la posición, pero es lo que hace que alguien toque tu resultado y no el de al lado.",
+        "**`canonical`**: la dirección oficial, para cuando la misma página se abre desde varias.",
+        "**`og:…`** (Open Graph): el título, el texto y la imagen de la tarjeta que aparece al compartir en WhatsApp o LinkedIn. La imagen necesita la **dirección completa**.",
+        "**`icon`**: el dibujito de la pestaña.",
+        "**`stylesheet`** y **`script`**: conectan el CSS y el JavaScript. Con `type=\"module\"`, el script espera a que la página esté lista."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "El mismo `<title>` en todo el sitio es el error más común. En el historial, en las pestañas y en Google, todas tus páginas se llaman igual."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "Google lee el contenido, no trucos. Un `h1` claro, títulos en orden, texto que contesta lo que la persona buscó y una página que carga rápido valen más que cualquier etiqueta. `<meta name=\"keywords\">` no se usa desde hace más de quince años."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "3nYLTiY5skU",
+      "titulo": "Curso COMPLETO de HTML GRATIS desde cero: SEO, semántica y más",
+      "canal": "midulive",
+      "inicio": 2416,
+      "fin": 3011,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Metadatos de la página",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata"
+      },
+      {
+        "titulo": "Google: Guía de SEO para principiantes",
+        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=es"
+      },
+      {
+        "titulo": "The Open Graph protocol",
+        "url": "https://ogp.me/"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Completá el `head` de la página del termo: un título que nombre el producto y a **Mercadito**, una descripción de entre 50 y 160 caracteres, y el título y la imagen para cuando se comparta. La imagen es `https://mercadito.example/img/termo.jpg`.",
+    "archivos": {
+      "index.html": "<!doctype html>\n<html lang=\"es-AR\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Página</title>\n  </head>\n  <body>\n    <h1>Termo 1 litro</h1>\n    <p>De acero, mantiene el agua caliente 12 horas.</p>\n  </body>\n</html>"
+    },
+    "solucion": {
+      "index.html": "<!doctype html>\n<html lang=\"es-AR\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Termo de acero 1 litro | Mercadito</title>\n    <meta name=\"description\" content=\"Termo de acero de un litro con pico cebador. Mantiene el agua caliente 12 horas. Envío en el día.\">\n    <meta property=\"og:title\" content=\"Termo de acero 1 litro\">\n    <meta property=\"og:image\" content=\"https://mercadito.example/img/termo.jpg\">\n  </head>\n  <body>\n    <h1>Termo 1 litro</h1>\n    <p>De acero, mantiene el agua caliente 12 horas.</p>\n  </body>\n</html>"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "/termo/i.test(document.title) && /mercadito/i.test(document.title)",
+        "mensaje": "El título tiene que nombrar el termo y Mercadito."
+      },
+      {
+        "prueba": "buscar('head meta[name=\"description\"]')?.content.trim()",
+        "mensaje": "Falta la descripción."
+      },
+      {
+        "prueba": "((n) => n >= 50 && n <= 160)(buscar('meta[name=\"description\"]')?.content.trim().length)",
+        "mensaje": "La descripción tiene que tener entre 50 y 160 caracteres."
+      },
+      {
+        "prueba": "buscar('meta[property=\"og:title\"]')?.content.trim()",
+        "mensaje": "Falta og:title. Ojo: usa property, no name."
+      },
+      {
+        "prueba": "buscar('meta[property=\"og:image\"]')?.content === 'https://mercadito.example/img/termo.jpg'",
+        "mensaje": "og:image tiene que tener la dirección completa de la imagen."
+      }
+    ],
+    "pistas": [
+      "La descripción es `<meta name=\"description\" content=\"…\">`.",
+      "Las de Open Graph usan `property` en vez de `name`: `<meta property=\"og:title\" content=\"…\">`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "Compartís la página por WhatsApp y la tarjeta sale sin imagen. ¿Qué revisás primero?",
+      "opciones": [
+        {
+          "texto": "Que `og:image` tenga la dirección completa, con https.",
+          "correcta": true,
+          "explicacion": "Una ruta relativa no alcanza para quien lee desde afuera."
+        },
+        {
+          "texto": "El favicon.",
+          "correcta": false,
+          "explicacion": "Es el ícono de la pestaña."
+        },
+        {
+          "texto": "El alt de la imagen.",
+          "correcta": false,
+          "explicacion": "Hace falta, pero no arma la tarjeta."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Para qué sirve la description?",
+      "opciones": [
+        {
+          "texto": "Para subir en la lista de Google.",
+          "correcta": false,
+          "explicacion": "Google dijo que no la usa para ordenar."
+        },
+        {
+          "texto": "Se ve arriba de la página.",
+          "correcta": false,
+          "explicacion": "Nada del head se ve en la página."
+        },
+        {
+          "texto": "Para convencer a quien ve el resultado en el buscador.",
+          "correcta": true,
+          "explicacion": "Suele ser el texto que aparece debajo del título."
+        }
+      ]
+    }
+  ]
+}

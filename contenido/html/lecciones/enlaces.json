@@ -1,0 +1,159 @@
+{
+  "id": "enlaces",
+  "titulo": "Enlaces: ir a otra página",
+  "minutos": 9,
+  "objetivo": "enlazar páginas propias, sitios de afuera, partes de la misma página, un mail y un teléfono.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Un enlace es la etiqueta `a` con el atributo `href`, que dice a dónde lleva. Tocá cada uno: en la consola de abajo vas a ver el destino."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<nav>\n  <a href=\"productos.html\">Productos</a>\n  <a href=\"https://es.wikipedia.org/wiki/Mate_(infusión)\">Historia del mate</a>\n  <a href=\"#contacto\">Contacto</a>\n</nav>\n\n<h2 id=\"contacto\">Contacto</h2>\n<p>\n  <a href=\"mailto:hola@mercadito.example\">Escribinos</a> o\n  <a href=\"tel:+542615550100\">llamanos</a>.\n</p>",
+      "ejecutable": true
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`productos.html`: una **ruta relativa**. Busca el archivo al lado de la página actual.",
+        "`https://…`: una **dirección completa**, para otro sitio.",
+        "`#contacto`: una parte de esta misma página, la que tiene `id=\"contacto\"`.",
+        "`mailto:` y `tel:`: abren el correo y el teléfono."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "Con las rutas relativas, `..` sube una carpeta. Desde `blog/mate.html`, para volver al inicio se escribe `../index.html`. **El texto del enlace tiene que entenderse solo.** Quien usa un lector de pantalla puede pedir la lista de enlaces de la página, y diez \"clic acá\" no le dicen nada."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<!-- Mal -->\n<p>Para ver los precios hacé clic <a href=\"precios.html\">acá</a>.</p>\n\n<!-- Bien -->\n<p>Mirá la <a href=\"precios.html\">lista de precios</a>.</p>"
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "`www.wikipedia.org` sin `https://` es una ruta relativa: el navegador busca un archivo con ese nombre en tu sitio y da 404."
+    },
+    {
+      "tipo": "texto",
+      "md": "`target=\"_blank\"` abre el enlace en otra pestaña. Usalo poco: le saca a la persona el botón de volver. Tiene sentido si perdería algo, por ejemplo un formulario a medio llenar."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "XqFR2lqBYPs",
+      "titulo": "Aprende HTML y CSS - Curso Desde Cero",
+      "canal": "freeCodeCamp Español",
+      "inicio": 3552,
+      "fin": 4328,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Crear enlaces",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links"
+      },
+      {
+        "titulo": "MDN: El elemento a",
+        "url": "https://developer.mozilla.org/es/docs/Web/HTML/Reference/Elements/a"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Completá la página: que cada palabra del menú lleve a donde dice, y que \"WhatsApp\" abra `https://wa.me/542615550100`. La sección Horarios está más abajo en la misma página, y a su título le falta algo para que se la pueda enlazar.",
+    "archivos": {
+      "index.html": "<nav>\n  Productos (productos.html)\n  Horarios (más abajo)\n</nav>\n\n<p>Pedinos por WhatsApp.</p>\n\n<h2>Horarios</h2>\n<p>Todos los días, de 8 a 22.</p>"
+    },
+    "solucion": {
+      "index.html": "<nav>\n  <a href=\"productos.html\">Productos</a>\n  <a href=\"#horarios\">Horarios</a>\n</nav>\n\n<p>Pedinos por <a href=\"https://wa.me/542615550100\">WhatsApp</a>.</p>\n\n<h2 id=\"horarios\">Horarios</h2>\n<p>Todos los días, de 8 a 22.</p>"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "todos('nav a').some((a) => /Productos/.test(a.textContent) && /^(\\.\\/)?productos\\.html$/.test(a.getAttribute('href')))",
+        "mensaje": "Productos tiene que llevar a productos.html."
+      },
+      {
+        "prueba": "buscar('h2').id && todos('nav a').some((a) => /Horarios/.test(a.textContent) && a.getAttribute('href') === '#' + buscar('h2').id)",
+        "mensaje": "Horarios tiene que llevar a la sección, usando el id de su título."
+      },
+      {
+        "prueba": "buscar('p a')?.getAttribute('href') === 'https://wa.me/542615550100'",
+        "mensaje": "WhatsApp tiene que abrir https://wa.me/542615550100."
+      },
+      {
+        "prueba": "buscar('nav a') && !/\\(/.test(buscar('nav').textContent)",
+        "mensaje": "Sacá las aclaraciones entre paréntesis."
+      }
+    ],
+    "pistas": [
+      "Cada enlace es `<a href=\"destino\">texto</a>`.",
+      "Al título de abajo ponele `id=\"horarios\"` y enlazalo con `href=\"#horarios\"`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "Estás en `blog/mate.html` y querés enlazar `index.html`, que está en la carpeta de arriba.",
+      "opciones": [
+        {
+          "texto": "`href=\"index.html\"`",
+          "correcta": false,
+          "explicacion": "Buscaría blog/index.html."
+        },
+        {
+          "texto": "`href=\"../index.html\"`",
+          "correcta": true,
+          "explicacion": "Los dos puntos suben una carpeta."
+        },
+        {
+          "texto": "`href=\"#index.html\"`",
+          "correcta": false,
+          "explicacion": "El numeral busca un id en la misma página."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el mejor texto para un enlace?",
+      "opciones": [
+        {
+          "texto": "Descargar el menú (PDF)",
+          "correcta": true,
+          "explicacion": "Dice qué es, incluso leído solo."
+        },
+        {
+          "texto": "Hacé clic acá",
+          "correcta": false,
+          "explicacion": "Fuera de contexto no dice nada."
+        },
+        {
+          "texto": "https://mercadito.example/doc/menu_v3.pdf",
+          "correcta": false,
+          "explicacion": "Un lector de pantalla la lee letra por letra."
+        }
+      ]
+    },
+    {
+      "pregunta": "`<a href=\"www.mercadito.example\">` da 404. ¿Por qué?",
+      "opciones": [
+        {
+          "texto": "Falta `target=\"_blank\"`.",
+          "correcta": false,
+          "explicacion": "Eso solo cambia en qué pestaña se abre."
+        },
+        {
+          "texto": "Los dominios no se pueden enlazar.",
+          "correcta": false,
+          "explicacion": "Sí se puede, con la dirección completa."
+        },
+        {
+          "texto": "Falta `https://`, así que lo busca como un archivo del propio sitio.",
+          "correcta": true,
+          "explicacion": "Sin protocolo es una ruta relativa."
+        }
+      ]
+    }
+  ]
+}

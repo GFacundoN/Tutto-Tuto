@@ -1,0 +1,177 @@
+{
+  "id": "accesibilidad",
+  "titulo": "Una página que puede usar cualquiera",
+  "minutos": 11,
+  "objetivo": "revisar una página con el teclado y corregir los problemas de accesibilidad más comunes.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Hay gente que navega sin mouse, que escucha la página o que la agranda al 200%. También estás vos, con el celular al sol y una mano ocupada. Si usaste las etiquetas que corresponden, ya tenés hecha la mayor parte. **La prueba de los dos minutos**: soltá el mouse y recorré tu página con Tab, Shift+Tab, Enter y Escape. ¿Llegás a todo? ¿Se ve dónde estás parado? ¿El orden tiene sentido?"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<p>Recorré con Tab: uno de estos tres no existe para el teclado.</p>\n<button>Comprar</button>\n<a href=\"/ayuda\">Ayuda</a>\n<div class=\"boton\" onclick=\"console.log('clic')\">Cancelar</div>",
+      "ejecutable": true,
+      "acompanan": {
+        "estilos.css": ".boton { display: inline-block; padding: 2px 8px; border: 1px solid #777; border-radius: 3px; background: #eee; }"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "**ARIA** son atributos que agregan información para los lectores de pantalla. El más útil es `aria-label`, que le pone nombre a algo que no tiene texto:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<button aria-label=\"Cerrar\">✕</button>\n\n<nav aria-label=\"Principal\"><a href=\"/\">Inicio</a></nav>\n<nav aria-label=\"Redes sociales\"><a href=\"/ig\">Instagram</a></nav>\n\n<label for=\"clave\">Clave nueva</label>\n<input id=\"clave\" type=\"password\" aria-describedby=\"ayuda-clave\">\n<p id=\"ayuda-clave\">Al menos 12 caracteres.</p>",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "`aria-describedby` une el campo con su ayuda: se lee después del nombre."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "La primera regla de ARIA es no usar ARIA si HTML ya tiene una etiqueta para eso. `<div role=\"button\">` promete un botón, pero el teclado lo tenés que programar vos. `<button>` ya funciona."
+    },
+    {
+      "tipo": "texto",
+      "md": "Lo que más se rompe, en orden:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Texto con poco **contraste**. Contra el fondo tiene que ser de 4,5 a 1 o más.",
+        "Imágenes sin `alt`.",
+        "Campos sin `label`.",
+        "Enlaces y botones sin texto: un ícono solo.",
+        "La página sin `lang`."
+      ],
+      "ordenada": true
+    },
+    {
+      "tipo": "texto",
+      "md": "En Chrome, F12 y la pestaña **Lighthouse** te listan estos errores. Encuentra alrededor de un tercio de los problemas: el resto aparece con la prueba del teclado."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "z8KEdAktCQQ",
+      "titulo": "HTML 10 - Accesibilidad & LightHouse",
+      "canal": "AMazaing Code",
+      "inicio": 0,
+      "fin": 540,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Introducción a la accesibilidad",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility"
+      },
+      {
+        "titulo": "W3C: Primera revisión de accesibilidad",
+        "url": "https://www.w3.org/WAI/test-evaluate/preliminary/"
+      },
+      {
+        "titulo": "WebAIM: Los problemas más comunes",
+        "url": "https://webaim.org/projects/million/"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Esta tarjeta tiene cuatro problemas de accesibilidad de la lista. Encontralos y corregilos sin cambiar lo que se ve.",
+    "archivos": {
+      "index.html": "<img src=\"termo.svg\" width=\"120\" height=\"120\">\n<h2>Termo 1 litro</h2>\n\nCantidad <input type=\"number\" name=\"cantidad\" value=\"1\" min=\"1\">\n\n<div onclick=\"console.log('Agregado')\">Agregar al carrito</div>\n\n<button>♥</button>"
+    },
+    "solucion": {
+      "index.html": "<img src=\"termo.svg\" alt=\"Termo verde de un litro\" width=\"120\" height=\"120\">\n<h2>Termo 1 litro</h2>\n\n<label>Cantidad <input type=\"number\" name=\"cantidad\" value=\"1\" min=\"1\"></label>\n\n<button onclick=\"console.log('Agregado')\">Agregar al carrito</button>\n\n<button aria-label=\"Guardar en favoritos\">♥</button>"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "buscar('img').getAttribute('alt')?.trim().length > 3",
+        "mensaje": "La imagen no tiene texto alternativo."
+      },
+      {
+        "prueba": "/Cantidad/.test(buscar('[name=cantidad]').labels[0]?.textContent)",
+        "mensaje": "El campo de cantidad no tiene label."
+      },
+      {
+        "prueba": "todos('button').some((b) => /Agregar al carrito/.test(b.textContent) && b.onclick)",
+        "mensaje": "A \"Agregar al carrito\" no se llega con el teclado: tiene que ser un button."
+      },
+      {
+        "prueba": "((b) => b && (b.getAttribute('aria-label') ?? '').trim().length > 3)(todos('button').find((b) => b.textContent.includes('♥')))",
+        "mensaje": "El botón del corazón necesita un nombre que diga qué hace."
+      }
+    ],
+    "pistas": [
+      "Son: un `alt`, un `label`, un `div` que tendría que ser otra cosa y un botón sin nombre.",
+      "El corazón se sigue viendo igual: el nombre va en `aria-label`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "Un botón tiene solo un ícono de basura. ¿Qué le agregás?",
+      "opciones": [
+        {
+          "texto": "`title=\"Eliminar\"` y nada más.",
+          "correcta": false,
+          "explicacion": "Aparece solo al pasar el mouse: en el celular no existe."
+        },
+        {
+          "texto": "`aria-label=\"Eliminar\"`",
+          "correcta": true,
+          "explicacion": "Es el nombre que va a leer el lector de pantalla."
+        },
+        {
+          "texto": "Nada, el ícono se entiende.",
+          "correcta": false,
+          "explicacion": "Sin nombre, se lee \"botón\"."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué encuentra una herramienta como Lighthouse?",
+      "opciones": [
+        {
+          "texto": "Una parte de los problemas.",
+          "correcta": true,
+          "explicacion": "No puede saber si un alt está bien escrito o si el orden tiene sentido."
+        },
+        {
+          "texto": "Todos los problemas.",
+          "correcta": false,
+          "explicacion": "Hace falta probar con teclado y con lector."
+        },
+        {
+          "texto": "Solo los errores de HTML.",
+          "correcta": false,
+          "explicacion": "Revisa también contraste y nombres."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué se prefiere `<button>` a `<div role=\"button\">`?",
+      "opciones": [
+        {
+          "texto": "Porque role no existe.",
+          "correcta": false,
+          "explicacion": "Existe, y se usa cuando no hay etiqueta para eso."
+        },
+        {
+          "texto": "Porque se ve mejor.",
+          "correcta": false,
+          "explicacion": "El aspecto lo decide el CSS."
+        },
+        {
+          "texto": "Ya recibe foco y responde a Enter y a la barra.",
+          "correcta": true,
+          "explicacion": "role cambia el anuncio, no el comportamiento."
+        }
+      ]
+    }
+  ]
+}

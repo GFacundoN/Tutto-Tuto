@@ -1,0 +1,161 @@
+{
+  "id": "formularios",
+  "titulo": "Tu primer formulario",
+  "minutos": 11,
+  "objetivo": "armar un formulario que manda los datos correctos y se puede usar con teclado y con lector de pantalla.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Un formulario junta datos y los manda. Llenalo, enviá y mirá en la consola qué saldría:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<form action=\"/pedidos\" method=\"post\">\n  <p>\n    <label for=\"nombre\">Nombre</label>\n    <input id=\"nombre\" name=\"nombre\" autocomplete=\"given-name\">\n  </p>\n  <p>\n    <label for=\"direccion\">Dirección</label>\n    <input id=\"direccion\" name=\"direccion\" autocomplete=\"street-address\">\n  </p>\n  <button>Hacer el pedido</button>\n</form>",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Cada campo tiene tres partes que trabajan juntas:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "**`label`** es el nombre del campo para la persona. El `for` del label tiene que ser igual al `id` del campo. Con eso, tocar el texto lleva al campo, y el lector de pantalla lo anuncia.",
+        "**`name`** es el nombre del dato para el servidor. **Sin `name`, ese campo no se manda.**",
+        "**`autocomplete`** le dice al navegador qué dato es, para que lo complete solo."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "En el `form`, `action` es a dónde se mandan los datos y `method`, cómo. Con `get` van en la dirección (`/buscar?q=yerba`), y sirve para búsquedas. Con `post` van adentro del pedido, y es para guardar o cambiar algo. Probalo: borrale el `name` a Dirección y volvé a enviar."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "El `placeholder` no reemplaza al `label`. Desaparece apenas escribís, tiene poco contraste y hay lectores de pantalla que no lo leen. Es para un ejemplo de formato, no para el nombre del campo."
+    },
+    {
+      "tipo": "texto",
+      "md": "**El botón.** Dentro de un formulario, `<button>` envía. Si querés uno que haga otra cosa, ponele `type=\"button\"`, o va a mandar el formulario cuando nadie lo espera."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "3nYLTiY5skU",
+      "titulo": "Curso COMPLETO de HTML GRATIS desde cero: SEO, semántica y más",
+      "canal": "midulive",
+      "inicio": 4568,
+      "fin": 5031,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Tu primer formulario",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Your_first_form"
+      },
+      {
+        "titulo": "web.dev: Formularios",
+        "url": "https://web.dev/learn/forms/form-element"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Este buscador no manda nada y no tiene etiqueta. Arreglalo: que envíe a `/buscar` con el método `get`, que el dato se llame `q`, que el campo tenga un `label` que diga **Buscar un producto** y que el botón envíe.",
+    "archivos": {
+      "index.html": "<form>\n  <input placeholder=\"Buscar un producto\">\n  <button type=\"button\">Buscar</button>\n</form>"
+    },
+    "solucion": {
+      "index.html": "<form action=\"/buscar\" method=\"get\">\n  <label for=\"q\">Buscar un producto</label>\n  <input id=\"q\" name=\"q\">\n  <button>Buscar</button>\n</form>"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "buscar('form').getAttribute('action') === '/buscar'",
+        "mensaje": "El formulario tiene que enviar a /buscar."
+      },
+      {
+        "prueba": "buscar('form').method === 'get' && buscar('form').hasAttribute('action')",
+        "mensaje": "El método tiene que ser get, porque es una búsqueda."
+      },
+      {
+        "prueba": "buscar('input').name === 'q'",
+        "mensaje": "El campo tiene que llamarse q (con name)."
+      },
+      {
+        "prueba": "/Buscar un producto/.test(buscar('input').labels[0]?.textContent)",
+        "mensaje": "El campo necesita un label unido a él que diga \"Buscar un producto\"."
+      },
+      {
+        "prueba": "buscar('form button').type === 'submit'",
+        "mensaje": "El botón tiene que enviar el formulario."
+      }
+    ],
+    "pistas": [
+      "El `label` se une al campo con `for`, que tiene que ser igual al `id` del `input`.",
+      "El botón no envía por su `type=\"button\"`: sacáselo."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "Un campo se ve bien, la persona lo llena, pero al servidor no le llega. ¿Qué falta?",
+      "opciones": [
+        {
+          "texto": "El atributo `id`.",
+          "correcta": false,
+          "explicacion": "Sirve para unirlo con el label."
+        },
+        {
+          "texto": "El `placeholder`.",
+          "correcta": false,
+          "explicacion": "Es solo un texto de ejemplo."
+        },
+        {
+          "texto": "El atributo `name`.",
+          "correcta": true,
+          "explicacion": "Es el nombre con el que viaja el dato."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué une un label con su campo?",
+      "opciones": [
+        {
+          "texto": "El `for` del label igual al `name` del campo.",
+          "correcta": false,
+          "explicacion": "Tiene que ser el id."
+        },
+        {
+          "texto": "El `for` del label igual al `id` del campo.",
+          "correcta": true,
+          "explicacion": "También sirve poner el campo adentro del label."
+        },
+        {
+          "texto": "Que estén uno al lado del otro.",
+          "correcta": false,
+          "explicacion": "Se ven juntos, pero para el navegador no tienen relación."
+        }
+      ]
+    },
+    {
+      "pregunta": "El formulario de ingreso con contraseña, ¿con qué método va?",
+      "opciones": [
+        {
+          "texto": "post",
+          "correcta": true,
+          "explicacion": "Los datos van adentro del pedido, no en la dirección."
+        },
+        {
+          "texto": "get",
+          "correcta": false,
+          "explicacion": "La contraseña quedaría en la dirección y en el historial."
+        },
+        {
+          "texto": "Da igual.",
+          "correcta": false,
+          "explicacion": "Con get queda a la vista."
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,25 @@
 [
   {
+    "id": "html",
+    "titulo": "HTML",
+    "descripcion": "La estructura de cualquier página: textos, imágenes, formularios y ventanas, escritos para que los entiendan las personas, los buscadores y los lectores de pantalla.",
+    "color": "#e34f26",
+    "logo": "html/logo.svg",
+    "estado": "disponible",
+    "area": "Frontend",
+    "usas": [
+      "Etiquetas semánticas",
+      "Formularios",
+      "Accesibilidad"
+    ],
+    "logros": [
+      "Escribir una página completa y saber para qué está cada línea",
+      "Formularios que validan solos y se usan bien en el celular",
+      "Menús, desplegables y ventanas sin JavaScript",
+      "Páginas que se leen con teclado y con lector de pantalla"
+    ]
+  },
+  {
     "id": "angular",
     "titulo": "Angular",
     "descripcion": "Del primer componente a una app que consume tu API de Spring Boot. Angular 22 con signals y componentes standalone.",

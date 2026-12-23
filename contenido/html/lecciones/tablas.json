@@ -1,0 +1,163 @@
+{
+  "id": "tablas",
+  "titulo": "Tablas para datos",
+  "minutos": 8,
+  "objetivo": "armar una tabla con encabezados que se entiendan leídos en voz alta.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Una tabla es para datos que se cruzan: filas por columnas. Una lista de precios, un horario, una comparación."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<table>\n  <caption>Precios de esta semana</caption>\n  <thead>\n    <tr>\n      <th scope=\"col\">Producto</th>\n      <th scope=\"col\">Tamaño</th>\n      <th scope=\"col\">Precio</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th scope=\"row\">Yerba</th>\n      <td>1 kg</td>\n      <td>$ 4.200</td>\n    </tr>\n    <tr>\n      <th scope=\"row\">Azúcar</th>\n      <td>1 kg</td>\n      <td>$ 1.100</td>\n    </tr>\n  </tbody>\n</table>",
+      "ejecutable": true,
+      "acompanan": {
+        "estilos.css": "table { border-collapse: collapse; }\nth, td { border: 1px solid #ccc; padding: 6px 12px; text-align: left; }\ncaption { padding: 6px; font-weight: bold; }"
+      }
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`tr` es una fila. Adentro van las celdas.",
+        "`th` es una celda de **encabezado**; `td`, una de datos.",
+        "`scope` dice si ese encabezado nombra una columna (`col`) o una fila (`row`). Al pararse en \"$ 1.100\", un lector de pantalla puede decir \"Azúcar, Precio, 1.100 pesos\".",
+        "`caption` es el título de la tabla. `thead` y `tbody` separan los encabezados del resto."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "Para que una celda ocupe varias, están `colspan` (a lo ancho) y `rowspan` (a lo alto):"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<table border=\"1\">\n  <tr>\n    <th scope=\"col\">Día</th>\n    <th scope=\"col\">Mañana</th>\n    <th scope=\"col\">Tarde</th>\n  </tr>\n  <tr>\n    <th scope=\"row\">Lunes</th>\n    <td>8 a 13</td>\n    <td>17 a 22</td>\n  </tr>\n  <tr>\n    <th scope=\"row\">Domingo</th>\n    <td colspan=\"2\">Cerrado</td>\n  </tr>\n</table>",
+      "ejecutable": true
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Una tabla no es para acomodar partes de la página en columnas. Hace veinte años se hacía porque no había otra forma; hoy eso es trabajo de CSS, con flexbox y grid."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "to3q6bwB8CY",
+      "titulo": "⭐TABLAS en HTML 🖥️ tr, td, th y más  | CURSO GRATIS HTML | #7",
+      "canal": "TodoCode",
+      "inicio": 0,
+      "fin": 570,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Tablas HTML",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics"
+      },
+      {
+        "titulo": "MDN: Accesibilidad en tablas",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Table_accessibility"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Pasá este horario a una tabla. Tiene que tener el título \"Horarios\", una fila de encabezados con **Día**, **Abre** y **Cierra**, y una fila por cada día, con el día también como encabezado.",
+    "archivos": {
+      "index.html": "<p>Horarios</p>\n<p>Lunes a viernes: abre 8:00, cierra 22:00</p>\n<p>Sábado: abre 9:00, cierra 14:00</p>"
+    },
+    "solucion": {
+      "index.html": "<table>\n  <caption>Horarios</caption>\n  <thead>\n    <tr>\n      <th scope=\"col\">Día</th>\n      <th scope=\"col\">Abre</th>\n      <th scope=\"col\">Cierra</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th scope=\"row\">Lunes a viernes</th>\n      <td>8:00</td>\n      <td>22:00</td>\n    </tr>\n    <tr>\n      <th scope=\"row\">Sábado</th>\n      <td>9:00</td>\n      <td>14:00</td>\n    </tr>\n  </tbody>\n</table>"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "buscar('table > caption')?.textContent.trim() === 'Horarios'",
+        "mensaje": "La tabla necesita un caption que diga Horarios."
+      },
+      {
+        "prueba": "todos('tr:first-child th[scope=\"col\"]').map((t) => t.textContent.trim()).join() === 'Día,Abre,Cierra'",
+        "mensaje": "Faltan los encabezados Día, Abre y Cierra, con scope=\"col\"."
+      },
+      {
+        "prueba": "todos('th[scope=\"row\"]').map((t) => t.textContent.trim()).join() === 'Lunes a viernes,Sábado'",
+        "mensaje": "Cada día es un encabezado de fila: th con scope=\"row\"."
+      },
+      {
+        "prueba": "todos('td').map((t) => t.textContent.trim()).join() === '8:00,22:00,9:00,14:00'",
+        "mensaje": "Las horas van en celdas td, en su columna."
+      },
+      {
+        "prueba": "buscar('table') && !buscar('p')",
+        "mensaje": "Los párrafos ya no hacen falta."
+      }
+    ],
+    "pistas": [
+      "Son tres `tr`: una de encabezados y dos de datos.",
+      "En las filas de datos, la primera celda es `<th scope=\"row\">` y las otras dos son `<td>`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Para qué sirve `scope`?",
+      "opciones": [
+        {
+          "texto": "Para decir si el encabezado nombra una columna o una fila.",
+          "correcta": true,
+          "explicacion": "Así el lector de pantalla lee cada dato con sus nombres."
+        },
+        {
+          "texto": "Para agrandar la celda.",
+          "correcta": false,
+          "explicacion": "Eso lo hacen colspan y rowspan."
+        },
+        {
+          "texto": "Para darle estilo.",
+          "correcta": false,
+          "explicacion": "No cambia nada de lo que se ve."
+        }
+      ]
+    },
+    {
+      "pregunta": "Una celda tiene que ocupar dos columnas. ¿Qué usás?",
+      "opciones": [
+        {
+          "texto": "`rowspan=\"2\"`",
+          "correcta": false,
+          "explicacion": "Se estira a lo alto, ocupa dos filas."
+        },
+        {
+          "texto": "Dos td con el mismo texto.",
+          "correcta": false,
+          "explicacion": "Se leería dos veces."
+        },
+        {
+          "texto": "`colspan=\"2\"`",
+          "correcta": true,
+          "explicacion": "Se estira a lo ancho."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál de estos NO va en una tabla?",
+      "opciones": [
+        {
+          "texto": "La comparación de tres planes de internet.",
+          "correcta": false,
+          "explicacion": "Son datos que se cruzan: plan por característica."
+        },
+        {
+          "texto": "Un menú a la izquierda y el contenido a la derecha.",
+          "correcta": true,
+          "explicacion": "Es distribución de la página: va con CSS."
+        },
+        {
+          "texto": "Las notas de un curso.",
+          "correcta": false,
+          "explicacion": "Alumno por materia: es una tabla."
+        }
+      ]
+    }
+  ]
+}

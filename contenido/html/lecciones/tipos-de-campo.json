@@ -1,0 +1,164 @@
+{
+  "id": "tipos-de-campo",
+  "titulo": "El campo justo para cada dato",
+  "minutos": 11,
+  "objetivo": "elegir el tipo de campo que hace más fácil cargar cada dato, sobre todo desde el celular.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "El `type` del `input` cambia el teclado del celular, los controles y lo que el navegador acepta. Probá estos:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<form>\n  <p><label>Email <input type=\"email\" name=\"email\" autocomplete=\"email\"></label></p>\n  <p><label>Teléfono <input type=\"tel\" name=\"telefono\" autocomplete=\"tel\"></label></p>\n  <p><label>Cantidad <input type=\"number\" name=\"cantidad\" min=\"1\" max=\"20\" value=\"1\"></label></p>\n  <p><label>Día de entrega <input type=\"date\" name=\"dia\"></label></p>\n  <p><label>Clave <input type=\"password\" name=\"clave\" autocomplete=\"current-password\"></label></p>\n  <button>Enviar</button>\n</form>",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Acá el `input` va **adentro** del `label`. Es otra forma de unirlos, sin `for` ni `id`. Para elegir entre opciones hay tres caminos:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<form>\n  <fieldset>\n    <legend>¿Cómo lo recibís?</legend>\n    <label><input type=\"radio\" name=\"entrega\" value=\"local\" checked> Lo paso a buscar</label><br>\n    <label><input type=\"radio\" name=\"entrega\" value=\"envio\"> Me lo mandan</label>\n  </fieldset>\n\n  <p>\n    <label for=\"zona\">Zona</label>\n    <select id=\"zona\" name=\"zona\">\n      <option value=\"\">Elegí una</option>\n      <option value=\"centro\">Centro</option>\n      <option value=\"godoy-cruz\">Godoy Cruz</option>\n    </select>\n  </p>\n\n  <p><label><input type=\"checkbox\" name=\"novedades\" value=\"si\"> Quiero recibir ofertas</label></p>\n  <p><label>Aclaraciones<br><textarea name=\"nota\" rows=\"3\"></textarea></label></p>\n  <button>Enviar</button>\n</form>",
+      "ejecutable": true
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "**`radio`**: una sola opción de pocas, todas a la vista. Las que comparten `name` forman el grupo.",
+        "**`select`**: una sola de muchas.",
+        "**`checkbox`**: sí o no, o varias a la vez. Si no está tildado, **no se manda nada**.",
+        "**`textarea`**: texto largo. No lleva `value`: el texto va entre las etiquetas."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "`fieldset` agrupa campos y `legend` es la pregunta. Sin eso, un lector de pantalla dice \"Lo paso a buscar\" sin que se sepa qué se está eligiendo."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "`type=\"number\"` es para **cantidades**. Un DNI, un código postal o una tarjeta no son cantidades: nadie los suma, y las flechitas estorban. Para esos va `type=\"text\" inputmode=\"numeric\"`, que abre el teclado de números y nada más."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "XqFR2lqBYPs",
+      "titulo": "Aprende HTML y CSS - Curso Desde Cero",
+      "canal": "freeCodeCamp Español",
+      "inicio": 5959,
+      "fin": 6928,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Tipos de input",
+        "url": "https://developer.mozilla.org/es/docs/Web/HTML/Reference/Elements/input"
+      },
+      {
+        "titulo": "MDN: Otros controles de formulario",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Other_form_controls"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Completá el pedido con los campos que corresponden: el email, un grupo **¿Cómo pagás?** (con `name=\"pago\"`) para elegir una sola opción entre Efectivo (`efectivo`) y Tarjeta (`tarjeta`), y una casilla `regalo` para pedir envoltorio.",
+    "archivos": {
+      "index.html": "<form>\n  <p><label>Email <input name=\"email\"></label></p>\n\n  <p>¿Cómo pagás?</p>\n  <!-- Efectivo o Tarjeta -->\n\n  <!-- Es para regalo -->\n\n  <button>Pedir</button>\n</form>"
+    },
+    "solucion": {
+      "index.html": "<form>\n  <p><label>Email <input type=\"email\" name=\"email\"></label></p>\n\n  <fieldset>\n    <legend>¿Cómo pagás?</legend>\n    <label><input type=\"radio\" name=\"pago\" value=\"efectivo\"> Efectivo</label>\n    <label><input type=\"radio\" name=\"pago\" value=\"tarjeta\"> Tarjeta</label>\n  </fieldset>\n\n  <p><label><input type=\"checkbox\" name=\"regalo\" value=\"si\"> Es para regalo</label></p>\n\n  <button>Pedir</button>\n</form>"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "buscar('[name=\"email\"]').type === 'email'",
+        "mensaje": "El email tiene que ser de tipo email."
+      },
+      {
+        "prueba": "todos('input[type=\"radio\"][name=\"pago\"]').map((r) => r.value).sort().join() === 'efectivo,tarjeta'",
+        "mensaje": "Faltan los dos radios con name=\"pago\" y sus valores."
+      },
+      {
+        "prueba": "/pagás/.test(buscar('fieldset:has([name=\"pago\"]) > legend')?.textContent)",
+        "mensaje": "Agrupá los radios en un fieldset con su legend."
+      },
+      {
+        "prueba": "buscar('input[type=\"checkbox\"][name=\"regalo\"]')",
+        "mensaje": "Falta la casilla (checkbox) llamada regalo."
+      },
+      {
+        "prueba": "todos('input').length === 4 && todos('input').every((i) => i.labels[0]?.textContent.trim())",
+        "mensaje": "Cada campo necesita su label."
+      }
+    ],
+    "pistas": [
+      "Los radios forman un grupo porque comparten `name`. Lo que cambia es el `value`.",
+      "`<fieldset>` envuelve todo y la pregunta va en `<legend>`, no en un `<p>`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "Tenés dos radios y se pueden marcar los dos a la vez. ¿Por qué?",
+      "opciones": [
+        {
+          "texto": "Les falta `checked`.",
+          "correcta": false,
+          "explicacion": "Eso solo marca uno de entrada."
+        },
+        {
+          "texto": "Tenían que ser checkbox.",
+          "correcta": false,
+          "explicacion": "checkbox justamente permite varios."
+        },
+        {
+          "texto": "Tienen distinto `name`.",
+          "correcta": true,
+          "explicacion": "El name es lo que forma el grupo."
+        }
+      ]
+    },
+    {
+      "pregunta": "Para el código postal, ¿qué conviene?",
+      "opciones": [
+        {
+          "texto": "`type=\"number\"`",
+          "correcta": false,
+          "explicacion": "Es para cantidades; además se come los ceros de adelante."
+        },
+        {
+          "texto": "`type=\"text\" inputmode=\"numeric\"`",
+          "correcta": true,
+          "explicacion": "Teclado de números, sin flechitas ni perder ceros."
+        },
+        {
+          "texto": "`type=\"tel\"`",
+          "correcta": false,
+          "explicacion": "Abre teclado de números, pero dice que es un teléfono."
+        }
+      ]
+    },
+    {
+      "pregunta": "Una casilla sin tildar, ¿qué le manda al servidor?",
+      "opciones": [
+        {
+          "texto": "Nada.",
+          "correcta": true,
+          "explicacion": "El dato directamente no aparece."
+        },
+        {
+          "texto": "`novedades=no`",
+          "correcta": false,
+          "explicacion": "No existe un valor automático para \"no\"."
+        },
+        {
+          "texto": "`novedades=`",
+          "correcta": false,
+          "explicacion": "Tampoco viaja vacío."
+        }
+      ]
+    }
+  ]
+}

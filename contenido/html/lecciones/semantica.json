@@ -1,0 +1,170 @@
+{
+  "id": "semantica",
+  "titulo": "Etiquetas con sentido",
+  "minutos": 10,
+  "objetivo": "dividir una página en encabezado, navegación, contenido y pie con la etiqueta que corresponde.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Con `div` se puede armar cualquier página. El problema es que `div` no dice nada: es una caja sin nombre. HTML tiene etiquetas que se ven igual pero **significan** algo:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<header>\n  <p>Mercadito</p>\n  <nav aria-label=\"Principal\">\n    <a href=\"/\">Inicio</a>\n    <a href=\"/ofertas\">Ofertas</a>\n  </nav>\n</header>\n\n<main>\n  <h1>Ofertas de la semana</h1>\n  <article>\n    <h2>Yerba 1 kg</h2>\n    <p>Segunda unidad al 50%.</p>\n  </article>\n  <article>\n    <h2>Dulce de leche</h2>\n    <p>Llevás tres, pagás dos.</p>\n  </article>\n</main>\n\n<footer>\n  <p>Av. San Martín 1450, Mendoza</p>\n</footer>",
+      "ejecutable": true
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`header`: la introducción, casi siempre el logo y el menú.",
+        "`nav`: un grupo de enlaces para moverse por el sitio.",
+        "`main`: el contenido propio de esta página. Hay **uno solo**.",
+        "`article`: algo que se entiende por separado: un producto, una nota, un comentario.",
+        "`section`: una parte de la página con su propio título.",
+        "`aside`: algo relacionado pero aparte, como \"Te puede interesar\".",
+        "`footer`: el cierre, con datos de contacto o legales."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "**¿Qué ganás?** Quien usa un lector de pantalla puede saltar directo al `main` sin escuchar el menú en cada página. Google distingue el contenido del relleno. Y vos, en seis meses, entendés el archivo de un vistazo."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "`div` y `span` no están mal: son para cuando solo necesitás una caja para el CSS. `div` ocupa el renglón entero; `span` va en medio del texto. Si dudás entre `section` y `div`, preguntate si esa parte llevaría un título. Si no, es un `div`."
+    },
+    {
+      "tipo": "texto",
+      "md": "Hay etiquetas con sentido también para datos sueltos. `time` lleva la fecha en un formato que entienden los programas:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<p>La oferta termina el <time datetime=\"2026-12-31\">31 de diciembre</time>.</p>"
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "3nYLTiY5skU",
+      "titulo": "Curso COMPLETO de HTML GRATIS desde cero: SEO, semántica y más",
+      "canal": "midulive",
+      "inicio": 3061,
+      "fin": 4160,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Estructurar el documento",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents"
+      },
+      {
+        "titulo": "web.dev: HTML semántico",
+        "url": "https://web.dev/learn/html/semantic-html"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Cambiá cada `div` por la etiqueta que corresponde. Las clases te dan una pista de qué es cada cosa. Al terminar no tendría que quedar ningún `div`.",
+    "archivos": {
+      "index.html": "<div class=\"encabezado\">\n  <p>Mercadito</p>\n  <div class=\"menu\">\n    <a href=\"/\">Inicio</a>\n    <a href=\"/blog\">Blog</a>\n  </div>\n</div>\n\n<div class=\"contenido\">\n  <h1>Blog</h1>\n  <div class=\"nota\">\n    <h2>Cinco errores al cebar mate</h2>\n    <p>El primero: agua hervida.</p>\n  </div>\n  <div class=\"nota\">\n    <h2>Yerba con palo o sin palo</h2>\n    <p>Depende de para quién.</p>\n  </div>\n</div>\n\n<div class=\"pie\">\n  <p>Hecho en Mendoza</p>\n</div>"
+    },
+    "solucion": {
+      "index.html": "<header>\n  <p>Mercadito</p>\n  <nav>\n    <a href=\"/\">Inicio</a>\n    <a href=\"/blog\">Blog</a>\n  </nav>\n</header>\n\n<main>\n  <h1>Blog</h1>\n  <article>\n    <h2>Cinco errores al cebar mate</h2>\n    <p>El primero: agua hervida.</p>\n  </article>\n  <article>\n    <h2>Yerba con palo o sin palo</h2>\n    <p>Depende de para quién.</p>\n  </article>\n</main>\n\n<footer>\n  <p>Hecho en Mendoza</p>\n</footer>"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "buscar('body > header')",
+        "mensaje": "El encabezado va en un header."
+      },
+      {
+        "prueba": "buscar('header nav a')",
+        "mensaje": "El menú va en un nav, dentro del header."
+      },
+      {
+        "prueba": "todos('main').length === 1 && buscar('main > h1')",
+        "mensaje": "El contenido principal va en un main, uno solo."
+      },
+      {
+        "prueba": "todos('main article').length === 2",
+        "mensaje": "Cada nota va en un article."
+      },
+      {
+        "prueba": "buscar('body > footer')",
+        "mensaje": "El pie va en un footer."
+      },
+      {
+        "prueba": "!buscar('div')",
+        "mensaje": "Todavía queda algún div."
+      }
+    ],
+    "pistas": [
+      "Encabezado, menú, contenido, nota y pie son, en ese orden, `header`, `nav`, `main`, `article` y `footer`.",
+      "Acordate de cambiar también el cierre de cada etiqueta."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Cuántos `main` visibles puede tener una página?",
+      "opciones": [
+        {
+          "texto": "Uno.",
+          "correcta": true,
+          "explicacion": "Marca el contenido principal, y ese es uno solo."
+        },
+        {
+          "texto": "Uno por sección.",
+          "correcta": false,
+          "explicacion": "Para eso están section y article."
+        },
+        {
+          "texto": "Los que quieras.",
+          "correcta": false,
+          "explicacion": "Con dos, el lector de pantalla no sabe a cuál ir."
+        }
+      ]
+    },
+    {
+      "pregunta": "Un comentario al pie de una nota, ¿qué etiqueta lleva?",
+      "opciones": [
+        {
+          "texto": "nav",
+          "correcta": false,
+          "explicacion": "Es para enlaces de navegación."
+        },
+        {
+          "texto": "aside",
+          "correcta": false,
+          "explicacion": "El comentario no es algo aparte, es contenido propio."
+        },
+        {
+          "texto": "article",
+          "correcta": true,
+          "explicacion": "Tiene autor, fecha y texto: se entiende solo."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuándo está bien usar un `div`?",
+      "opciones": [
+        {
+          "texto": "Nunca.",
+          "correcta": false,
+          "explicacion": "Es una etiqueta válida y se usa mucho."
+        },
+        {
+          "texto": "Cuando necesitás una caja solo para darle estilo.",
+          "correcta": true,
+          "explicacion": "Ahí no hay un significado que perder."
+        },
+        {
+          "texto": "Siempre que quieras que ocupe todo el ancho.",
+          "correcta": false,
+          "explicacion": "header, main y article también lo ocupan."
+        }
+      ]
+    }
+  ]
+}
