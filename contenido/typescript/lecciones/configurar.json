@@ -1,0 +1,230 @@
+{
+  "id": "configurar",
+  "titulo": "TypeScript en un proyecto",
+  "minutos": 10,
+  "objetivo": "instalar TypeScript, entender su configuración y pasar un proyecto de a poco.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "En tu PC hace falta Node y dos comandos, dentro de la carpeta del proyecto:"
+    },
+    {
+      "tipo": "comando",
+      "comando": "npm install --save-dev typescript"
+    },
+    {
+      "tipo": "comando",
+      "comando": "npx tsc --init"
+    },
+    {
+      "tipo": "texto",
+      "md": "El segundo crea `tsconfig.json`, donde vive la configuración. Para revisar todo el proyecto sin generar nada:"
+    },
+    {
+      "tipo": "comando",
+      "comando": "npx tsc --noEmit",
+      "salida": "app.ts(3,7): error TS2322: Type 'string' is not assignable to type 'number'."
+    },
+    {
+      "tipo": "texto",
+      "md": "Para una página web, lo cómodo es que una herramienta junte los archivos y recargue sola. **Vite** ya viene con TypeScript andando:"
+    },
+    {
+      "tipo": "comando",
+      "comando": "npm create vite@latest mercadito -- --template vanilla-ts"
+    },
+    {
+      "tipo": "texto",
+      "md": "Vite borra los tipos y no los revisa, para ir rápido. Los errores los ves en el editor y con `tsc --noEmit`, que es lo que se corre antes de publicar. **Lo que importa del `tsconfig.json`:**"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "json",
+      "codigo": "{\n  \"compilerOptions\": {\n    \"strict\": true,\n    \"noUncheckedIndexedAccess\": true,\n    \"target\": \"es2023\",\n    \"module\": \"esnext\",\n    \"moduleResolution\": \"bundler\",\n    \"lib\": [\"es2023\", \"dom\", \"dom.iterable\"],\n    \"noEmit\": true\n  },\n  \"include\": [\"src\"]\n}",
+      "archivo": "tsconfig.json"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "**`strict`**: activa todas las comprobaciones serias. Sin eso, `null` entra en cualquier lado.",
+        "**`noUncheckedIndexedAccess`**: `lista[5]` puede ser `undefined`.",
+        "**`target`**: hasta qué versión de JavaScript puede usar el resultado.",
+        "**`lib`**: qué cosas existen. `dom` es el navegador.",
+        "**`noEmit`**: solo revisar; los archivos los arma Vite."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "variante": "version",
+      "md": "Desde TypeScript 6, `strict` viene activado aunque no lo escribas, y los paquetes de tipos (como los de Node) hay que nombrarlos en `types`. Si un proyecto viejo muestra errores nuevos al actualizar, suele ser por eso."
+    },
+    {
+      "tipo": "texto",
+      "md": "**Pasar un proyecto de JavaScript** se hace por partes:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Agregá TypeScript con `\"allowJs\": true`. Todo sigue andando.",
+        "Renombrá de a un archivo a `.ts`, empezando por los que no dependen de otros.",
+        "Corregí lo que aparezca. Casi siempre son parámetros sin tipo y algún `undefined`.",
+        "Al final, sacá `allowJs`."
+      ],
+      "ordenada": true
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "Node ya puede ejecutar un `.ts` directo, con `node app.ts`: ignora los tipos sin revisarlos. Bueno para un script suelto."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Si una librería dice `Could not find a declaration file for module 'x'`, no trae tipos. Casi siempre están aparte: `npm install --save-dev @types/x`."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "Cj-tQPybO6o",
+      "titulo": "¿Qué es TSConfig y cómo mejorar la estructura del proyecto?  -- Curso de TypeScript #09",
+      "canal": "Webtoriales",
+      "inicio": 0,
+      "fin": 750,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "TypeScript: referencia de tsconfig",
+        "url": "https://www.typescriptlang.org/tsconfig/"
+      },
+      {
+        "titulo": "TypeScript: migrar desde JavaScript",
+        "url": "https://www.typescriptlang.org/docs/handbook/migrating-from-javascript.html"
+      },
+      {
+        "titulo": "Vite: empezar",
+        "url": "https://es.vite.dev/guide/"
+      },
+      {
+        "titulo": "Node: ejecutar TypeScript",
+        "url": "https://nodejs.org/learn/typescript/run-natively"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "completar",
+    "archivo": "tsconfig.json",
+    "enunciado": "Completá la configuración para un proyecto que arma Vite: con todas las comprobaciones serias, que `lista[5]` pueda ser `undefined`, que conozca el navegador y que TypeScript **solo revise**, sin generar archivos.",
+    "lenguaje": "json",
+    "plantilla": "{\n  \"compilerOptions\": {\n    \"{{0}}\": true,\n    \"{{1}}\": true,\n    \"target\": \"es2023\",\n    \"module\": \"esnext\",\n    \"moduleResolution\": \"bundler\",\n    \"lib\": [\"es2023\", \"{{2}}\"],\n    \"{{3}}\": true\n  },\n  \"include\": [\"src\"]\n}",
+    "huecos": [
+      {
+        "respuestas": [
+          "strict"
+        ],
+        "ancho": 7
+      },
+      {
+        "respuestas": [
+          "noUncheckedIndexedAccess"
+        ],
+        "ancho": 25
+      },
+      {
+        "respuestas": [
+          "dom"
+        ],
+        "ancho": 6
+      },
+      {
+        "respuestas": [
+          "noEmit"
+        ],
+        "ancho": 7
+      }
+    ],
+    "pistas": [
+      "El primero, en inglés, es \"estricto\". El segundo habla de accesos por índice sin comprobar.",
+      "El navegador se llama por el árbol de la página, tres letras. Y \"no emitir\" es `noEmit`."
+    ],
+    "local": {
+      "pasos": [
+        {
+          "tipo": "texto",
+          "md": "Creá el proyecto con Vite, cambiá un tipo a propósito para que esté mal y corré la revisión."
+        },
+        {
+          "tipo": "comando",
+          "comando": "npm create vite@latest mercadito -- --template vanilla-ts"
+        },
+        {
+          "tipo": "comando",
+          "comando": "npx tsc --noEmit"
+        }
+      ],
+      "resultadoEsperado": "Aparece el archivo, la línea y el error. La página, mientras tanto, sigue andando: Vite no revisa los tipos."
+    }
+  },
+  "quiz": [
+    {
+      "pregunta": "La página anda con Vite, pero el editor marca un error de tipos. ¿Por qué no frenó?",
+      "opciones": [
+        {
+          "texto": "El error del editor es falso.",
+          "correcta": false,
+          "explicacion": "Es real; corre igual porque los tipos se borran."
+        },
+        {
+          "texto": "Vite borra los tipos sin revisarlos.",
+          "correcta": true,
+          "explicacion": "Para eso está tsc --noEmit."
+        },
+        {
+          "texto": "Falta reiniciar Vite.",
+          "correcta": false,
+          "explicacion": "No los revisaría igual."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué pasa con `strict` en false?",
+      "opciones": [
+        {
+          "texto": "`null` y los parámetros sin tipo pasan sin aviso.",
+          "correcta": true,
+          "explicacion": "Se pierde casi toda la utilidad."
+        },
+        {
+          "texto": "Compila más rápido y nada más.",
+          "correcta": false,
+          "explicacion": "Se apagan comprobaciones."
+        },
+        {
+          "texto": "No compila.",
+          "correcta": false,
+          "explicacion": "Compila de más."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo conviene pasar un proyecto grande a TypeScript?",
+      "opciones": [
+        {
+          "texto": "Todo junto, en un fin de semana.",
+          "correcta": false,
+          "explicacion": "Es la forma más común de abandonarlo."
+        },
+        {
+          "texto": "Poniendo any en todos lados.",
+          "correcta": false,
+          "explicacion": "Queda igual que antes, con más pasos."
+        },
+        {
+          "texto": "De a un archivo, con `allowJs`.",
+          "correcta": true,
+          "explicacion": "Los dos conviven."
+        }
+      ]
+    }
+  ]
+}

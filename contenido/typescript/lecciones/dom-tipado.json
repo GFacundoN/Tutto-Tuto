@@ -1,0 +1,187 @@
+{
+  "id": "dom-tipado",
+  "titulo": "TypeScript y la página",
+  "minutos": 9,
+  "objetivo": "trabajar con elementos, formularios y eventos sin pelearte con el compilador.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "TypeScript conoce todo el navegador: cada elemento, cada evento. Lo que no conoce es **tu** HTML. Por eso avisa dos cosas:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "const campo = document.querySelector('.buscar');\nconsole.log(campo.value);",
+      "ejecutable": true,
+      "conErrores": true,
+      "acompanan": {
+        "index.html": "<input class=\"buscar\" value=\"yerba\">"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "Puede no haber ninguno (`null`), y si hay, por la clase no se sabe qué elemento es: `Element` no tiene `value`."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "const campo = document.querySelector<HTMLInputElement>('.buscar');\nif (!campo) throw new Error('Falta el campo .buscar');\n\ncampo.addEventListener('input', () => {\n  console.log(campo.value);\n});\n\ncampo.value = 'termo';\nconsole.log(campo.value);",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<input class=\"buscar\" value=\"yerba\">"
+      }
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Entre `< >` le decís qué elemento es. Buscando por etiqueta (`querySelector('input')`) lo deduce solo.",
+        "El `if` con `throw` resuelve el `null` una sola vez y con un mensaje que se entiende."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "**Los eventos.** Al escribir la función en el lugar, su tipo se deduce. Si la escribís aparte, hay que anotarlo:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "function alEnviar(evento: SubmitEvent): void {\n  evento.preventDefault();\n  const datos = new FormData(evento.currentTarget as HTMLFormElement);\n  const nombre = datos.get('nombre');\n\n  if (typeof nombre !== 'string' || !nombre.trim()) return;\n  console.log(`Hola, ${nombre.trim()}`);\n}\n\ndocument.querySelector('form')?.addEventListener('submit', alEnviar);",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<form>\n  <label>Nombre <input name=\"nombre\" value=\"Ana\"></label>\n  <button>Enviar</button>\n</form>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "Los más usados son `MouseEvent`, `KeyboardEvent`, `SubmitEvent` e `Event`. `datos.get()` devuelve texto, un archivo o `null`. Por eso el `typeof`: es una comprobación de verdad, que también corre en el navegador."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "`evento.target` es el elemento **donde se originó** el evento, y TypeScript solo sabe que es un `EventTarget`. En delegación, comprobalo: `if (!(evento.target instanceof Element)) return;`, y de ahí en más podés usar `closest`."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "Ese `as HTMLFormElement` es uno de los pocos `as` razonables: escuchamos en un `form`, así que `currentTarget` no puede ser otra cosa, y TypeScript no tiene cómo saberlo."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "mhNbCWJHjmc",
+      "titulo": "TypeScript 06 - Elementos del DOM",
+      "canal": "AMazaing Code",
+      "inicio": 0,
+      "fin": 480,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "TypeScript: manipular el DOM",
+        "url": "https://www.typescriptlang.org/docs/handbook/dom-manipulation.html"
+      },
+      {
+        "titulo": "MDN: Event",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Event"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Este programa anda en JavaScript, pero no compila. Corregilo **sin** `any` ni signos `!`. Al tocar un botón de la lista, tiene que quitar ese renglón y actualizar la cuenta.",
+    "archivos": {
+      "index.html": "<p>Quedan <strong class=\"cuenta\">2</strong></p>\n<ul>\n  <li>Yerba <button>Quitar</button></li>\n  <li>Termo <button>Quitar</button></li>\n</ul>",
+      "app.ts": "const lista = document.querySelector('ul');\nconst cuenta = document.querySelector('.cuenta');\n\nfunction alTocar(evento) {\n  const boton = evento.target.closest('button');\n  if (!boton) return;\n  boton.closest('li').remove();\n  cuenta.textContent = lista.children.length;\n}\n\nlista.addEventListener('click', alTocar);"
+    },
+    "solucion": {
+      "app.ts": "const lista = document.querySelector('ul');\nconst cuenta = document.querySelector('.cuenta');\nif (!lista || !cuenta) throw new Error('Falta la lista o la cuenta');\n\nlista.addEventListener('click', (evento) => {\n  if (!(evento.target instanceof Element)) return;\n  const boton = evento.target.closest('button');\n  if (!boton) return;\n  boton.closest('li')?.remove();\n  cuenta.textContent = String(lista.children.length);\n});"
+    },
+    "soloLectura": [
+      "index.html"
+    ],
+    "comprobaciones": [
+      {
+        "prueba": "(clic('li:last-child button'), todos('li').length === 1 && buscar('li').textContent.includes('Yerba'))",
+        "mensaje": "Al tocar un botón se va ese renglón."
+      },
+      {
+        "prueba": "buscar('.cuenta').textContent === '1'",
+        "mensaje": "La cuenta tiene que quedar en 1."
+      },
+      {
+        "prueba": "(clic('li'), todos('li').length === 1)",
+        "mensaje": "Tocar el texto no tiene que quitar nada."
+      },
+      {
+        "prueba": "!/\\bany\\b|[\\w)\\]]!(\\.|;|\\[)/.test(archivos['app.ts']) && todos('li').length === 1",
+        "mensaje": "Sin any ni !."
+      }
+    ],
+    "pistas": [
+      "Resolvé los `null` una sola vez, arriba: `if (!lista || !cuenta) throw new Error(...)`.",
+      "Si la función va escrita dentro del `addEventListener`, `evento` ya tiene tipo, y TypeScript recuerda que `lista` y `cuenta` existen. Falta comprobar que `evento.target` sea un `Element`, y que `textContent` reciba un texto."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Por qué `document.querySelector('.x')` puede ser null?",
+      "opciones": [
+        {
+          "texto": "Porque las clases no son únicas.",
+          "correcta": false,
+          "explicacion": "Devuelve el primero."
+        },
+        {
+          "texto": "Porque puede no haber ningún elemento así.",
+          "correcta": true,
+          "explicacion": "TypeScript no lee tu HTML."
+        },
+        {
+          "texto": "Porque falta el tipo entre < >.",
+          "correcta": false,
+          "explicacion": "Con el tipo también puede ser null."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál deduce solo que es un `HTMLInputElement`?",
+      "opciones": [
+        {
+          "texto": "`querySelector('input')`",
+          "correcta": true,
+          "explicacion": "Por el nombre de la etiqueta."
+        },
+        {
+          "texto": "`querySelector('.campo')`",
+          "correcta": false,
+          "explicacion": "Una clase la puede tener cualquiera."
+        },
+        {
+          "texto": "`querySelector('#email')`",
+          "correcta": false,
+          "explicacion": "Un id tampoco dice qué es."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué devuelve `formData.get('email')`?",
+      "opciones": [
+        {
+          "texto": "Siempre un texto.",
+          "correcta": false,
+          "explicacion": "Puede no existir el campo."
+        },
+        {
+          "texto": "any",
+          "correcta": false,
+          "explicacion": "Está tipado."
+        },
+        {
+          "texto": "Un texto, un archivo o null.",
+          "correcta": true,
+          "explicacion": "Por eso se comprueba."
+        }
+      ]
+    }
+  ]
+}

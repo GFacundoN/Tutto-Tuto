@@ -1,0 +1,192 @@
+{
+  "id": "derivar",
+  "titulo": "Sacar tipos de lo que ya existe",
+  "minutos": 10,
+  "objetivo": "obtener tipos a partir de tus datos para no escribir lo mismo dos veces.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Tenés un objeto con precios y necesitás un tipo con sus nombres. Escribirlo aparte es pedir que un día no coincidan. Mejor sacarlo:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "const PRECIOS = { yerba: 4200, termo: 28000, azucar: 1100 };\n\ntype Articulo = keyof typeof PRECIOS;\n\nfunction precio(a: Articulo): number {\n  return PRECIOS[a];\n}\n\nconsole.log(precio('termo'));",
+      "ejecutable": true
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`typeof PRECIOS`, en un tipo, es **la forma** de esa variable.",
+        "`keyof` es la unión de sus propiedades: `'yerba' | 'termo' | 'azucar'`."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "Agregás un artículo al objeto y el tipo se entera solo. **Entrar en un tipo** se hace con corchetes, igual que en un objeto:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "type Pedido = {\n  cliente: { nombre: string; email: string };\n  items: { producto: string; cantidad: number }[];\n};\n\ntype Cliente = Pedido['cliente'];\ntype Item = Pedido['items'][number];\n\nconst item: Item = { producto: 'Yerba', cantidad: 2 };\nconsole.log(item);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "`[number]` es \"un elemento cualquiera de la lista\". **`as const`** hace que TypeScript tome los valores exactos y no el tipo general. Con eso, una lista se vuelve un tipo:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "const TALLES = ['S', 'M', 'L'] as const;\ntype Talle = (typeof TALLES)[number];\n\nconst mio: Talle = 'M';\nfor (const t of TALLES) console.log(t, t === mio);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Un solo lugar para las opciones: sirve al ejecutar, para dibujar los botones, y al compilar, para controlar los valores. **`satisfies`** comprueba que algo cumpla una forma **sin perder el detalle**:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "type Ruta = { titulo: string; privada?: boolean };\n\nconst RUTAS = {\n  inicio: { titulo: 'Inicio' },\n  cuenta: { titulo: 'Mi cuenta', privada: true },\n} satisfies Record<string, Ruta>;\n\nconsole.log(RUTAS.cuenta.titulo);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Con `const RUTAS: Record<string, Ruta>`, TypeScript se olvidaría de qué rutas hay, y `RUTAS.cunta` compilaría. Con `satisfies`, controla la forma y recuerda los nombres."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "`as const` no tiene que ver con `as Algo`. El primero hace más preciso el tipo y es seguro. El segundo fuerza un tipo sin comprobar."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "fUgxxhI_bvc",
+      "titulo": "De Novato a Ninja: Aprende TypeScript - curso intensivo (#1)",
+      "canal": "midulive",
+      "inicio": 5027,
+      "fin": 5462,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "TypeScript: keyof",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html"
+      },
+      {
+        "titulo": "TypeScript: typeof en tipos",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html"
+      },
+      {
+        "titulo": "TypeScript: acceso por índice",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/indexed-access-types.html"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Los estados están escritos dos veces, y ya no coinciden. Hacé que `Estado` salga de la lista `ESTADOS`, y que `Etiqueta` salga de las propiedades de `COLORES`.",
+    "archivos": {
+      "app.ts": "const ESTADOS = ['pendiente', 'pagado', 'enviado'];\ntype Estado = 'pendiente' | 'pagado';\n\nconst COLORES = { rojo: '#dc2626', verde: '#16a34a' };\ntype Etiqueta = string;\n\nfunction color(e: Etiqueta): string {\n  return COLORES[e as 'rojo'];\n}\n\nconst esEstado = (texto: string): boolean => ESTADOS.some((e) => e === texto);\n\nconst actual: Estado = 'enviado';\nconsole.log(actual, esEstado('perdido'), color('verde'));"
+    },
+    "solucion": {
+      "app.ts": "const ESTADOS = ['pendiente', 'pagado', 'enviado'] as const;\ntype Estado = (typeof ESTADOS)[number];\n\nconst COLORES = { rojo: '#dc2626', verde: '#16a34a' };\ntype Etiqueta = keyof typeof COLORES;\n\nfunction color(e: Etiqueta): string {\n  return COLORES[e];\n}\n\nconst esEstado = (texto: string): boolean => ESTADOS.some((e) => e === texto);\n\nconst actual: Estado = 'enviado';\nconsole.log(actual, esEstado('perdido'), color('verde'));"
+    },
+    "comprobaciones": [
+      {
+        "tipos": "const a: Estado[] = ['pendiente', 'pagado', 'enviado'];",
+        "mensaje": "Los tres estados tienen que valer."
+      },
+      {
+        "tipos": "const a: Estado = 'perdido';",
+        "falla": true,
+        "mensaje": "Un estado inventado no."
+      },
+      {
+        "tipos": "color('azul');",
+        "falla": true,
+        "mensaje": "Un color que no existe tampoco."
+      },
+      {
+        "tipos": "color('rojo'); color('verde');",
+        "mensaje": "Los dos colores tienen que valer."
+      },
+      {
+        "prueba": "(archivos['app.ts'].match(/'pagado'/g) ?? []).length === 1 && /type\\s+Etiqueta\\s*=\\s*keyof\\s+typeof\\s+COLORES/.test(archivos['app.ts'])",
+        "mensaje": "Los tipos tienen que salir de los datos, sin volver a escribir los textos."
+      },
+      {
+        "prueba": "!/as\\s+'rojo'/.test(archivos['app.ts']) && color('verde') === '#16a34a'",
+        "mensaje": "Ya no hace falta el as 'rojo'."
+      }
+    ],
+    "pistas": [
+      "La lista necesita `as const`, y el tipo es `(typeof ESTADOS)[number]`.",
+      "Para las propiedades de un objeto: `keyof typeof COLORES`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "`const T = ['a', 'b'];` sin `as const`. ¿Qué es `(typeof T)[number]`?",
+      "opciones": [
+        {
+          "texto": "`'a' | 'b'`",
+          "correcta": false,
+          "explicacion": "Para eso falta as const."
+        },
+        {
+          "texto": "`string`",
+          "correcta": true,
+          "explicacion": "Sin as const se queda con el tipo general."
+        },
+        {
+          "texto": "`number`",
+          "correcta": false,
+          "explicacion": "number es el índice, no el contenido."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué da `keyof { id: number; nombre: string }`?",
+      "opciones": [
+        {
+          "texto": "`'id' | 'nombre'`",
+          "correcta": true,
+          "explicacion": "Los nombres de las propiedades."
+        },
+        {
+          "texto": "`number | string`",
+          "correcta": false,
+          "explicacion": "Esos son los tipos de los valores."
+        },
+        {
+          "texto": "`['id', 'nombre']`",
+          "correcta": false,
+          "explicacion": "Es una unión, no una lista."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué ventaja tiene `satisfies` frente a anotar con `:`?",
+      "opciones": [
+        {
+          "texto": "Convierte los datos.",
+          "correcta": false,
+          "explicacion": "No cambia nada al ejecutar."
+        },
+        {
+          "texto": "Es más permisivo.",
+          "correcta": false,
+          "explicacion": "Es más preciso."
+        },
+        {
+          "texto": "Comprueba la forma y conserva los nombres exactos.",
+          "correcta": true,
+          "explicacion": "Un tipeo al usarlo no compila."
+        }
+      ]
+    }
+  ]
+}

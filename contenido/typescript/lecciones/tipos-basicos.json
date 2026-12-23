@@ -1,0 +1,189 @@
+{
+  "id": "tipos-basicos",
+  "titulo": "Los tipos de todos los días",
+  "minutos": 9,
+  "objetivo": "anotar variables y listas, y saber cuándo no hace falta.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "El tipo se escribe después del nombre, con dos puntos:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "const nombre: string = 'Ana';\nlet puntos: number = 120;\nconst esSocio: boolean = true;\n\nconst compras: number[] = [4200, 1100];\nconst etiquetas: string[] = [];\n\netiquetas.push('frecuente');\nconsole.log(nombre, puntos, esSocio, compras, etiquetas);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "`number[]` se lee \"lista de números\". **No anotes lo que ya se sabe.** Si hay un valor a la derecha, TypeScript lo **infiere**. `const nombre = 'Ana'` ya es un texto. Anotar sirve cuando no tiene de dónde sacarlo: una lista vacía, un parámetro, una variable que se llena después."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "let cantidad = 3;\ncantidad = 'tres';\n\nconst compras = [4200, 1100];\ncompras.push('mil');",
+      "ejecutable": true,
+      "conErrores": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Ninguna línea tiene tipos escritos y los dos errores saltan igual. Una lista con lugares fijos es una **tupla**: `[string, number]` es exactamente un texto y un número, en ese orden."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "const renglon: [string, number] = ['Yerba', 4200];\nconst [producto, precio] = renglon;\nconsole.log(producto.toUpperCase(), precio.toFixed(2));",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "**`any` apaga TypeScript.** Un dato `any` acepta todo, y todo lo que salga de él también. Este programa compila perfecto y se rompe al correr:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "const dato: any = 'hola';\nconsole.log(dato.total.toFixed(2));",
+      "ejecutable": true,
+      "conErrores": true
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "No arregles un error poniendo `any`: lo escondés. Si de verdad no sabés qué es, usá **`unknown`**. También acepta cualquier cosa, pero te obliga a preguntar qué es antes de usarlo."
+    },
+    {
+      "tipo": "nota",
+      "variante": "comparacion",
+      "md": "Si venís de Java o C#: `number` es uno solo, no hay `int` ni `double`. Y los tipos se comparan por su **forma**, no por su nombre: un objeto con las propiedades correctas entra, aunque nadie haya declarado que \"implementa\" algo.",
+      "soloVersiones": [
+        "semana"
+      ]
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "fUgxxhI_bvc",
+      "titulo": "De Novato a Ninja: Aprende TypeScript - curso intensivo (#1)",
+      "canal": "midulive",
+      "inicio": 480,
+      "fin": 1771,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "TypeScript: tipos de todos los días",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+      },
+      {
+        "titulo": "TypeScript: tuplas",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html#tuple-types"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Anotá las tres variables que lo necesitan, sin usar `any`: `carrito` guarda nombres de productos, `elegido` empieza vacío y después recibe un número, y `medida` es una tupla con un número y una unidad.",
+    "archivos": {
+      "app.ts": "const carrito: any = [];\nlet elegido: any;\nconst medida: any = [500, 'gramos'];\n\ncarrito.push('Yerba');\nelegido = 2;\n\nconsole.log(carrito, elegido, medida);"
+    },
+    "solucion": {
+      "app.ts": "const carrito: string[] = [];\nlet elegido: number;\nconst medida: [number, string] = [500, 'gramos'];\n\ncarrito.push('Yerba');\nelegido = 2;\n\nconsole.log(carrito, elegido, medida);"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "!/\\bany\\b/.test(archivos['app.ts'])",
+        "mensaje": "Todavía queda algún any."
+      },
+      {
+        "tipos": "const c: string[] = carrito; carrito.push('x');",
+        "mensaje": "carrito tiene que ser una lista de textos."
+      },
+      {
+        "tipos": "carrito.push(5);",
+        "falla": true,
+        "mensaje": "A carrito no se le puede agregar un número."
+      },
+      {
+        "tipos": "elegido = 'dos';",
+        "falla": true,
+        "mensaje": "elegido no puede recibir un texto."
+      },
+      {
+        "tipos": "medida[0].toUpperCase();",
+        "falla": true,
+        "mensaje": "medida es una tupla: el primero es número y no texto."
+      },
+      {
+        "tipos": "medida[2];",
+        "falla": true,
+        "mensaje": "medida tiene dos lugares, no tres."
+      }
+    ],
+    "pistas": [
+      "Lista de textos: `string[]`. Tupla: los tipos entre corchetes, `[number, string]`.",
+      "`elegido` no tiene valor al crearse, así que TypeScript necesita que le digas `number`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "`const total = 4200;` ¿Conviene agregarle `: number`?",
+      "opciones": [
+        {
+          "texto": "Sí, siempre hay que anotar.",
+          "correcta": false,
+          "explicacion": "Solo donde no se puede inferir."
+        },
+        {
+          "texto": "No, ya se infiere del valor.",
+          "correcta": true,
+          "explicacion": "Es ruido."
+        },
+        {
+          "texto": "Sí, si no queda como any.",
+          "correcta": false,
+          "explicacion": "Queda como número."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿En qué se diferencian `any` y `unknown`?",
+      "opciones": [
+        {
+          "texto": "`unknown` te obliga a comprobar qué es antes de usarlo.",
+          "correcta": true,
+          "explicacion": "any te deja hacer cualquier cosa."
+        },
+        {
+          "texto": "Son lo mismo.",
+          "correcta": false,
+          "explicacion": "Uno protege y el otro apaga la protección."
+        },
+        {
+          "texto": "`unknown` solo acepta textos.",
+          "correcta": false,
+          "explicacion": "Acepta cualquier valor."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué es `[string, number]`?",
+      "opciones": [
+        {
+          "texto": "Una lista de textos o números.",
+          "correcta": false,
+          "explicacion": "Eso es (string | number)[]."
+        },
+        {
+          "texto": "Un objeto con dos propiedades.",
+          "correcta": false,
+          "explicacion": "Va con llaves."
+        },
+        {
+          "texto": "Una lista de dos lugares: texto y después número.",
+          "correcta": true,
+          "explicacion": "Una tupla."
+        }
+      ]
+    }
+  ]
+}

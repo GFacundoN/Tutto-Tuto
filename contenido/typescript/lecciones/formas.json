@@ -1,0 +1,178 @@
+{
+  "id": "formas",
+  "titulo": "La forma de los objetos",
+  "minutos": 10,
+  "objetivo": "describir objetos con type e interface, con partes opcionales y de solo lectura.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Cuando una forma se repite, se le pone nombre:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "type Producto = {\n  id: number;\n  nombre: string;\n  precio: number;\n  descripcion?: string;\n};\n\nfunction etiqueta(p: Producto): string {\n  return `${p.nombre}: $${p.precio}`;\n}\n\nconst catalogo: Producto[] = [\n  { id: 1, nombre: 'Yerba', precio: 4200 },\n  { id: 2, nombre: 'Termo', precio: 28000, descripcion: 'De acero' },\n];\n\nconsole.log(catalogo.map(etiqueta));",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Ahora el editor te completa las propiedades, y si te olvidás una, avisa:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "type Producto = { id: number; nombre: string; precio: number };\n\nconst mate: Producto = { id: 3, nombre: 'Mate' };\nconst termo: Producto = { id: 4, nombre: 'Termo', precio: 1, colr: 'verde' };",
+      "ejecutable": true,
+      "conErrores": true
+    },
+    {
+      "tipo": "texto",
+      "md": "**`type` o `interface`.** También podés escribir `interface Producto { … }`. Para objetos hacen casi lo mismo. Elegí una y sé constante; en este curso usamos `type`, que además sirve para uniones y funciones. Las formas se combinan con `&`, o con `extends` si son interfaces:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "type ConFecha = { creado: Date };\ntype Cliente = { nombre: string };\ntype ClienteGuardado = Cliente & ConFecha & { readonly id: number };\n\nconst ana: ClienteGuardado = { id: 1, nombre: 'Ana', creado: new Date(2026, 0, 15) };\nconsole.log(ana.nombre, ana.creado.getFullYear());",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "**`readonly`** prohíbe cambiar esa propiedad después de crearla. Para una lista que nadie debe tocar: `readonly string[]`."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "TypeScript mira la **forma**. Si una función pide `{ nombre: string }`, le podés pasar un cliente, un producto o cualquier cosa que tenga un nombre de tipo texto."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Los tipos no existen cuando el programa corre: `readonly` no congela nada y no podés preguntar `if (x instanceof Producto)` si Producto es un `type`."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "fUgxxhI_bvc",
+      "titulo": "De Novato a Ninja: Aprende TypeScript - curso intensivo (#1)",
+      "canal": "midulive",
+      "inicio": 3085,
+      "fin": 4334,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "TypeScript: tipos de objetos",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+      },
+      {
+        "titulo": "TypeScript: type o interface",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#differences-between-type-aliases-and-interfaces"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Definí `Direccion` (calle y ciudad, textos) y `Cliente` (`id` que no se puede cambiar, `nombre`, `email` opcional y `direccion`, de tipo Direccion). Usalos para tiparle el parámetro a `sobre`.",
+    "archivos": {
+      "app.ts": "// type Direccion y type Cliente\n\nfunction sobre(cliente) {\n  return `${cliente.nombre}, ${cliente.direccion.calle}, ${cliente.direccion.ciudad}`;\n}\n\nconsole.log(sobre({\n  id: 1,\n  nombre: 'Ana',\n  direccion: { calle: 'San Martín 1450', ciudad: 'Mendoza' },\n}));"
+    },
+    "solucion": {
+      "app.ts": "type Direccion = {\n  calle: string;\n  ciudad: string;\n};\n\ntype Cliente = {\n  readonly id: number;\n  nombre: string;\n  email?: string;\n  direccion: Direccion;\n};\n\nfunction sobre(cliente: Cliente): string {\n  return `${cliente.nombre}, ${cliente.direccion.calle}, ${cliente.direccion.ciudad}`;\n}\n\nconsole.log(sobre({\n  id: 1,\n  nombre: 'Ana',\n  direccion: { calle: 'San Martín 1450', ciudad: 'Mendoza' },\n}));"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "salida[0] === 'Ana, San Martín 1450, Mendoza'",
+        "mensaje": "sobre tiene que seguir funcionando."
+      },
+      {
+        "tipos": "const d: Direccion = { calle: 'a', ciudad: 'b' }; const c: Cliente = { id: 1, nombre: 'x', direccion: d }; const e: Cliente = { ...c, email: 'x@y' };",
+        "mensaje": "El email es opcional, y Direccion tiene calle y ciudad."
+      },
+      {
+        "tipos": "const c: Cliente = { id: 1, nombre: 'x' };",
+        "falla": true,
+        "mensaje": "Un cliente sin dirección no tiene que pasar."
+      },
+      {
+        "tipos": "((c: Cliente) => { c.id = 2; });",
+        "falla": true,
+        "mensaje": "El id no se puede cambiar: falta readonly."
+      },
+      {
+        "tipos": "((c: Cliente) => { c.nombre = 'z'; });",
+        "mensaje": "El nombre sí se puede cambiar."
+      },
+      {
+        "tipos": "sobre({ nombre: 'Ana' });",
+        "falla": true,
+        "mensaje": "sobre tiene que recibir un Cliente."
+      }
+    ],
+    "pistas": [
+      "Opcional es `email?: string`. Solo lectura, `readonly id: number`.",
+      "`Cliente` puede usar a `Direccion` como tipo de su propiedad."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "Una función pide `{ nombre: string }` y le pasás una variable con nombre y edad. ¿Compila?",
+      "opciones": [
+        {
+          "texto": "Sí, tiene lo que se pide.",
+          "correcta": true,
+          "explicacion": "TypeScript compara formas."
+        },
+        {
+          "texto": "No, sobra la edad.",
+          "correcta": false,
+          "explicacion": "Eso se marca solo al escribir el objeto ahí mismo."
+        },
+        {
+          "texto": "No, hay que declarar que implementa el tipo.",
+          "correcta": false,
+          "explicacion": "No hace falta."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué hace `readonly` al ejecutar?",
+      "opciones": [
+        {
+          "texto": "Congela la propiedad.",
+          "correcta": false,
+          "explicacion": "Eso es Object.freeze."
+        },
+        {
+          "texto": "Lanza un error si la cambiás.",
+          "correcta": false,
+          "explicacion": "El error es al compilar."
+        },
+        {
+          "texto": "Nada: solo existe al compilar.",
+          "correcta": true,
+          "explicacion": "Los tipos se borran."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo se marca una propiedad que puede faltar?",
+      "opciones": [
+        {
+          "texto": "`telefono: string?`",
+          "correcta": false,
+          "explicacion": "No es válido."
+        },
+        {
+          "texto": "`telefono?: string`",
+          "correcta": true,
+          "explicacion": "El signo va antes de los dos puntos."
+        },
+        {
+          "texto": "`optional telefono: string`",
+          "correcta": false,
+          "explicacion": "No existe esa palabra."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "id": "datos-de-afuera",
+  "titulo": "Datos que vienen de afuera",
+  "minutos": 11,
+  "objetivo": "comprobar en serio lo que llega de una API antes de confiar en su tipo.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Los tipos valen para **tu** código. Lo que llega de un servidor, de `localStorage` o de un archivo no lo escribiste vos, y nadie lo revisó. Este programa compila sin un solo aviso y se rompe:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "type Producto = { nombre: string; precio: number };\n\nconst respuesta = await fetch('/api/producto');\nconst producto: Producto = await respuesta.json();\n\nconsole.log(producto.precio.toFixed(2));",
+      "ejecutable": true,
+      "conErrores": true,
+      "acompanan": {
+        "api/producto.json": "{ \"nombre\": \"Yerba\", \"price\": 4200 }"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "`json()` devuelve `any`, y `any` entra en cualquier tipo. Escribir `: Producto` no comprobó nada: fue una promesa tuya. **La solución es comprobar en la puerta.** Recibilo como `unknown` y pasalo por una función que mire de verdad. Una que devuelve `x is Producto` se llama **guarda**:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "type Producto = { nombre: string; precio: number };\n\nfunction esProducto(x: unknown): x is Producto {\n  return (\n    typeof x === 'object' &&\n    x !== null &&\n    'nombre' in x &&\n    typeof x.nombre === 'string' &&\n    'precio' in x &&\n    typeof x.precio === 'number'\n  );\n}\n\nasync function traerProducto(url: string): Promise<Producto> {\n  const respuesta = await fetch(url);\n  const datos: unknown = await respuesta.json();\n  if (!esProducto(datos)) throw new Error('El servidor mandó algo que no es un producto');\n  return datos;\n}\n\nconsole.log((await traerProducto('/api/bien')).precio.toFixed(2));\n\ntry {\n  await traerProducto('/api/mal');\n} catch (error) {\n  console.log(error instanceof Error ? error.message : 'Error desconocido');\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "api/bien.json": "{ \"nombre\": \"Yerba\", \"precio\": 4200 }",
+        "api/mal.json": "{ \"nombre\": \"Yerba\", \"price\": 4200 }"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "Si `esProducto` da verdadero, TypeScript trata el dato como `Producto`. Si da falso, el programa corta **en la puerta**, con un mensaje claro, y no tres pantallas después. Mirá también el `catch`: `error` es `unknown`, porque en JavaScript se puede lanzar cualquier cosa. Por eso el `instanceof Error`."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "TypeScript le cree a la guarda. Si comprueba mal, por ejemplo si te olvidás del precio, el tipo queda mintiendo. Es el único lugar donde la responsabilidad es toda tuya, así que probalas."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "Con más de dos o tres formas, conviene una librería como **Zod** o **Valibot**: describís la forma una sola vez y te da la comprobación y el tipo."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "sBgcHD1JsL4",
+      "titulo": "TypeScript - Curso COMPLETO desde 0 - Paso a Paso con Ejemplos",
+      "canal": "AMazaing Code",
+      "inicio": 11471,
+      "fin": 12148,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "TypeScript: guardas propias",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates"
+      },
+      {
+        "titulo": "TypeScript: unknown",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html#unknown"
+      },
+      {
+        "titulo": "Zod",
+        "url": "https://zod.dev/"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Escribí la guarda `esCliente` (objeto con `nombre` de texto y `puntos` numérico) y usala en `leerClientes`, que recibe un texto en JSON y devuelve **solo los clientes válidos** de la lista. Si el texto no es JSON o no es una lista, devuelve `[]`.",
+    "archivos": {
+      "app.ts": "type Cliente = { nombre: string; puntos: number };\n\nfunction esCliente(x: unknown): x is Cliente {\n  return true;\n}\n\nfunction leerClientes(texto: string): Cliente[] {\n  return JSON.parse(texto);\n}\n\nconsole.log(leerClientes('[{\"nombre\":\"Ana\",\"puntos\":10},{\"nombre\":\"Beto\"}]')); // solo Ana"
+    },
+    "solucion": {
+      "app.ts": "type Cliente = { nombre: string; puntos: number };\n\nfunction esCliente(x: unknown): x is Cliente {\n  return (\n    typeof x === 'object' &&\n    x !== null &&\n    'nombre' in x &&\n    typeof x.nombre === 'string' &&\n    'puntos' in x &&\n    typeof x.puntos === 'number'\n  );\n}\n\nfunction leerClientes(texto: string): Cliente[] {\n  try {\n    const datos: unknown = JSON.parse(texto);\n    return Array.isArray(datos) ? datos.filter(esCliente) : [];\n  } catch {\n    return [];\n  }\n}\n\nconsole.log(leerClientes('[{\"nombre\":\"Ana\",\"puntos\":10},{\"nombre\":\"Beto\"}]')); // solo Ana"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "esCliente({ nombre: 'Ana', puntos: 0 }) === true",
+        "mensaje": "esCliente acepta uno bien formado."
+      },
+      {
+        "prueba": "[{ nombre: 'Ana' }, { puntos: 1 }, { nombre: 'Ana', puntos: '10' }, { nombre: 5, puntos: 1 }].every((x) => esCliente(x) === false)",
+        "mensaje": "esCliente rechaza si falta algo o el tipo no es."
+      },
+      {
+        "prueba": "[null, undefined, 'hola', 5].every((x) => esCliente(x) === false)",
+        "mensaje": "esCliente no se tiene que romper con null, un texto o un número."
+      },
+      {
+        "prueba": "leerClientes('[{\"nombre\":\"Ana\",\"puntos\":10},{\"nombre\":\"Beto\"},null]').map((c) => c.nombre).join() === 'Ana'",
+        "mensaje": "leerClientes se queda con los válidos."
+      },
+      {
+        "prueba": "leerClientes('{roto').length === 0 && leerClientes('{\"nombre\":\"Ana\",\"puntos\":1}').length === 0",
+        "mensaje": "Con un texto roto, o que no es una lista, devuelve []."
+      }
+    ],
+    "pistas": [
+      "`typeof null` da `'object'`: por eso hace falta `x !== null`.",
+      "`datos.filter(esCliente)` ya devuelve `Cliente[]`. Antes, `Array.isArray(datos)`, y todo en un `try`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "`const p: Producto = await r.json();` ¿Qué se comprueba?",
+      "opciones": [
+        {
+          "texto": "Nada: json() devuelve any.",
+          "correcta": true,
+          "explicacion": "El tipo es solo tu palabra."
+        },
+        {
+          "texto": "Que tenga las propiedades de Producto.",
+          "correcta": false,
+          "explicacion": "Los tipos no existen al ejecutar."
+        },
+        {
+          "texto": "Que la respuesta sea un JSON válido con esa forma.",
+          "correcta": false,
+          "explicacion": "Válido sí, la forma no."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué significa `x is Cliente` como resultado de una función?",
+      "opciones": [
+        {
+          "texto": "Que devuelve un Cliente.",
+          "correcta": false,
+          "explicacion": "Devuelve un booleano."
+        },
+        {
+          "texto": "Que convierte x en Cliente.",
+          "correcta": false,
+          "explicacion": "No cambia el dato."
+        },
+        {
+          "texto": "Si da verdadero, TypeScript trata a x como Cliente.",
+          "correcta": true,
+          "explicacion": "Por eso tiene que comprobar bien."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Dónde conviene comprobar los datos de una API?",
+      "opciones": [
+        {
+          "texto": "En cada lugar donde se usan.",
+          "correcta": false,
+          "explicacion": "Repetido, y alguno se olvida."
+        },
+        {
+          "texto": "En el lugar donde entran al programa.",
+          "correcta": true,
+          "explicacion": "De ahí para adentro, los tipos dicen la verdad."
+        },
+        {
+          "texto": "En ningún lado, para eso están los tipos.",
+          "correcta": false,
+          "explicacion": "No existen al ejecutar."
+        }
+      ]
+    }
+  ]
+}

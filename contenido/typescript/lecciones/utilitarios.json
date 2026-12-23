@@ -1,0 +1,183 @@
+{
+  "id": "utilitarios",
+  "titulo": "Tipos hechos de otros tipos",
+  "minutos": 9,
+  "objetivo": "crear variantes de un tipo sin repetir sus propiedades.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "De un mismo producto necesitás varias versiones: la completa, la que se manda para crear (sin `id`), la que se manda para editar (con lo que cambió). TypeScript ya trae las herramientas:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "type Producto = {\n  id: number;\n  nombre: string;\n  precio: number;\n  stock: number;\n};\n\ntype NuevoProducto = Omit<Producto, 'id'>;\ntype Cambios = Partial<NuevoProducto>;\ntype EnLista = Pick<Producto, 'id' | 'nombre'>;\n\nconst nuevo: NuevoProducto = { nombre: 'Mate', precio: 12000, stock: 5 };\nconst cambios: Cambios = { precio: 11000 };\nconst enLista: EnLista = { id: 1, nombre: 'Mate' };\n\nconsole.log({ ...nuevo, ...cambios }, enLista);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "**`Omit<T, 'a'>`**: todo menos eso.",
+        "**`Pick<T, 'a' | 'b'>`**: solo eso.",
+        "**`Partial<T>`**: todo opcional. **`Required<T>`**: todo obligatorio.",
+        "**`Readonly<T>`**: nada se puede cambiar."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "Si mañana el producto suma una propiedad, las tres versiones la reciben sin que toques nada. **`Record<Clave, Valor>`** es un objeto usado como tabla. Con una unión como clave, exige que estén **todas**:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "type Estado = 'pendiente' | 'pagado' | 'enviado';\n\nconst TEXTOS: Record<Estado, string> = {\n  pendiente: 'Falta pagar',\n  pagado: 'Preparando',\n};",
+      "ejecutable": true,
+      "conErrores": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Avisa que falta `enviado`. Cuando agregues un estado nuevo, también. Para uniones, `Exclude<Estado, 'enviado'>` saca opciones y `NonNullable<T>` saca `null` y `undefined`. Y para funciones, `ReturnType<typeof f>` da el tipo de lo que devuelve, y `Awaited<…>` lo saca de la promesa:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "async function traerCliente() {\n  return { nombre: 'Ana', puntos: 120 };\n}\n\ntype Cliente = Awaited<ReturnType<typeof traerCliente>>;\n\nconst c: Cliente = { nombre: 'Beto', puntos: 0 };\nconsole.log(c);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "No armes una torre: `Partial<Omit<Pick<…>>>` compila, pero nadie entiende el error cuando falla. Con dos pasos ya conviene ponerle nombre al del medio."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "cc4-9U0gj_8",
+      "titulo": "Tipos Utilitarios en TypeScript (Partial, Pick, Omit, Record y más) | Guía Completa",
+      "canal": "Programando con Yuz",
+      "inicio": 0,
+      "fin": 760,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "TypeScript: tipos utilitarios",
+        "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "A partir de `Usuario`, y sin volver a escribir ninguna propiedad, definí: `Registro` (todo menos `id` y `creado`), `Perfil` (solo `nombre` y `email`), `Edicion` (como `Perfil`, pero todo opcional) y `PERMISOS`, una tabla con un número por cada `Rol`: lector 1, editor 2, admin 3.",
+    "archivos": {
+      "app.ts": "type Rol = 'lector' | 'editor' | 'admin';\n\ntype Usuario = {\n  id: number;\n  nombre: string;\n  email: string;\n  clave: string;\n  creado: Date;\n};\n\ntype Registro = unknown;\ntype Perfil = unknown;\ntype Edicion = unknown;\n\nconst PERMISOS = {};"
+    },
+    "solucion": {
+      "app.ts": "type Rol = 'lector' | 'editor' | 'admin';\n\ntype Usuario = {\n  id: number;\n  nombre: string;\n  email: string;\n  clave: string;\n  creado: Date;\n};\n\ntype Registro = Omit<Usuario, 'id' | 'creado'>;\ntype Perfil = Pick<Usuario, 'nombre' | 'email'>;\ntype Edicion = Partial<Perfil>;\n\nconst PERMISOS: Record<Rol, number> = { lector: 1, editor: 2, admin: 3 };"
+    },
+    "comprobaciones": [
+      {
+        "tipos": "const r: Registro = { nombre: 'a', email: 'b', clave: 'c' }; const n: string = r.nombre;",
+        "mensaje": "Registro lleva nombre, email y clave."
+      },
+      {
+        "tipos": "const r: Registro = { id: 1, nombre: 'a', email: 'b', clave: 'c' };",
+        "falla": true,
+        "mensaje": "Registro no lleva id."
+      },
+      {
+        "tipos": "((p: Perfil) => p.clave);",
+        "falla": true,
+        "mensaje": "Perfil no puede mostrar la clave."
+      },
+      {
+        "tipos": "const p: Perfil = { nombre: 'a' };",
+        "falla": true,
+        "mensaje": "En Perfil, el email es obligatorio."
+      },
+      {
+        "tipos": "const e: Edicion = { nombre: 'a' }; const v: Edicion = {}; const m: string | undefined = e.email;",
+        "mensaje": "Edicion acepta solo el nombre, o nada."
+      },
+      {
+        "prueba": "PERMISOS.lector === 1 && PERMISOS.editor === 2 && PERMISOS.admin === 3",
+        "mensaje": "PERMISOS tiene los tres roles con su número."
+      },
+      {
+        "tipos": "((x: string) => PERMISOS[x]); const p: { otro: number } = PERMISOS;",
+        "falla": true,
+        "mensaje": "PERMISOS tiene que ser un Record con clave Rol."
+      },
+      {
+        "prueba": "(archivos['app.ts'].match(/email\\s*\\??\\s*:/g) ?? []).length === 1 && /Record</.test(archivos['app.ts'])",
+        "mensaje": "Usá los utilitarios: no copies las propiedades."
+      }
+    ],
+    "pistas": [
+      "`Omit` y `Pick` reciben los nombres como una unión: `'id' | 'creado'`.",
+      "`Edicion` es `Partial<Perfil>`. La tabla es `Record<Rol, number>`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "Para editar, la persona manda solo lo que cambió. ¿Qué tipo le ponés?",
+      "opciones": [
+        {
+          "texto": "`Required<Producto>`",
+          "correcta": false,
+          "explicacion": "Las vuelve obligatorias."
+        },
+        {
+          "texto": "`Producto`",
+          "correcta": false,
+          "explicacion": "Pediría todas."
+        },
+        {
+          "texto": "`Partial<Producto>`",
+          "correcta": true,
+          "explicacion": "Todas las propiedades son opcionales."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué gana `Record<Estado, string>` frente a `Record<string, string>`?",
+      "opciones": [
+        {
+          "texto": "Es más rápido.",
+          "correcta": false,
+          "explicacion": "No existe al ejecutar."
+        },
+        {
+          "texto": "Avisa si falta un estado.",
+          "correcta": true,
+          "explicacion": "Y si sobra uno."
+        },
+        {
+          "texto": "Permite estados nuevos.",
+          "correcta": false,
+          "explicacion": "Es al revés: te obliga a contemplarlos."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál saca la clave de un usuario antes de mostrarlo?",
+      "opciones": [
+        {
+          "texto": "`Omit<Usuario, 'clave'>` cambia el tipo, pero el dato hay que sacarlo aparte.",
+          "correcta": true,
+          "explicacion": "Los tipos no borran datos."
+        },
+        {
+          "texto": "`Omit<Usuario, 'clave'>` borra la clave.",
+          "correcta": false,
+          "explicacion": "Al ejecutar no hace nada."
+        },
+        {
+          "texto": "`Readonly<Usuario>`",
+          "correcta": false,
+          "explicacion": "Impide cambiarla, no verla."
+        }
+      ]
+    }
+  ]
+}

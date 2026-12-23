@@ -1,0 +1,193 @@
+{
+  "id": "uniones",
+  "titulo": "Esto o aquello",
+  "minutos": 10,
+  "objetivo": "usar uniones para limitar los valores posibles y comprobar cuál llegó.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Una **unión** dice \"puede ser uno de estos\". Con textos exactos, es la forma de listar opciones:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "type Talle = 'S' | 'M' | 'L';\ntype Id = number | string;\n\nfunction precio(talle: Talle): number {\n  return talle === 'L' ? 12000 : 10000;\n}\n\nconst id: Id = 'A-15';\nconsole.log(precio('M'), id);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "type Talle = 'S' | 'M' | 'L';\n\nconst mio: Talle = 'XL';",
+      "ejecutable": true,
+      "conErrores": true
+    },
+    {
+      "tipo": "texto",
+      "md": "El editor te ofrece las tres opciones al abrir comillas. Es mejor que un `string` suelto y no hace falta un `enum`. **Averiguar cuál es.** Si algo puede ser texto o número, no podés usar lo de uno solo hasta preguntar. Después del `if`, TypeScript ya sabe cuál quedó:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "function mostrar(id: number | string): string {\n  if (typeof id === 'number') {\n    return `#${id.toFixed(0)}`;\n  }\n  return id.toUpperCase();\n}\n\nconsole.log(mostrar(15), mostrar('a-15'));",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Eso se llama **estrechar** (*narrowing*). Entiende las preguntas de siempre:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`typeof x === 'string'`: para tipos simples.",
+        "`Array.isArray(x)`: para listas.",
+        "`x instanceof Date`: para clases.",
+        "`'email' in x`: si tiene esa propiedad.",
+        "`x === 'L'` o `if (x)`: por el valor."
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "function largo(x: string | string[] | null) {\n  return x.length;\n}",
+      "ejecutable": true,
+      "conErrores": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Con `null` de por medio, el error es claro: `'x' is possibly 'null'`."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Para sacarse de encima el error es tentador escribir `x as string`. Eso no convierte ni comprueba nada: le decís a TypeScript \"creeme\". Si te equivocás, el error vuelve cuando el programa corre."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "RKq2cGAEY8I",
+      "titulo": "14. Type Guards y Type Narrowing | Curso de Typescript",
+      "canal": "FalconMasters",
+      "inicio": 0,
+      "fin": 750,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "TypeScript: estrechar tipos",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+      },
+      {
+        "titulo": "TypeScript: uniones y valores exactos",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Definí `MedioDePago` con tres opciones exactas: `efectivo`, `tarjeta` y `transferencia`. Después completá `listar`, que recibe **un texto o una lista de textos** y devuelve siempre un solo texto, separado por comas.",
+    "archivos": {
+      "app.ts": "type MedioDePago = string;\n\nfunction recargo(medio: MedioDePago): number {\n  return medio === 'tarjeta' ? 10 : 0;\n}\n\nfunction listar(valor: string): string {\n  return valor;\n}\n\nconsole.log(recargo('tarjeta'));\nconsole.log(listar('Yerba'));"
+    },
+    "solucion": {
+      "app.ts": "type MedioDePago = 'efectivo' | 'tarjeta' | 'transferencia';\n\nfunction recargo(medio: MedioDePago): number {\n  return medio === 'tarjeta' ? 10 : 0;\n}\n\nfunction listar(valor: string | string[]): string {\n  if (Array.isArray(valor)) {\n    return valor.join(', ');\n  }\n  return valor;\n}\n\nconsole.log(recargo('tarjeta'));\nconsole.log(listar('Yerba'));"
+    },
+    "comprobaciones": [
+      {
+        "tipos": "recargo('efectivo'); recargo('tarjeta'); recargo('transferencia');",
+        "mensaje": "Los tres medios tienen que servir."
+      },
+      {
+        "tipos": "recargo('targeta');",
+        "falla": true,
+        "mensaje": "Un medio mal escrito no tiene que pasar."
+      },
+      {
+        "prueba": "listar('Yerba') === 'Yerba'",
+        "mensaje": "listar('Yerba') devuelve Yerba."
+      },
+      {
+        "tipos": "listar(['a', 'b']);",
+        "mensaje": "listar tiene que aceptar una lista."
+      },
+      {
+        "prueba": "listar(['Yerba', 'Termo']) === 'Yerba, Termo'",
+        "mensaje": "listar(['Yerba', 'Termo']) devuelve \"Yerba, Termo\"."
+      },
+      {
+        "tipos": "listar(5);",
+        "falla": true,
+        "mensaje": "listar no tiene que aceptar números."
+      },
+      {
+        "prueba": "!/\\bany\\b|\\bas\\b/.test(archivos['app.ts']) && listar(['a', 'b']) === 'a, b'",
+        "mensaje": "Sin any ni as."
+      }
+    ],
+    "pistas": [
+      "Una unión de textos exactos lleva comillas y barras: `'efectivo' | 'tarjeta' | …`.",
+      "Adentro de `listar`, `Array.isArray(valor)` separa los dos casos."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué gana `'S' | 'M' | 'L'` frente a `string`?",
+      "opciones": [
+        {
+          "texto": "Ocupa menos memoria.",
+          "correcta": false,
+          "explicacion": "Los tipos no existen al ejecutar."
+        },
+        {
+          "texto": "Un talle mal escrito no compila, y el editor te los sugiere.",
+          "correcta": true,
+          "explicacion": "El tipo documenta las opciones."
+        },
+        {
+          "texto": "Nada.",
+          "correcta": false,
+          "explicacion": "string acepta cualquier cosa."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué hace `valor as number`?",
+      "opciones": [
+        {
+          "texto": "Le pide a TypeScript que te crea, sin comprobar nada.",
+          "correcta": true,
+          "explicacion": "Si es un texto, sigue siendo un texto."
+        },
+        {
+          "texto": "Convierte el valor en número.",
+          "correcta": false,
+          "explicacion": "Para eso está Number()."
+        },
+        {
+          "texto": "Lanza un error si no es número.",
+          "correcta": false,
+          "explicacion": "No deja rastro al ejecutar."
+        }
+      ]
+    },
+    {
+      "pregunta": "`x: string | null`. ¿Qué pasa con `x.trim()`?",
+      "opciones": [
+        {
+          "texto": "Compila y da '' si es null.",
+          "correcta": false,
+          "explicacion": "Se rompería al ejecutar."
+        },
+        {
+          "texto": "No compila nunca.",
+          "correcta": false,
+          "explicacion": "Después de preguntar, sí."
+        },
+        {
+          "texto": "No compila hasta que compruebes que no es null.",
+          "correcta": true,
+          "explicacion": "Con un if (x) alcanza."
+        }
+      ]
+    }
+  ]
+}

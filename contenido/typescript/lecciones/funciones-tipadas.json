@@ -1,0 +1,180 @@
+{
+  "id": "funciones-tipadas",
+  "titulo": "Funciones con tipos",
+  "minutos": 9,
+  "objetivo": "anotar parámetros y resultados, incluidas las funciones que reciben funciones.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "En los parámetros es donde los tipos más rinden, porque TypeScript no puede adivinar con qué te van a llamar:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "function subtotal(precio: number, cantidad = 1): number {\n  return precio * cantidad;\n}\n\nconst saludar = (nombre: string, apodo?: string) => `Hola, ${apodo ?? nombre}`;\n\nconsole.log(subtotal(4200, 2), subtotal(500));\nconsole.log(saludar('Anabella'), saludar('Anabella', 'Ana'));",
+      "ejecutable": true
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`precio: number`: obligatorio y numérico.",
+        "`cantidad = 1`: por el valor de reemplazo, ya se sabe que es un número.",
+        "`apodo?: string`: puede no venir. Adentro, su tipo es `string | undefined`.",
+        "`): number`: lo que devuelve. Se puede inferir, pero escribirlo hace que el error aparezca **adentro** de la función y no en quien la usa."
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "function subtotal(precio: number, cantidad: number): number {\n  return precio * cantidad;\n}\n\nsubtotal('4200', 2);\nsubtotal(4200);",
+      "ejecutable": true,
+      "conErrores": true
+    },
+    {
+      "tipo": "texto",
+      "md": "`void` es \"no devuelve nada útil\", para funciones que solo hacen algo. **Una función que recibe otra.** Su tipo se escribe como una flecha:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "function repetir(veces: number, accion: (vuelta: number) => void): void {\n  for (let i = 1; i <= veces; i++) accion(i);\n}\n\nrepetir(3, (v) => console.log(`Vuelta ${v}`));",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Al usarla no hizo falta anotar `v`: ya se sabe que es un número por la definición. Pasa lo mismo con `map` y `filter`. Si es `async`, devuelve una promesa de algo: `Promise<number>`."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "async function buscarPrecio(nombre: string): Promise<number> {\n  return nombre === 'yerba' ? 4200 : 0;\n}\n\nconst precio = await buscarPrecio('yerba');\nconsole.log(precio.toFixed(2));",
+      "ejecutable": true
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "`Parameter 'x' implicitly has an 'any' type` es el error más común al empezar. Solo pide que anotes ese parámetro."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "fUgxxhI_bvc",
+      "titulo": "De Novato a Ninja: Aprende TypeScript - curso intensivo (#1)",
+      "canal": "midulive",
+      "inicio": 1771,
+      "fin": 3085,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "TypeScript: más sobre funciones",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Ponele tipos a las tres funciones. `conDescuento` recibe dos números, y el segundo es **opcional** con valor 10. `aplicar` recibe una lista de números y una función que transforma cada uno. `avisar` no devuelve nada.",
+    "archivos": {
+      "app.ts": "function conDescuento(precio, porcentaje) {\n  return precio - (precio * porcentaje) / 100;\n}\n\nfunction aplicar(precios, cambio) {\n  return precios.map(cambio);\n}\n\nfunction avisar(texto) {\n  console.log(texto.toUpperCase());\n}\n\nconsole.log(conDescuento(1000));\nconsole.log(aplicar([100, 200], (p) => p * 2));\navisar('listo');"
+    },
+    "solucion": {
+      "app.ts": "function conDescuento(precio: number, porcentaje = 10): number {\n  return precio - (precio * porcentaje) / 100;\n}\n\nfunction aplicar(precios: number[], cambio: (precio: number) => number): number[] {\n  return precios.map((p) => cambio(p));\n}\n\nfunction avisar(texto: string): void {\n  console.log(texto.toUpperCase());\n}\n\nconsole.log(conDescuento(1000));\nconsole.log(aplicar([100, 200], (p) => p * 2));\navisar('listo');"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "conDescuento(1000) === 900 && conDescuento(1000, 50) === 500",
+        "mensaje": "conDescuento(1000) tiene que dar 900."
+      },
+      {
+        "prueba": "!/\\bany\\b/.test(archivos['app.ts'])",
+        "mensaje": "Sin any: anotá cada parámetro con su tipo."
+      },
+      {
+        "tipos": "conDescuento('1000');",
+        "falla": true,
+        "mensaje": "conDescuento no tiene que aceptar un texto."
+      },
+      {
+        "tipos": "const r: number[] = aplicar([1], (n) => n.toFixed().length);",
+        "mensaje": "aplicar devuelve una lista de números."
+      },
+      {
+        "tipos": "aplicar([1], (n) => 'hola');",
+        "falla": true,
+        "mensaje": "La función de aplicar tiene que devolver un número."
+      },
+      {
+        "tipos": "avisar(5);",
+        "falla": true,
+        "mensaje": "avisar recibe un texto, no un número."
+      }
+    ],
+    "pistas": [
+      "`porcentaje = 10` ya lo hace opcional y numérico.",
+      "El tipo de `cambio` es `(precio: number) => number`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "`function f(x?: number)`. ¿Qué tipo tiene `x` adentro?",
+      "opciones": [
+        {
+          "texto": "`number`",
+          "correcta": false,
+          "explicacion": "Hay que contemplar que falte."
+        },
+        {
+          "texto": "`any`",
+          "correcta": false,
+          "explicacion": "Sigue estando tipado."
+        },
+        {
+          "texto": "`number | undefined`",
+          "correcta": true,
+          "explicacion": "Puede no haber venido."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo se escribe el tipo de una función que recibe un texto y no devuelve nada?",
+      "opciones": [
+        {
+          "texto": "`function(string): void`",
+          "correcta": false,
+          "explicacion": "No es la sintaxis de un tipo."
+        },
+        {
+          "texto": "`(texto: string) => void`",
+          "correcta": true,
+          "explicacion": "Parámetros, flecha y resultado."
+        },
+        {
+          "texto": "`string => void`",
+          "correcta": false,
+          "explicacion": "Faltan los paréntesis y el nombre."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué devuelve una función `async` que hace `return 5`?",
+      "opciones": [
+        {
+          "texto": "`Promise<number>`",
+          "correcta": true,
+          "explicacion": "Siempre una promesa."
+        },
+        {
+          "texto": "`number`",
+          "correcta": false,
+          "explicacion": "Eso es después del await."
+        },
+        {
+          "texto": "`void`",
+          "correcta": false,
+          "explicacion": "Devuelve algo."
+        }
+      ]
+    }
+  ]
+}

@@ -61,6 +61,26 @@
     ]
   },
   {
+    "id": "typescript",
+    "titulo": "TypeScript",
+    "descripcion": "JavaScript con tipos: los errores aparecen mientras escribís y no cuando alguien está comprando. El compilador real corre en la página, así que ves los mismos mensajes que en tu editor.",
+    "color": "#3178c6",
+    "logo": "typescript/logo.svg",
+    "estado": "disponible",
+    "area": "Frontend",
+    "usas": [
+      "Compilador real",
+      "Uniones",
+      "Genéricos"
+    ],
+    "logros": [
+      "Leer un error de TypeScript y saber qué corregir",
+      "Describir tus datos para que lo imposible no compile",
+      "Escribir funciones que sirven para cualquier tipo sin usar any",
+      "Comprobar lo que llega de una API antes de confiar"
+    ]
+  },
+  {
     "id": "angular",
     "titulo": "Angular",
     "descripcion": "Del primer componente a una app que consume tu API de Spring Boot. Angular 22 con signals y componentes standalone.",

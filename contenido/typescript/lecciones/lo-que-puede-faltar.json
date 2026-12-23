@@ -1,0 +1,160 @@
+{
+  "id": "lo-que-puede-faltar",
+  "titulo": "Lo que puede no estar",
+  "minutos": 9,
+  "objetivo": "trabajar con null y undefined sin errores sorpresa ni signos de exclamación.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "El error más común de JavaScript, `Cannot read properties of undefined`, es el que mejor atrapa TypeScript. Si algo puede faltar, el tipo lo dice:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "const productos = [{ id: 1, nombre: 'Yerba' }];\n\nconst elegido = productos.find((p) => p.id === 5);\nconsole.log(elegido.nombre);",
+      "ejecutable": true,
+      "conErrores": true
+    },
+    {
+      "tipo": "texto",
+      "md": "`find` puede no encontrar nada, así que devuelve `Producto | undefined`. Hay tres salidas, según lo que quieras que pase:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "const productos = [{ id: 1, nombre: 'Yerba' }];\nconst elegido = productos.find((p) => p.id === 5);\n\n// 1. Un reemplazo\nconsole.log(elegido?.nombre ?? 'No encontrado');\n\n// 2. Resolverlo primero y salir\nfunction nombreDe(id: number): string {\n  const p = productos.find((x) => x.id === id);\n  if (!p) return 'No existe';\n  return p.nombre;\n}\nconsole.log(nombreDe(1), nombreDe(5));\n\n// 3. Cortar con un error claro\nfunction obligatorio<T>(valor: T | undefined, mensaje: string): T {\n  if (valor === undefined) throw new Error(mensaje);\n  return valor;\n}\nconsole.log(obligatorio(productos[0], 'Falta el producto').nombre);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Después del `if (!p) return`, TypeScript ya sabe que `p` existe. **El signo de exclamación.** `elegido!.nombre` quiere decir \"juro que está\". Es como `as`: calla al compilador y no comprueba nada. Dejalo para cuando lo sabés por algo que él no puede ver, y pensalo dos veces."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Con las listas hay una trampa: `lista[10].nombre` compila aunque la lista tenga dos elementos. La opción `noUncheckedIndexedAccess` del `tsconfig.json` lo corrige: `lista[10]` pasa a ser `Producto | undefined`. Los proyectos nuevos creados con `tsc --init` ya la traen."
+    },
+    {
+      "tipo": "texto",
+      "md": "**`null` o `undefined`.** `undefined` es \"no hay nada\" y aparece solo: un parámetro que no vino, un `find` sin resultado. `null` es un vacío puesto a propósito, y es lo que devuelven el DOM y las bases de datos. En tus tipos elegí uno; `?` ya usa `undefined`."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "fUgxxhI_bvc",
+      "titulo": "De Novato a Ninja: Aprende TypeScript - curso intensivo (#1)",
+      "canal": "midulive",
+      "inicio": 4334,
+      "fin": 4640,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "TypeScript: null y undefined",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#null-and-undefined"
+      },
+      {
+        "titulo": "TypeScript: noUncheckedIndexedAccess",
+        "url": "https://www.typescriptlang.org/tsconfig/#noUncheckedIndexedAccess"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Arreglá las dos funciones sin usar `!`, `as` ni `any`. `ciudadDe(id)` devuelve la ciudad del cliente, o `Sin datos` si no existe el cliente o no tiene dirección. `primero(lista)` devuelve el primer elemento, o lanza un error que diga `Lista vacía`.",
+    "archivos": {
+      "app.ts": "type Cliente = { id: number; direccion?: { ciudad: string } };\n\nconst clientes: Cliente[] = [\n  { id: 1, direccion: { ciudad: 'Mendoza' } },\n  { id: 2 },\n];\n\nfunction ciudadDe(id: number): string {\n  const cliente = clientes.find((c) => c.id === id);\n  return cliente.direccion.ciudad;\n}\n\nfunction primero(lista: string[]): string {\n  return lista[0];\n}"
+    },
+    "solucion": {
+      "app.ts": "type Cliente = { id: number; direccion?: { ciudad: string } };\n\nconst clientes: Cliente[] = [\n  { id: 1, direccion: { ciudad: 'Mendoza' } },\n  { id: 2 },\n];\n\nfunction ciudadDe(id: number): string {\n  const cliente = clientes.find((c) => c.id === id);\n  return cliente?.direccion?.ciudad ?? 'Sin datos';\n}\n\nfunction primero(lista: string[]): string {\n  const [elemento] = lista;\n  if (elemento === undefined) throw new Error('Lista vacía');\n  return elemento;\n}"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "ciudadDe(1) === 'Mendoza'",
+        "mensaje": "ciudadDe(1) es Mendoza."
+      },
+      {
+        "prueba": "ciudadDe(2) === 'Sin datos' && ciudadDe(99) === 'Sin datos'",
+        "mensaje": "Sin dirección, o si no existe, dice Sin datos."
+      },
+      {
+        "prueba": "primero(['a', 'b']) === 'a' && primero(['']) === ''",
+        "mensaje": "primero(['a', 'b']) devuelve a, y con un texto vacío devuelve el texto vacío."
+      },
+      {
+        "prueba": "(() => { try { primero([]); return false; } catch (e) { return e.message === 'Lista vacía'; } })()",
+        "mensaje": "primero([]) tiene que lanzar \"Lista vacía\"."
+      },
+      {
+        "prueba": "!/\\bany\\b|\\bas\\b|[\\w)\\]]!(\\.|;|\\[)/.test(archivos['app.ts']) && ciudadDe(1) === 'Mendoza'",
+        "mensaje": "Sin !, as ni any."
+      }
+    ],
+    "pistas": [
+      "`?.` se puede encadenar: `cliente?.direccion?.ciudad`, y `??` pone el reemplazo.",
+      "En `primero`, mirá el largo de la lista antes de devolver, o si el elemento es `undefined`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué devuelve `lista.find(...)` según TypeScript?",
+      "opciones": [
+        {
+          "texto": "El tipo del elemento.",
+          "correcta": false,
+          "explicacion": "Sería mentira cuando no hay."
+        },
+        {
+          "texto": "El tipo del elemento, o undefined.",
+          "correcta": true,
+          "explicacion": "Puede no encontrar nada."
+        },
+        {
+          "texto": "Un boolean.",
+          "correcta": false,
+          "explicacion": "Eso es some."
+        }
+      ]
+    },
+    {
+      "pregunta": "`usuario!.nombre` y usuario es undefined. ¿Qué pasa?",
+      "opciones": [
+        {
+          "texto": "Compila, y se rompe al ejecutar.",
+          "correcta": true,
+          "explicacion": "El signo no comprueba nada."
+        },
+        {
+          "texto": "No compila.",
+          "correcta": false,
+          "explicacion": "Justamente calla al compilador."
+        },
+        {
+          "texto": "Da undefined.",
+          "correcta": false,
+          "explicacion": "Eso haría ?."
+        }
+      ]
+    },
+    {
+      "pregunta": "Después de `if (!p) return;`, ¿qué tipo tiene `p`?",
+      "opciones": [
+        {
+          "texto": "El mismo de antes.",
+          "correcta": false,
+          "explicacion": "El if lo estrechó."
+        },
+        {
+          "texto": "boolean",
+          "correcta": false,
+          "explicacion": "El if no lo convierte."
+        },
+        {
+          "texto": "El tipo sin undefined.",
+          "correcta": true,
+          "explicacion": "Los otros casos ya salieron."
+        }
+      ]
+    }
+  ]
+}

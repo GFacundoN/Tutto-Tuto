@@ -1,0 +1,188 @@
+{
+  "id": "genericos",
+  "titulo": "Tipos con parámetros",
+  "minutos": 10,
+  "objetivo": "escribir funciones que sirven para cualquier tipo sin perder información.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Esta función devuelve el último de una lista. ¿Qué tipo le ponés?"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "function ultimo(lista: unknown[]): unknown {\n  return lista.at(-1);\n}\n\nconst n = ultimo([10, 20, 30]);\nconsole.log(n.toFixed(2));",
+      "ejecutable": true,
+      "conErrores": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Sirve para cualquier lista, pero se olvida de qué había adentro. Un **genérico** es un hueco que se llena en cada uso:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "function ultimo<T>(lista: T[]): T | undefined {\n  return lista.at(-1);\n}\n\nconst n = ultimo([10, 20, 30]);\nconst s = ultimo(['a', 'b']);\n\nconsole.log(n?.toFixed(2), s?.toUpperCase());",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "`<T>` se lee \"para algún tipo T\". Entra una lista de T y sale un T. No hay que decirle cuál: lo saca de lo que le pasás. Ya venías usando genéricos: `Promise<number>`, `Map<string, number>`, y `string[]`, que es una forma corta de `Array<string>`. También los tipos llevan parámetros. Es útil para lo que se repite con distinto contenido, como la respuesta de una API:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "type Pagina<T> = {\n  items: T[];\n  total: number;\n  siguiente?: string;\n};\n\ntype Producto = { nombre: string };\n\nconst respuesta: Pagina<Producto> = { items: [{ nombre: 'Yerba' }], total: 1 };\nconsole.log(respuesta.items[0]?.nombre);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "**Ponerle condiciones al hueco.** Con `extends` pedís que T tenga algo como mínimo:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "function porId<T extends { id: number }>(lista: T[], id: number): T | undefined {\n  return lista.find((x) => x.id === id);\n}\n\nconst clientes = [{ id: 1, nombre: 'Ana' }];\nconsole.log(porId(clientes, 1)?.nombre);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Como devuelve `T` y no `{ id: number }`, el `nombre` sigue estando."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Si `T` aparece **una sola vez** en la función, no hace falta. Un genérico sirve para relacionar dos cosas: lo que entra con lo que sale. `function mostrar<T>(x: T): void` es lo mismo que `(x: unknown): void`."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "Con un hueco, `T` se entiende. Si hay más de uno, poneles nombre: `Clave`, `Valor`."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "HcHQ4MVlDdM",
+      "titulo": "HOY vas a aprender GENERICOS EN #TYPESCRIPT EN 10 MINUTOS! 🚀",
+      "canal": "Charlie L",
+      "inicio": 0,
+      "fin": 600,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "TypeScript: genéricos",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Hacé genéricas las dos funciones. `agrupar` recibe una lista y una función que dice a qué grupo va cada elemento, y devuelve un `Record<string, T[]>`. `sinRepetir` saca los que tengan el mismo `id`: tiene que aceptar solo cosas con `id` numérico y devolver el tipo completo.",
+    "archivos": {
+      "app.ts": "function agrupar(lista: any[], clave: (x: any) => string): any {\n  const grupos: any = {};\n  for (const x of lista) {\n    (grupos[clave(x)] ??= []).push(x);\n  }\n  return grupos;\n}\n\nfunction sinRepetir(lista: any[]): any[] {\n  return [...new Map(lista.map((x) => [x.id, x])).values()];\n}\n\nconst productos = [\n  { id: 1, nombre: 'Yerba', rubro: 'mate' },\n  { id: 2, nombre: 'Azúcar', rubro: 'almacén' },\n  { id: 1, nombre: 'Yerba', rubro: 'mate' },\n];\n\nconsole.log(Object.keys(agrupar(productos, (p) => p.rubro)));\nconsole.log(sinRepetir(productos).length);"
+    },
+    "solucion": {
+      "app.ts": "function agrupar<T>(lista: T[], clave: (x: T) => string): Record<string, T[]> {\n  const grupos: Record<string, T[]> = {};\n  for (const x of lista) {\n    (grupos[clave(x)] ??= []).push(x);\n  }\n  return grupos;\n}\n\nfunction sinRepetir<T extends { id: number }>(lista: T[]): T[] {\n  return [...new Map(lista.map((x) => [x.id, x])).values()];\n}\n\nconst productos = [\n  { id: 1, nombre: 'Yerba', rubro: 'mate' },\n  { id: 2, nombre: 'Azúcar', rubro: 'almacén' },\n  { id: 1, nombre: 'Yerba', rubro: 'mate' },\n];\n\nconsole.log(Object.keys(agrupar(productos, (p) => p.rubro)));\nconsole.log(sinRepetir(productos).length);"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "!/\\bany\\b/.test(archivos['app.ts'])",
+        "mensaje": "Todavía queda algún any."
+      },
+      {
+        "prueba": "Object.keys(agrupar(productos, (p) => p.rubro)).join() === 'mate,almacén' && sinRepetir(productos).length === 2",
+        "mensaje": "agrupar y sinRepetir tienen que seguir funcionando."
+      },
+      {
+        "tipos": "agrupar(productos, (p) => p.rubo);",
+        "falla": true,
+        "mensaje": "En agrupar, un tipeo como p.rubo no tiene que compilar."
+      },
+      {
+        "tipos": "const g = agrupar(productos, (p) => p.rubro); const n: string | undefined = g['mate']?.[0]?.nombre;",
+        "mensaje": "Lo agrupado conserva su tipo."
+      },
+      {
+        "tipos": "agrupar(productos, (p) => p.rubro)['mate'][0].precio;",
+        "falla": true,
+        "mensaje": "Lo agrupado conserva su tipo: precio no existe."
+      },
+      {
+        "tipos": "const n: string | undefined = sinRepetir(productos)[0]?.nombre;",
+        "mensaje": "sinRepetir devuelve productos completos."
+      },
+      {
+        "tipos": "sinRepetir([{ nombre: 'x' }]);",
+        "falla": true,
+        "mensaje": "sinRepetir no tiene que aceptar cosas sin id."
+      }
+    ],
+    "pistas": [
+      "`agrupar<T>(lista: T[], clave: (x: T) => string): Record<string, T[]>`.",
+      "La condición de la segunda va en el hueco: `<T extends { id: number }>`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "`function primero<T>(l: T[]): T | undefined`. ¿Qué tipo da `primero(['a'])`?",
+      "opciones": [
+        {
+          "texto": "`string | undefined`",
+          "correcta": true,
+          "explicacion": "T se llenó con string."
+        },
+        {
+          "texto": "`T | undefined`",
+          "correcta": false,
+          "explicacion": "T es el hueco; al usarla ya tiene valor."
+        },
+        {
+          "texto": "`unknown`",
+          "correcta": false,
+          "explicacion": "No se pierde la información."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué quiere decir `<T extends { id: number }>`?",
+      "opciones": [
+        {
+          "texto": "T es exactamente { id: number }.",
+          "correcta": false,
+          "explicacion": "Es un mínimo."
+        },
+        {
+          "texto": "T hereda de una clase.",
+          "correcta": false,
+          "explicacion": "No tiene que ver con clases."
+        },
+        {
+          "texto": "T puede ser cualquier cosa que tenga al menos un id numérico.",
+          "correcta": true,
+          "explicacion": "Puede tener más propiedades."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál de estas NO necesita ser genérica?",
+      "opciones": [
+        {
+          "texto": "`function copiar<T>(x: T): T`",
+          "correcta": false,
+          "explicacion": "Relaciona entrada y salida."
+        },
+        {
+          "texto": "`function log<T>(x: T): void`",
+          "correcta": true,
+          "explicacion": "T aparece una vez: con unknown alcanza."
+        },
+        {
+          "texto": "`function par<A, B>(a: A, b: B): [A, B]`",
+          "correcta": false,
+          "explicacion": "También las relaciona."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "id": "por-que-typescript",
+  "titulo": "Para qué sirven los tipos",
+  "minutos": 8,
+  "objetivo": "explicar qué agrega TypeScript a JavaScript y leer su primer error.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Este programa de JavaScript tiene un error y no avisa nada. Ejecutalo:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const producto = { nombre: 'Yerba', precio: 4200 };\n\nconsole.log(producto.percio * 2);",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Da `NaN`. En un programa de verdad, ese `NaN` aparece tres pantallas más adelante, en el total de una compra. **TypeScript** es JavaScript con **tipos**: la descripción de qué forma tiene cada dato. Con eso, el error sale **mientras escribís**, antes de ejecutar nada:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "const producto = { nombre: 'Yerba', precio: 4200 };\n\nconsole.log(producto.percio * 2);",
+      "ejecutable": true,
+      "conErrores": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Dice en qué línea, qué está mal y hasta te sugiere el nombre correcto. No hubo que escribir ningún tipo: los sacó solo. Los errores de TypeScript vienen en inglés. Con cuatro palabras se leen casi todos:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`Property 'x' does not exist on type 'Y'`: a Y no se le conoce ninguna x.",
+        "`Type 'A' is not assignable to type 'B'`: pusiste un A donde iba un B.",
+        "`Argument of type 'A'…`: lo mismo, en los paréntesis de una función.",
+        "`'x' is possibly 'undefined'`: puede que no haya nada ahí."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "**Los tipos desaparecen.** El navegador no entiende TypeScript. Un compilador (`tsc`) revisa el código, borra los tipos y deja JavaScript común. Por eso los tipos no hacen más lento al programa, y tampoco lo protegen mientras corre."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "const precio: number = 4200;   // lo que escribís"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "javascript",
+      "codigo": "const precio = 4200;           // lo que corre",
+      "archivo": "salida.js"
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "Todo JavaScript es TypeScript válido. Podés pasar un proyecto de a un archivo, y Angular, React y casi todas las librerías ya vienen con sus tipos."
+    },
+    {
+      "tipo": "nota",
+      "variante": "version",
+      "md": "El compilador de este curso corre en tu navegador y es la versión 6. En tu PC vas a instalar la 7, que se reescribió en Go y es alrededor de diez veces más rápida. Lo que aprendés acá vale igual en las dos."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "fUgxxhI_bvc",
+      "titulo": "De Novato a Ninja: Aprende TypeScript - curso intensivo (#1)",
+      "canal": "midulive",
+      "inicio": 116,
+      "fin": 480,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "TypeScript para quien conoce JavaScript",
+        "url": "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html"
+      },
+      {
+        "titulo": "TypeScript: lo básico",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "TypeScript encuentra tres problemas en este programa. Ejecutalo, leé los mensajes y corregí el código (los datos del pedido están bien). Tiene que mostrar `ANA debe $8400`.",
+    "archivos": {
+      "app.ts": "const pedido = {\n  cliente: 'Ana',\n  precio: 4200,\n  cantidad: 2,\n};\n\nconst total = pedido.precio * pedido.cantidda;\nconst nombre = pedido.cliente.toUpercase();\n\nconsole.log(`${nombre} debe $${total.toFixed}`);\n\nconst vuelto: number = '0';"
+    },
+    "solucion": {
+      "app.ts": "const pedido = {\n  cliente: 'Ana',\n  precio: 4200,\n  cantidad: 2,\n};\n\nconst total = pedido.precio * pedido.cantidad;\nconst nombre = pedido.cliente.toUpperCase();\n\nconsole.log(`${nombre} debe $${total}`);\n\nconst vuelto: number = 0;"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "salida[0] === 'ANA debe $8400'",
+        "mensaje": "Tiene que mostrar: ANA debe $8400."
+      },
+      {
+        "prueba": "vuelto === 0",
+        "mensaje": "vuelto tiene que ser el número 0."
+      }
+    ],
+    "pistas": [
+      "Dos son errores de tipeo: `cantidda` y `toUpercase`. TypeScript te sugiere el nombre.",
+      "El tercero es un texto donde va un número. Y ojo con algo que TypeScript deja pasar: `total.toFixed` sin paréntesis es la función, no el total."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Cuándo avisa TypeScript de un error de tipos?",
+      "opciones": [
+        {
+          "texto": "Al escribir o compilar, antes de ejecutar.",
+          "correcta": true,
+          "explicacion": "Esa es toda la gracia."
+        },
+        {
+          "texto": "Mientras corre el programa.",
+          "correcta": false,
+          "explicacion": "Ahí los tipos ya no existen."
+        },
+        {
+          "texto": "Cuando el usuario encuentra el problema.",
+          "correcta": false,
+          "explicacion": "Eso es sin TypeScript."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué le llega al navegador?",
+      "opciones": [
+        {
+          "texto": "TypeScript, que el navegador interpreta.",
+          "correcta": false,
+          "explicacion": "Ningún navegador lo hace."
+        },
+        {
+          "texto": "JavaScript con los tipos en comentarios.",
+          "correcta": false,
+          "explicacion": "No queda rastro."
+        },
+        {
+          "texto": "JavaScript común, sin tipos.",
+          "correcta": true,
+          "explicacion": "El compilador los borra."
+        }
+      ]
+    },
+    {
+      "pregunta": "`Property 'emial' does not exist on type 'Cliente'`. ¿Qué revisás?",
+      "opciones": [
+        {
+          "texto": "Si el email está vacío.",
+          "correcta": false,
+          "explicacion": "No mira el valor."
+        },
+        {
+          "texto": "Cómo está escrito el nombre.",
+          "correcta": true,
+          "explicacion": "Casi siempre es un tipeo."
+        },
+        {
+          "texto": "Si falta instalar algo.",
+          "correcta": false,
+          "explicacion": "El error habla de la forma del dato."
+        }
+      ]
+    }
+  ]
+}

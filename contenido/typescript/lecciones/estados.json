@@ -1,0 +1,171 @@
+{
+  "id": "estados",
+  "titulo": "Estados que no se contradicen",
+  "minutos": 10,
+  "objetivo": "modelar cargando, listo y error de forma que no pueda haber combinaciones imposibles.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Casi todos escribimos alguna vez esto:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "type Estado = {\n  cargando: boolean;\n  error?: string;\n  datos?: string[];\n};"
+    },
+    {
+      "tipo": "texto",
+      "md": "¿Qué significa `cargando: true` con un `error` y también `datos`? Nada, pero el tipo lo permite, y un día pasa. Lo mejor es decir **qué hay en cada caso**. Cada uno lleva una propiedad en común con un valor distinto, que hace de etiqueta:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "type Estado =\n  | { tipo: 'cargando' }\n  | { tipo: 'listo'; datos: string[] }\n  | { tipo: 'error'; mensaje: string };\n\nfunction mostrar(e: Estado): string {\n  switch (e.tipo) {\n    case 'cargando':\n      return 'Cargando…';\n    case 'listo':\n      return `${e.datos.length} productos`;\n    case 'error':\n      return `Falló: ${e.mensaje}`;\n  }\n}\n\nconsole.log(mostrar({ tipo: 'cargando' }));\nconsole.log(mostrar({ tipo: 'listo', datos: ['Yerba', 'Termo'] }));\nconsole.log(mostrar({ tipo: 'error', mensaje: 'sin conexión' }));",
+      "ejecutable": true
+    },
+    {
+      "tipo": "texto",
+      "md": "Se llama **unión discriminada**. Dentro de cada `case`, TypeScript sabe exactamente qué hay: `datos` existe solo en `listo`. Pedirlo en otro lado no compila. **Que avise cuando falta un caso.** Mañana alguien agrega `{ tipo: 'vacio' }`. Con `never`, que es \"acá no puede llegar nada\", el compilador te lleva a cada lugar que quedó sin actualizar:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "typescript",
+      "codigo": "type Envio = { tipo: 'local' } | { tipo: 'domicilio'; calle: string } | { tipo: 'correo'; codigo: string };\n\nfunction describir(e: Envio): string {\n  switch (e.tipo) {\n    case 'local':\n      return 'Lo pasás a buscar';\n    case 'domicilio':\n      return `Va a ${e.calle}`;\n    default: {\n      const falta: never = e;\n      return falta;\n    }\n  }\n}",
+      "ejecutable": true,
+      "conErrores": true
+    },
+    {
+      "tipo": "texto",
+      "md": "El mensaje nombra al que falta: `'correo'`."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "La regla general: **que lo imposible no se pueda escribir**. Si dos propiedades van siempre juntas, o nunca juntas, es señal de que son casos distintos."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "UaDZYJtzIKQ",
+      "titulo": "15. Discriminated Unions | Curso de Typescript",
+      "canal": "FalconMasters",
+      "inicio": 0,
+      "fin": 550,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "TypeScript: uniones discriminadas",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html#discriminated-unions"
+      },
+      {
+        "titulo": "TypeScript: comprobar que no falte ningún caso",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html#exhaustiveness-checking"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Convertí `Pago` en una unión discriminada por `medio`: `efectivo` lleva `vuelto` (número); `tarjeta` lleva `cuotas` (número); `transferencia` lleva `alias` (texto). Y completá `describir` para los tres casos.",
+    "archivos": {
+      "app.ts": "type Pago = {\n  medio: string;\n  vuelto?: number;\n  cuotas?: number;\n  alias?: string;\n};\n\nfunction describir(pago: Pago): string {\n  return '';\n}\n\n// 'Efectivo, vuelto $500'\n// 'Tarjeta en 3 cuotas'\n// 'Transferencia a ana.mate'"
+    },
+    "solucion": {
+      "app.ts": "type Pago =\n  | { medio: 'efectivo'; vuelto: number }\n  | { medio: 'tarjeta'; cuotas: number }\n  | { medio: 'transferencia'; alias: string };\n\nfunction describir(pago: Pago): string {\n  switch (pago.medio) {\n    case 'efectivo':\n      return `Efectivo, vuelto $${pago.vuelto}`;\n    case 'tarjeta':\n      return `Tarjeta en ${pago.cuotas} cuotas`;\n    case 'transferencia':\n      return `Transferencia a ${pago.alias}`;\n  }\n}\n\n// 'Efectivo, vuelto $500'\n// 'Tarjeta en 3 cuotas'\n// 'Transferencia a ana.mate'"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "describir({ medio: 'efectivo', vuelto: 500 }) === 'Efectivo, vuelto $500'",
+        "mensaje": "Efectivo: 'Efectivo, vuelto $500'."
+      },
+      {
+        "prueba": "describir({ medio: 'tarjeta', cuotas: 3 }) === 'Tarjeta en 3 cuotas'",
+        "mensaje": "Tarjeta: 'Tarjeta en 3 cuotas'."
+      },
+      {
+        "prueba": "describir({ medio: 'transferencia', alias: 'ana.mate' }) === 'Transferencia a ana.mate'",
+        "mensaje": "Transferencia: 'Transferencia a ana.mate'."
+      },
+      {
+        "tipos": "const a: Pago = { medio: 'efectivo', vuelto: 1 }; const b: Pago = { medio: 'tarjeta', cuotas: 1 }; const c: Pago = { medio: 'transferencia', alias: 'x' };",
+        "mensaje": "Los tres casos tienen que ser válidos."
+      },
+      {
+        "tipos": "const p: Pago = { medio: 'tarjeta' };",
+        "falla": true,
+        "mensaje": "Una tarjeta sin cuotas no tiene que compilar."
+      },
+      {
+        "tipos": "const p: Pago = { medio: 'efectivo', vuelto: 0, cuotas: 3 };",
+        "falla": true,
+        "mensaje": "Un pago en efectivo no puede tener cuotas."
+      }
+    ],
+    "pistas": [
+      "Son tres objetos separados por `|`, cada uno con su `medio` como texto exacto.",
+      "En el `switch (pago.medio)`, dentro de cada `case` ya podés usar la propiedad propia."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué hace que una unión sea discriminada?",
+      "opciones": [
+        {
+          "texto": "Que tenga más de dos casos.",
+          "correcta": false,
+          "explicacion": "Con dos también sirve."
+        },
+        {
+          "texto": "Una propiedad en común con un valor distinto en cada caso.",
+          "correcta": true,
+          "explicacion": "Es la que se mira para saber cuál es."
+        },
+        {
+          "texto": "Que use la palabra discriminated.",
+          "correcta": false,
+          "explicacion": "No existe en el lenguaje."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué problema tiene `{ cargando: boolean; error?: string; datos?: X }`?",
+      "opciones": [
+        {
+          "texto": "Permite combinaciones que no tienen sentido.",
+          "correcta": true,
+          "explicacion": "Como cargando y con error a la vez."
+        },
+        {
+          "texto": "Es más lento.",
+          "correcta": false,
+          "explicacion": "No cambia nada al ejecutar."
+        },
+        {
+          "texto": "No compila.",
+          "correcta": false,
+          "explicacion": "Compila, y ese es el problema."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Para qué sirve `const falta: never = e` en el default?",
+      "opciones": [
+        {
+          "texto": "Para que no llegue nunca a ejecutarse el switch.",
+          "correcta": false,
+          "explicacion": "No cambia la ejecución."
+        },
+        {
+          "texto": "Para ignorar los casos nuevos.",
+          "correcta": false,
+          "explicacion": "Hace lo contrario."
+        },
+        {
+          "texto": "Para que no compile si queda un caso sin resolver.",
+          "correcta": true,
+          "explicacion": "Te avisa en cada lugar."
+        }
+      ]
+    }
+  ]
+}

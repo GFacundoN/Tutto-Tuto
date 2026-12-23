@@ -1,0 +1,410 @@
+{
+  "id": "typescript",
+  "titulo": "TypeScript",
+  "descripcion": "JavaScript con tipos: los errores aparecen mientras escribís y no cuando alguien está comprando. El compilador real corre en la página, así que ves los mismos mensajes que en tu editor.",
+  "color": "#3178c6",
+  "logo": "typescript/logo.svg",
+  "versionHerramienta": "TypeScript 7 (la práctica usa la 6)",
+  "tituloComparacion": "Si ya usás otro lenguaje con tipos",
+  "caminos": {
+    "navegador": "Sin instalar nada. Escribís TypeScript, el compilador lo revisa en tu navegador y lo ejecuta.",
+    "local": "Usás Node, VS Code y un proyecto de Vite. Los ejercicios los podés copiar ahí."
+  },
+  "versiones": [
+    {
+      "id": "semana",
+      "titulo": "En una semana",
+      "descripcion": "Para quien ya programa en JavaScript todos los días, o viene de Java o C#. Rápido por lo básico y a fondo en uniones, genéricos y datos de afuera. Unos 30 minutos por día.",
+      "niveles": [
+        {
+          "id": "n0",
+          "dia": "Día 1",
+          "titulo": "Tipos sin vueltas",
+          "descripcion": "Qué agrega, y lo que vas a usar todos los días.",
+          "lecciones": [
+            "por-que-typescript",
+            "tipos-basicos",
+            "funciones-tipadas"
+          ]
+        },
+        {
+          "id": "n1",
+          "dia": "Día 2",
+          "titulo": "Describir datos",
+          "descripcion": "Objetos, uniones y estados.",
+          "lecciones": [
+            "formas",
+            "uniones",
+            "estados"
+          ]
+        },
+        {
+          "id": "n2",
+          "dia": "Día 3",
+          "titulo": "Lo que puede faltar",
+          "descripcion": "null, undefined y funciones para cualquier tipo.",
+          "lecciones": [
+            "lo-que-puede-faltar",
+            "genericos"
+          ]
+        },
+        {
+          "id": "n3",
+          "dia": "Día 4",
+          "titulo": "Tipos a partir de tipos",
+          "descripcion": "Escribir una vez y derivar el resto.",
+          "lecciones": [
+            "derivar",
+            "utilitarios"
+          ]
+        },
+        {
+          "id": "n4",
+          "dia": "Día 5",
+          "titulo": "En un proyecto",
+          "descripcion": "La página, las APIs y la configuración.",
+          "lecciones": [
+            "dom-tipado",
+            "datos-de-afuera",
+            "configurar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "principiantes",
+      "titulo": "Desde cero",
+      "descripcion": "Para quien terminó el curso de JavaScript y nunca usó tipos. De a una idea, partiendo siempre de un error que ya te pasó. A tu ritmo.",
+      "niveles": [
+        {
+          "id": "n0",
+          "titulo": "El porqué",
+          "descripcion": "El error que JavaScript no te avisa.",
+          "lecciones": [
+            "por-que-typescript"
+          ]
+        },
+        {
+          "id": "n1",
+          "titulo": "Lo de todos los días",
+          "descripcion": "Variables, funciones y objetos.",
+          "lecciones": [
+            "tipos-basicos",
+            "funciones-tipadas",
+            "formas"
+          ]
+        },
+        {
+          "id": "n2",
+          "titulo": "Más de una posibilidad",
+          "descripcion": "Uniones, estados y lo que puede no estar.",
+          "lecciones": [
+            "uniones",
+            "estados",
+            "lo-que-puede-faltar"
+          ]
+        },
+        {
+          "id": "n3",
+          "titulo": "Reutilizar tipos",
+          "descripcion": "Genéricos y tipos que salen de otros.",
+          "lecciones": [
+            "genericos",
+            "derivar",
+            "utilitarios"
+          ]
+        },
+        {
+          "id": "n4",
+          "titulo": "En un proyecto",
+          "descripcion": "La página, los datos de afuera y la configuración.",
+          "lecciones": [
+            "dom-tipado",
+            "datos-de-afuera",
+            "configurar"
+          ]
+        }
+      ]
+    }
+  ],
+  "instalacion": [
+    {
+      "tipo": "texto",
+      "md": "Para seguir en tu PC hacen falta Node y un editor. VS Code ya entiende TypeScript sin instalarle nada."
+    },
+    {
+      "tipo": "texto",
+      "md": "**1. Instalá Node** desde [nodejs.org](https://nodejs.org/) (la versión LTS) o desde PowerShell:"
+    },
+    {
+      "tipo": "comando",
+      "comando": "winget install OpenJS.NodeJS.LTS"
+    },
+    {
+      "tipo": "texto",
+      "md": "**2. Instalá VS Code**, si no lo tenés:"
+    },
+    {
+      "tipo": "comando",
+      "comando": "winget install --id Microsoft.VisualStudioCode -e --source winget"
+    },
+    {
+      "tipo": "texto",
+      "md": "**3. Creá un proyecto** con Vite, que ya trae TypeScript configurado. Cerrá y volvé a abrir la terminal antes, para que encuentre a Node:"
+    },
+    {
+      "tipo": "comando",
+      "comando": "npm create vite@latest mercadito -- --template vanilla-ts"
+    },
+    {
+      "tipo": "texto",
+      "md": "**4. Entrá, instalá y arrancá:**"
+    },
+    {
+      "tipo": "comando",
+      "comando": "cd mercadito\nnpm install\nnpm run dev"
+    },
+    {
+      "tipo": "texto",
+      "md": "**5. Comprobá que revisa los tipos.** Esto no tiene que mostrar ningún error:"
+    },
+    {
+      "tipo": "comando",
+      "comando": "npx tsc --noEmit"
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Si PowerShell dice que la ejecución de scripts está deshabilitada, usá `npm.cmd` y `npx.cmd` en lugar de `npm` y `npx`."
+    }
+  ],
+  "proyectoFinal": {
+    "titulo": "El carrito, sin sorpresas",
+    "descripcion": [
+      {
+        "tipo": "texto",
+        "md": "Pasá a TypeScript el carrito que hiciste en el curso de JavaScript, de a un archivo por vez. Si no lo hiciste, partí de uno nuevo con un catálogo, un carrito y un pedido."
+      },
+      {
+        "tipo": "texto",
+        "md": "No se trata de que compile: se trata de que los errores posibles **no se puedan escribir**. Un pedido enviado sin dirección, un pago con tarjeta sin cuotas, un estado mal tipeado."
+      },
+      {
+        "tipo": "texto",
+        "md": "La prueba final: cambiale el nombre a una propiedad del JSON del catálogo y fijate si la página lo explica en vez de mostrar `NaN`."
+      }
+    ],
+    "criterios": [
+      {
+        "id": "estricto",
+        "texto": "tsc --noEmit pasa con strict y noUncheckedIndexedAccess.",
+        "leccion": "configurar"
+      },
+      {
+        "id": "sin-any",
+        "texto": "No hay ningún any, ni ts-ignore.",
+        "leccion": "tipos-basicos"
+      },
+      {
+        "id": "funciones",
+        "texto": "Todas las funciones exportadas tienen tipos en parámetros y resultado.",
+        "leccion": "funciones-tipadas"
+      },
+      {
+        "id": "estados",
+        "texto": "El pedido es una unión discriminada: cada estado lleva solo lo suyo.",
+        "leccion": "estados"
+      },
+      {
+        "id": "casos",
+        "texto": "Si se agrega un estado, el compilador marca los lugares que faltan.",
+        "leccion": "estados"
+      },
+      {
+        "id": "vacios",
+        "texto": "No hay signos ! para callar undefined.",
+        "leccion": "lo-que-puede-faltar"
+      },
+      {
+        "id": "derivados",
+        "texto": "Los tipos de crear y editar salen del producto, sin repetir propiedades.",
+        "leccion": "utilitarios"
+      },
+      {
+        "id": "opciones",
+        "texto": "Las listas de opciones están escritas una sola vez, y el tipo sale de ahí.",
+        "leccion": "derivar"
+      },
+      {
+        "id": "generico",
+        "texto": "Hay al menos una función genérica que relaciona lo que entra con lo que sale.",
+        "leccion": "genericos"
+      },
+      {
+        "id": "puerta",
+        "texto": "Lo que llega de fetch y de localStorage se comprueba antes de usarse.",
+        "leccion": "datos-de-afuera"
+      }
+    ]
+  },
+  "referencia": [
+    {
+      "titulo": "Lo básico",
+      "items": [
+        {
+          "titulo": "Anotar",
+          "codigo": "const nombre: string = 'Ana';\nconst lista: number[] = [];",
+          "nota": "Si hay un valor a la derecha, no hace falta."
+        },
+        {
+          "titulo": "Tupla",
+          "codigo": "const par: [string, number] = ['a', 1];"
+        },
+        {
+          "titulo": "No sé qué es",
+          "codigo": "unknown",
+          "nota": "Obliga a comprobar. any apaga TypeScript."
+        }
+      ]
+    },
+    {
+      "titulo": "Funciones",
+      "items": [
+        {
+          "titulo": "Parámetros y resultado",
+          "codigo": "function total(precio: number, cantidad = 1): number { … }"
+        },
+        {
+          "titulo": "Opcional",
+          "codigo": "(nombre: string, apodo?: string) => …"
+        },
+        {
+          "titulo": "Función como parámetro",
+          "codigo": "accion: (n: number) => void"
+        },
+        {
+          "titulo": "Asincrónica",
+          "codigo": "async function traer(): Promise<Producto[]>"
+        }
+      ]
+    },
+    {
+      "titulo": "Objetos",
+      "items": [
+        {
+          "titulo": "Forma",
+          "codigo": "type Producto = {\n  readonly id: number;\n  nombre: string;\n  nota?: string;\n};"
+        },
+        {
+          "titulo": "Combinar",
+          "codigo": "type A = B & { extra: string };"
+        }
+      ]
+    },
+    {
+      "titulo": "Uniones",
+      "items": [
+        {
+          "titulo": "Opciones exactas",
+          "codigo": "type Talle = 'S' | 'M' | 'L';"
+        },
+        {
+          "titulo": "Casos con sus datos",
+          "codigo": "type Estado =\n  | { tipo: 'listo'; datos: string[] }\n  | { tipo: 'error'; mensaje: string };"
+        },
+        {
+          "titulo": "Preguntar cuál es",
+          "codigo": "typeof x === 'string'\nArray.isArray(x)\nx instanceof Date\n'email' in x"
+        },
+        {
+          "titulo": "Que no falte un caso",
+          "codigo": "default: { const falta: never = x; return falta; }"
+        }
+      ]
+    },
+    {
+      "titulo": "Genéricos",
+      "items": [
+        {
+          "titulo": "Función",
+          "codigo": "function ultimo<T>(lista: T[]): T | undefined"
+        },
+        {
+          "titulo": "Con condición",
+          "codigo": "<T extends { id: number }>"
+        },
+        {
+          "titulo": "Tipo",
+          "codigo": "type Pagina<T> = { items: T[]; total: number };"
+        }
+      ]
+    },
+    {
+      "titulo": "Derivar",
+      "items": [
+        {
+          "titulo": "Claves de un objeto",
+          "codigo": "type Clave = keyof typeof OBJETO;"
+        },
+        {
+          "titulo": "De una lista",
+          "codigo": "const L = ['a', 'b'] as const;\ntype X = (typeof L)[number];"
+        },
+        {
+          "titulo": "Parte de un tipo",
+          "codigo": "Pedido['items'][number]"
+        },
+        {
+          "titulo": "Variantes",
+          "codigo": "Partial<T>  Required<T>  Pick<T, 'a'>  Omit<T, 'a'>"
+        },
+        {
+          "titulo": "Tabla completa",
+          "codigo": "Record<Estado, string>"
+        },
+        {
+          "titulo": "Controlar sin perder detalle",
+          "codigo": "const X = { … } satisfies Record<string, Ruta>;"
+        }
+      ]
+    },
+    {
+      "titulo": "La página y las APIs",
+      "items": [
+        {
+          "titulo": "Elemento",
+          "codigo": "document.querySelector<HTMLInputElement>('.x')"
+        },
+        {
+          "titulo": "Evento",
+          "codigo": "(e: SubmitEvent) => …"
+        },
+        {
+          "titulo": "Guarda",
+          "codigo": "function esProducto(x: unknown): x is Producto { … }"
+        },
+        {
+          "titulo": "En un catch",
+          "codigo": "error instanceof Error ? error.message : '…'"
+        }
+      ]
+    },
+    {
+      "titulo": "Comandos",
+      "items": [
+        {
+          "titulo": "Revisar",
+          "codigo": "npx tsc --noEmit"
+        },
+        {
+          "titulo": "Crear la configuración",
+          "codigo": "npx tsc --init"
+        },
+        {
+          "titulo": "Proyecto nuevo",
+          "codigo": "npm create vite@latest nombre -- --template vanilla-ts"
+        }
+      ]
+    }
+  ]
+}
