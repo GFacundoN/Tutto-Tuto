@@ -71,6 +71,37 @@ if (existsSync(pglite)) {
   });
 }
 
+// El compilador de TypeScript para el navegador, para el curso de TypeScript. También se carga recién al usarlo.
+// Es el mismo paquete que compila esta app, achicado, más las definiciones de JavaScript y del navegador.
+const carpetaTs = fileURLToPath(new URL('../node_modules/typescript', import.meta.url));
+const vendorTs = fileURLToPath(new URL('../public/vendor/typescript', import.meta.url));
+if (existsSync(carpetaTs)) {
+  const { version } = JSON.parse(readFileSync(join(carpetaTs, 'package.json'), 'utf8'));
+  const marca = join(vendorTs, 'version.txt');
+  // Achicarlo tarda: se hace solo cuando cambia la versión.
+  if (!existsSync(marca) || readFileSync(marca, 'utf8') !== version) {
+    const { build } = await import('esbuild');
+    await build({
+      stdin: { contents: "import ts from 'typescript'; export default ts;", resolveDir: carpetaTs },
+      bundle: true,
+      minify: true,
+      format: 'esm',
+      platform: 'node',
+      // Solo se usa el compilador en memoria: los módulos de Node nunca se llegan a pedir.
+      banner: { js: 'const require = () => ({});' },
+      logLevel: 'error',
+      outfile: join(vendorTs, 'typescript.js'),
+    });
+    const libs = {};
+    for (const n of readdirSync(join(carpetaTs, 'lib'))) {
+      if (!/^lib\.(es\d+|dom|decorators)(\.\w+)*\.d\.ts$/.test(n) || n.includes('.full.')) continue;
+      libs[n] = readFileSync(join(carpetaTs, 'lib', n), 'utf8').replace(/\/\*[^]*?\*\//g, '');
+    }
+    writeFileSync(join(vendorTs, 'bibliotecas.json'), JSON.stringify(libs));
+    writeFileSync(marca, version);
+  }
+}
+
 if (process.argv.includes('--watch')) {
   let espera;
   watch(origen, { recursive: true }, () => {

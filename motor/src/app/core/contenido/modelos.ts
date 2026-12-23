@@ -20,6 +20,21 @@ export interface CursoResumen {
   logros?: string[];
 }
 
+/** Entrada de contenido/programas.json: varios cursos que se recomiendan en un orden. */
+export interface Programa {
+  id: string;
+  titulo: string;
+  descripcion: string;
+  /** Ids de curso, en orden. Cada uno se puede hacer también por separado. */
+  cursos: string[];
+  /** Por qué cada curso va en ese lugar, uno por curso. */
+  pasos: string[];
+  /** Lo que vas a poder hacer al terminar el programa. */
+  logros: string[];
+  /** Curso para seguir después. */
+  despues?: string;
+}
+
 /** contenido/<curso>/curso.json */
 export interface Curso extends CursoResumen {
   /** Versión de la herramienta que se enseña, ej. "Angular 22". */
@@ -84,11 +99,14 @@ export type Bloque = (
       archivo?: string;
       /**
        * Se puede ejecutar en el navegador. Con lenguaje "sql", contra PostgreSQL; con lenguaje "git",
-       * cada línea es un comando del laboratorio de Git ("@beto git push" lo corre otra persona).
+       * cada línea es un comando del laboratorio de Git ("@beto git push" lo corre otra persona); con
+       * "html", "css", "javascript" o "typescript", en un recuadro aislado con vista previa y consola.
        */
       ejecutable?: boolean;
       /** Solo Git: comandos que corren antes del ejemplo sin mostrarse (dejan el repositorio listo). */
       preparacion?: string;
+      /** Solo web: los otros archivos del ejemplo (ej. el HTML que acompaña a un CSS). */
+      acompanan?: Record<string, string>;
       /** El ejemplo muestra un error a propósito (el validador lo acepta). */
       conErrores?: boolean;
     }
@@ -227,13 +245,43 @@ export interface EjercicioGit extends EjercicioBase {
   solucion: string;
 }
 
+/**
+ * HTML, CSS, JavaScript o TypeScript que corren de verdad en un recuadro aislado (src/app/ejercicios/web).
+ * Se corrige por lo que hace la página, no por cómo está escrita.
+ */
+export interface EjercicioWeb extends EjercicioBase {
+  tipo: 'web';
+  /** Archivos con los que se empieza. El orden es el de las pestañas. */
+  archivos: Record<string, string>;
+  /** Solo los archivos que cambian. */
+  solucion: Record<string, string>;
+  /** Archivos que se ven pero no se editan. */
+  soloLectura?: string[];
+  comprobaciones: ComprobacionWeb[];
+}
+
+export interface ComprobacionWeb {
+  /**
+   * Expresión de JavaScript que tiene que dar verdadero dentro de la página. Ve las variables del
+   * programa y además: buscar, todos, css, caja, clic, cargar, enviar, tecla, esperar, salida y archivos.
+   */
+  prueba?: string;
+  /** TypeScript: renglón que se agrega al código. Tiene que compilar (o no, si falla es true). */
+  tipos?: string;
+  falla?: boolean;
+  /** Ancho de pantalla en el que se prueba (px). Por defecto, 900. */
+  ancho?: number;
+  mensaje: string;
+}
+
 export type Ejercicio =
   | EjercicioCompletar
   | EjercicioOrdenar
   | EjercicioProyecto
   | EjercicioTerminal
   | EjercicioSql
-  | EjercicioGit;
+  | EjercicioGit
+  | EjercicioWeb;
 
 export interface Verificacion {
   archivo: string;

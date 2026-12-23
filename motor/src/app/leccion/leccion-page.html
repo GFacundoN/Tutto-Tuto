@@ -165,6 +165,9 @@
                       @case ('git') {
                         <app-ejercicio-git [ejercicio]="ej" (resuelto)="alResolverEjercicio($event)" />
                       }
+                      @case ('web') {
+                        <app-ejercicio-web [ejercicio]="ej" (resuelto)="alResolverEjercicio($event)" />
+                      }
                       @case ('terminal') {
                         <app-terminal-simulada [ejercicio]="ej" (resuelto)="alResolverEjercicio($event)" />
                       }

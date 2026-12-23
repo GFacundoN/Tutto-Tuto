@@ -1,0 +1,187 @@
+:host {
+  display: block;
+  container-type: inline-size;
+  margin: 0 0 1em;
+}
+.laboratorio {
+  border-radius: var(--radio-chico);
+  overflow: hidden;
+  background: var(--codigo-fondo);
+  color: var(--codigo-tinta);
+}
+.codigo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cabecera,
+.barra-vista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 8px;
+  min-height: 44px;
+  padding: 4px 6px 4px 14px;
+  background: color-mix(in oklab, var(--codigo-fondo) 85%, white);
+  font: 0.85rem var(--fuente-codigo);
+}
+.pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-left: -8px;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 600 0.85rem var(--fuente-texto);
+  cursor: pointer;
+}
+.pestanas button {
+  padding-inline: 10px;
+  border-radius: 6px;
+  font: 0.85rem var(--fuente-codigo);
+  color: color-mix(in oklab, var(--codigo-tinta) 75%, transparent);
+}
+.pestanas button[aria-selected='true'] {
+  background: color-mix(in oklab, var(--codigo-fondo) 65%, white);
+  color: #fff;
+}
+button:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: -2px;
+}
+.acciones {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+.ejecutar {
+  background: #34d399;
+  color: #052e1c;
+}
+.ejecutar path {
+  fill: currentColor;
+}
+.ejecutar:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.secundario {
+  border: 1px solid currentColor;
+}
+.editor {
+  display: block;
+  flex: 1;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  resize: vertical;
+  background: transparent;
+  color: inherit;
+  font: 0.9rem/1.6 var(--fuente-codigo);
+  tab-size: 2;
+  white-space: pre;
+  overflow-x: auto;
+}
+.editor:read-only {
+  color: color-mix(in oklab, var(--codigo-tinta) 80%, transparent);
+}
+.editor:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: -2px;
+}
+.aviso-lectura {
+  margin: 0;
+  padding: 0 14px 10px;
+  font-size: 0.82rem;
+  color: color-mix(in oklab, var(--codigo-tinta) 70%, transparent);
+}
+
+/* La página de la práctica se ve siempre sobre blanco, como en un navegador recién abierto. */
+.vista {
+  min-width: 0;
+}
+.barra-vista {
+  font-family: var(--fuente-texto);
+}
+.anchos {
+  display: flex;
+  gap: 2px;
+}
+.anchos button {
+  padding-inline: 10px;
+  font-weight: 500;
+  color: color-mix(in oklab, var(--codigo-tinta) 75%, transparent);
+}
+.anchos button[aria-pressed='true'] {
+  background: color-mix(in oklab, var(--codigo-fondo) 65%, white);
+  color: #fff;
+}
+.hueco {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  color-scheme: light;
+}
+.hueco ::ng-deep iframe {
+  display: block;
+  margin-inline: auto;
+  border: 0;
+  background: #fff;
+  transform-origin: 0 0;
+}
+.solo-consola .hueco {
+  position: absolute;
+  width: 600px;
+  height: 300px;
+  left: -5000px;
+}
+
+.consola:not(:empty) {
+  max-height: 320px;
+  overflow: auto;
+  padding: 4px 14px 12px;
+  border-top: 1px dashed color-mix(in oklab, var(--codigo-tinta) 30%, transparent);
+  font: 0.85rem/1.5 var(--fuente-codigo);
+}
+.consola p {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.nota {
+  color: color-mix(in oklab, var(--codigo-tinta) 70%, transparent);
+}
+.error {
+  color: #fca5a5;
+}
+.aviso {
+  color: #fcd34d;
+}
+
+/* Con lugar, el código y la página van uno al lado del otro. */
+@container (min-width: 760px) {
+  .con-pagina {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .con-pagina .vista {
+    display: flex;
+    flex-direction: column;
+  }
+  .con-pagina .hueco {
+    flex: 1 0 auto;
+  }
+  .con-pagina .consola {
+    grid-column: 1 / -1;
+  }
+}

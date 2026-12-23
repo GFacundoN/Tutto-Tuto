@@ -4,6 +4,7 @@ import { Bloque } from '../../core/contenido/modelos';
 import { TextoMdPipe } from '../texto-md.pipe';
 import { CodigoCopiable } from '../codigo-copiable/codigo-copiable';
 import { LaboratorioGit } from '../../ejercicios/git/laboratorio-git';
+import { LaboratorioWeb } from '../../ejercicios/web/laboratorio-web';
 import { ConsolaSql } from '../../ejercicios/sql/consola-sql';
 
 const TITULO_NOTA: Record<string, string> = {
@@ -13,10 +14,18 @@ const TITULO_NOTA: Record<string, string> = {
   dato: 'Para tener en cuenta',
 };
 
+/** Lenguajes que corren en el laboratorio web y el nombre de archivo que llevan si el bloque no dice otro. */
+const ARCHIVO_WEB: Record<string, string> = {
+  html: 'index.html',
+  css: 'estilos.css',
+  javascript: 'app.js',
+  typescript: 'app.ts',
+};
+
 /** Dibuja una lista de bloques de contenido (texto, código, notas, listas, comandos). */
 @Component({
   selector: 'app-bloques',
-  imports: [TextoMdPipe, CodigoCopiable, ConsolaSql, LaboratorioGit],
+  imports: [TextoMdPipe, CodigoCopiable, ConsolaSql, LaboratorioGit, LaboratorioWeb],
   templateUrl: './bloques.html',
   styleUrl: './bloques.css',
 })
@@ -31,6 +40,15 @@ export class Bloques {
     ...TITULO_NOTA,
     comparacion: this.curso.datos()?.tituloComparacion ?? TITULO_NOTA['comparacion'],
   }));
+
+  /** Ejemplos de HTML, CSS, JavaScript y TypeScript: el archivo del bloque más los que lo acompañan. */
+  protected readonly web = computed(() =>
+    this.bloques().map((b) => {
+      if (b.tipo !== 'codigo' || !b.ejecutable || !(b.lenguaje in ARCHIVO_WEB)) return null;
+      const nombre = b.archivo ?? ARCHIVO_WEB[b.lenguaje];
+      return { nombre, archivos: { [nombre]: b.codigo, ...b.acompanan } };
+    }),
+  );
 
   /**
    * Para cada bloque, el código ejecutable que vino antes: un ejemplo puede usar la tabla que creó el

@@ -6,6 +6,7 @@
 // Usa la misma lógica de corrección que la app (src/app/ejercicios/validacion.ts).
 //   npm run validar-contenido
 import { build } from 'esbuild';
+import { correrEnNavegador } from './navegador.mjs';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -41,6 +42,10 @@ async function abrirPostgres() {
 }
 /** Revisiones de SQL pendientes: se corren al final, todas en la misma base (se reinicia entre cada una). */
 const revisionesSql = [];
+
+/** Ejemplos y ejercicios de HTML, CSS, JavaScript y TypeScript: se corren todos juntos en un navegador. */
+const revisionesWeb = [];
+const ARCHIVO_WEB = { html: 'index.html', css: 'estilos.css', javascript: 'app.js', typescript: 'app.ts' };
 
 const errores = [];
 const avisos = [];
@@ -171,6 +176,12 @@ function validarEjercicio(donde, ej, plantilla) {
     if (!corregirGit(preparar(ej.preparacion), ej).length) error(donde, 'el punto de partida ya aprueba el ejercicio');
     revisarGit(`${donde} (preparación)`, ej.preparacion ?? '');
     revisarGit(`${donde} (solución)`, ej.solucion, ej.preparacion);
+  } else if (ej.tipo === 'web') {
+    if (!ej.comprobaciones?.length) return error(donde, 'ejercicio web sin comprobaciones');
+    for (const n of Object.keys(ej.solucion)) if (!(n in ej.archivos)) error(donde, `la solución cambia ${n}, que no está en el ejercicio`);
+    for (const c of ej.comprobaciones) if (!!c.prueba === !!c.tipos) error(donde, `la comprobación "${c.mensaje}" necesita prueba o tipos`);
+    revisionesWeb.push({ donde, espera: 'aprueba', tarea: { ejercicio: ej, escrito: { ...ej.archivos, ...ej.solucion } } });
+    revisionesWeb.push({ donde, espera: 'no aprueba', tarea: { ejercicio: ej, escrito: ej.archivos } });
   } else if (ej.tipo === 'terminal') {
     // Cada solución tiene que aprobar su propio paso, y un paso no puede resolverse con el comando de otro
     // (si dos pasos aceptan lo mismo se avisa: puede ser a propósito, como repetir docker ps).
@@ -215,7 +226,16 @@ function validarLeccion(cursoId, id, plantilla, versiones) {
   if (PROYECTOS[cursoId]) validarContraProyecto(donde, l.explicacion, leerCarpetaDeCodigo(PROYECTOS[cursoId]));
   validarQuiz(donde, l.quiz);
   validarEjercicio(donde, l.ejercicio, plantilla);
-  const ejecutables = l.explicacion.filter((b) => b.tipo === 'codigo' && b.ejecutable && b.lenguaje !== 'git');
+  const ejecutables = l.explicacion.filter((b) => b.tipo === 'codigo' && b.ejecutable && b.lenguaje === 'sql');
+  l.explicacion
+    .filter((b) => b.tipo === 'codigo' && b.ejecutable && b.lenguaje in ARCHIVO_WEB)
+    .forEach((b, i) =>
+      revisionesWeb.push({
+        donde: `${donde} ejemplo ${i + 1}`,
+        espera: b.conErrores ? 'falla' : 'corre',
+        tarea: { archivos: { [b.archivo ?? ARCHIVO_WEB[b.lenguaje]]: b.codigo, ...b.acompanan } },
+      }),
+    );
   let previo = '';
   l.explicacion
     .filter((b) => b.ejecutable && b.lenguaje === 'git')
@@ -325,6 +345,31 @@ if (revisionesSql.length) {
     }
   }
   console.log(`SQL: ${revisionesSql.length} revisiones corridas en PostgreSQL`);
+}
+
+// ---- Web: cada ejemplo corre sin errores (salvo los marcados conErrores), y cada ejercicio aprueba con
+// su solución y NO aprueba como viene. ----
+if (revisionesWeb.length) {
+  const corrida = await correrEnNavegador(revisionesWeb.map((r) => r.tarea));
+  if (!corrida) {
+    const falta = 'no encontré Chrome ni Edge para correr los ejercicios web (poné la ruta en la variable NAVEGADOR)';
+    if (process.env.CI) error('web', falta);
+    else avisos.push(falta);
+  } else {
+    corrida.faltan.forEach((url) => error('web', `un ejemplo pide un archivo que no existe: ${url}`));
+    revisionesWeb.forEach(({ donde, espera }, i) => {
+      const { mal, fallas } = corrida.resultados[i];
+      if (espera === 'aprueba') mal.forEach((m) => error(donde, `la solución no aprueba: "${m}"`));
+      if (espera === 'no aprueba' && !mal.length) error(donde, 'el punto de partida ya aprueba el ejercicio');
+      if (espera === 'corre') fallas.forEach((f) => error(donde, `falla: ${f}`));
+      if (espera === 'falla' && !fallas.length) error(donde, 'está marcado conErrores pero no falla');
+    });
+    // Con --salidas se ve lo que escribe cada ejemplo en la consola, para revisarlo a mano.
+    if (process.argv.includes('--salidas')) {
+      revisionesWeb.forEach(({ donde }, i) => corrida.resultados[i].consola?.length && console.log(`-- ${donde}\n${corrida.resultados[i].consola.join('\n')}`));
+    }
+    console.log(`Web: ${revisionesWeb.length} revisiones corridas en el navegador`);
+  }
 }
 
 avisos.forEach((a) => console.warn('AVISO  ' + a));

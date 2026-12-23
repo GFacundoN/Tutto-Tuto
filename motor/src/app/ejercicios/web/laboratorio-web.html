@@ -1,0 +1,83 @@
+<div class="laboratorio" [class.con-pagina]="hayPagina()">
+  <div class="codigo">
+    <div class="cabecera">
+      @if (nombres().length > 1) {
+        <div class="pestanas" role="tablist" aria-label="Archivos" (keydown)="moverPestana($event)">
+          @for (n of nombres(); track n) {
+            <button
+              type="button"
+              role="tab"
+              [attr.aria-selected]="n === actual()"
+              [tabindex]="n === actual() ? 0 : -1"
+              (click)="actual.set(n)"
+            >{{ n }}</button>
+          }
+        </div>
+      } @else {
+        <span class="nombre">{{ actual() }}</span>
+      }
+      <span class="acciones no-imprimir">
+        @if (editado()) {
+          <button type="button" class="secundario" (click)="restaurar()">Volver al original</button>
+        }
+        @if (hayPrograma()) {
+          <button type="button" class="ejecutar" (click)="ejecutar()" [disabled]="ejecutando()">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 3l9 5-9 5z" /></svg>
+            {{ ejecutando() ? 'Ejecutando…' : 'Ejecutar' }}
+          </button>
+        }
+      </span>
+    </div>
+    <textarea
+      class="editor"
+      [value]="archivos()[actual()]"
+      [readOnly]="soloLectura().includes(actual())"
+      (input)="escribir($any($event.target).value)"
+      (keydown)="alTeclear($event)"
+      [rows]="lineas(archivos()[actual()])"
+      [attr.aria-label]="'Código de ' + actual() + (soloLectura().includes(actual()) ? ', solo lectura' : '. Tab escribe una sangría: para salir, Escape y después Tab.')"
+      wrap="off"
+      spellcheck="false"
+      autocapitalize="off"
+      autocomplete="off"
+    ></textarea>
+    @if (soloLectura().includes(actual())) {
+      <p class="aviso-lectura">Este archivo es solo para mirar.</p>
+    }
+  </div>
+
+  <div class="vista" [class.solo-consola]="!hayPagina()">
+    @if (hayPagina()) {
+      <div class="barra-vista no-imprimir">
+        <span>Vista previa</span>
+        <span class="anchos" role="group" aria-label="Ancho de la pantalla">
+          @for (a of anchos; track a.px) {
+            <button type="button" [attr.aria-pressed]="ancho() === a.px" (click)="elegirAncho(a.px)">{{ a.nombre }}</button>
+          }
+        </span>
+      </div>
+    }
+    <!-- Acá se agrega el iframe. Sin página queda escondido, pero el programa corre igual. -->
+    <div class="hueco" #hueco [style.height.px]="hayPagina() ? alto() * escala() : null"></div>
+  </div>
+
+  <!-- aria-live: el lector de pantalla avisa cuando aparece el resultado. -->
+  <div class="consola" aria-live="polite">
+    @if (ejecutando() && !corrio()) {
+      <p class="nota">La primera vez se descarga TypeScript (unos segundos)…</p>
+    }
+    @for (e of errores(); track $index) {
+      <p class="error"><strong>{{ e.archivo }}, línea {{ e.linea }}:</strong> {{ e.mensaje }}</p>
+    }
+    @if (errores().length && consola().length) {
+      <p class="nota">Aunque haya errores de tipos, el JavaScript se genera y corre:</p>
+    }
+    @for (l of consola(); track $index) {
+      <p [class]="l.nivel">{{ l.texto }}</p>
+    } @empty {
+      @if (corrio() && hayPrograma() && !hayPagina() && !ejecutando() && !errores().length) {
+        <p class="nota">Corrió sin errores y no escribió nada en la consola.</p>
+      }
+    }
+  </div>
+</div>

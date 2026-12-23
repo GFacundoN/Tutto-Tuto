@@ -1,4 +1,5 @@
 import { Component, inject, input, model, OnInit, signal } from '@angular/core';
+import { alTeclearEnEditor } from '../editor';
 import { BaseDeDatos } from './base-de-datos';
 import { ResultadoSentencia } from './sql';
 
@@ -47,27 +48,8 @@ export class ConsolaSql implements OnInit {
     this.resultados.set(null);
   }
 
-  /** Tab inserta dos espacios en vez de salir del editor (Shift+Tab, o Esc y después Tab, sí sale). */
   protected alTeclear(evento: KeyboardEvent): void {
-    const area = evento.target as HTMLTextAreaElement;
-    if (evento.key === 'Escape') {
-      area.dataset['salir'] = '1';
-      return;
-    }
-    if (evento.key === 'Enter' && (evento.ctrlKey || evento.metaKey)) {
-      evento.preventDefault();
-      this.ejecutar();
-      return;
-    }
-    if (evento.key !== 'Tab' || evento.shiftKey || area.dataset['salir']) {
-      delete area.dataset['salir'];
-      return;
-    }
-    evento.preventDefault();
-    const { selectionStart: a, selectionEnd: b, value } = area;
-    area.value = value.slice(0, a) + '  ' + value.slice(b);
-    area.selectionStart = area.selectionEnd = a + 2;
-    this.codigo.set(area.value);
+    alTeclearEnEditor(evento, (texto) => this.codigo.set(texto), () => this.ejecutar());
   }
 
   protected lineas(texto: string): number {
