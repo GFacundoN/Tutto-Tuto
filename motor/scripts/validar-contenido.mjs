@@ -264,6 +264,15 @@ function validarLeccion(cursoId, id, plantilla, versiones) {
 }
 
 const indice = leerJson(join(raiz, 'cursos.json')) ?? [];
+
+for (const p of leerJson(join(raiz, 'programas.json')) ?? []) {
+  const donde = `programa ${p.id}`;
+  for (const id of [...p.cursos, ...(p.despues ? [p.despues] : [])]) {
+    if (!indice.some((c) => c.id === id && c.estado === 'disponible')) error(donde, `el curso "${id}" no está disponible en cursos.json`);
+  }
+  if (p.pasos?.length !== p.cursos.length) error(donde, 'hace falta un paso por cada curso');
+  if (!p.titulo || !p.descripcion || !p.logros?.length) error(donde, 'falta título, descripción o logros');
+}
 const basesSql = new Map();
 for (const { id: cursoId, logo, estado } of indice) {
   if (logo && !existsSync(join(raiz, logo))) error(cursoId, `el logo "${logo}" no existe en contenido/`);

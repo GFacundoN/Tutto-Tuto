@@ -1,0 +1,106 @@
+:host {
+  display: block;
+  padding-top: 56px;
+}
+.portada {
+  margin-bottom: 72px;
+}
+.portada h1 {
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin: 0 0 16px;
+}
+.bajada {
+  font-size: 1.15rem;
+  max-width: 58ch;
+}
+.bajada,
+.meta,
+.pasos p {
+  color: var(--tinta-suave);
+}
+.avance {
+  display: grid;
+  gap: 6px;
+  margin-top: 24px;
+  max-width: 360px;
+  font-size: 0.93rem;
+}
+.avance progress {
+  width: 100%;
+}
+.cuerpo {
+  display: grid;
+  gap: 40px 80px;
+  margin-bottom: 64px;
+}
+@media (min-width: 960px) {
+  .cuerpo {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .cierre {
+    position: sticky;
+    top: 110px;
+  }
+}
+.pasos {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+}
+.pasos li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 24px;
+  padding-bottom: 40px;
+}
+/* La línea que une un curso con el siguiente. */
+.pasos li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 52px;
+  bottom: 12px;
+  width: 2px;
+  background: var(--borde);
+}
+.pasos li.terminado::before {
+  background: var(--exito);
+}
+.pasos img {
+  object-fit: contain;
+}
+.pasos h3 {
+  margin: 4px 0 6px;
+  font-size: 1.35rem;
+}
+.pasos h3 a {
+  text-decoration: none;
+}
+/* El enlace se estira sobre todo el paso. */
+.pasos h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.pasos li:hover h3 a {
+  text-decoration: underline;
+}
+.pasos p {
+  margin: 0 0 6px;
+  max-width: 56ch;
+}
+.pasos .datos {
+  font-size: 0.9rem;
+}
+.datos strong {
+  margin-left: 10px;
+  color: var(--tinta);
+  font-weight: 600;
+}
+.cierre li {
+  margin-bottom: 8px;
+}

@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { CursoActual } from '../core/curso-actual';
 import { estaDesbloqueada, fechaLocal } from '../core/progreso/calculos';
 import { Progreso } from '../core/progreso/progreso';
+import { Programas } from '../core/contenido/programas';
 import { TitulosLecciones } from '../core/contenido/titulos-lecciones';
 
 type EstadoEstacion = 'completa' | 'actual' | 'disponible' | 'bloqueada';
@@ -19,6 +20,9 @@ export class MapaPage {
   protected readonly cursoActual = inject(CursoActual);
   protected readonly progreso = inject(Progreso);
   private readonly titulos = inject(TitulosLecciones);
+
+  private readonly programas = inject(Programas);
+  protected readonly lugar = computed(() => this.programas.lugarDe(this.cursoId()));
 
   protected readonly curso = this.cursoActual.datos;
   protected readonly version = this.cursoActual.version;

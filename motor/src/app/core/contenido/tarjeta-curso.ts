@@ -1,5 +1,5 @@
-import { claveDe, leer } from '../core/almacenamiento';
-import { Curso, CursoResumen } from '../core/contenido/modelos';
+import { claveDe, leer } from '../almacenamiento';
+import { Curso, CursoResumen } from './modelos';
 
 /** Lo que el home sabe de cada curso: el índice más lo calculado de su curso.json y tu progreso. */
 export interface TarjetaCurso {

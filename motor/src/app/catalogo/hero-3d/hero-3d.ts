@@ -1,6 +1,6 @@
 import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, input, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { TarjetaCurso } from '../tarjeta-curso';
+import { TarjetaCurso } from '../../core/contenido/tarjeta-curso';
 import type { EscenaHero, Paleta } from './escena';
 
 /**

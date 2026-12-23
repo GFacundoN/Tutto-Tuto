@@ -5,6 +5,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter } from 'rxjs';
 import { claveDe, leer } from './core/almacenamiento';
 import { CursoResumen } from './core/contenido/modelos';
+import { Programas } from './core/contenido/programas';
 import { Cuenta } from './core/cuenta/cuenta';
 import { CursoActual } from './core/curso-actual';
 import { Progreso } from './core/progreso/progreso';
@@ -29,6 +30,7 @@ export class App {
   protected readonly cursoActual = inject(CursoActual);
   protected readonly progreso = inject(Progreso);
   protected readonly cuenta = inject(Cuenta);
+  protected readonly programas = inject(Programas).lista;
   private readonly router = inject(Router);
 
   // "protected": el template puede leerlo, pero no queda expuesto como API pública de la clase.

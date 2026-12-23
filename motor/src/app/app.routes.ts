@@ -21,6 +21,12 @@ export const routes: Routes = [
     loadComponent: () => import('./laboratorio/laboratorio-page').then((m) => m.LaboratorioPage),
   },
   {
+    // Va antes que :cursoId: el router usa la primera ruta que coincide.
+    path: 'programa/:programaId',
+    title: 'Programa',
+    loadComponent: () => import('./programa/programa-page').then((m) => m.ProgramaPage),
+  },
+  {
     // :cursoId es un parámetro: /angular, /docker, etc.
     path: ':cursoId',
     // Este guard no bloquea nada: registra qué curso se está viendo para que el resto

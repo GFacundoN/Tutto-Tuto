@@ -5,6 +5,12 @@
         <p class="dato">Curso · {{ curso.versionHerramienta }} · Recorrido «{{ version.titulo }}»</p>
         <h1>{{ curso.titulo }}</h1>
         <p class="bajada">{{ curso.descripcion }}</p>
+        @if (lugar(); as l) {
+          <p>
+            Es el curso {{ l.numero }} de {{ l.programa.cursos.length }} del programa
+            <a [routerLink]="['/programa', l.programa.id]">{{ l.programa.titulo }}</a>.
+          </p>
+        }
 
         <ul class="meta" aria-label="Datos del curso">
           <li><strong>{{ niveles().length }}</strong> módulos</li>
@@ -29,6 +35,9 @@
             </a>
           } @else {
             <a class="boton boton-principal" [routerLink]="['/', cursoId(), 'proyecto']">Ir al proyecto final</a>
+            @if (lugar()?.siguiente; as s) {
+              <a class="boton boton-secundario" [routerLink]="['/', s.id]">Seguir con {{ s.titulo }}</a>
+            }
           }
         </div>
       </header>

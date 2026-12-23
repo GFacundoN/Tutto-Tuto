@@ -1,15 +1,14 @@
-import { HttpClient } from '@angular/common/http';
 import { Component, computed, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { catchError, forkJoin, map, of, switchMap } from 'rxjs';
-import { Curso, CursoResumen } from '../core/contenido/modelos';
+import { Catalogo } from '../core/contenido/catalogo';
+import { Programas } from '../core/contenido/programas';
+import { TarjetaCurso } from '../core/contenido/tarjeta-curso';
 import { CursoActual } from '../core/curso-actual';
 import { IlustracionHero } from '../shared/ilustraciones/ilustracion-hero';
 import { Hero3d } from './hero-3d/hero-3d';
 import { PanelesModulos } from './paneles-modulos/paneles-modulos';
 import { RecorridoLeccion } from './recorrido-leccion/recorrido-leccion';
-import { armarTarjeta } from './tarjeta-curso';
 
 /**
  * Home: todos los cursos de contenido/cursos.json.
@@ -23,33 +22,19 @@ import { armarTarjeta } from './tarjeta-curso';
   styleUrl: './catalogo-page.css',
 })
 export class CatalogoPage {
-  private readonly http = inject(HttpClient);
+  private readonly catalogo = inject(Catalogo);
 
-  // rxResource con un solo Observable: lee el índice y después (switchMap) pide todos los
-  // curso.json en paralelo (forkJoin). Si un curso falla, se muestra igual con lo del índice.
-  protected readonly cursos = rxResource({
-    stream: () =>
-      this.http.get<CursoResumen[]>('contenido/cursos.json').pipe(
-        switchMap((resumenes) =>
-          resumenes.length
-            ? forkJoin(
-                resumenes.map((resumen) =>
-                  resumen.estado === 'proximamente'
-                    ? of(armarTarjeta(resumen, null))
-                    : this.http.get<Curso>(`contenido/${resumen.id}/curso.json`).pipe(
-                        map((curso) => armarTarjeta(resumen, curso)),
-                        catchError(() => of(armarTarjeta(resumen, null))),
-                      ),
-                ),
-              )
-            : of([]),
-        ),
-      ),
-  });
+  // rxResource: convierte un Observable en un signal con value(), isLoading() y error().
+  protected readonly cursos = rxResource({ stream: () => this.catalogo.tarjetas() });
+  protected readonly programas = inject(Programas).lista;
 
   protected readonly lista = computed(() => (this.cursos.hasValue() ? this.cursos.value() : []));
   protected readonly disponibles = computed(() => this.lista().filter((c) => c.disponible).length);
   protected readonly totalLecciones = computed(() => this.lista().reduce((t, c) => t + c.lecciones, 0));
+
+  protected tarjetasDe(ids: string[]): TarjetaCurso[] {
+    return ids.flatMap((id) => this.lista().find((c) => c.resumen.id === id) ?? []);
+  }
 
   protected irACursos(): void {
     const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;

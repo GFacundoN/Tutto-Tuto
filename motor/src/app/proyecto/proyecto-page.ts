@@ -1,5 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Programas } from '../core/contenido/programas';
 import { CursoActual } from '../core/curso-actual';
 import { Progreso } from '../core/progreso/progreso';
 import { Bloques } from '../shared/bloques/bloques';
@@ -15,6 +16,9 @@ export class ProyectoPage {
   readonly cursoId = input.required<string>();
   protected readonly cursoActual = inject(CursoActual);
   protected readonly progreso = inject(Progreso);
+
+  private readonly programas = inject(Programas);
+  protected readonly lugar = computed(() => this.programas.lugarDe(this.cursoId()));
 
   protected readonly proyecto = computed(() => this.cursoActual.datos()?.proyectoFinal);
 

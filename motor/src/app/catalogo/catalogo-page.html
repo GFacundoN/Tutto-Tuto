@@ -23,6 +23,29 @@
     }
   </section>
 
+  @if (lista().length) {
+    @for (p of programas(); track p.id) {
+      <section class="programa" [attr.aria-labelledby]="'programa-' + p.id">
+        <div>
+          <h2 [id]="'programa-' + p.id">{{ p.titulo }}</h2>
+          <p>{{ p.descripcion }}</p>
+          <a class="boton boton-principal" [routerLink]="['/programa', p.id]">Ver el programa</a>
+        </div>
+        <ol>
+          @for (c of tarjetasDe(p.cursos); track c.resumen.id) {
+            <li>
+              <a [routerLink]="['/', c.resumen.id]">
+                <img [src]="'contenido/' + c.resumen.logo" alt="" width="44" height="44" />
+                <strong>{{ c.resumen.titulo }}</strong>
+                <small>{{ c.completadas ? c.completadas + ' de ' + c.lecciones : c.lecciones }} lecciones</small>
+              </a>
+            </li>
+          }
+        </ol>
+      </section>
+    }
+  }
+
   <!--
     Cursos en el mismo formato que las secciones del portfolio: el título a la izquierda y la lista a la
     derecha, separada por líneas finas. Sin colores de marca: solo el logo oficial de cada curso.
@@ -30,7 +53,7 @@
   <section id="seccion-cursos" class="seccion-cursos" aria-labelledby="titulo-cursos">
     <div class="cursos-intro">
       <h2 id="titulo-cursos">Cursos</h2>
-      <p>Uno por cada herramienta que se usa en un equipo. Elegí uno y empezá: no hace falta registrarse.</p>
+      <p>Cada uno se puede hacer por separado y en cualquier orden. Elegí uno y empezá: no hace falta registrarse.</p>
     </div>
 
     @if (cursos.error()) {
@@ -104,15 +127,15 @@
     <section id="seccion-areas" class="modulos" aria-labelledby="titulo-areas">
       <div class="titular">
         <h2 id="titulo-areas">
-          Un curso por herramienta.<br />
-          <span class="atenuado">Todo lo que usás en el trabajo</span>
+          De la primera página<br />
+          <span class="atenuado">al trabajo en equipo</span>
         </h2>
         <p class="titular-desc">
           Frontend, backend, datos, infraestructura y trabajo en equipo: cada curso cubre una parte del stack de un
           proyecto real, en lecciones cortas que se corrigen solas. Pasá por cada tarjeta para ver qué vas a poder hacer.
         </p>
       </div>
-      <app-paneles-modulos [cursos]="lista()" />
+      <app-paneles-modulos [cursos]="lista()" [programas]="programas()" />
     </section>
   }
 

@@ -68,6 +68,15 @@ escribir('', {
   descripcion: `Aprendé ${cursos.map((c) => c.titulo).join(', ')} en lecciones de 10 minutos: explicación corta, video, ejercicio que se corrige solo y quiz. En español y sin registrarte.`,
   cuerpo: `<ul>${cursos.map((c) => enlace(c.id, c.titulo)).join('')}</ul>`,
 });
+for (const p of leer('programas.json')) {
+  const propia = `compartir/${p.id}.png`;
+  escribir(`programa/${p.id}`, {
+    titulo: `${p.titulo}: programa interactivo y gratis | Tutto-Tuto`,
+    descripcion: p.descripcion,
+    imagen: existsSync(join(salida, propia)) ? propia : undefined,
+    cuerpo: `<ol>${p.cursos.map((id) => enlace(id, cursos.find((c) => c.id === id).titulo)).join('')}</ol>`,
+  });
+}
 escribir('laboratorio', {
   titulo: 'Laboratorio de Git: probá comandos y mirá el historial en vivo',
   descripcion:

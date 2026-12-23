@@ -1,0 +1,21 @@
+[
+  {
+    "id": "desarrollo-web",
+    "titulo": "Desarrollo web desde cero",
+    "descripcion": "Cuatro cursos en orden, de tu primera página a una aplicación con tipos. No hace falta saber nada antes, y todo se practica en el navegador.",
+    "cursos": ["html", "css", "javascript", "typescript"],
+    "pasos": [
+      "La estructura: qué es cada cosa en una página. Todo lo demás se apoya acá.",
+      "El aspecto. Tomás la página que armaste en HTML y la vestís para cualquier pantalla.",
+      "El comportamiento. La misma página ahora responde, guarda y trae datos.",
+      "Los tipos. Pasás tu JavaScript a TypeScript y los errores aparecen antes de ejecutar."
+    ],
+    "logros": [
+      "Un sitio completo, accesible y que se ve bien en el celular",
+      "Una aplicación que pide datos, los muestra y maneja lo que falla",
+      "El oficio de leer y escribir TypeScript como en un proyecto de trabajo",
+      "Un mismo proyecto que creció en los cuatro cursos, para mostrar"
+    ],
+    "despues": "angular"
+  }
+]

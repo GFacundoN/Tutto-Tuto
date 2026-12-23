@@ -1,0 +1,78 @@
+<div class="contenedor">
+  @if (programa(); as programa) {
+    <header class="portada">
+      <h1>{{ programa.titulo }}</h1>
+      <p class="bajada">{{ programa.descripcion }}</p>
+      <p class="meta">
+        {{ programa.cursos.length }} cursos y {{ lecciones() }} lecciones. Gratis y sin registrarte.
+      </p>
+      @if (actual(); as actual) {
+        <a class="boton boton-principal" [routerLink]="['/', actual.resumen.id]">
+          {{ hechas() ? 'Seguir con' : 'Empezar por' }} {{ actual.resumen.titulo }}
+        </a>
+      }
+      @if (hechas()) {
+        <div class="avance">
+          <progress
+            [value]="hechas()"
+            [max]="lecciones()"
+            aria-label="Tu avance en el programa"
+          ></progress>
+          <span>Hiciste {{ hechas() }} de {{ lecciones() }} lecciones</span>
+        </div>
+      }
+    </header>
+
+    <div class="cuerpo">
+      <section aria-labelledby="titulo-orden">
+        <h2 id="titulo-orden">El orden</h2>
+        <p class="tinta-suave">
+          Cada curso usa lo del anterior. Si ya sabés alguno, salteálo: ninguno está bloqueado.
+        </p>
+        <ol class="pasos">
+          @for (c of cursos(); track c.resumen.id; let i = $index) {
+            <li [class.terminado]="c.lecciones > 0 && c.completadas === c.lecciones">
+              <img [src]="'contenido/' + c.resumen.logo" alt="" width="40" height="40" />
+              <div>
+                <h3>
+                  <a [routerLink]="['/', c.resumen.id]">{{ i + 1 }}. {{ c.resumen.titulo }}</a>
+                </h3>
+                <p>{{ programa.pasos[i] }}</p>
+                <p class="datos">
+                  {{ c.lecciones }} lecciones
+                  @if (c.lecciones > 0 && c.completadas === c.lecciones) {
+                    <strong>Terminado</strong>
+                  } @else if (c.completadas) {
+                    <strong>Hiciste {{ c.completadas }}</strong>
+                  }
+                </p>
+              </div>
+            </li>
+          }
+        </ol>
+      </section>
+
+      <section class="cierre" aria-labelledby="titulo-logros">
+        <h2 id="titulo-logros">Lo que te llevás</h2>
+        <ul>
+          @for (l of programa.logros; track l) {
+            <li>{{ l }}</li>
+          }
+        </ul>
+        @if (despues(); as d) {
+          <p>
+            ¿Y después? Con esto ya podés entrar al curso de
+            <a [routerLink]="['/', d.resumen.id]">{{ d.resumen.titulo }}</a>.
+          </p>
+        }
+      </section>
+    </div>
+  } @else if (programas.cargando()) {
+    <div class="esqueleto" role="status" aria-label="Cargando">
+      <span class="alto"></span><span></span><span class="bloque"></span>
+    </div>
+  } @else {
+    <h1>No encontré este programa</h1>
+    <a class="boton boton-principal" routerLink="/">Ver los cursos</a>
+  }
+</div>

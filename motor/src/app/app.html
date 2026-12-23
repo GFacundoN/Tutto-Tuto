@@ -42,6 +42,16 @@
         </ul>
       </div>
       <div class="menu-extra">
+        <h2>Programas</h2>
+        <ul>
+          @for (p of programas(); track p.id) {
+            <li>
+              <a class="opcion" [routerLink]="['/programa', p.id]">
+                <span><strong>{{ p.titulo }}</strong><small>{{ p.cursos.length }} cursos en orden</small></span>
+              </a>
+            </li>
+          }
+        </ul>
         <h2>Para probar</h2>
         <ul>
           <li>
@@ -172,6 +182,9 @@
       <h2>Explorar</h2>
       <ul>
         <li><button type="button" (click)="irASeccion('seccion-cursos')">Todos los cursos</button></li>
+        @for (p of programas(); track p.id) {
+          <li><a [routerLink]="['/programa', p.id]">{{ p.titulo }}</a></li>
+        }
         <li><a routerLink="/laboratorio">Laboratorio de Git</a></li>
         <li><button type="button" (click)="irASeccion('seccion-areas')">Áreas</button></li>
         <li><button type="button" (click)="irASeccion('seccion-como')">Cómo es cada lección</button></li>

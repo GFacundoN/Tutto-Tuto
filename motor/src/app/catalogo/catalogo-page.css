@@ -328,3 +328,61 @@ progress::-moz-progress-bar {
   margin: 0;
   padding-top: 8px;
 }
+
+/* Programa: varios cursos en orden. */
+.programa {
+  display: grid;
+  gap: 32px;
+  margin-bottom: 80px;
+  padding: clamp(24px, 4vw, 40px);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: radial-gradient(36rem 20rem at 100% 0%, var(--luz-1), transparent 70%), var(--superficie);
+}
+.programa h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+}
+.programa p {
+  margin: 0 0 20px;
+  max-width: 48ch;
+  color: var(--tinta-suave);
+}
+.programa ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-self: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.programa li a {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 16px 4px;
+  border-radius: var(--radio-chico);
+  text-align: center;
+  text-decoration: none;
+}
+.programa li a:hover {
+  background: color-mix(in oklab, var(--tinta) 5%, transparent);
+}
+.programa li img {
+  margin-bottom: 6px;
+  object-fit: contain;
+}
+.programa small {
+  color: var(--tinta-suave);
+}
+@media (min-width: 560px) {
+  .programa ol {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 960px) {
+  .programa {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+}

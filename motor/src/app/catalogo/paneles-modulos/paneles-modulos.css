@@ -100,7 +100,8 @@
 }
 .area {
   margin: 0;
-  font: 500 0.78rem var(--fuente-codigo);
+  font-size: 0.82rem;
+  font-weight: 500;
   color: var(--tinta-suave);
 }
 .titulo {
@@ -214,10 +215,10 @@ a.ir:hover {
 
 /*
   Desktop: alturas escalonadas alineadas abajo (2ª al 50%, 4ª al 75%).
-  La activa crece en ancho (flex-grow 2.9) y en alto (100%) en 0,35 s, cambia al color
+  La activa crece en ancho (flex-grow 3.6) y en alto (100%) en 0,35 s, cambia al color
   de marca con su arte, y el detalle aparece recién cuando terminó de crecer.
 */
-@media (min-width: 1025px) {
+@media (min-width: 1200px) {
   .controles,
   .puntos {
     display: none;
@@ -225,9 +226,10 @@ a.ir:hover {
   .pista {
     align-items: flex-end;
     gap: 8px;
-    height: 540px;
+    height: 612px;
   }
   .panel {
+    padding: 28px 18px;
     flex: 1 1 0;
     height: 100%;
     transition:
@@ -236,6 +238,9 @@ a.ir:hover {
       background-color 0.35s var(--curva),
       color 0.35s var(--curva);
   }
+  .titulo {
+    font-size: 1.05rem;
+  }
   .panel:nth-child(2):not(.activo) {
     height: 50%;
   }
@@ -243,7 +248,7 @@ a.ir:hover {
     height: 75%;
   }
   .panel.activo {
-    flex-grow: 2.9;
+    flex-grow: 3.6;
     background-color: var(--panel-activo);
     border-color: color-mix(in oklab, var(--marca, var(--panel-foco)) 60%, var(--borde));
     color: var(--panel-tinta-activa);
@@ -284,7 +289,7 @@ a.ir:hover {
 }
 
 /* Celular y tablet: carrusel; todas las tarjetas abiertas y con el color de marca. */
-@media (max-width: 1024px) {
+@media (max-width: 1199px) {
   .pista {
     overflow-x: auto;
     scroll-snap-type: x mandatory;

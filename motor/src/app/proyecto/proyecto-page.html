@@ -32,6 +32,9 @@
         <p class="listo" role="status">
           Terminaste el proyecto. Ahora intentá explicarle a alguien cada parte en voz alta: si podés, lo aprendiste.
         </p>
+        @if (lugar()?.siguiente; as s) {
+          <a class="boton boton-principal" [routerLink]="['/', s.id]">Seguir con {{ s.titulo }}</a>
+        }
       }
     </section>
   } @else if (cursoActual.curso.error()) {
