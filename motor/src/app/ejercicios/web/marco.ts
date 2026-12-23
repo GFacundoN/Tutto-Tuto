@@ -49,7 +49,9 @@ export function correrOculto(id: string, html: string, ancho: number): Promise<C
     const marco = crearMarco('Corrección');
     marco.setAttribute('aria-hidden', 'true');
     marco.tabIndex = -1;
-    marco.style.cssText = `position:fixed;left:-5000px;top:0;width:${ancho}px;height:700px;border:0;color-scheme:light`;
+    // Transparente pero dentro de la pantalla: a los recuadros que quedan afuera, el navegador les frena
+    // el dibujado y las medidas darían cero.
+    marco.style.cssText = `position:fixed;left:0;top:0;width:${ancho}px;height:700px;border:0;color-scheme:light;opacity:0;pointer-events:none;z-index:-1`;
     const terminar = () => {
       clearTimeout(limite);
       dejar();

@@ -150,9 +150,15 @@ export const ENTORNO = String.raw`(() => {
   addEventListener('load', async () => {
     const medir = () => {
       const b = document.body;
-      if (b) avisar('alto', { alto: Math.ceil(b.getBoundingClientRect().bottom + scrollY + parseFloat(getComputedStyle(b).marginBottom || 0)) });
+      if (!b) return;
+      const cuerpo = Math.ceil(b.getBoundingClientRect().bottom + scrollY + parseFloat(getComputedStyle(b).marginBottom || 0));
+      const todo = document.documentElement.scrollHeight;
+      avisar('alto', { alto: todo > innerHeight ? Math.max(todo, cuerpo) : cuerpo });
     };
     await esperar(30);
+    // El navegador puede terminar de cargar la página antes de darle tamaño al recuadro: sin esto,
+    // las comprobaciones medirían todo en cero.
+    for (let i = 0; i < 100 && !document.documentElement.getBoundingClientRect().width; i++) await esperar(20);
     medir();
     if (cfg.pruebas) {
       const resultados = [];
