@@ -29,9 +29,11 @@
   --codigo-fondo: #0b0d1f;
   --codigo-tinta: #e5e7eb;
   --foco: #4f46e5;
-  /* Los dos colores de la marca. */
-  --marca-1: #4f46e5;
-  --marca-2: #f59e0b;
+  /* Los colores del tucán. El pico y el iris son iguales de día y de noche. */
+  --marca-cuerpo: #4f46e5;
+  --marca-ojo: #ffffff;
+  --marca-pico: #f97316;
+  --marca-iris: #0ea5e9;
   --sombra: 0 1px 2px rgb(11 13 31 / 0.05), 0 8px 24px rgb(11 13 31 / 0.05);
   /* Focos de luz del fondo de la página y de las tarjetas activas. */
   --luz-1: rgb(139 92 246 / 0.16);
@@ -83,8 +85,8 @@
     --aviso-fondo: #261f0c;
     --codigo-fondo: #020308;
     --foco: #a5b4fc;
-  --marca-1: #8b8ff9;
-  --marca-2: #fbbf24;
+    --marca-cuerpo: #f3f4f6;
+    --marca-ojo: #04050f;
     --sombra: none;
     --luz-1: rgb(91 33 182 / 0.32);
     --luz-2: rgb(55 48 163 / 0.3);
@@ -115,8 +117,8 @@
   --aviso-fondo: #261f0c;
   --codigo-fondo: #020308;
   --foco: #a5b4fc;
-  --marca-1: #8b8ff9;
-  --marca-2: #fbbf24;
+  --marca-cuerpo: #f3f4f6;
+  --marca-ojo: #04050f;
   --sombra: none;
   --luz-1: rgb(91 33 182 / 0.32);
   --luz-2: rgb(55 48 163 / 0.3);
