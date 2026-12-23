@@ -4,6 +4,7 @@ Cursos interactivos cortos, con práctica en cada paso: lecciones de 5 a 15 minu
 
 - **`motor/`**: la app en Angular 22. Es la misma para todos los cursos.
 - **`contenido/`**: los cursos en JSON, cada uno con dos recorridos: *En una semana* (para quien ya programa) y *Desde cero*.
+  - `contenido/html/`, `contenido/css/`, `contenido/javascript/` y `contenido/typescript/`: de la primera página a una aplicación con tipos. Se practican en un editor con vista previa dentro de la lección.
   - `contenido/angular/`: Angular 22, del primer componente a una app que consume una API.
   - `contenido/docker/`: Docker Engine 29 y Compose v5, de `docker run` a levantar front, API y base con un comando.
   - `contenido/cypress/`: Cypress 16, de tu primer test a una suite estable en GitHub Actions, con una app de práctica en `app-practica/` para correr cada ejemplo.
@@ -11,9 +12,10 @@ Cursos interactivos cortos, con práctica en cada paso: lecciones de 5 a 15 minu
   - `contenido/git-equipo/`: Git en equipo, de ramas y conflictos a rebase y versiones. Se practica en un Git que corre en el navegador.
   - `contenido/java-spring/`: Java 21 y Spring Boot 4, del primer controlador a una API con JPA, JWT y tests.
   - `contenido/cursos.json`: el índice del home. Un curso con `"estado": "proximamente"` se anuncia sin contenido todavía.
+  - `contenido/programas.json`: varios cursos en orden, como «Desarrollo web desde cero» (HTML, CSS, JavaScript y TypeScript). Cada curso se puede hacer también por separado.
 - **`ejemplos/tareas-api/`**: la API del curso de Spring Boot, con sus tests. `npm run validar-contenido` controla que los ejemplos de las lecciones coincidan con este código.
 - **`servidor/`**: la API en Spring Boot 4 con PostgreSQL: ingreso con Google y GitHub y progreso por cuenta. Es opcional: sin ella, la app funciona igual y sin cuentas.
-- **Tipos de ejercicio**: `completar` (huecos en código), `ordenar` (líneas o pasos), `proyecto` (proyecto real en StackBlitz), `terminal` (comandos que se corrigen sin ejecutarse, aceptando variantes equivalentes; entiende `docker`, `npx cypress` y `npm`), `git` (se corre en el Git del navegador y se corrige por cómo queda el repositorio) y `sql` (se ejecuta en PostgreSQL y se corrige comparando el resultado con el de la solución, no el texto). Los bloques de código SQL marcados `ejecutable` se pueden editar y correr dentro de la lección.
+- **Tipos de ejercicio**: `completar` (huecos en código), `ordenar` (líneas o pasos), `proyecto` (proyecto real en StackBlitz), `terminal` (comandos que se corrigen sin ejecutarse, aceptando variantes equivalentes; entiende `docker`, `npx cypress` y `npm`), `git` (se corre en el Git del navegador y se corrige por cómo queda el repositorio) y `sql` (se ejecuta en PostgreSQL y se corrige comparando el resultado con el de la solución, no el texto) y `web` (HTML, CSS, JavaScript o TypeScript: se abre la página en un recuadro aislado y se revisa cómo queda y qué hace). Los bloques de código marcados `ejecutable` se pueden editar y correr dentro de la lección.
 - **`RECURSOS.md`**: los videos y la documentación de cada curso, verificados.
 - **`CONTRIBUTING.md`**: cómo corregir una lección o cambiar la app.
 - **`DESPLIEGUE.md`**: cómo subir todo a un servidor propio con Docker y HTTPS.
@@ -46,7 +48,7 @@ Y en otra terminal, dentro de `motor/`, `npx ng serve --configuration servidor`.
 
 Dentro de `motor/`:
 
-- `npm run validar-contenido`: revisa todas las lecciones y corre los ejercicios de SQL y de Git.
+- `npm run validar-contenido`: revisa todas las lecciones y corre los ejercicios de SQL, de Git y de la web. Los de la web se corren en el Chrome o Edge que tengas instalado.
 - `npm run comparar-git`: corre los mismos comandos en el Git del navegador y en el de tu PC, y compara los resultados.
 - `npx ng test --watch=false`: los tests de la app.
 

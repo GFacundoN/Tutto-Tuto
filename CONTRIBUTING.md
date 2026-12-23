@@ -14,13 +14,15 @@ Cada lección es un archivo JSON en `contenido/<curso>/lecciones/`. El orden y l
 2. Editá la lección y mirala en el navegador.
 3. Dentro de `motor/`, corré `npm run validar-contenido`. Tiene que terminar en `Contenido OK.`
 
+Si sumás un curso a un programa, se cambia en `contenido/programas.json`: `cursos` va en orden y lleva un texto en `pasos` por cada uno.
+
 Los campos de una lección están en `motor/src/app/core/contenido/modelos.ts`. Los obligatorios son `titulo`, `minutos`, `objetivo`, `explicacion`, `recursos`, `ejercicio` y `quiz`.
 
 ## Cómo escribimos
 
 - En español rioplatense, con voseo y frases cortas.
 - Una lección enseña una sola cosa y dura de 5 a 15 minutos.
-- Los ejemplos son de trabajo real y funcionan. Los de SQL y Git se corren al validar, y los de Spring Boot tienen que coincidir con el código de `ejemplos/tareas-api/`.
+- Los ejemplos son de trabajo real y funcionan. Los de SQL, Git, HTML, CSS, JavaScript y TypeScript se corren al validar, y los de Spring Boot tienen que coincidir con el código de `ejemplos/tareas-api/`.
 - Cada ejercicio tiene al menos dos pistas, y la primera no da la respuesta.
 - Los enlaces van a la documentación oficial.
 

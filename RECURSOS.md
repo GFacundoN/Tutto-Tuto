@@ -1,5 +1,253 @@
 # Recursos externos de los cursos
 
+## HTML
+
+Verificados el 23/12/2026: cada video existe, se puede embeber, tiene subtítulos en español y el tramo está dentro de la duración real. Los ejercicios se corren en un navegador de verdad al validar el contenido.
+
+### Videos
+
+| Lección | Video | Canal | Tramo | Idioma | OK |
+|---|---|---|---|---|---|
+| Tu primera página completa | [Curso COMPLETO de HTML GRATIS desde cero: SEO, semántica y más](https://www.youtube.com/watch?v=3nYLTiY5skU&t=2185s) | midulive | 36:25–41:18 (de 1:54:10) | es | ✓ |
+| Títulos, párrafos y listas | [Aprende HTML y CSS - Curso Desde Cero](https://www.youtube.com/watch?v=XqFR2lqBYPs&t=4736s) | freeCodeCamp Español | 1:18:56–1:29:26 (de 5:15:40) | es | ✓ |
+| Enlaces: ir a otra página | [Aprende HTML y CSS - Curso Desde Cero](https://www.youtube.com/watch?v=XqFR2lqBYPs&t=3552s) | freeCodeCamp Español | 59:12–1:12:08 (de 5:15:40) | es | ✓ |
+| Imágenes que cargan rápido y se entienden | [Aprende HTML y CSS - Curso Desde Cero](https://www.youtube.com/watch?v=XqFR2lqBYPs&t=3072s) | freeCodeCamp Español | 51:12–59:12 (de 5:15:40) | es | ✓ |
+| Etiquetas con sentido | [Curso COMPLETO de HTML GRATIS desde cero: SEO, semántica y más](https://www.youtube.com/watch?v=3nYLTiY5skU&t=3061s) | midulive | 51:01–1:09:20 (de 1:54:10) | es | ✓ |
+| Tablas para datos | [⭐TABLAS en HTML 🖥️ tr, td, th y más  \| CURSO GRATIS HTML \| #7](https://www.youtube.com/watch?v=to3q6bwB8CY&t=0s) | TodoCode | 0:00–9:30 (de 10:13) | es | ✓ |
+| Tu primer formulario | [Curso COMPLETO de HTML GRATIS desde cero: SEO, semántica y más](https://www.youtube.com/watch?v=3nYLTiY5skU&t=4568s) | midulive | 1:16:08–1:23:51 (de 1:54:10) | es | ✓ |
+| El campo justo para cada dato | [Aprende HTML y CSS - Curso Desde Cero](https://www.youtube.com/watch?v=XqFR2lqBYPs&t=5959s) | freeCodeCamp Español | 1:39:19–1:55:28 (de 5:15:40) | es | ✓ |
+| Validar sin escribir JavaScript | [Curso COMPLETO de HTML GRATIS desde cero: SEO, semántica y más](https://www.youtube.com/watch?v=3nYLTiY5skU&t=5031s) | midulive | 1:23:51–1:27:53 (de 1:54:10) | es | ✓ |
+| Desplegables y ventanas sin JavaScript | [Curso COMPLETO de HTML GRATIS desde cero: SEO, semántica y más](https://www.youtube.com/watch?v=3nYLTiY5skU&t=6340s) | midulive | 1:45:40–1:53:32 (de 1:54:10) | es | ✓ |
+| Una página que puede usar cualquiera | [HTML 10 - Accesibilidad & LightHouse](https://www.youtube.com/watch?v=z8KEdAktCQQ&t=0s) | AMazaing Code | 0:00–9:00 (de 12:08) | es | ✓ |
+| El head: buscadores y vistas previas | [Curso COMPLETO de HTML GRATIS desde cero: SEO, semántica y más](https://www.youtube.com/watch?v=3nYLTiY5skU&t=2416s) | midulive | 40:16–50:11 (de 1:54:10) | es | ✓ |
+| Qué pasa cuando abrís una página | [Curso COMPLETO de HTML GRATIS desde cero: SEO, semántica y más](https://www.youtube.com/watch?v=3nYLTiY5skU&t=57s) | midulive | 0:57–7:33 (de 1:54:10) | es | ✓ |
+
+### Documentación
+
+- [MDN: Estructura de un documento HTML](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata)
+- [MDN: El elemento html](https://developer.mozilla.org/es/docs/Web/HTML/Reference/Elements/html)
+- [MDN: Títulos y párrafos](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Headings_and_paragraphs)
+- [MDN: Listas](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Lists)
+- [MDN: Crear enlaces](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links)
+- [MDN: El elemento a](https://developer.mozilla.org/es/docs/Web/HTML/Reference/Elements/a)
+- [MDN: Imágenes en HTML](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images)
+- [MDN: El elemento img](https://developer.mozilla.org/es/docs/Web/HTML/Reference/Elements/img)
+- [web.dev: Texto alternativo](https://web.dev/learn/images/descriptive)
+- [MDN: Estructurar el documento](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents)
+- [web.dev: HTML semántico](https://web.dev/learn/html/semantic-html)
+- [MDN: Tablas HTML](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics)
+- [MDN: Accesibilidad en tablas](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Table_accessibility)
+- [MDN: Tu primer formulario](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Your_first_form)
+- [web.dev: Formularios](https://web.dev/learn/forms/form-element)
+- [MDN: Tipos de input](https://developer.mozilla.org/es/docs/Web/HTML/Reference/Elements/input)
+- [MDN: Otros controles de formulario](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Other_form_controls)
+- [MDN: Validación de formularios](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation)
+- [MDN: :user-invalid](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:user-invalid)
+- [MDN: El elemento details](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details)
+- [MDN: La API popover](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using)
+- [MDN: El elemento dialog](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog)
+- [MDN: Introducción a la accesibilidad](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility)
+- [W3C: Primera revisión de accesibilidad](https://www.w3.org/WAI/test-evaluate/preliminary/)
+- [WebAIM: Los problemas más comunes](https://webaim.org/projects/million/)
+- [Google: Guía de SEO para principiantes](https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=es)
+- [The Open Graph protocol](https://ogp.me/)
+- [MDN: Cómo funciona la web](https://developer.mozilla.org/es/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works)
+- [MDN: ¿Qué es HTML?](https://developer.mozilla.org/es/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax)
+
+## CSS
+
+Verificados el 23/12/2026: cada video existe, se puede embeber, tiene subtítulos en español y el tramo está dentro de la duración real. Los ejercicios se corren en un navegador de verdad al validar el contenido.
+
+### Videos
+
+| Lección | Video | Canal | Tramo | Idioma | OK |
+|---|---|---|---|---|---|
+| Tu primera regla de CSS | [Aprende HTML y CSS - Curso Desde Cero](https://www.youtube.com/watch?v=XqFR2lqBYPs&t=7762s) | freeCodeCamp Español | 2:09:22–2:29:25 (de 5:15:40) | es | ✓ |
+| Elegir a quién le toca | [CURSO DE CSS COMPLETO: De Principiante a Front-End 2024](https://www.youtube.com/watch?v=TlJbu0BMLaY&t=1683s) | midulive | 28:03–1:02:52 (de 6:26:03) | es | ✓ |
+| Quién gana cuando dos reglas se contradicen | [CURSO DE CSS COMPLETO: De Principiante a Front-End 2024](https://www.youtube.com/watch?v=TlJbu0BMLaY&t=3772s) | midulive | 1:02:52–1:18:37 (de 6:26:03) | es | ✓ |
+| Texto cómodo de leer y colores con contraste | [CURSO DE CSS COMPLETO: De Principiante a Front-End 2024](https://www.youtube.com/watch?v=TlJbu0BMLaY&t=1103s) | midulive | 18:23–28:03 (de 6:26:03) | es | ✓ |
+| Todo es una caja | [CURSO DE CSS COMPLETO: De Principiante a Front-End 2024](https://www.youtube.com/watch?v=TlJbu0BMLaY&t=5220s) | midulive | 1:27:00–1:42:25 (de 6:26:03) | es | ✓ |
+| Medidas que se adaptan | [CURSO DE CSS COMPLETO: De Principiante a Front-End 2024](https://www.youtube.com/watch?v=TlJbu0BMLaY&t=4717s) | midulive | 1:18:37–1:24:26 (de 6:26:03) | es | ✓ |
+| Flexbox: acomodar en una fila | [CURSO DE CSS COMPLETO: De Principiante a Front-End 2024](https://www.youtube.com/watch?v=TlJbu0BMLaY&t=8854s) | midulive | 2:27:34–3:12:43 (de 6:26:03) | es | ✓ |
+| Flexbox: repartir el espacio | [CURSO DE CSS COMPLETO: De Principiante a Front-End 2024](https://www.youtube.com/watch?v=TlJbu0BMLaY&t=9775s) | midulive | 2:42:55–2:53:25 (de 6:26:03) | es | ✓ |
+| Grid: filas y columnas a la vez | [CURSO DE CSS COMPLETO: De Principiante a Front-End 2024](https://www.youtube.com/watch?v=TlJbu0BMLaY&t=11793s) | midulive | 3:16:33–4:03:19 (de 6:26:03) | es | ✓ |
+| Tarjetas que se acomodan solas | [CURSO DE CSS COMPLETO: De Principiante a Front-End 2024](https://www.youtube.com/watch?v=TlJbu0BMLaY&t=14599s) | midulive | 4:03:19–4:14:23 (de 6:26:03) | es | ✓ |
+| Una página para cualquier pantalla | [Aprende Media Queries en CSS \| Responsive Design](https://www.youtube.com/watch?v=yneuaVjotO8&t=0s) | AlexCG Design | 0:00–14:00 (de 14:13) | es | ✓ |
+| Componentes que miran su espacio | [Container queries en CSS - #programacionenespañol](https://www.youtube.com/watch?v=cihfapXEqOs&t=0s) | Programación en español | 0:00–7:50 (de 7:55) | es | ✓ |
+| Sacar algo de su lugar | [CURSO DE CSS COMPLETO: De Principiante a Front-End 2024](https://www.youtube.com/watch?v=TlJbu0BMLaY&t=7082s) | midulive | 1:58:02–2:27:34 (de 6:26:03) | es | ✓ |
+| Variables y modo oscuro | [Variables CSS NATIVAS: ¿Qué son y cómo funcionan?](https://www.youtube.com/watch?v=1TbS60Fu-_M&t=0s) | ManzDev | 0:00–14:00 (de 17:39) | es | ✓ |
+| Transiciones y animaciones con criterio | [CURSO DE CSS COMPLETO: De Principiante a Front-End 2024](https://www.youtube.com/watch?v=TlJbu0BMLaY&t=17518s) | midulive | 4:51:58–5:24:29 (de 6:26:03) | es | ✓ |
+| CSS moderno: anidar, :has() y capas | [CURSO DE CSS COMPLETO: De Principiante a Front-End 2024](https://www.youtube.com/watch?v=TlJbu0BMLaY&t=3334s) | midulive | 55:34–1:02:52 (de 6:26:03) | es | ✓ |
+
+### Documentación
+
+- [MDN: Primeros pasos con CSS](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Getting_started)
+- [MDN: Sintaxis de CSS](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/What_is_CSS)
+- [MDN: Selectores básicos](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Basic_selectors)
+- [MDN: Combinadores](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Combinators)
+- [MDN: Pseudoclases](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes)
+- [MDN: La cascada, la especificidad y la herencia](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts)
+- [MDN: Especificidad](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity)
+- [MDN: Estilos de texto](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Fundamentals)
+- [MDN: Colores en CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors)
+- [OKLCH: selector de color](https://oklch.com/)
+- [MDN: El modelo de caja](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model)
+- [web.dev: El modelo de caja](https://web.dev/learn/css/box-model)
+- [MDN: Valores y unidades](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units)
+- [MDN: clamp()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp)
+- [MDN: Flexbox](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox)
+- [Flexbox Froggy, para practicar jugando](https://flexboxfroggy.com/#es)
+- [MDN: La propiedad flex](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex)
+- [MDN: Controlar las proporciones](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Controlling_flex_item_ratios)
+- [MDN: Grid](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids)
+- [Grid Garden, para practicar jugando](https://cssgridgarden.com/#es)
+- [MDN: repeat() y auto-fill](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/repeat)
+- [MDN: object-fit](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-fit)
+- [MDN: Diseño responsive](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design)
+- [MDN: Usar media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using)
+- [web.dev: Aprender diseño responsive](https://web.dev/learn/design?hl=es)
+- [MDN: Container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries)
+- [web.dev: Container queries](https://web.dev/learn/css/container-queries)
+- [MDN: Posicionamiento](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Positioning)
+- [MDN: Contexto de apilamiento](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context)
+- [MDN: Usar propiedades personalizadas](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties)
+- [MDN: light-dark()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark)
+- [MDN: color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme)
+- [MDN: Usar transiciones](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using)
+- [MDN: Usar animaciones](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using)
+- [web.dev: Animaciones de buen rendimiento](https://web.dev/articles/animations-guide)
+- [MDN: Anidar en CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Nesting/Using)
+- [MDN: :has()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:has)
+- [MDN: @layer](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer)
+
+## JavaScript
+
+Verificados el 23/12/2026: cada video existe, se puede embeber, tiene subtítulos en español y el tramo está dentro de la duración real. Los ejercicios se corren en un navegador de verdad al validar el contenido.
+
+### Videos
+
+| Lección | Video | Canal | Tramo | Idioma | OK |
+|---|---|---|---|---|---|
+| Tu primer programa | [Aprende JavaScript - Curso Completo desde Cero](https://www.youtube.com/watch?v=ivdTnPl1ND0&t=483s) | freeCodeCamp Español | 8:03–26:36 (de 9:15:20) | es | ✓ |
+| Textos y números | [Aprende JavaScript - Curso Completo desde Cero](https://www.youtube.com/watch?v=ivdTnPl1ND0&t=1596s) | freeCodeCamp Español | 26:36–1:04:33 (de 9:15:20) | es | ✓ |
+| Tomar decisiones | [Aprende JavaScript Ahora! curso completo desde cero para principiantes](https://www.youtube.com/watch?v=QoC4RxNIs5M&t=5709s) | HolaMundo | 1:35:09–2:01:41 (de 3:58:55) | es | ✓ |
+| Funciones | [Aprende JavaScript - Curso Completo desde Cero](https://www.youtube.com/watch?v=ivdTnPl1ND0&t=8321s) | freeCodeCamp Español | 2:18:41–2:56:05 (de 9:15:20) | es | ✓ |
+| Listas de datos | [Aprende JavaScript - Curso Completo desde Cero](https://www.youtube.com/watch?v=ivdTnPl1ND0&t=6324s) | freeCodeCamp Español | 1:45:24–2:18:41 (de 9:15:20) | es | ✓ |
+| Objetos | [JavaScript moderno: Desestructuración y Operador Spread 👨‍💻](https://www.youtube.com/watch?v=aBcYXgtlH4E&t=0s) | Programación en español | 0:00–11:00 (de 11:04) | es | ✓ |
+| Transformar listas | [7 MÉTODOS DE ARRAYS en JAVASCRIPT QUE DEBES CONOCER](https://www.youtube.com/watch?v=5yPf74sCu2k&t=0s) | Carlos Azaustre - AprendiendoDEV | 0:00–8:00 (de 8:03) | es | ✓ |
+| Copias que no son copias | [Aprende JavaScript - Curso Completo desde Cero](https://www.youtube.com/watch?v=ivdTnPl1ND0&t=29552s) | freeCodeCamp Español | 8:12:32–8:46:21 (de 9:15:20) | es | ✓ |
+| Cambiar la página con código | [JavaScript para Manipulación del DOM - Curso con Proyectos](https://www.youtube.com/watch?v=koiPxFFiqJ4&t=5093s) | freeCodeCamp Español | 1:24:53–2:00:59 (de 5:30:16) | es | ✓ |
+| Responder a la persona | [JavaScript para Manipulación del DOM - Curso con Proyectos](https://www.youtube.com/watch?v=koiPxFFiqJ4&t=8246s) | freeCodeCamp Español | 2:17:26–2:58:48 (de 5:30:16) | es | ✓ |
+| De los datos a la pantalla | [JavaScript para Manipulación del DOM - Curso con Proyectos](https://www.youtube.com/watch?v=koiPxFFiqJ4&t=7259s) | freeCodeCamp Español | 2:00:59–2:17:26 (de 5:30:16) | es | ✓ |
+| Formularios con JavaScript | [👉 Cómo VALIDAR Formularios HTML con JAVASCRIPT (Fácil y sin errores)](https://www.youtube.com/watch?v=4J_2M06oxZk&t=0s) | JAB: Programación👍🏼 | 0:00–23:00 (de 23:54) | es | ✓ |
+| Guardar datos en el navegador | [JavaScript 53 - localStorage( ) & sessionStorage( )](https://www.youtube.com/watch?v=vJ4Y6EvucF4&t=0s) | AMazaing Code | 0:00–10:40 (de 10:51) | es | ✓ |
+| Dividir el programa en archivos | [Módulos: Import y export en Javascript](https://www.youtube.com/watch?v=9asefcSD2iA&t=0s) | DesarrolloWeb.com | 0:00–22:00 (de 23:10) | es | ✓ |
+| Esperar sin trabar la página | [Así funcionan las PROMESAS y ASYNC/AWAIT en JAVASCRIPT \|\| Entiende la Asincronía](https://www.youtube.com/watch?v=6O8ax3JYboc&t=0s) | Carlos Azaustre - AprendiendoDEV | 0:00–12:40 (de 12:55) | es | ✓ |
+| Pedirle datos a un servidor | [Cómo CONSUMIR una API REST con JAVASCRIPT y Fetch + Promises con gestión de Errores](https://www.youtube.com/watch?v=FJ-w0tf3d_w&t=0s) | midulive | 0:00–7:40 (de 7:48) | es | ✓ |
+| Encontrar qué se rompió | [Control de Excepciones (Errores) en JavaScript \| Try - Catch - Finally ✅ \| Curso JavaScript # 44](https://www.youtube.com/watch?v=D0VBtZPpEjg&t=0s) | UskoKruM2010 | 0:00–8:50 (de 9:01) | es | ✓ |
+| Funciones con memoria y clases | [Curso de JavaScript desde Cero - Aprende JavaScript](https://www.youtube.com/watch?v=v8Evfd6AFpw&t=5696s) | freeCodeCamp Español | 1:34:56–1:43:24 (de 2:26:13) | es | ✓ |
+
+### Documentación
+
+- [MDN: Un primer acercamiento a JavaScript](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/A_first_splash)
+- [javascript.info: Variables](https://es.javascript.info/variables)
+- [MDN: Plantillas de texto](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals)
+- [javascript.info: Strings](https://es.javascript.info/string)
+- [MDN: Intl.NumberFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat)
+- [MDN: Tomar decisiones en el código](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Conditionals)
+- [javascript.info: Comparaciones](https://es.javascript.info/comparison)
+- [MDN: Operador ??](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing)
+- [MDN: Funciones](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Functions)
+- [javascript.info: Funciones flecha](https://es.javascript.info/arrow-functions-basics)
+- [MDN: Arreglos](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Arrays)
+- [MDN: Bucles](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Loops)
+- [javascript.info: Arrays](https://es.javascript.info/array)
+- [MDN: Objetos, lo básico](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Object_basics)
+- [javascript.info: Objetos](https://es.javascript.info/object)
+- [javascript.info: Asignación desestructurante](https://es.javascript.info/destructuring-assignment)
+- [MDN: Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
+- [javascript.info: Métodos de arrays](https://es.javascript.info/array-methods)
+- [javascript.info: Referencias y copia de objetos](https://es.javascript.info/object-copy)
+- [MDN: structuredClone](https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone)
+- [MDN: Manipular documentos](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/DOM_scripting)
+- [javascript.info: Buscar elementos](https://es.javascript.info/searching-elements-dom)
+- [MDN: Introducción a los eventos](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events)
+- [javascript.info: Delegación de eventos](https://es.javascript.info/event-delegation)
+- [MDN: replaceChildren](https://developer.mozilla.org/en-US/docs/Web/API/Element/replaceChildren)
+- [MDN: El elemento template](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template)
+- [MDN: Ataques XSS](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS)
+- [MDN: Validación con JavaScript](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation)
+- [MDN: FormData](https://developer.mozilla.org/en-US/docs/Web/API/FormData)
+- [MDN: localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)
+- [javascript.info: LocalStorage, sessionStorage](https://es.javascript.info/localstorage)
+- [MDN: Trabajar con JSON](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON)
+- [MDN: Módulos de JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules)
+- [javascript.info: Introducción a los módulos](https://es.javascript.info/modules-intro)
+- [MDN: Introducción a lo asincrónico](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing)
+- [javascript.info: Async/await](https://es.javascript.info/async-await)
+- [MDN: Promise.all](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all)
+- [MDN: Usar Fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
+- [javascript.info: Fetch](https://es.javascript.info/fetch)
+- [MDN: Códigos de estado HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
+- [MDN: ¿Qué salió mal?](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_went_wrong)
+- [Chrome: Depurar JavaScript](https://developer.chrome.com/docs/devtools/javascript?hl=es-419)
+- [javascript.info: Manejo de errores](https://es.javascript.info/try-catch)
+- [javascript.info: Clausuras](https://es.javascript.info/closure)
+- [MDN: Clases](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_classes)
+- [MDN: this](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this)
+
+## TypeScript
+
+Verificados el 23/12/2026: cada video existe, se puede embeber, tiene subtítulos en español y el tramo está dentro de la duración real. Los ejercicios se corren en un navegador de verdad al validar el contenido.
+
+### Videos
+
+| Lección | Video | Canal | Tramo | Idioma | OK |
+|---|---|---|---|---|---|
+| Para qué sirven los tipos | [De Novato a Ninja: Aprende TypeScript - curso intensivo (#1)](https://www.youtube.com/watch?v=fUgxxhI_bvc&t=116s) | midulive | 1:56–8:00 (de 1:42:32) | es | ✓ |
+| Los tipos de todos los días | [De Novato a Ninja: Aprende TypeScript - curso intensivo (#1)](https://www.youtube.com/watch?v=fUgxxhI_bvc&t=480s) | midulive | 8:00–29:31 (de 1:42:32) | es | ✓ |
+| Funciones con tipos | [De Novato a Ninja: Aprende TypeScript - curso intensivo (#1)](https://www.youtube.com/watch?v=fUgxxhI_bvc&t=1771s) | midulive | 29:31–51:25 (de 1:42:32) | es | ✓ |
+| La forma de los objetos | [De Novato a Ninja: Aprende TypeScript - curso intensivo (#1)](https://www.youtube.com/watch?v=fUgxxhI_bvc&t=3085s) | midulive | 51:25–1:12:14 (de 1:42:32) | es | ✓ |
+| Esto o aquello | [14. Type Guards y Type Narrowing \| Curso de Typescript](https://www.youtube.com/watch?v=RKq2cGAEY8I&t=0s) | FalconMasters | 0:00–12:30 (de 12:35) | es | ✓ |
+| Estados que no se contradicen | [15. Discriminated Unions \| Curso de Typescript](https://www.youtube.com/watch?v=UaDZYJtzIKQ&t=0s) | FalconMasters | 0:00–9:10 (de 9:17) | es | ✓ |
+| Lo que puede no estar | [De Novato a Ninja: Aprende TypeScript - curso intensivo (#1)](https://www.youtube.com/watch?v=fUgxxhI_bvc&t=4334s) | midulive | 1:12:14–1:17:20 (de 1:42:32) | es | ✓ |
+| Tipos con parámetros | [HOY vas a aprender GENERICOS EN #TYPESCRIPT EN 10 MINUTOS! 🚀](https://www.youtube.com/watch?v=HcHQ4MVlDdM&t=0s) | Charlie L | 0:00–10:00 (de 10:01) | es | ✓ |
+| Sacar tipos de lo que ya existe | [De Novato a Ninja: Aprende TypeScript - curso intensivo (#1)](https://www.youtube.com/watch?v=fUgxxhI_bvc&t=5027s) | midulive | 1:23:47–1:31:02 (de 1:42:32) | es | ✓ |
+| Tipos hechos de otros tipos | [Tipos Utilitarios en TypeScript (Partial, Pick, Omit, Record y más) \| Guía Completa](https://www.youtube.com/watch?v=cc4-9U0gj_8&t=0s) | Programando con Yuz | 0:00–12:40 (de 12:44) | es | ✓ |
+| TypeScript y la página | [TypeScript 06 - Elementos del DOM](https://www.youtube.com/watch?v=mhNbCWJHjmc&t=0s) | AMazaing Code | 0:00–8:00 (de 8:06) | es | ✓ |
+| Datos que vienen de afuera | [TypeScript - Curso COMPLETO desde 0 - Paso a Paso con Ejemplos](https://www.youtube.com/watch?v=sBgcHD1JsL4&t=11471s) | AMazaing Code | 3:11:11–3:22:28 (de 4:16:59) | es | ✓ |
+| TypeScript en un proyecto | [¿Qué es TSConfig y cómo mejorar la estructura del proyecto?  -- Curso de TypeScript #09](https://www.youtube.com/watch?v=Cj-tQPybO6o&t=0s) | Webtoriales | 0:00–12:30 (de 12:41) | es | ✓ |
+
+### Documentación
+
+- [TypeScript para quien conoce JavaScript](https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html)
+- [TypeScript: lo básico](https://www.typescriptlang.org/docs/handbook/2/basic-types.html)
+- [TypeScript: tipos de todos los días](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)
+- [TypeScript: tuplas](https://www.typescriptlang.org/docs/handbook/2/objects.html#tuple-types)
+- [TypeScript: más sobre funciones](https://www.typescriptlang.org/docs/handbook/2/functions.html)
+- [TypeScript: tipos de objetos](https://www.typescriptlang.org/docs/handbook/2/objects.html)
+- [TypeScript: type o interface](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#differences-between-type-aliases-and-interfaces)
+- [TypeScript: estrechar tipos](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)
+- [TypeScript: uniones y valores exactos](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types)
+- [TypeScript: uniones discriminadas](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#discriminated-unions)
+- [TypeScript: comprobar que no falte ningún caso](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#exhaustiveness-checking)
+- [TypeScript: null y undefined](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#null-and-undefined)
+- [TypeScript: noUncheckedIndexedAccess](https://www.typescriptlang.org/tsconfig/#noUncheckedIndexedAccess)
+- [TypeScript: genéricos](https://www.typescriptlang.org/docs/handbook/2/generics.html)
+- [TypeScript: keyof](https://www.typescriptlang.org/docs/handbook/2/keyof-types.html)
+- [TypeScript: typeof en tipos](https://www.typescriptlang.org/docs/handbook/2/typeof-types.html)
+- [TypeScript: acceso por índice](https://www.typescriptlang.org/docs/handbook/2/indexed-access-types.html)
+- [TypeScript: tipos utilitarios](https://www.typescriptlang.org/docs/handbook/utility-types.html)
+- [TypeScript: manipular el DOM](https://www.typescriptlang.org/docs/handbook/dom-manipulation.html)
+- [MDN: Event](https://developer.mozilla.org/en-US/docs/Web/API/Event)
+- [TypeScript: guardas propias](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates)
+- [TypeScript: unknown](https://www.typescriptlang.org/docs/handbook/2/functions.html#unknown)
+- [Zod](https://zod.dev/)
+- [TypeScript: referencia de tsconfig](https://www.typescriptlang.org/tsconfig/)
+- [TypeScript: migrar desde JavaScript](https://www.typescriptlang.org/docs/handbook/migrating-from-javascript.html)
+- [Vite: empezar](https://es.vite.dev/guide/)
+- [Node: ejecutar TypeScript](https://nodejs.org/learn/typescript/run-natively)
+
 ## Angular
 
 Verificados el 22/11/2026: cada video existe, permite embeberse, su idioma se confirmó con los subtítulos automáticos de YouTube y el tramo (inicio–fin) está dentro de la duración real. Cada enlace de documentación respondió 200 con el título esperado.
