@@ -13,9 +13,11 @@ import {
   ExtrudeGeometry,
   Group,
   Mesh,
+  MeshBasicMaterial,
   MeshPhysicalMaterial,
   NeutralToneMapping,
   PerspectiveCamera,
+  PlaneGeometry,
   PMREMGenerator,
   Points,
   PointsMaterial,
@@ -68,15 +70,19 @@ export interface EscenaHero {
 /** Tamaño de cada logo (su lado más largo), en unidades de la escena. */
 const TAMANO = 1.2;
 
+/** Cuánto sobresale el canvas de la caja donde se puede apuntar (el 132% de hero-3d.css). */
+const SOBRANTE = 1.32;
+/** Lugar libre que se busca dejar entre dos logos. */
+const AIRE = 0.4;
+
 /**
- * Dónde flota cada logo: en una espiral alrededor del eje vertical, cada uno a otra altura y a un poco
- * más de un tercio de vuelta del anterior. Es la separación que menos los encima mientras giran
- * (probada con entre 6 y 12 cursos).
+ * Desde dónde parte cada logo: a otra altura, a otra distancia del centro y a 137,5° del anterior (el
+ * ángulo áureo nunca se repite, así que no se arman columnas). Después separar() les da aire.
  */
 function lugar(i: number, total: number): Vector3 {
-  const angulo = i * 2.1;
-  const radio = i % 2 ? 2.2 : 1.9;
-  const alto = total > 1 ? 1.9 - (i * 3.8) / (total - 1) : 0;
+  const angulo = i * Math.PI * (3 - Math.sqrt(5));
+  const radio = [2.2, 1.3, 1.8][i % 3];
+  const alto = total > 1 ? 1.75 - (i * 3.5) / (total - 1) : 0;
   return new Vector3(Math.sin(angulo) * radio, alto, Math.cos(angulo) * radio);
 }
 
@@ -106,12 +112,12 @@ export function crearEscena(op: OpcionesEscena): EscenaHero {
   const camara = new PerspectiveCamera(32, 1, 0.1, 50);
   camara.position.set(0, 0, 11);
 
-  // Todo lo que flota va en un grupo: así el parallax con el puntero mueve la "atmósfera" entera.
+  // El giro de la "atmósfera": las partículas van adentro y los logos lo siguen desde separar().
   const mundo = new Group();
   escena.add(mundo);
 
   // Con más de seis cursos los logos se achican: la superficie que ocupan entre todos no cambia.
-  const escala = Math.min(1, Math.sqrt(6 / op.logos.length));
+  const escala = Math.min(1, Math.sqrt(5 / op.logos.length));
 
   const piezas = op.logos.map((logo, i) => {
     const pieza = crearLogo(logo, op.paleta);
@@ -121,9 +127,11 @@ export function crearEscena(op: OpcionesEscena): EscenaHero {
     pieza.userData['base'] = base;
     pieza.userData['foco'] = 0;
     pieza.userData['giro'] = (i % 2 ? 1 : -1) * (0.25 + (i % 3) * 0.1);
-    mundo.add(pieza);
+    escena.add(pieza);
     return pieza;
   });
+  /** Dónde está cada logo y cuánto se corrió para no taparse con otro, medido como se ve en pantalla. */
+  const vistas = piezas.map(() => ({ lugar: new Vector3(), x: 0, y: 0, radio: 0, corrimiento: new Vector2() }));
 
   // ---- Partículas: polvo de luz del color de acento, a distintas profundidades ----
   const cantidad = 220;
@@ -178,7 +186,7 @@ export function crearEscena(op: OpcionesEscena): EscenaHero {
   let movio = 0;
   let ultimoX = 0;
   let ultimoY = 0;
-  let giroY = anguloInicial();
+  let giroY = 0;
   let giroX = 0;
   let velocidadY = 0;
   let velocidadX = 0;
@@ -190,12 +198,16 @@ export function crearEscena(op: OpcionesEscena): EscenaHero {
     movio = 0;
     ultimoX = e.clientX;
     ultimoY = e.clientY;
+    apuntar(e); // al tocar con el dedo no hay un movimiento previo
     superficie.setPointerCapture(e.pointerId);
     superficie.style.cursor = 'grabbing';
   };
-  const alMover = (e: PointerEvent) => {
+  const apuntar = (e: PointerEvent) => {
     const r = canvas.getBoundingClientRect();
     puntero.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  };
+  const alMover = (e: PointerEvent) => {
+    apuntar(e);
     inclinacion.copy(puntero);
     if (arrastrando) {
       const dx = e.clientX - ultimoX;
@@ -236,38 +248,58 @@ export function crearEscena(op: OpcionesEscena): EscenaHero {
   superficie.addEventListener('pointerleave', alSalir);
 
   /**
-   * Ángulo de arranque: prueba 72 giros y se queda con el que deja los logos más separados entre sí
-   * en pantalla (la menor distancia entre dos logos, lo más grande posible). Así al cargar la página
-   * ningún logo tapa a otro.
+   * Ubica cada logo según el giro y los hace esquivarse: los que quedan muy cerca en pantalla se empujan
+   * de a poco, y cuando dejan de estorbarse vuelven a su lugar. Así, gire como gire la escena, ninguno
+   * tapa a otro y todos quedan adentro de la caja. Devuelve cuánto se movió el que más se corrió.
    */
-  function anguloInicial(): number {
-    let mejor = 0;
-    let mejorSeparacion = -1;
-    const distancia = 11;
-    for (let k = 0; k < 72; k++) {
-      const a = (k / 72) * Math.PI * 2;
-      const puntos = piezas.map((p) => {
-        const b = p.userData['base'] as Vector3;
-        const x = b.x * Math.cos(a) + b.z * Math.sin(a);
-        const z = -b.x * Math.sin(a) + b.z * Math.cos(a);
-        const k2 = distancia / (distancia - z); // perspectiva: lo cercano se ve más grande y más afuera
-        // r: medio logo en pantalla (también crece con la cercanía).
-        return { x: x * k2, y: b.y * k2, r: (TAMANO / 2) * escala * k2 };
-      });
-      let separacion = Infinity;
-      for (let i = 0; i < puntos.length; i++) {
-        for (let j = i + 1; j < puntos.length; j++) {
-          // Distancia entre bordes, no entre centros: negativa = se tapan.
-          const centros = Math.hypot(puntos[i].x - puntos[j].x, puntos[i].y - puntos[j].y);
-          separacion = Math.min(separacion, centros - puntos[i].r - puntos[j].r);
-        }
+  function separar(t: number | null): number {
+    const distancia = camara.position.z;
+    const medioAlto = (Math.tan((camara.fov * Math.PI) / 360) * distancia) / SOBRANTE;
+    const medioAncho = medioAlto * camara.aspect;
+    const antes = vistas.map((v) => v.corrimiento.clone());
+
+    vistas.forEach((v, i) => {
+      v.lugar.copy(piezas[i].userData['base'] as Vector3);
+      if (t !== null) {
+        // Flotan: cada uno con su ritmo, como suspendidos en el aire.
+        v.lugar.x += Math.cos(t * 0.5 + i * 1.3) * 0.06;
+        v.lugar.y += Math.sin(t * 0.7 + i * 1.9) * 0.12;
       }
-      if (separacion > mejorSeparacion) {
-        mejorSeparacion = separacion;
-        mejor = a;
+      v.lugar.applyEuler(mundo.rotation);
+      const cerca = distancia / (distancia - v.lugar.z); // lo cercano se ve más grande y más afuera
+      v.radio = TAMANO * escala * 0.55 * cerca;
+      v.corrimiento.multiplyScalar(0.97);
+      v.x = v.lugar.x * cerca + v.corrimiento.x;
+      v.y = v.lugar.y * cerca + v.corrimiento.y;
+    });
+
+    for (let i = 0; i < vistas.length; i++) {
+      for (let j = 0; j < i; j++) {
+        const [a, b] = [vistas[i], vistas[j]];
+        const dx = a.x - b.x;
+        const dy = a.y - b.y;
+        const d = Math.hypot(dx, dy) || 0.001;
+        const falta = a.radio + b.radio + AIRE - d;
+        if (falta <= 0) continue;
+        const empuje = (falta * 0.12) / d;
+        a.x += dx * empuje;
+        a.y += dy * empuje;
+        b.x -= dx * empuje;
+        b.y -= dy * empuje;
       }
     }
-    return mejor;
+
+    let mayor = 0;
+    vistas.forEach((v, i) => {
+      const topeX = medioAncho - v.radio;
+      const topeY = medioAlto - v.radio;
+      v.x += (limitar(v.x, -topeX, topeX) - v.x) * 0.15;
+      v.y += (limitar(v.y, -topeY, topeY) - v.y) * 0.15;
+      const cerca = distancia / (distancia - v.lugar.z);
+      v.corrimiento.set(v.x - v.lugar.x * cerca, v.y - v.lugar.y * cerca);
+      mayor = Math.max(mayor, v.corrimiento.distanceTo(antes[i]));
+    });
+    return mayor;
   }
 
   /** Qué logo está bajo el puntero (o -1). */
@@ -321,7 +353,8 @@ export function crearEscena(op: OpcionesEscena): EscenaHero {
     if (!arrastrando) {
       velocidadY *= 0.94;
       velocidadX *= 0.9;
-      giroY += velocidadY + (quieto ? 0 : 0.0012);
+      // Con el mouse sobre un logo la vuelta se frena: así no se escapa mientras le apuntás.
+      giroY += velocidadY + (quieto || resaltado >= 0 ? 0 : 0.0012);
       giroX = limitar(giroX + velocidadX, -0.45, 0.45);
       // Al soltar, la inclinación vertical vuelve despacio a su lugar.
       if (Math.abs(velocidadX) < 0.0005) giroX *= 0.97;
@@ -331,25 +364,25 @@ export function crearEscena(op: OpcionesEscena): EscenaHero {
     parallax.y += (-inclinacion.y * 0.08 - parallax.y) * 0.05;
     mundo.rotation.y = giroY + parallax.x;
     mundo.rotation.x = giroX + parallax.y;
+    if (separar(quieto ? null : t) > 0.0005) animando = true;
 
     piezas.forEach((pieza, i) => {
-      const base = pieza.userData['base'] as Vector3;
+      const { lugar: p, x, y } = vistas[i];
       // foco va de 0 a 1 con una transición suave (ease-out por interpolación), sin librerías.
       const objetivo = i === resaltado ? 1 : 0;
       const foco = (pieza.userData['foco'] as number) + (objetivo - (pieza.userData['foco'] as number)) * 0.14;
       pieza.userData['foco'] = foco;
       if (Math.abs(objetivo - foco) > 0.002) animando = true;
 
-      // Flotan: cada uno con su ritmo, como suspendidos en el aire.
-      const flotarY = quieto ? 0 : Math.sin(t * 0.7 + i * 1.9) * 0.12;
-      const flotarX = quieto ? 0 : Math.cos(t * 0.5 + i * 1.3) * 0.06;
-      pieza.position.set(base.x + flotarX, base.y + flotarY, base.z + foco * 0.35);
+      // De la pantalla al espacio: se deshace la perspectiva a la profundidad del logo.
+      const cerca = camara.position.z / (camara.position.z - p.z);
+      pieza.position.set(x / cerca, y / cerca, p.z + foco * 0.35);
       pieza.scale.setScalar(escala * (1 + foco * 0.18));
-      // Aunque la atmósfera gire, cada logo compensa ese giro y te sigue mirando de frente,
-      // con un balanceo propio; el resaltado se endereza del todo.
+      // Aunque la atmósfera gire, cada logo te sigue mirando de frente, con un balanceo propio;
+      // el resaltado se endereza del todo.
       const giro = quieto ? (pieza.userData['giro'] as number) : Math.sin(t * 0.35 + i) * 0.45;
-      pieza.rotation.y = -mundo.rotation.y + giro * (1 - foco);
-      pieza.rotation.x = -mundo.rotation.x + (quieto ? 0 : Math.sin(t * 0.45 + i * 2.1) * 0.12 * (1 - foco));
+      pieza.rotation.y = giro * (1 - foco);
+      pieza.rotation.x = quieto ? 0 : Math.sin(t * 0.45 + i * 2.1) * 0.12 * (1 - foco);
     });
 
     if (!quieto) {
@@ -381,6 +414,8 @@ export function crearEscena(op: OpcionesEscena): EscenaHero {
   }
 
   ajustar();
+  // Los primeros pasos se dan sin dibujar: al aparecer, los logos ya están separados.
+  for (let i = 0; i < 200; i++) separar(null);
 
   return {
     cambiarPaleta(paleta: Paleta) {
@@ -526,6 +561,12 @@ function crearLogo(logo: LogoCurso, paleta: Paleta): Group {
     });
     grupo.add(new Mesh(geo, material));
   }
+
+  // 4) Una placa invisible del tamaño del logo: los huecos y los trazos finos también se pueden apuntar.
+  // Con material.visible = false no se dibuja, pero el raycaster la encuentra igual.
+  const margen = TAMANO * 0.12;
+  const placa = new PlaneGeometry((maxX - minX) * escala + margen, (maxY - minY) * escala + margen);
+  grupo.add(new Mesh(placa, new MeshBasicMaterial({ visible: false })));
   return grupo;
 }
 
