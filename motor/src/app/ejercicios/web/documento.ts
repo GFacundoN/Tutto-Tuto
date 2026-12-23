@@ -15,6 +15,8 @@ export interface OpcionesDocumento {
   almacen?: Record<string, string>;
   /** Archivos tal como los escribió la persona, para las comprobaciones que miran el texto. */
   originales?: Archivos;
+  /** El código salió de TypeScript: sus números de línea no son los del editor, así que no se muestran. */
+  compilado?: boolean;
 }
 
 /** Un error de sintaxis, contado para quien está aprendiendo. */
@@ -102,7 +104,7 @@ export function armarDocumento(archivos: Archivos, op: OpcionesDocumento): strin
     if (nombre === entrada) js[nombre] += '\n;window.__fin = true;';
   }
   const imports = Object.fromEntries(Object.entries(js).map(([n, c]) => [`@/${n}`, comoUrl(c)]));
-  const cfg = { id: op.id, archivos: op.originales ?? archivos, almacen: op.almacen ?? {}, pruebas: op.pruebas, js: !!entrada && entrada in js };
+  const cfg = { id: op.id, archivos: op.originales ?? archivos, almacen: op.almacen ?? {}, pruebas: op.pruebas, js: !!entrada && entrada in js, sinLinea: !!op.compilado };
 
   let html = (archivos['index.html'] ?? '').replace(/^\s*<!doctype[^>]*>/i, '');
   const completo = /<html[\s>]/i.test(html);

@@ -115,7 +115,7 @@ export class LaboratorioWeb {
         listos = r.archivos;
       }
       const id = nuevoId();
-      const html = armarDocumento(listos, { id, base: this.base(), almacen: this.almacen });
+      const html = armarDocumento(listos, { id, base: this.base(), almacen: this.almacen, compilado: this.hayTs() });
       this.dejarDeOir = escuchar(id, (m) => this.oir(m));
       const nuevo = crearMarco('Vista previa');
       nuevo.srcdoc = html;

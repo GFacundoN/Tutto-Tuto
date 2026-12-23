@@ -34,7 +34,7 @@ async function hacer({ ejercicio, escrito, archivos }) {
     let listos = archivos, errores = [];
     if (Object.keys(archivos).some((n) => n.endsWith('.ts'))) [{ archivos: listos, errores }] = await compilar([archivos]);
     const id = nuevoId();
-    const { fallas, consola } = await correrOculto(id, armarDocumento(listos, { id, base }), 900);
+    const { fallas, consola } = await correrOculto(id, armarDocumento(listos, { id, base, compilado: listos !== archivos }), 900);
     return { consola, fallas: [...errores.map((e) => e.archivo + ':' + e.linea + ' ' + e.mensaje), ...fallas] };
   } catch (e) { return { mal: [String(e.message)], fallas: [String(e.message)], consola: [] }; }
 }

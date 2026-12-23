@@ -59,7 +59,7 @@ export const ENTORNO = String.raw`(() => {
   addEventListener('error', (e) => {
     if (!e.message) return;
     fallo = true;
-    const linea = /^data:text\/javascript/.test(e.filename) ? ' (línea ' + e.lineno + ')' : '';
+    const linea = !cfg.sinLinea && /^data:text\/javascript/.test(e.filename) ? ' (línea ' + e.lineno + ')' : '';
     escribir('error', e.message + linea);
     avisar('falla', { texto: e.message + linea });
   });

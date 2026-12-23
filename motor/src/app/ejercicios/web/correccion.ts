@@ -33,7 +33,7 @@ export async function corregirWeb(ej: EjercicioWeb, escrito: Archivos, base: str
   for (const ancho of new Set(enPagina.map((c) => c.ancho ?? ANCHO))) {
     const grupo = enPagina.filter((c) => (c.ancho ?? ANCHO) === ancho);
     const id = nuevoId();
-    const html = armarDocumento(listos, { id, base, pruebas: grupo.map((c) => c.prueba!), originales: escrito });
+    const html = armarDocumento(listos, { id, base, pruebas: grupo.map((c) => c.prueba!), originales: escrito, compilado: listos !== escrito });
     const { resultados, fallas } = await correrOculto(id, html, ancho);
     const fallan = grupo.filter((_, i) => !resultados[i]?.ok);
     fallan.forEach((c) => mal.add(c));
