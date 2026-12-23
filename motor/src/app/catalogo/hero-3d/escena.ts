@@ -69,14 +69,14 @@ export interface EscenaHero {
 const TAMANO = 1.2;
 
 /**
- * Dónde flota cada logo: en una espiral alrededor del eje vertical. Cada uno queda a otra altura y a
- * 137,5° del anterior (el ángulo áureo: nunca se repite, haya los cursos que haya).
- * El primero (el primer curso de la lista) arranca al frente.
+ * Dónde flota cada logo: en una espiral alrededor del eje vertical, cada uno a otra altura y a un poco
+ * más de un tercio de vuelta del anterior. Es la separación que menos los encima mientras giran
+ * (probada con entre 6 y 12 cursos).
  */
 function lugar(i: number, total: number): Vector3 {
-  const angulo = i * Math.PI * (3 - Math.sqrt(5));
-  const radio = i % 2 ? 1.8 : 1.35;
-  const alto = total > 1 ? 1.65 - (i * 3.3) / (total - 1) : 0;
+  const angulo = i * 2.1;
+  const radio = i % 2 ? 2.2 : 1.9;
+  const alto = total > 1 ? 1.9 - (i * 3.8) / (total - 1) : 0;
   return new Vector3(Math.sin(angulo) * radio, alto, Math.cos(angulo) * radio);
 }
 
@@ -109,6 +109,9 @@ export function crearEscena(op: OpcionesEscena): EscenaHero {
   // Todo lo que flota va en un grupo: así el parallax con el puntero mueve la "atmósfera" entera.
   const mundo = new Group();
   escena.add(mundo);
+
+  // Con más de seis cursos los logos se achican: la superficie que ocupan entre todos no cambia.
+  const escala = Math.min(1, Math.sqrt(6 / op.logos.length));
 
   const piezas = op.logos.map((logo, i) => {
     const pieza = crearLogo(logo, op.paleta);
@@ -249,7 +252,7 @@ export function crearEscena(op: OpcionesEscena): EscenaHero {
         const z = -b.x * Math.sin(a) + b.z * Math.cos(a);
         const k2 = distancia / (distancia - z); // perspectiva: lo cercano se ve más grande y más afuera
         // r: medio logo en pantalla (también crece con la cercanía).
-        return { x: x * k2, y: b.y * k2, r: (TAMANO / 2) * k2 };
+        return { x: x * k2, y: b.y * k2, r: (TAMANO / 2) * escala * k2 };
       });
       let separacion = Infinity;
       for (let i = 0; i < puntos.length; i++) {
@@ -341,7 +344,7 @@ export function crearEscena(op: OpcionesEscena): EscenaHero {
       const flotarY = quieto ? 0 : Math.sin(t * 0.7 + i * 1.9) * 0.12;
       const flotarX = quieto ? 0 : Math.cos(t * 0.5 + i * 1.3) * 0.06;
       pieza.position.set(base.x + flotarX, base.y + flotarY, base.z + foco * 0.35);
-      pieza.scale.setScalar(1 + foco * 0.18);
+      pieza.scale.setScalar(escala * (1 + foco * 0.18));
       // Aunque la atmósfera gire, cada logo compensa ese giro y te sigue mirando de frente,
       // con un balanceo propio; el resaltado se endereza del todo.
       const giro = quieto ? (pieza.userData['giro'] as number) : Math.sin(t * 0.35 + i) * 0.45;
