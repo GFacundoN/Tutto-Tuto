@@ -42,16 +42,18 @@
         </ul>
       </div>
       <div class="menu-extra">
-        <h2>Programas</h2>
-        <ul>
-          @for (p of programas(); track p.id) {
-            <li>
-              <a class="opcion" [routerLink]="['/programa', p.id]">
-                <span><strong>{{ p.titulo }}</strong><small>{{ p.cursos.length }} cursos en orden</small></span>
-              </a>
-            </li>
-          }
-        </ul>
+        @if (programas().length) {
+          <h2>Programas</h2>
+          <ul>
+            @for (p of programas(); track p.id) {
+              <li>
+                <a class="opcion" [routerLink]="['/programa', p.id]">
+                  <span><strong>{{ p.titulo }}</strong><small>{{ p.cursos.length }} cursos en orden</small></span>
+                </a>
+              </li>
+            }
+          </ul>
+        }
         <h2>Para probar</h2>
         <ul>
           <li>
