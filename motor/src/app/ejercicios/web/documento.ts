@@ -99,9 +99,10 @@ export function armarDocumento(archivos: Archivos, op: OpcionesDocumento): strin
     js[nombre] = prepararJs(nombre, codigo, archivos);
     // eval directo: las comprobaciones pueden usar las variables del módulo de la persona.
     if (op.pruebas && nombre === entrada) js[nombre] += '\n;window.__ver = (c) => eval(c);';
+    if (nombre === entrada) js[nombre] += '\n;window.__fin = true;';
   }
   const imports = Object.fromEntries(Object.entries(js).map(([n, c]) => [`@/${n}`, comoUrl(c)]));
-  const cfg = { id: op.id, archivos: op.originales ?? archivos, almacen: op.almacen ?? {}, pruebas: op.pruebas };
+  const cfg = { id: op.id, archivos: op.originales ?? archivos, almacen: op.almacen ?? {}, pruebas: op.pruebas, js: !!entrada && entrada in js };
 
   let html = (archivos['index.html'] ?? '').replace(/^\s*<!doctype[^>]*>/i, '');
   const completo = /<html[\s>]/i.test(html);

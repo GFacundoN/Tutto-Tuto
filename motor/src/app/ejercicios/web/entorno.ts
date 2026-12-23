@@ -55,13 +55,16 @@ export const ENTORNO = String.raw`(() => {
   window.confirm = (t) => (escribir('log', 'confirm: ' + t + ' (acá siempre responde que sí)'), true);
   window.prompt = (t) => (escribir('log', 'prompt: ' + t + ' (acá siempre devuelve null)'), null);
 
+  let fallo = false;
   addEventListener('error', (e) => {
     if (!e.message) return;
+    fallo = true;
     const linea = /^data:text\/javascript/.test(e.filename) ? ' (línea ' + e.lineno + ')' : '';
     escribir('error', e.message + linea);
     avisar('falla', { texto: e.message + linea });
   });
   addEventListener('unhandledrejection', (e) => {
+    fallo = true;
     const texto = 'Uncaught (in promise) ' + mostrar(e.reason);
     escribir('error', texto);
     avisar('falla', { texto });
@@ -156,6 +159,8 @@ export const ENTORNO = String.raw`(() => {
       avisar('alto', { alto: todo > innerHeight ? Math.max(todo, cuerpo) : cuerpo });
     };
     await esperar(30);
+    // Con un await suelto, la página está lista antes de que el programa llegue al final.
+    for (let i = 0; i < 250 && cfg.js && !window.__fin && !fallo; i++) await esperar(20);
     // El navegador puede terminar de cargar la página antes de darle tamaño al recuadro: sin esto,
     // las comprobaciones medirían todo en cero.
     for (let i = 0; i < 100 && !document.documentElement.getBoundingClientRect().width; i++) await esperar(20);
