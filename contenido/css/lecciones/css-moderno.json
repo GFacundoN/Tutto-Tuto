@@ -1,0 +1,190 @@
+{
+  "id": "css-moderno",
+  "titulo": "CSS moderno: anidar, :has() y capas",
+  "minutos": 10,
+  "objetivo": "leer y escribir el CSS que se usa hoy en proyectos nuevos.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "CSS cambió mucho desde 2022. Varias cosas para las que hacía falta Sass o JavaScript ahora vienen incluidas. **Anidar.** Lo que pertenece a la tarjeta queda adentro de la tarjeta. `&` es el selector de afuera:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ".tarjeta {\n  padding: 16px;\n  background: #ecfccb;\n\n  h2 {\n    margin: 0;\n  }\n\n  &:hover {\n    background: #d9f99d;\n  }\n\n  &.agotada {\n    opacity: 0.5;\n  }\n\n  @media (width >= 600px) {\n    padding: 32px;\n  }\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<article class=\"tarjeta\"><h2>Yerba</h2></article>\n<article class=\"tarjeta agotada\"><h2>Bombilla</h2></article>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "Un nivel o dos ayudan. Con cuatro, el selector queda tan fuerte y tan largo que nadie lo puede pisar. **`:has()`**: elegir a un elemento por lo que tiene **adentro**. Antes era imposible sin JavaScript:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ".opcion {\n  display: block;\n  padding: 12px;\n  border: 2px solid #ddd;\n  margin-bottom: 8px;\n}\n\n.opcion:has(input:checked) {\n  border-color: #65a30d;\n  background: #ecfccb;\n}\n\nform:has(:user-invalid) .ayuda {\n  color: crimson;\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<form>\n  <label class=\"opcion\"><input type=\"radio\" name=\"envio\" checked> Lo paso a buscar</label>\n  <label class=\"opcion\"><input type=\"radio\" name=\"envio\"> Me lo mandan</label>\n  <p class=\"ayuda\">Los envíos salen a las 18.</p>\n</form>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "**`@layer`**: capas con un orden de importancia. Una regla de una capa posterior gana **sin importar la especificidad**. Se usa para que el CSS de una librería nunca le gane al tuyo:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": "@layer base, componentes;\n\n@layer componentes {\n  .boton { background: #65a30d; color: white; }\n}\n\n@layer base {\n  #pagina button { background: gray; }\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<div id=\"pagina\"><button class=\"boton\">Verde, aunque el otro tenga un id</button></div>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "Lo que está **afuera** de toda capa le gana a todas."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "¿Se puede usar algo nuevo? Buscalo en MDN: arriba de cada página dice **Baseline** y desde cuándo funciona en todos los navegadores. Anidar, `:has()` y las capas ya son de uso general."
+    },
+    {
+      "tipo": "nota",
+      "variante": "comparacion",
+      "md": "Si venís de Sass, dos diferencias: el anidado de CSS no arma nombres (`&__titulo` no funciona) y las variables existen en el navegador, así que cambian en vivo.",
+      "soloVersiones": [
+        "semana"
+      ]
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "TlJbu0BMLaY",
+      "titulo": "CURSO DE CSS COMPLETO: De Principiante a Front-End 2024",
+      "canal": "midulive",
+      "inicio": 3334,
+      "fin": 3772,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Anidar en CSS",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Nesting/Using"
+      },
+      {
+        "titulo": "MDN: :has()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:has"
+      },
+      {
+        "titulo": "MDN: @layer",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Usando `:has()`, resaltá con fondo `gold` cada producto que tenga la casilla tildada. Y mostrá el aviso de envío gratis (`.gratis`, que ahora está oculto) solo cuando haya **al menos un** producto elegido.",
+    "archivos": {
+      "index.html": "<form class=\"canasta\">\n  <label class=\"producto\"><input type=\"checkbox\" name=\"yerba\"> Yerba</label>\n  <label class=\"producto\"><input type=\"checkbox\" name=\"termo\"> Termo</label>\n  <p class=\"gratis\">Tenés envío gratis.</p>\n</form>",
+      "estilos.css": ".producto {\n  display: block;\n  padding: 8px;\n}\n\n.gratis {\n  display: none;\n}"
+    },
+    "solucion": {
+      "estilos.css": ".producto {\n  display: block;\n  padding: 8px;\n\n  &:has(:checked) {\n    background: gold;\n  }\n}\n\n.gratis {\n  display: none;\n}\n\n.canasta:has(:checked) .gratis {\n  display: block;\n}"
+    },
+    "soloLectura": [
+      "index.html"
+    ],
+    "comprobaciones": [
+      {
+        "prueba": "css('.producto', 'background-color') === 'rgba(0, 0, 0, 0)' && css('.gratis', 'display') === 'none' && /:has\\(/.test(archivos['estilos.css'])",
+        "mensaje": "Sin nada tildado, no hay fondo ni aviso."
+      },
+      {
+        "prueba": "(clic('[name=termo]'), css(todos('.producto')[1], 'background-color') === 'rgb(255, 215, 0)')",
+        "mensaje": "Al tildar uno, su renglón va con fondo gold."
+      },
+      {
+        "prueba": "css(todos('.producto')[1], 'background-color') === 'rgb(255, 215, 0)' && css(todos('.producto')[0], 'background-color') === 'rgba(0, 0, 0, 0)'",
+        "mensaje": "El que no está tildado no tiene que cambiar."
+      },
+      {
+        "prueba": "css('.gratis', 'display') !== 'none'",
+        "mensaje": "Con uno tildado, aparece el aviso."
+      },
+      {
+        "prueba": "(clic('[name=termo]'), css('.gratis', 'display') === 'none' && css(todos('.producto')[1], 'background-color') === 'rgba(0, 0, 0, 0)' && /:has\\(/.test(archivos['estilos.css']))",
+        "mensaje": "Al destildar, todo vuelve a como estaba."
+      }
+    ],
+    "pistas": [
+      "Un producto con la casilla tildada es `.producto:has(:checked)`.",
+      "Para el aviso, preguntale al formulario: `.canasta:has(:checked) .gratis`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué elige `.tarjeta:has(img)`?",
+      "opciones": [
+        {
+          "texto": "Las imágenes de las tarjetas.",
+          "correcta": false,
+          "explicacion": "Eso es `.tarjeta img`."
+        },
+        {
+          "texto": "Las tarjetas que están adentro de una imagen.",
+          "correcta": false,
+          "explicacion": "Una img no lleva nada adentro."
+        },
+        {
+          "texto": "Las tarjetas que tienen una imagen adentro.",
+          "correcta": true,
+          "explicacion": "Elige a la de afuera según lo que contiene."
+        }
+      ]
+    },
+    {
+      "pregunta": "Una regla de `@layer base` con un id contra una de `@layer componentes` con una clase. Las capas se declararon `base, componentes`. ¿Cuál gana?",
+      "opciones": [
+        {
+          "texto": "La de base, por el id.",
+          "correcta": false,
+          "explicacion": "La especificidad se mira dentro de la misma capa."
+        },
+        {
+          "texto": "La de componentes.",
+          "correcta": true,
+          "explicacion": "Primero se compara la capa y después la especificidad."
+        },
+        {
+          "texto": "La que esté escrita última.",
+          "correcta": false,
+          "explicacion": "Cuenta el orden de las capas."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo sabés si podés usar una propiedad nueva?",
+      "opciones": [
+        {
+          "texto": "Mirando el Baseline en MDN.",
+          "correcta": true,
+          "explicacion": "Dice desde cuándo la soportan todos los navegadores."
+        },
+        {
+          "texto": "Probando en tu Chrome.",
+          "correcta": false,
+          "explicacion": "Falta Safari, Firefox y los que no se actualizan."
+        },
+        {
+          "texto": "No se puede saber.",
+          "correcta": false,
+          "explicacion": "Está documentado para cada propiedad."
+        }
+      ]
+    }
+  ]
+}

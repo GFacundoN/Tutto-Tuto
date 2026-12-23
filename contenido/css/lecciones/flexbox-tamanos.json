@@ -1,0 +1,175 @@
+{
+  "id": "flexbox-tamanos",
+  "titulo": "Flexbox: repartir el espacio",
+  "minutos": 10,
+  "objetivo": "decidir qué elementos crecen, cuáles se achican y cuándo saltan de renglón.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Dentro de una fila flexible, cada hijo puede tener su propia regla. La forma corta es `flex`:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ".fila {\n  display: flex;\n  gap: 8px;\n}\n\n.menu {\n  flex: 0 0 120px;\n}\n\n.contenido {\n  flex: 1;\n}\n\n.fila > * {\n  padding: 12px;\n  background: #dbeafe;\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<div class=\"fila\">\n  <aside class=\"menu\">120px fijos</aside>\n  <main class=\"contenido\">Todo lo demás</main>\n</div>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "Los tres números de `flex: 0 0 120px` son, en orden:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "**crecer** (`flex-grow`): cuánto se lleva del espacio que sobra. Con `0`, nada.",
+        "**achicarse** (`flex-shrink`): cuánto cede cuando falta. Con `0`, nada.",
+        "**base** (`flex-basis`): de qué tamaño parte."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "`flex: 1` es \"partí de cero y repartite lo que hay\". Si tres hijos tienen `flex: 1`, miden lo mismo. Si uno tiene `flex: 2`, mide el doble. **Saltar de renglón.** Con `flex-wrap: wrap`, los que no entran pasan abajo. Combinado con una base, sale una fila que se adapta sola:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ".tarjetas {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.tarjetas > * {\n  flex: 1 1 160px;\n  padding: 16px;\n  background: #dbeafe;\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<div class=\"tarjetas\">\n  <div>Uno</div>\n  <div>Dos</div>\n  <div>Tres</div>\n  <div>Cuatro</div>\n</div>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "Cambiá entre **Celular** y **Compu**: cada una mide 160 o más, y las que no entran, bajan."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Un texto largo sin espacios (un email, una dirección web) no deja que su columna se achique, y empuja todo hacia afuera. Es porque un hijo flexible nunca mide menos que su contenido. Se arregla con `min-width: 0` en ese hijo y `overflow-wrap: anywhere` en el texto."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "TlJbu0BMLaY",
+      "titulo": "CURSO DE CSS COMPLETO: De Principiante a Front-End 2024",
+      "canal": "midulive",
+      "inicio": 9775,
+      "fin": 10405,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: La propiedad flex",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex"
+      },
+      {
+        "titulo": "MDN: Controlar las proporciones",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Controlling_flex_item_ratios"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "En el buscador, el campo tiene que ocupar todo el lugar que deja el botón. Y las etiquetas de abajo tienen que saltar de renglón cuando no entran, separadas 8px.",
+    "archivos": {
+      "index.html": "<form class=\"buscador\">\n  <input aria-label=\"Buscar\" name=\"q\">\n  <button>Buscar</button>\n</form>\n<div class=\"etiquetas\">\n  <span>Yerba con palo</span>\n  <span>Termos</span>\n  <span>Bombillas de alpaca</span>\n  <span>Mates de calabaza</span>\n  <span>Galletitas</span>\n</div>",
+      "estilos.css": ".buscador {\n  display: flex;\n  gap: 8px;\n  margin-bottom: 16px;\n}\n\n.etiquetas {\n  display: flex;\n}\n\n.etiquetas span {\n  padding: 4px 12px;\n  background: #dbeafe;\n  white-space: nowrap;\n}"
+    },
+    "solucion": {
+      "estilos.css": ".buscador {\n  display: flex;\n  gap: 8px;\n  margin-bottom: 16px;\n}\n\n.buscador input {\n  flex: 1;\n}\n\n.etiquetas {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.etiquetas span {\n  padding: 4px 12px;\n  background: #dbeafe;\n  white-space: nowrap;\n}"
+    },
+    "soloLectura": [
+      "index.html"
+    ],
+    "comprobaciones": [
+      {
+        "prueba": "Math.abs(caja('.buscador').right - caja('.buscador button').right) <= 1 && caja('input').width > 500",
+        "mensaje": "El campo tiene que ocupar todo lo que sobra en la fila."
+      },
+      {
+        "prueba": "todos('.etiquetas span').every((s) => caja(s).right <= innerWidth) && document.documentElement.scrollWidth <= innerWidth",
+        "ancho": 320,
+        "mensaje": "En pantalla chica, ninguna etiqueta puede salirse."
+      },
+      {
+        "prueba": "((e) => Math.round(caja(e[1]).left - caja(e[0]).right) === 8)(todos('.etiquetas span'))",
+        "mensaje": "Entre etiquetas tiene que haber 8px."
+      },
+      {
+        "prueba": "((e) => { const abajo = e.find((x) => caja(x).top > caja(e[0]).top + 1); return abajo && Math.round(caja(abajo).top - caja(e[0]).bottom) === 8; })(todos('.etiquetas span'))",
+        "ancho": 320,
+        "mensaje": "Entre un renglón y otro también, 8px."
+      }
+    ],
+    "pistas": [
+      "Al `input` le falta permiso para crecer: `flex: 1`.",
+      "A las etiquetas, permiso para saltar: `flex-wrap: wrap`. El `gap` vale para los dos sentidos."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "Dos columnas con `flex: 1` y `flex: 3`. ¿Cuánto ocupa la primera?",
+      "opciones": [
+        {
+          "texto": "Un cuarto.",
+          "correcta": true,
+          "explicacion": "Son cuatro partes en total y se lleva una."
+        },
+        {
+          "texto": "Un tercio.",
+          "correcta": false,
+          "explicacion": "Sería con 1 y 2."
+        },
+        {
+          "texto": "La mitad.",
+          "correcta": false,
+          "explicacion": "Sería con 1 y 1."
+        }
+      ]
+    },
+    {
+      "pregunta": "Un ícono de 24px se aplasta cuando el texto de al lado es largo. ¿Qué le ponés al ícono?",
+      "opciones": [
+        {
+          "texto": "`flex-grow: 1`",
+          "correcta": false,
+          "explicacion": "Crecería cuando sobra lugar."
+        },
+        {
+          "texto": "`flex-wrap: wrap`",
+          "correcta": false,
+          "explicacion": "Va en el contenedor y lo mandaría a otro renglón."
+        },
+        {
+          "texto": "`flex-shrink: 0`",
+          "correcta": true,
+          "explicacion": "Le prohíbe achicarse."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué hace `flex-wrap: wrap`?",
+      "opciones": [
+        {
+          "texto": "Envuelve el texto de cada hijo.",
+          "correcta": false,
+          "explicacion": "Eso ya pasa solo."
+        },
+        {
+          "texto": "Deja pasar a otro renglón lo que no entra.",
+          "correcta": true,
+          "explicacion": "De fábrica, todo queda en una sola fila."
+        },
+        {
+          "texto": "Invierte el orden.",
+          "correcta": false,
+          "explicacion": "Eso es row-reverse."
+        }
+      ]
+    }
+  ]
+}

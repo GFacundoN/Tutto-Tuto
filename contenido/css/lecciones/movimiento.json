@@ -1,0 +1,179 @@
+{
+  "id": "movimiento",
+  "titulo": "Transiciones y animaciones con criterio",
+  "minutos": 12,
+  "objetivo": "agregar movimiento que ayude a entender qué pasó, sin molestar ni trabar la página.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Una **transición** anima el paso de un estado a otro. Va en el elemento, no en el `:hover`:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ".boton {\n  padding: 12px 20px;\n  border: 0;\n  border-radius: 8px;\n  background: #4338ca;\n  color: white;\n  transition: transform 150ms ease-out, background-color 150ms;\n}\n\n.boton:hover {\n  background: #6366f1;\n}\n\n.boton:active {\n  transform: scale(0.95);\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<button class=\"boton\">Apretame</button>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "`transition` lleva **qué** se anima, **cuánto** dura y con qué **ritmo**. Para respuestas a un clic, entre 100 y 250 milisegundos: más largo se siente lento. `ease-out` arranca rápido y frena, y es lo que mejor queda para algo que aparece. **Qué conviene animar**: `transform` (mover, girar, agrandar) y `opacity`. No obligan a recalcular el lugar de nada y van fluidas hasta en un celular modesto. Animar `width`, `top` o `margin` hace que el navegador reacomode la página en cada cuadro. Una **animación** no necesita que cambie nada: tiene sus propios pasos, en `@keyframes`."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": "@keyframes aparecer {\n  from {\n    opacity: 0;\n    transform: translateY(12px);\n  }\n}\n\n.aviso {\n  padding: 12px;\n  background: #e0e7ff;\n  animation: aparecer 300ms ease-out;\n}\n\n@keyframes girar {\n  to { rotate: 1turn; }\n}\n\n.cargando {\n  width: 32px;\n  height: 32px;\n  border: 4px solid #c7d2fe;\n  border-top-color: #4338ca;\n  border-radius: 50%;\n  animation: girar 800ms linear infinite;\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<p class=\"aviso\">Se agregó al carrito.</p>\n<div class=\"cargando\" role=\"status\" aria-label=\"Cargando\"></div>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "En `aparecer` no hace falta escribir el `to`: termina en los estilos normales del elemento. **Respetá a quien pidió menos movimiento.** A algunas personas las animaciones les dan mareo, y lo configuran en su sistema:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": "@media (prefers-reduced-motion: reduce) {\n  * {\n    animation-duration: 0.01ms !important;\n    transition-duration: 0.01ms !important;\n  }\n}"
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "Antes de animar algo, completá la frase \"esto se mueve para que se entienda que…\". Si no se te ocurre cómo sigue, sacalo."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "`transition: all` anima también lo que no pensaste, como el color al cambiar de tema. Nombrá las propiedades."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "TlJbu0BMLaY",
+      "titulo": "CURSO DE CSS COMPLETO: De Principiante a Front-End 2024",
+      "canal": "midulive",
+      "inicio": 17518,
+      "fin": 19469,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Usar transiciones",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using"
+      },
+      {
+        "titulo": "MDN: Usar animaciones",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using"
+      },
+      {
+        "titulo": "web.dev: Animaciones de buen rendimiento",
+        "url": "https://web.dev/articles/animations-guide"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "La tarjeta sube de golpe y empuja lo que tiene alrededor. Hacé que suba 4px con `transform`, en 200ms, y que el movimiento se apague para quien pidió menos.",
+    "archivos": {
+      "index.html": "<article class=\"tarjeta\">\n  <h2>Mate de calabaza</h2>\n  <p>$ 12.000</p>\n</article>",
+      "estilos.css": ".tarjeta {\n  width: 220px;\n  padding: 16px;\n  margin-top: 20px;\n  background: #e0e7ff;\n}\n\n.tarjeta:hover {\n  margin-top: 16px;\n}"
+    },
+    "solucion": {
+      "estilos.css": ".tarjeta {\n  width: 220px;\n  padding: 16px;\n  margin-top: 20px;\n  background: #e0e7ff;\n  transition: transform 200ms ease-out;\n}\n\n.tarjeta:hover {\n  transform: translateY(-4px);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .tarjeta {\n    transition: none;\n  }\n}"
+    },
+    "soloLectura": [
+      "index.html"
+    ],
+    "comprobaciones": [
+      {
+        "prueba": "css('.tarjeta', 'transition-duration').split(',')[0].trim() === '0.2s' || (matchMedia('(prefers-reduced-motion: reduce)').matches && /200ms|0?\\.2s/.test(archivos['estilos.css']))",
+        "mensaje": "La transición tiene que durar 200ms."
+      },
+      {
+        "prueba": "/transition(-property)?\\s*:[^;]*\\b(transform|translate)\\b/.test(archivos['estilos.css'])",
+        "mensaje": "Nombrá la propiedad que se anima (transform), no all."
+      },
+      {
+        "prueba": "/:hover\\s*\\{[^}]*(translateY\\(\\s*-4px\\s*\\)|translate\\(\\s*0(px)?\\s*,\\s*-4px\\s*\\)|translate\\s*:\\s*0(px)?\\s+-4px)/.test(archivos['estilos.css'])",
+        "mensaje": "En el :hover tiene que subir 4px con transform (o translate)."
+      },
+      {
+        "prueba": "!/:hover\\s*\\{[^}]*margin/.test(archivos['estilos.css'])",
+        "mensaje": "El :hover ya no tiene que tocar el margen."
+      },
+      {
+        "prueba": "/@media\\s*\\(\\s*prefers-reduced-motion/.test(archivos['estilos.css'])",
+        "mensaje": "Falta el caso de quien pidió menos movimiento."
+      }
+    ],
+    "pistas": [
+      "La `transition` va en `.tarjeta`; en el `:hover` queda solo `transform: translateY(-4px)`.",
+      "El último pedido es `@media (prefers-reduced-motion: reduce)` con `transition: none` adentro."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "Pusiste `transition` adentro del `:hover`. ¿Qué pasa?",
+      "opciones": [
+        {
+          "texto": "Nada, no funciona.",
+          "correcta": false,
+          "explicacion": "Funciona a medias."
+        },
+        {
+          "texto": "Anima al entrar, pero al salir vuelve de golpe.",
+          "correcta": true,
+          "explicacion": "Al sacar el mouse, la transición deja de existir."
+        },
+        {
+          "texto": "Anima en los dos sentidos.",
+          "correcta": false,
+          "explicacion": "Para eso va en el elemento."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué par conviene animar?",
+      "opciones": [
+        {
+          "texto": "`transform` y `opacity`",
+          "correcta": true,
+          "explicacion": "No obligan a recalcular la página."
+        },
+        {
+          "texto": "`width` y `height`",
+          "correcta": false,
+          "explicacion": "Reacomodan todo en cada cuadro."
+        },
+        {
+          "texto": "`top` y `margin`",
+          "correcta": false,
+          "explicacion": "También mueven lo de alrededor."
+        }
+      ]
+    },
+    {
+      "pregunta": "El botón tarda 800ms en responder al clic. ¿Qué opinás?",
+      "opciones": [
+        {
+          "texto": "Está bien, se nota la animación.",
+          "correcta": false,
+          "explicacion": "Notar la animación no es el objetivo."
+        },
+        {
+          "texto": "Tendría que ser instantáneo siempre.",
+          "correcta": false,
+          "explicacion": "Un movimiento corto ayuda a entender el cambio."
+        },
+        {
+          "texto": "Es demasiado: se siente lento.",
+          "correcta": true,
+          "explicacion": "Para respuestas, entre 100 y 250."
+        }
+      ]
+    }
+  ]
+}

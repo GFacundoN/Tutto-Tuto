@@ -7,7 +7,7 @@
   "versionHerramienta": "HTML actual (Living Standard)",
   "tituloComparacion": "Si ya programás",
   "caminos": {
-    "navegador": "Sin instalar nada. Escribís el código y la página se dibuja al lado mientras escribís.",
+    "navegador": "Sin instalar nada. Escribís el código y la página se dibuja mientras escribís.",
     "local": "Usás VS Code y tu navegador, con una carpeta propia. Cada ejercicio lo podés repetir ahí."
   },
   "versiones": [

@@ -1,0 +1,185 @@
+{
+  "id": "unidades",
+  "titulo": "Medidas que se adaptan",
+  "minutos": 9,
+  "objetivo": "elegir entre px, rem, porcentajes y clamp según qué tenga que acompañar cada medida.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "La unidad dice **respecto de qué** se mide. Elegirla bien es la mitad de hacer una página que se adapta."
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`px`: fijo. Para bordes y sombras.",
+        "`rem`: el tamaño de letra de la página. Si la persona lo agranda en su navegador, todo lo que está en `rem` crece con ella. Normalmente `1rem` son 16px.",
+        "`em`: el tamaño de letra **de ese elemento**. Bueno para el padding de un botón, que crece con su texto.",
+        "`%`: una parte del contenedor.",
+        "`ch`: el ancho del cero. Para limitar renglones.",
+        "`vw` y `dvh`: una centésima del ancho o del alto de la pantalla. `dvh` descuenta la barra del celular cuando aparece."
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ".barra { background: lightblue; padding: 8px; margin-bottom: 8px; }\n.fija { width: 500px; }\n.mitad { width: 50%; }\n.limite { width: min(100%, 500px); }",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<div class=\"barra fija\">500px: en un celular se sale</div>\n<div class=\"barra mitad\">50%: siempre la mitad</div>\n<div class=\"barra limite\">min(100%, 500px): 500, o lo que haya</div>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "Tocá **Celular** arriba de la vista previa y mirá cuál se corta. Las funciones eligen por vos:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`min(a, b)`: el más chico. Sirve de **máximo**.",
+        "`max(a, b)`: el más grande. Sirve de **mínimo**.",
+        "`clamp(mínimo, ideal, máximo)`: el ideal, sin pasarse de los bordes.",
+        "`calc(100% - 2rem)`: cuentas entre unidades distintas."
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": "h1 {\n  font-size: clamp(1.5rem, 1rem + 4vw, 3.5rem);\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<h1>Este título crece con la pantalla</h1>"
+      }
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "El tamaño de letra en `px` ignora lo que la persona configuró en su navegador. Usá `rem`. Y en `clamp`, no pongas solo `vw` en el medio: al hacer zoom, el texto no crecería. Sumale una parte en `rem`, como en el ejemplo."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "TlJbu0BMLaY",
+      "titulo": "CURSO DE CSS COMPLETO: De Principiante a Front-End 2024",
+      "canal": "midulive",
+      "inicio": 4717,
+      "fin": 5066,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Valores y unidades",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units"
+      },
+      {
+        "titulo": "MDN: clamp()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "La portada está hecha con medidas fijas y se rompe en el celular. Cambiá tres: que `.portada` ocupe todo el ancho con un tope de `800px`, que el `h1` vaya de `1.75rem` a `3rem` según la pantalla (con `1rem + 4vw` de ideal), y que el párrafo use `1.125rem`.",
+    "archivos": {
+      "index.html": "<div class=\"portada\">\n  <h1>Todo para el mate</h1>\n  <p>Envíos en el día a toda la ciudad.</p>\n</div>",
+      "estilos.css": ".portada {\n  width: 800px;\n}\n\nh1 {\n  font-size: 48px;\n}\n\np {\n  font-size: 18px;\n}"
+    },
+    "solucion": {
+      "estilos.css": ".portada {\n  width: min(100%, 800px);\n}\n\nh1 {\n  font-size: clamp(1.75rem, 1rem + 4vw, 3rem);\n}\n\np {\n  font-size: 1.125rem;\n}"
+    },
+    "soloLectura": [
+      "index.html"
+    ],
+    "comprobaciones": [
+      {
+        "prueba": "caja('.portada').width <= 360 && caja('.portada').width > 300",
+        "ancho": 360,
+        "mensaje": "En un celular de 360px, la portada no puede salirse."
+      },
+      {
+        "prueba": "Math.round(caja('.portada').width) === 800 && !/width:\\s*800px/.test(archivos['estilos.css'].replace(/max-width/g, 'maximo'))",
+        "ancho": 1200,
+        "mensaje": "En una pantalla grande tiene que medir 800px."
+      },
+      {
+        "prueba": "Math.abs(parseFloat(css('h1', 'font-size')) - 30.4) < 0.5",
+        "ancho": 360,
+        "mensaje": "En el celular, el título tiene que medir 30.4px (1rem + 4vw)."
+      },
+      {
+        "prueba": "css('h1', 'font-size') === '48px' && /clamp\\(/.test(archivos['estilos.css'])",
+        "ancho": 1200,
+        "mensaje": "En pantalla grande, el título tiene que frenar en 3rem (48px)."
+      },
+      {
+        "prueba": "/p\\s*\\{[^}]*font-size\\s*:\\s*1\\.125rem/.test(archivos['estilos.css'])",
+        "mensaje": "El párrafo tiene que estar en rem."
+      }
+    ],
+    "pistas": [
+      "Para el ancho: `min(100%, 800px)`, o `width: 100%` con `max-width: 800px`.",
+      "`clamp` lleva mínimo, ideal y máximo, en ese orden."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Para qué conviene `rem`?",
+      "opciones": [
+        {
+          "texto": "Para un borde fino.",
+          "correcta": false,
+          "explicacion": "Ahí 1px está bien."
+        },
+        {
+          "texto": "Para que algo ocupe la mitad de su contenedor.",
+          "correcta": false,
+          "explicacion": "Eso es un porcentaje."
+        },
+        {
+          "texto": "Para el tamaño de letra.",
+          "correcta": true,
+          "explicacion": "Respeta el tamaño que la persona eligió en su navegador."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué hace `width: min(90%, 600px)`?",
+      "opciones": [
+        {
+          "texto": "Ocupa al menos 600px.",
+          "correcta": false,
+          "explicacion": "Eso sería con max()."
+        },
+        {
+          "texto": "Ocupa el 90%, pero nunca más de 600px.",
+          "correcta": true,
+          "explicacion": "Elige el menor de los dos."
+        },
+        {
+          "texto": "Ocupa 600px, y en pantallas chicas se sale.",
+          "correcta": false,
+          "explicacion": "En pantallas chicas gana el 90%."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué diferencia hay entre `em` y `rem`?",
+      "opciones": [
+        {
+          "texto": "`em` mira la letra del propio elemento y `rem`, la de la página.",
+          "correcta": true,
+          "explicacion": "Por eso em se va acumulando si lo anidás."
+        },
+        {
+          "texto": "`rem` es más nuevo pero igual.",
+          "correcta": false,
+          "explicacion": "Toman referencias distintas."
+        },
+        {
+          "texto": "`em` es fijo.",
+          "correcta": false,
+          "explicacion": "Los dos son relativos."
+        }
+      ]
+    }
+  ]
+}

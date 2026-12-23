@@ -31,7 +31,7 @@
     },
     {
       "tipo": "texto",
-      "md": "Acá abajo tenés los tres trabajando juntos. A la izquierda está el código y al lado, la página. Cambiá el texto del botón o el color, apretá **Ejecutar** y mirá qué pasa. No podés romper nada: \"Volver al original\" lo deja como estaba."
+      "md": "Acá abajo tenés los tres trabajando juntos. Primero está el código y después, la página. Cambiá el texto del botón o el color, apretá **Ejecutar** y mirá qué pasa. No podés romper nada: \"Volver al original\" lo deja como estaba."
     },
     {
       "tipo": "codigo",

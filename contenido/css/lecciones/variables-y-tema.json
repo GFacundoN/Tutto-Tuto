@@ -1,0 +1,186 @@
+{
+  "id": "variables-y-tema",
+  "titulo": "Variables y modo oscuro",
+  "minutos": 11,
+  "objetivo": "guardar los colores en un solo lugar y ofrecer un modo oscuro.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Tu verde aparece en el botón, en el menú, en los enlaces y en veinte lugares más. Con **variables** (su nombre oficial es propiedades personalizadas) lo escribís una vez:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ":root {\n  --marca: #15803d;\n  --radio: 10px;\n}\n\n.boton {\n  background: var(--marca);\n  border-radius: var(--radio);\n  color: white;\n  padding: 10px 16px;\n  border: 0;\n}\n\n.promo {\n  --marca: #b45309;\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<button class=\"boton\">Comprar</button>\n<div class=\"promo\">\n  <p>Acá adentro la marca vale otra cosa.</p>\n  <button class=\"boton\">Ver ofertas</button>\n</div>"
+      }
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Se definen con dos guiones adelante y se usan con `var()`.",
+        "`:root` es la página entera, así que valen en todos lados.",
+        "**Se heredan**. Por eso `.promo` cambia el color solo para lo que tiene adentro, sin tocar el botón.",
+        "`var(--marca, green)` usa `green` si la variable no existe."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "**Modo oscuro.** Con los colores en variables, es cambiar los valores:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ":root {\n  color-scheme: light dark;\n  --fondo: light-dark(#ffffff, #0f172a);\n  --texto: light-dark(#1f2937, #e2e8f0);\n  --marca: light-dark(#15803d, #4ade80);\n}\n\nbody {\n  background: var(--fondo);\n  color: var(--texto);\n}\n\na {\n  color: var(--marca);\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<h1>Mercadito</h1>\n<p>Si tu sistema está en oscuro, esto también. <a href=\"#\">Un enlace</a>.</p>\n<input aria-label=\"Prueba\" value=\"Los campos también cambian\">"
+      }
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`color-scheme: light dark` avisa que la página soporta los dos. Con eso solo, los campos, los botones y las barras de scroll ya se adaptan.",
+        "`light-dark(claro, oscuro)` elige el valor."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "variante": "version",
+      "md": "`light-dark()` funciona en todos los navegadores desde 2024. En código anterior vas a ver los valores repetidos adentro de `@media (prefers-color-scheme: dark)`, que hace lo mismo."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "El modo oscuro no es invertir los colores. Evitá el negro y el blanco puros, que encandilan juntos, y volvé a medir el contraste: el verde que se leía sobre blanco puede no leerse sobre azul oscuro. Por eso en el ejemplo la marca es más clara."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "1TbS60Fu-_M",
+      "titulo": "Variables CSS NATIVAS: ¿Qué son y cómo funcionan?",
+      "canal": "ManzDev",
+      "inicio": 0,
+      "fin": 840,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Usar propiedades personalizadas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties"
+      },
+      {
+        "titulo": "MDN: light-dark()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark"
+      },
+      {
+        "titulo": "MDN: color-scheme",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "El violeta está repetido tres veces. Pasalo a una variable `--marca` en `:root` y usala en los tres lugares. Después hacé que adentro de `.navidad` la marca sea `crimson`, **sin** escribir reglas nuevas para el botón ni para el enlace.",
+    "archivos": {
+      "index.html": "<h1>Mercadito</h1>\n<a href=\"#\">Ver todo</a>\n<button>Comprar</button>\n<section class=\"navidad\">\n  <h2>Especial Navidad</h2>\n  <a href=\"#\">Ver canastas</a>\n  <button>Regalar</button>\n</section>",
+      "estilos.css": "h1 {\n  color: rebeccapurple;\n}\n\na {\n  color: rebeccapurple;\n}\n\nbutton {\n  background: rebeccapurple;\n  color: white;\n}"
+    },
+    "solucion": {
+      "estilos.css": ":root {\n  --marca: rebeccapurple;\n}\n\n.navidad {\n  --marca: crimson;\n}\n\nh1 {\n  color: var(--marca);\n}\n\na {\n  color: var(--marca);\n}\n\nbutton {\n  background: var(--marca);\n  color: white;\n}"
+    },
+    "soloLectura": [
+      "index.html"
+    ],
+    "comprobaciones": [
+      {
+        "prueba": "css(document.documentElement, '--marca').trim() !== ''",
+        "mensaje": "Falta definir --marca en :root."
+      },
+      {
+        "prueba": "(archivos['estilos.css'].match(/rebeccapurple|#663399/gi) ?? []).length === 1",
+        "mensaje": "El violeta tiene que estar escrito una sola vez."
+      },
+      {
+        "prueba": "['h1', 'a'].every((s) => css(s, 'color') === 'rgb(102, 51, 153)') && css('button', 'background-color') === 'rgb(102, 51, 153)' && css('h1', '--marca')",
+        "mensaje": "Afuera de Navidad, todo sigue violeta."
+      },
+      {
+        "prueba": "css('.navidad a', 'color') === 'rgb(220, 20, 60)' && css('.navidad button', 'background-color') === 'rgb(220, 20, 60)'",
+        "mensaje": "En Navidad, el enlace y el botón van en crimson."
+      },
+      {
+        "prueba": "(document.documentElement.style.setProperty('--marca', 'teal'), css('h1', 'color') === 'rgb(0, 128, 128)' && css('button', 'background-color') === 'rgb(0, 128, 128)')",
+        "mensaje": "Si cambia la variable, tiene que cambiar todo."
+      }
+    ],
+    "pistas": [
+      "`:root { --marca: rebeccapurple; }` y después `color: var(--marca)`.",
+      "En `.navidad` se vuelve a definir la misma variable con otro valor. Lo de adentro la hereda."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "Definís `--espacio: 8px` en `.menu`. ¿Dónde la podés usar?",
+      "opciones": [
+        {
+          "texto": "En toda la página.",
+          "correcta": false,
+          "explicacion": "Para eso se define en :root."
+        },
+        {
+          "texto": "En `.menu` y en todo lo que tenga adentro.",
+          "correcta": true,
+          "explicacion": "Las variables se heredan."
+        },
+        {
+          "texto": "Solo en `.menu`.",
+          "correcta": false,
+          "explicacion": "Los hijos también la reciben."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué hace `color-scheme: light dark` por sí solo?",
+      "opciones": [
+        {
+          "texto": "Adapta los campos, las barras de scroll y los colores de fábrica.",
+          "correcta": true,
+          "explicacion": "Tus propios colores los tenés que definir vos."
+        },
+        {
+          "texto": "Invierte todos los colores.",
+          "correcta": false,
+          "explicacion": "No toca los que escribiste."
+        },
+        {
+          "texto": "Agrega un botón para cambiar de tema.",
+          "correcta": false,
+          "explicacion": "Sigue lo que diga el sistema."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué muestra `color: var(--tinta, black)` si nadie definió `--tinta`?",
+      "opciones": [
+        {
+          "texto": "Nada, es un error.",
+          "correcta": false,
+          "explicacion": "Para eso está el reemplazo."
+        },
+        {
+          "texto": "El color heredado.",
+          "correcta": false,
+          "explicacion": "Eso pasaría sin reemplazo."
+        },
+        {
+          "texto": "Negro.",
+          "correcta": true,
+          "explicacion": "El segundo valor es el reemplazo."
+        }
+      ]
+    }
+  ]
+}

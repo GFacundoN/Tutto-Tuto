@@ -1,0 +1,184 @@
+{
+  "id": "responsive",
+  "titulo": "Una página para cualquier pantalla",
+  "minutos": 11,
+  "objetivo": "adaptar una página a celulares y pantallas grandes, empezando por el celular.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Más de la mitad de las visitas llega desde un celular. **Responsive** es que la misma página se acomode, sin hacer dos versiones. Lo primero es la línea del `head` que ya conocés. Sin ella, el celular finge tener casi 1000px y achica todo:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+    },
+    {
+      "tipo": "texto",
+      "md": "Después, buena parte sale sin preguntar nada: `max-width`, `flex-wrap`, `minmax` y `clamp` ya se adaptan. Para lo que falta está `@media`, que aplica reglas **solo si** la pantalla cumple algo:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ".pagina {\n  display: grid;\n  gap: 12px;\n}\n\n.pagina > * {\n  padding: 16px;\n  background: #cffafe;\n}\n\n@media (width >= 700px) {\n  .pagina {\n    grid-template-columns: 200px 1fr;\n  }\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<div class=\"pagina\">\n  <nav>Categorías</nav>\n  <main>Productos</main>\n</div>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "Tocá **Celular** y **Compu** para ver el salto. **Primero el celular.** Las reglas sueltas son las de la pantalla chica: una columna, todo apilado, que es lo que HTML ya hace solo. Los `@media` van **sumando** columnas cuando hay lugar. Al revés terminás escribiendo reglas para deshacer lo que hiciste. ¿En qué medidas cortar? No en las de un modelo de teléfono. Achicá la ventana de a poco y, cuando el diseño se vea mal, ese es tu corte. Otras preguntas útiles:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": "@media (hover: hover) { … }                   /* tiene mouse */\n@media (prefers-reduced-motion: reduce) { … } /* pidió menos movimiento */\n@media (prefers-color-scheme: dark) { … }     /* usa modo oscuro */\n@media print { … }                            /* se está imprimiendo */"
+    },
+    {
+      "tipo": "nota",
+      "variante": "version",
+      "md": "En código anterior a 2023 vas a leer `@media (min-width: 700px)`. Es lo mismo que `(width >= 700px)`."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Si aparece una barra de scroll horizontal en el celular, hay algo con ancho fijo. Buscá una imagen sin `max-width: 100%` o un `width` en píxeles."
+    },
+    {
+      "tipo": "texto",
+      "md": "Las zonas que se tocan con el dedo necesitan tamaño: 44 por 44 píxeles es una buena medida para botones y enlaces del menú."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "yneuaVjotO8",
+      "titulo": "Aprende Media Queries en CSS | Responsive Design",
+      "canal": "AlexCG Design",
+      "inicio": 0,
+      "fin": 840,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Diseño responsive",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design"
+      },
+      {
+        "titulo": "MDN: Usar media queries",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using"
+      },
+      {
+        "titulo": "web.dev: Aprender diseño responsive",
+        "url": "https://web.dev/learn/design?hl=es"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "En el celular, el menú tiene que verse en columna y la foto no puede salirse de la pantalla. A partir de los **640px**, el menú pasa a una fila.",
+    "archivos": {
+      "index.html": "<nav class=\"menu\">\n  <a href=\"#\">Productos</a>\n  <a href=\"#\">Ofertas</a>\n  <a href=\"#\">Contacto</a>\n</nav>\n<img src=\"separador.svg\" alt=\"\" width=\"900\" height=\"60\">",
+      "estilos.css": "body {\n  margin: 0;\n}\n\n.menu {\n  display: flex;\n  gap: 12px;\n}"
+    },
+    "solucion": {
+      "estilos.css": "body {\n  margin: 0;\n}\n\n.menu {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n\nimg {\n  max-width: 100%;\n  height: auto;\n}\n\n@media (width >= 640px) {\n  .menu {\n    flex-direction: row;\n  }\n}"
+    },
+    "soloLectura": [
+      "index.html"
+    ],
+    "comprobaciones": [
+      {
+        "prueba": "((a) => caja(a[1]).top >= caja(a[0]).bottom)(todos('.menu a'))",
+        "ancho": 360,
+        "mensaje": "En el celular, los enlaces van uno debajo del otro."
+      },
+      {
+        "prueba": "caja('img').right <= innerWidth",
+        "ancho": 360,
+        "mensaje": "La foto no puede salirse de la pantalla."
+      },
+      {
+        "prueba": "Math.abs(caja('img').width / caja('img').height - 15) < 0.5",
+        "ancho": 360,
+        "mensaje": "La foto tiene que achicarse sin deformarse: revisá el alto."
+      },
+      {
+        "prueba": "((a) => Math.abs(caja(a[1]).top - caja(a[0]).top) < 1)(todos('.menu a')) && caja('img').right <= innerWidth",
+        "ancho": 640,
+        "mensaje": "A los 640px justos, el menú ya va en fila."
+      },
+      {
+        "prueba": "((a) => caja(a[1]).top >= caja(a[0]).bottom)(todos('.menu a'))",
+        "ancho": 639,
+        "mensaje": "A los 639px, todavía en columna."
+      }
+    ],
+    "pistas": [
+      "Afuera del `@media` va lo del celular: `flex-direction: column`.",
+      "Para la foto, `max-width: 100%` y `height: auto`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué es \"mobile first\"?",
+      "opciones": [
+        {
+          "texto": "Hacer una app antes que la página.",
+          "correcta": false,
+          "explicacion": "Habla del orden del CSS."
+        },
+        {
+          "texto": "Escribir primero los estilos del celular y sumar para pantallas grandes.",
+          "correcta": true,
+          "explicacion": "Lo chico es lo simple, y se agrega encima."
+        },
+        {
+          "texto": "Probar solo en el celular.",
+          "correcta": false,
+          "explicacion": "Hay que probar en todos los tamaños."
+        }
+      ]
+    },
+    {
+      "pregunta": "La página se ve diminuta en el celular, como una de escritorio de lejos. ¿Qué falta?",
+      "opciones": [
+        {
+          "texto": "La etiqueta meta viewport.",
+          "correcta": true,
+          "explicacion": "Sin ella, el celular finge una pantalla ancha."
+        },
+        {
+          "texto": "Un @media para celulares.",
+          "correcta": false,
+          "explicacion": "No se activaría: el navegador cree que la pantalla es ancha."
+        },
+        {
+          "texto": "Letra más grande.",
+          "correcta": false,
+          "explicacion": "Es un síntoma, no la causa."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Dónde conviene poner los cortes de un `@media`?",
+      "opciones": [
+        {
+          "texto": "En el ancho de cada iPhone.",
+          "correcta": false,
+          "explicacion": "Salen modelos nuevos todos los años."
+        },
+        {
+          "texto": "Cada 100px.",
+          "correcta": false,
+          "explicacion": "Es mucho código sin necesidad."
+        },
+        {
+          "texto": "Donde el diseño se empieza a ver mal.",
+          "correcta": true,
+          "explicacion": "El contenido manda, no los modelos de teléfono."
+        }
+      ]
+    }
+  ]
+}

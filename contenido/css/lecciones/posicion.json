@@ -1,0 +1,176 @@
+{
+  "id": "posicion",
+  "titulo": "Sacar algo de su lugar",
+  "minutos": 11,
+  "objetivo": "ubicar un elemento encima de otro, dejarlo fijo o pegado al hacer scroll.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Hasta acá, cada elemento ocupa su lugar y los demás se acomodan. Con `position` podés romper esa regla. Se usa poco y para cosas puntuales."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ".tarjeta {\n  position: relative;\n  width: 180px;\n  padding: 16px;\n  background: #ede9fe;\n}\n\n.descuento {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n  padding: 2px 8px;\n  background: crimson;\n  color: white;\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<div class=\"tarjeta\">\n  <span class=\"descuento\">-20%</span>\n  <img src=\"termo.svg\" alt=\"Termo\" width=\"120\" height=\"120\">\n  <p>Termo 1 litro</p>\n</div>"
+      }
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "**`static`**: la de fábrica. Cada cosa en su lugar.",
+        "**`relative`**: sigue en su lugar, y sirve de **referencia** para lo que tenga adentro.",
+        "**`absolute`**: sale del flujo, como si no existiera para los demás. Se ubica contra el padre más cercano que tenga `position`.",
+        "**`fixed`**: se ubica contra la pantalla y no se mueve al hacer scroll.",
+        "**`sticky`**: se comporta normal hasta que llega al borde, y ahí se queda pegado."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "La distancia se da con `top`, `right`, `bottom` y `left`. `inset: 0` son los cuatro en cero: tapa todo el padre."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ".encabezado {\n  position: sticky;\n  top: 0;\n  background: #ede9fe;\n  padding: 12px;\n}\n\n.lista {\n  height: 160px;\n  overflow: auto;\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<div class=\"lista\">\n  <div class=\"encabezado\">Bajá: me quedo acá</div>\n  <p>Yerba</p><p>Azúcar</p><p>Termo</p><p>Mate</p><p>Bombilla</p><p>Galletitas</p>\n</div>"
+      }
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "El `absolute` que aparece en cualquier lado: a su padre le falta `position: relative`. Sin eso, sigue subiendo hasta encontrar uno, y si no hay, usa la página entera."
+    },
+    {
+      "tipo": "texto",
+      "md": "**Quién va arriba.** Cuando dos se superponen, gana el que está después en el HTML. `z-index` lo cambia, pero solo funciona en elementos con `position` (o hijos de flex y grid). Y compite nada más que con sus vecinos: un `z-index: 9999` adentro de una caja que está abajo sigue abajo."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "Para menús y ventanas que van encima de todo, `popover` y `dialog` de HTML lo resuelven sin pelear con `z-index`."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "TlJbu0BMLaY",
+      "titulo": "CURSO DE CSS COMPLETO: De Principiante a Front-End 2024",
+      "canal": "midulive",
+      "inicio": 7082,
+      "fin": 8854,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Posicionamiento",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Positioning"
+      },
+      {
+        "titulo": "MDN: Contexto de apilamiento",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Ubicá el corazón en la esquina de arriba a la derecha de la tarjeta, a 8px de cada borde, sin que empuje al resto. Y dejá el encabezado pegado arriba al bajar.",
+    "archivos": {
+      "index.html": "<header>Mercadito</header>\n<div class=\"tarjeta\">\n  <button class=\"favorito\" aria-label=\"Guardar\">♥</button>\n  <h2>Yerba 1 kg</h2>\n  <p>Con palo.</p>\n</div>\n<div style=\"height: 1500px\"></div>",
+      "estilos.css": "body {\n  margin: 0;\n}\n\nheader {\n  background: #ede9fe;\n  padding: 12px;\n}\n\n.tarjeta {\n  width: 240px;\n  margin: 24px;\n  padding: 16px;\n  background: #f5f3ff;\n}"
+    },
+    "solucion": {
+      "estilos.css": "body {\n  margin: 0;\n}\n\nheader {\n  position: sticky;\n  top: 0;\n  background: #ede9fe;\n  padding: 12px;\n}\n\n.tarjeta {\n  position: relative;\n  width: 240px;\n  margin: 24px;\n  padding: 16px;\n  background: #f5f3ff;\n}\n\n.favorito {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n}"
+    },
+    "soloLectura": [
+      "index.html"
+    ],
+    "comprobaciones": [
+      {
+        "prueba": "Math.round(caja('.tarjeta').right - caja('.favorito').right) === 8",
+        "mensaje": "El corazón tiene que estar a 8px de la derecha de la tarjeta."
+      },
+      {
+        "prueba": "Math.round(caja('.favorito').top - caja('.tarjeta').top) === 8",
+        "mensaje": "Y a 8px de arriba."
+      },
+      {
+        "prueba": "css('.favorito', 'position') === 'absolute'",
+        "mensaje": "El corazón no tiene que empujar al título."
+      },
+      {
+        "prueba": "(scrollTo(0, 600), await esperar(50), Math.round(caja('header').top) === 0 && scrollY > 500)",
+        "mensaje": "El encabezado se tiene que quedar arriba al bajar."
+      }
+    ],
+    "pistas": [
+      "El corazón es `absolute`, y la tarjeta necesita `relative` para ser su referencia.",
+      "Un `sticky` sin `top` no se pega a nada: ponele `top: 0`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Contra qué se ubica un `position: absolute`?",
+      "opciones": [
+        {
+          "texto": "Siempre la pantalla.",
+          "correcta": false,
+          "explicacion": "Esa es fixed."
+        },
+        {
+          "texto": "Siempre su padre directo.",
+          "correcta": false,
+          "explicacion": "Solo si el padre tiene position."
+        },
+        {
+          "texto": "El antepasado más cercano que tenga position.",
+          "correcta": true,
+          "explicacion": "Por eso se le pone relative al padre."
+        }
+      ]
+    },
+    {
+      "pregunta": "Un `sticky` no se pega. ¿Qué revisás primero?",
+      "opciones": [
+        {
+          "texto": "Que tenga `z-index`.",
+          "correcta": false,
+          "explicacion": "Eso cambia quién va arriba, no si se pega."
+        },
+        {
+          "texto": "Que tenga `top` y que ningún padre tenga `overflow: hidden`.",
+          "correcta": true,
+          "explicacion": "Son las dos causas más comunes."
+        },
+        {
+          "texto": "Que sea hijo directo de body.",
+          "correcta": false,
+          "explicacion": "No hace falta."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué pasa con el lugar que ocupaba un elemento `absolute`?",
+      "opciones": [
+        {
+          "texto": "Desaparece: los demás se acomodan como si no estuviera.",
+          "correcta": true,
+          "explicacion": "Sale del flujo."
+        },
+        {
+          "texto": "Queda vacío.",
+          "correcta": false,
+          "explicacion": "Eso pasa con relative y con transform."
+        },
+        {
+          "texto": "Se lo queda el siguiente, que también pasa a absolute.",
+          "correcta": false,
+          "explicacion": "Los demás no cambian de posición."
+        }
+      ]
+    }
+  ]
+}

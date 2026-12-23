@@ -1,0 +1,170 @@
+{
+  "id": "grid",
+  "titulo": "Grid: filas y columnas a la vez",
+  "minutos": 12,
+  "objetivo": "armar la distribución de una página con grid y sus áreas.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Flexbox acomoda en una dirección. **Grid** en las dos: definís columnas y filas, y los hijos se ubican en los casilleros."
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ".grilla {\n  display: grid;\n  grid-template-columns: 1fr 2fr 1fr;\n  gap: 8px;\n}\n\n.grilla > * {\n  padding: 16px;\n  background: #dcfce7;\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<div class=\"grilla\">\n  <div>1</div>\n  <div>2</div>\n  <div>3</div>\n  <div>4</div>\n  <div>5</div>\n</div>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "`fr` es una parte del espacio que sobra. `1fr 2fr 1fr` son cuatro partes, y la del medio se lleva dos. Las filas aparecen solas a medida que hacen falta. Se pueden mezclar: `200px 1fr` es una columna fija y otra con el resto. `repeat(3, 1fr)` es lo mismo que `1fr 1fr 1fr`. Un hijo puede ocupar varios casilleros:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ".destacado { grid-column: span 2; }\n.titulo { grid-column: 1 / -1; }   /* de la primera línea a la última */"
+    },
+    {
+      "tipo": "texto",
+      "md": "**Áreas con nombre.** Para la distribución de una página entera, podés dibujarla:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ".pagina {\n  display: grid;\n  grid-template-columns: 140px 1fr;\n  grid-template-areas:\n    \"arriba arriba\"\n    \"menu   centro\"\n    \"pie    pie\";\n  gap: 8px;\n}\n\nheader { grid-area: arriba; }\nnav    { grid-area: menu; }\nmain   { grid-area: centro; min-height: 100px; }\nfooter { grid-area: pie; }\n\n.pagina > * { padding: 12px; background: #dcfce7; }",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<div class=\"pagina\">\n  <header>Mercadito</header>\n  <nav>Categorías</nav>\n  <main>Productos</main>\n  <footer>Contacto</footer>\n</div>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "Cada renglón de texto es una fila y cada palabra, una columna. Movela en el dibujo y se mueve en la página: probá de poner `centro` a la izquierda y `menu` a la derecha (y cambiá también los anchos)."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "¿Flex o grid? Si pensás \"uno al lado del otro\", flex. Si pensás \"en columnas que se alinean entre filas\", grid. Se usan juntos todo el tiempo: grid para la página y flex adentro de cada parte."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "TlJbu0BMLaY",
+      "titulo": "CURSO DE CSS COMPLETO: De Principiante a Front-End 2024",
+      "canal": "midulive",
+      "inicio": 11793,
+      "fin": 14599,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Grid",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids"
+      },
+      {
+        "titulo": "Grid Garden, para practicar jugando",
+        "url": "https://cssgridgarden.com/#es"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Armá la página del carrito: el encabezado arriba de todo, los productos a la izquierda ocupando lo que sobra y el resumen a la derecha, de `240px`. Entre las partes, 16px.",
+    "archivos": {
+      "index.html": "<div class=\"pagina\">\n  <header>Tu carrito</header>\n  <main>\n    <p>Yerba 1 kg</p>\n    <p>Termo 1 litro</p>\n  </main>\n  <aside>Total: $ 32.200</aside>\n</div>",
+      "estilos.css": ".pagina > * {\n  background: #dcfce7;\n  padding: 12px;\n}"
+    },
+    "solucion": {
+      "estilos.css": ".pagina {\n  display: grid;\n  grid-template-columns: 1fr 240px;\n  gap: 16px;\n}\n\nheader {\n  grid-column: 1 / -1;\n}\n\n.pagina > * {\n  background: #dcfce7;\n  padding: 12px;\n}"
+    },
+    "soloLectura": [
+      "index.html"
+    ],
+    "comprobaciones": [
+      {
+        "prueba": "Math.abs(caja('header').width - caja('.pagina').width) <= 1 && caja('main').top > caja('header').bottom && caja('aside').left > caja('main').right",
+        "mensaje": "El encabezado tiene que ocupar todo el ancho."
+      },
+      {
+        "prueba": "caja('aside').left >= caja('main').right && Math.abs(caja('aside').top - caja('main').top) <= 1",
+        "mensaje": "El resumen va a la derecha de los productos."
+      },
+      {
+        "prueba": "Math.round(caja('aside').width) === 240",
+        "mensaje": "El resumen tiene que medir 240px, con el padding incluido."
+      },
+      {
+        "prueba": "Math.round(caja('aside').left - caja('main').right) === 16 && Math.round(caja('main').top - caja('header').bottom) === 16",
+        "mensaje": "Entre las partes tiene que haber 16px."
+      }
+    ],
+    "pistas": [
+      "Dos columnas: la que sobra es `1fr` y la otra, `240px`.",
+      "El encabezado ocupa las dos con `grid-column: 1 / -1`. También sale con áreas."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "`grid-template-columns: 200px 1fr 1fr` en un contenedor de 800px, sin gap. ¿Cuánto mide la última?",
+      "opciones": [
+        {
+          "texto": "200px",
+          "correcta": false,
+          "explicacion": "Esa es la primera."
+        },
+        {
+          "texto": "300px",
+          "correcta": true,
+          "explicacion": "Sobran 600 y se reparten entre dos."
+        },
+        {
+          "texto": "266px",
+          "correcta": false,
+          "explicacion": "fr reparte lo que queda después de los 200px."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Para cuál conviene flexbox?",
+      "opciones": [
+        {
+          "texto": "Un ícono y su texto, en fila.",
+          "correcta": true,
+          "explicacion": "Una sola dirección."
+        },
+        {
+          "texto": "Una planilla con columnas alineadas.",
+          "correcta": false,
+          "explicacion": "Es grid."
+        },
+        {
+          "texto": "La distribución de la página entera.",
+          "correcta": false,
+          "explicacion": "Se dibuja mejor con áreas de grid."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué hace `grid-column: 1 / -1`?",
+      "opciones": [
+        {
+          "texto": "Lo manda a la última columna.",
+          "correcta": false,
+          "explicacion": "Lo estira de punta a punta."
+        },
+        {
+          "texto": "Saca el elemento de la grilla.",
+          "correcta": false,
+          "explicacion": "Sigue adentro."
+        },
+        {
+          "texto": "Ocupa todas las columnas.",
+          "correcta": true,
+          "explicacion": "Va de la primera línea a la última, sin importar cuántas haya."
+        }
+      ]
+    }
+  ]
+}

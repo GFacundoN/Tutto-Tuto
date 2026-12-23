@@ -1,0 +1,190 @@
+{
+  "id": "cascada",
+  "titulo": "Quién gana cuando dos reglas se contradicen",
+  "minutos": 11,
+  "objetivo": "predecir qué estilo se aplica y por qué, en vez de probar hasta que funcione.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Dos reglas le dicen cosas distintas al mismo elemento. ¿De qué color es este párrafo?"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ".aviso {\n  color: crimson;\n}\n\np {\n  color: gray;\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<p class=\"aviso\">Quedan dos unidades.</p>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "Es `crimson`, aunque la otra regla esté después. El navegador decide en este orden:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "**Especificidad**: gana el selector más preciso. Un `id` le gana a cualquier cantidad de clases, y una clase, a cualquier cantidad de etiquetas.",
+        "**Orden**: si empatan, gana la que está escrita **última**."
+      ],
+      "ordenada": true
+    },
+    {
+      "tipo": "texto",
+      "md": "La especificidad se cuenta con tres números: ids, clases, etiquetas."
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`p` vale 0,0,1.",
+        "`.aviso` vale 0,1,0. Las pseudoclases como `:hover` y los atributos cuentan igual que una clase.",
+        "`.lista .aviso` vale 0,2,0.",
+        "`#pie p` vale 1,0,1."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "**Herencia.** Algunas propiedades pasan de padres a hijos: casi todas las del texto (`color`, `font-family`, `line-height`). Las de la caja, como el borde o el margen, no. Por eso la tipografía se define una vez en `body`:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": "body {\n  font-family: system-ui, sans-serif;\n  color: #1f2937;\n}\n\n.tarjeta {\n  border: 2px solid teal;\n  color: teal;\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<div class=\"tarjeta\">\n  <h2>Hereda el color</h2>\n  <p>Pero no el borde.</p>\n</div>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "Un estilo propio, por flojo que sea, siempre le gana a uno heredado."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "`!important` le gana a todo. Parece una solución hasta que hay que pisar esa regla y ponés otro, y otro. Si lo necesitás para que algo ande, casi siempre hay un selector demasiado fuerte que conviene aflojar."
+    },
+    {
+      "tipo": "texto",
+      "md": "Cuando no entiendas de dónde sale un estilo, abrí el inspector: las reglas aparecen de la más fuerte a la más débil, con lo que perdió tachado."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "TlJbu0BMLaY",
+      "titulo": "CURSO DE CSS COMPLETO: De Principiante a Front-End 2024",
+      "canal": "midulive",
+      "inicio": 3772,
+      "fin": 4717,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: La cascada, la especificidad y la herencia",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts"
+      },
+      {
+        "titulo": "MDN: Especificidad",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "El botón de \"Pagar\" tendría que ser verde (`green`), pero sale gris. Arreglalo **sin** `!important`, sin ids nuevos y sin tocar el HTML. El botón de \"Volver\" tiene que seguir gris.",
+    "archivos": {
+      "index.html": "<div id=\"acciones\">\n  <button class=\"boton\">Volver</button>\n  <button class=\"boton principal\">Pagar</button>\n</div>",
+      "estilos.css": "#acciones .boton {\n  background: gray;\n  color: white;\n  padding: 10px 16px;\n  border: 0;\n}\n\n.principal {\n  background: green;\n}"
+    },
+    "solucion": {
+      "estilos.css": ".boton {\n  background: gray;\n  color: white;\n  padding: 10px 16px;\n  border: 0;\n}\n\n.principal {\n  background: green;\n}"
+    },
+    "soloLectura": [
+      "index.html"
+    ],
+    "comprobaciones": [
+      {
+        "prueba": "css('.principal', 'background-color') === 'rgb(0, 128, 0)'",
+        "mensaje": "Pagar tiene que ser verde."
+      },
+      {
+        "prueba": "css('.boton', 'background-color') === 'rgb(128, 128, 128)' && css('.principal', 'color') === 'rgb(255, 255, 255)' && css('.principal', 'background-color') === 'rgb(0, 128, 0)'",
+        "mensaje": "Volver tiene que seguir gris, y los dos con su letra blanca."
+      },
+      {
+        "prueba": "!/!important/.test(archivos['estilos.css']) && css('.principal', 'background-color') === 'rgb(0, 128, 0)'",
+        "mensaje": "Sin !important."
+      },
+      {
+        "prueba": "!/#acciones/.test(archivos['estilos.css'])",
+        "mensaje": "El problema es el id del primer selector: sacalo en vez de sumar otro."
+      }
+    ],
+    "pistas": [
+      "`#acciones .boton` vale 1,1,0 y `.principal`, 0,1,0. No importa cuál esté última.",
+      "Si el primer selector queda solo en `.boton`, los dos empatan y gana el que está después."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "`.menu a` y `a`, los dos definen el color y `a` está último. ¿Cuál gana?",
+      "opciones": [
+        {
+          "texto": "`a`, porque está último.",
+          "correcta": false,
+          "explicacion": "El orden cuenta recién cuando hay empate."
+        },
+        {
+          "texto": "`.menu a`",
+          "correcta": true,
+          "explicacion": "Es más específico; el orden solo desempata."
+        },
+        {
+          "texto": "Ninguno, se anulan.",
+          "correcta": false,
+          "explicacion": "Siempre gana uno."
+        }
+      ]
+    },
+    {
+      "pregunta": "Le ponés `border` a un `div`. ¿Lo heredan los párrafos de adentro?",
+      "opciones": [
+        {
+          "texto": "No, el borde no se hereda.",
+          "correcta": true,
+          "explicacion": "Las propiedades de la caja no pasan a los hijos."
+        },
+        {
+          "texto": "Sí, todo se hereda.",
+          "correcta": false,
+          "explicacion": "Se heredan sobre todo las del texto."
+        },
+        {
+          "texto": "Solo si son hijos directos.",
+          "correcta": false,
+          "explicacion": "Tampoco."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué selector es más fuerte?",
+      "opciones": [
+        {
+          "texto": "`.sitio .pie .legal`",
+          "correcta": false,
+          "explicacion": "Tres clases no alcanzan a un id."
+        },
+        {
+          "texto": "`footer p a`",
+          "correcta": false,
+          "explicacion": "Tres etiquetas valen menos que una clase."
+        },
+        {
+          "texto": "`#pie`",
+          "correcta": true,
+          "explicacion": "Un id le gana a cualquier cantidad de clases."
+        }
+      ]
+    }
+  ]
+}

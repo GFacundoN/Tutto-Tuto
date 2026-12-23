@@ -1,0 +1,182 @@
+{
+  "id": "texto-y-color",
+  "titulo": "Texto cómodo de leer y colores con contraste",
+  "minutos": 11,
+  "objetivo": "elegir tipografía, tamaños y colores que se lean bien.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "El diseño de la mayoría de las páginas es, sobre todo, texto. Con cinco propiedades cambia por completo:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": "body {\n  font-family: system-ui, sans-serif;\n  font-size: 1.05rem;\n  line-height: 1.6;\n  color: #1f2937;\n  max-width: 65ch;\n}\n\nh1 {\n  font-size: 2rem;\n  line-height: 1.15;\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<h1>Por qué el agua no tiene que hervir</h1>\n<p>Arriba de los 85 grados la yerba se quema, y el mate sale amargo y se lava enseguida. Lo ideal es entre 75 y 80.</p>\n<p>Si no tenés termómetro, sacá la pava cuando empieza a hacer ruido.</p>"
+      }
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`font-family`: una lista. El navegador usa la primera que encuentra. `system-ui` es la del sistema y no se descarga.",
+        "`line-height`: el alto de renglón, sin unidad. `1.5` o `1.6` para leer, y más apretado en los títulos.",
+        "`max-width: 65ch`: `ch` es el ancho del cero. Entre 45 y 75 caracteres por renglón, el ojo no se pierde al volver."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "Los **colores** se pueden escribir de varias formas:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`crimson`: por nombre. Cómodo para probar.",
+        "`#dc143c`: hexadecimal, lo que te pasan desde un diseño.",
+        "`rgb(220 20 60 / 50%)`: rojo, verde, azul, y qué tan opaco.",
+        "`oklch(0.58 0.22 20)`: luminosidad, intensidad y tono. Es la más práctica para armar una paleta: cambiando solo el tono, el color nuevo se ve igual de claro."
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ".a { background: oklch(0.75 0.13 20); }\n.b { background: oklch(0.75 0.13 140); }\n.c { background: oklch(0.75 0.13 260); }\n\np { padding: 12px; margin: 0; }",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<p class=\"a\">Tono 20</p>\n<p class=\"b\">Tono 140</p>\n<p class=\"c\">Tono 260</p>"
+      }
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "El gris clarito sobre blanco queda elegante en tu monitor y no se lee en un celular al sol. El contraste entre texto y fondo tiene que ser de **4,5 a 1** o más (3 a 1 para títulos grandes). En el inspector, tocá el cuadradito del color y te dice cuánto da."
+    },
+    {
+      "tipo": "texto",
+      "md": "Y no digas nada **solo** con color. Un campo con error lleva borde rojo **y** un texto que lo explica: hay quien no distingue el rojo del verde."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "TlJbu0BMLaY",
+      "titulo": "CURSO DE CSS COMPLETO: De Principiante a Front-End 2024",
+      "canal": "midulive",
+      "inicio": 1103,
+      "fin": 1683,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Estilos de texto",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Fundamentals"
+      },
+      {
+        "titulo": "MDN: Colores en CSS",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors"
+      },
+      {
+        "titulo": "OKLCH: selector de color",
+        "url": "https://oklch.com/"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Mejorá la lectura de esta nota: alto de renglón de 1.6, renglones de 65 caracteres como máximo y el texto en `#374151`, que contrasta bien. El título, con alto de renglón de 1.2.",
+    "archivos": {
+      "index.html": "<article class=\"nota\">\n  <h1>Yerba con palo o sin palo</h1>\n  <p>La que tiene palo es más suave y rinde más. La despalada tiene más hoja, así que es más fuerte y se lava antes. No hay una mejor: depende de cuántos mates vayas a tomar.</p>\n</article>",
+      "estilos.css": ".nota {\n  font-family: Arial, sans-serif;\n  color: #c4c4c4;\n  line-height: 1;\n}"
+    },
+    "solucion": {
+      "estilos.css": ".nota {\n  font-family: Arial, sans-serif;\n  color: #374151;\n  line-height: 1.6;\n  max-width: 65ch;\n}\n\n.nota h1 {\n  line-height: 1.2;\n}"
+    },
+    "soloLectura": [
+      "index.html"
+    ],
+    "comprobaciones": [
+      {
+        "prueba": "css('.nota p', 'color') === 'rgb(55, 65, 81)'",
+        "mensaje": "El texto tiene que ser #374151."
+      },
+      {
+        "prueba": "Math.abs(parseFloat(css('.nota p', 'line-height')) / parseFloat(css('.nota p', 'font-size')) - 1.6) < 0.01",
+        "mensaje": "El párrafo necesita un alto de renglón de 1.6."
+      },
+      {
+        "prueba": "/max-width\\s*:\\s*65ch|max-inline-size\\s*:\\s*65ch/.test(archivos['estilos.css']) && caja('.nota p').width < 700",
+        "mensaje": "El renglón no puede pasar de 65 caracteres (65ch)."
+      },
+      {
+        "prueba": "Math.abs(parseFloat(css('h1', 'line-height')) / parseFloat(css('h1', 'font-size')) - 1.2) < 0.01",
+        "mensaje": "El título va con alto de renglón de 1.2."
+      }
+    ],
+    "pistas": [
+      "Tres de los cuatro cambios van en la regla que ya está.",
+      "El título hereda el 1.6 de la nota: necesita su propia regla."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Por qué `line-height: 1.6` y no `line-height: 24px`?",
+      "opciones": [
+        {
+          "texto": "Es lo mismo.",
+          "correcta": false,
+          "explicacion": "Con píxeles, los hijos heredan 24px aunque su letra sea más grande."
+        },
+        {
+          "texto": "Sin unidad, se calcula con el tamaño de cada texto.",
+          "correcta": true,
+          "explicacion": "Un título de 40px con 24px de renglón se pisaría."
+        },
+        {
+          "texto": "Porque 24px no es válido.",
+          "correcta": false,
+          "explicacion": "Es válido, pero no se adapta."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué hace `font-family: Onest, system-ui, sans-serif`?",
+      "opciones": [
+        {
+          "texto": "Usa Onest y, si no está, la del sistema.",
+          "correcta": true,
+          "explicacion": "Es una lista de preferencias."
+        },
+        {
+          "texto": "Mezcla las tres.",
+          "correcta": false,
+          "explicacion": "Usa una por letra: la primera disponible."
+        },
+        {
+          "texto": "Descarga Onest.",
+          "correcta": false,
+          "explicacion": "No la descarga: hay que cargarla aparte."
+        }
+      ]
+    },
+    {
+      "pregunta": "Un texto gris da un contraste de 2,8 a 1 contra el fondo. ¿Está bien?",
+      "opciones": [
+        {
+          "texto": "Sí, se alcanza a ver.",
+          "correcta": false,
+          "explicacion": "En tu pantalla. Al sol o con vista cansada, no."
+        },
+        {
+          "texto": "Sí, si es un texto secundario.",
+          "correcta": false,
+          "explicacion": "También hay que poder leerlo."
+        },
+        {
+          "texto": "No, el mínimo es 4,5 a 1.",
+          "correcta": true,
+          "explicacion": "A mucha gente le va a costar leerlo."
+        }
+      ]
+    }
+  ]
+}

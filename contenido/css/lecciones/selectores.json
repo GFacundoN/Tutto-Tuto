@@ -1,0 +1,179 @@
+{
+  "id": "selectores",
+  "titulo": "Elegir a quién le toca",
+  "minutos": 11,
+  "objetivo": "elegir elementos por clase, por ubicación y por estado.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "El selector más usado es la **clase**. La inventás vos, se la ponés a los elementos que quieras y en el CSS se escribe con un punto adelante:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ".precio {\n  color: green;\n  font-weight: bold;\n}\n\n.producto.agotado {\n  opacity: 0.4;\n}\n\n.lista li {\n  padding: 6px 0;\n}\n\n.lista > li:first-child {\n  background: lightyellow;\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<ul class=\"lista\">\n  <li class=\"producto\">Yerba <span class=\"precio\">$ 4.200</span></li>\n  <li class=\"producto agotado\">Bombilla <span class=\"precio\">$ 6.000</span></li>\n  <li class=\"producto\">Azúcar <span class=\"precio\">$ 1.100</span></li>\n</ul>"
+      }
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`.precio`: todo lo que tenga la clase `precio`.",
+        "`.producto.agotado` (pegados): lo que tenga **las dos** clases.",
+        "`.lista li` (con espacio): los `li` que estén **adentro**, a cualquier profundidad.",
+        "`.lista > li`: solo los hijos directos.",
+        "`h2 + p`: el párrafo que viene **justo después** de un `h2`.",
+        "`h1, h2, h3`: varios a la vez."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "Las **pseudoclases** van con dos puntos y eligen por posición o por estado:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`:first-child`, `:last-child`, `:nth-child(2n)`: la primera, la última, las pares.",
+        "`:not(.agotado)`: todas menos esas.",
+        "`:hover`: con el mouse encima. `:focus-visible`: cuando llegás con el teclado."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "El `id` también se puede usar, con `#`, pero conviene no hacerlo: le gana a cualquier clase y después cuesta cambiarlo. Dejá los `id` para enlaces y formularios, y las clases para el CSS."
+    },
+    {
+      "tipo": "texto",
+      "md": "Ponele a la clase el nombre de **lo que es**, no de cómo se ve. `.aviso` sigue sirviendo cuando el diseño cambie de rojo a naranja; `.rojo`, no."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "TlJbu0BMLaY",
+      "titulo": "CURSO DE CSS COMPLETO: De Principiante a Front-End 2024",
+      "canal": "midulive",
+      "inicio": 1683,
+      "fin": 3772,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Selectores básicos",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Basic_selectors"
+      },
+      {
+        "titulo": "MDN: Combinadores",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Combinators"
+      },
+      {
+        "titulo": "MDN: Pseudoclases",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Escribí las cuatro reglas que piden los comentarios. No hace falta tocar el HTML.",
+    "archivos": {
+      "index.html": "<ul class=\"pedidos\">\n  <li class=\"pedido\">Ana</li>\n  <li class=\"pedido urgente\">Beto</li>\n  <li class=\"pedido\">Caro</li>\n  <li class=\"pedido urgente\">Dani</li>\n</ul>\n<p class=\"urgente\">Este párrafo no es un pedido.</p>",
+      "estilos.css": "/* 1. Todos los pedidos: 10px de padding */\n\n/* 2. Los pedidos urgentes (y nada más que los pedidos): fondo gold */\n\n/* 3. El último pedido de la lista: texto en bold */\n\n/* 4. Al pasar el mouse por un pedido: cursor pointer */"
+    },
+    "solucion": {
+      "estilos.css": ".pedido {\n  padding: 10px;\n}\n\n.pedido.urgente {\n  background: gold;\n}\n\n.pedido:last-child {\n  font-weight: bold;\n}\n\n.pedido:hover {\n  cursor: pointer;\n}"
+    },
+    "soloLectura": [
+      "index.html"
+    ],
+    "comprobaciones": [
+      {
+        "prueba": "todos('.pedido').every((p) => css(p, 'padding-left') === '10px')",
+        "mensaje": "Todos los pedidos tienen que tener 10px de padding."
+      },
+      {
+        "prueba": "todos('.pedido.urgente').every((p) => css(p, 'background-color') === 'rgb(255, 215, 0)')",
+        "mensaje": "Los dos pedidos urgentes van con fondo gold."
+      },
+      {
+        "prueba": "[buscar('p.urgente'), buscar('.pedido')].every((p) => css(p, 'background-color') === 'rgba(0, 0, 0, 0)') && css('.pedido.urgente', 'background-color') === 'rgb(255, 215, 0)'",
+        "mensaje": "El párrafo urgente y los otros pedidos no tienen que cambiar de fondo."
+      },
+      {
+        "prueba": "todos('.pedido').map((p) => css(p, 'font-weight')).join() === '400,400,400,700'",
+        "mensaje": "Solo el último pedido va en negrita."
+      },
+      {
+        "prueba": "/:hover\\s*\\{[^}]*cursor\\s*:\\s*pointer/.test(archivos['estilos.css'].replace(/\\/\\*[^]*?\\*\\//g, ''))",
+        "mensaje": "Falta la regla para cuando el mouse está encima (:hover)."
+      }
+    ],
+    "pistas": [
+      "Para pedir dos clases a la vez, se escriben pegadas: `.pedido.urgente`.",
+      "El último es `:last-child` y el mouse encima, `:hover`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué diferencia hay entre `.a .b` y `.a.b`?",
+      "opciones": [
+        {
+          "texto": "Ninguna.",
+          "correcta": false,
+          "explicacion": "Eligen cosas distintas."
+        },
+        {
+          "texto": "Con espacio, b está adentro de a; pegadas, es un elemento con las dos clases.",
+          "correcta": true,
+          "explicacion": "Un espacio cambia todo."
+        },
+        {
+          "texto": "`.a.b` elige lo que tenga cualquiera de las dos.",
+          "correcta": false,
+          "explicacion": "Para eso va una coma: `.a, .b`."
+        }
+      ]
+    },
+    {
+      "pregunta": "Querés separar los párrafos que vienen justo después de un `h2`.",
+      "opciones": [
+        {
+          "texto": "`h2 + p`",
+          "correcta": true,
+          "explicacion": "El signo más elige al hermano que sigue."
+        },
+        {
+          "texto": "`h2 > p`",
+          "correcta": false,
+          "explicacion": "Elegiría párrafos adentro del h2."
+        },
+        {
+          "texto": "`h2 p`",
+          "correcta": false,
+          "explicacion": "También busca adentro."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el mejor nombre de clase?",
+      "opciones": [
+        {
+          "texto": "`.texto-rojo-chico`",
+          "correcta": false,
+          "explicacion": "Si cambia el diseño, el nombre miente."
+        },
+        {
+          "texto": "`.x2`",
+          "correcta": false,
+          "explicacion": "En un mes no sabés qué era."
+        },
+        {
+          "texto": "`.mensaje-error`",
+          "correcta": true,
+          "explicacion": "Dice qué es."
+        }
+      ]
+    }
+  ]
+}

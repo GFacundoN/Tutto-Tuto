@@ -1,0 +1,182 @@
+{
+  "id": "flexbox",
+  "titulo": "Flexbox: acomodar en una fila",
+  "minutos": 12,
+  "objetivo": "alinear y repartir elementos en una fila o en una columna.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Flexbox acomoda elementos en **una dirección**. Se activa en el contenedor, y los que se acomodan son sus hijos directos:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ".barra {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 16px;\n  padding: 12px;\n  background: #eef2ff;\n}\n\nnav {\n  display: flex;\n  gap: 16px;\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<header class=\"barra\">\n  <strong>Mercadito</strong>\n  <nav>\n    <a href=\"#\">Productos</a>\n    <a href=\"#\">Ofertas</a>\n  </nav>\n  <button>Carrito</button>\n</header>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "Son tres propiedades para casi todo:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "**`justify-content`** reparte en la dirección principal. En una fila, de izquierda a derecha: `start`, `center`, `end`, `space-between`.",
+        "**`align-items`** alinea en la otra. En una fila, de arriba abajo: `stretch` (la de fábrica), `center`, `start`, `end`.",
+        "**`gap`** es el espacio **entre** los hijos. No agrega nada en los bordes."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "Con `flex-direction: column` la dirección principal pasa a ser vertical, y las otras dos se dan vuelta: ahora `justify-content` va de arriba abajo. Centrar algo en los dos sentidos, que fue el chiste de CSS por años, son tres renglones:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ".pantalla {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 200px;\n  background: #eef2ff;\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<div class=\"pantalla\">\n  <p>En el centro</p>\n</div>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "Y para empujar **uno solo** hacia el final, un margen automático se lleva todo el espacio que sobra:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ".barra {\n  display: flex;\n  gap: 12px;\n}\n\n.salir {\n  margin-left: auto;\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<div class=\"barra\">\n  <button>Perfil</button>\n  <button>Pedidos</button>\n  <button class=\"salir\">Salir</button>\n</div>"
+      }
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "`display: flex` va en el **padre**. Si se lo ponés al botón que querés mover, solo cambia lo que hay adentro del botón."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "TlJbu0BMLaY",
+      "titulo": "CURSO DE CSS COMPLETO: De Principiante a Front-End 2024",
+      "canal": "midulive",
+      "inicio": 8854,
+      "fin": 11563,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Flexbox",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox"
+      },
+      {
+        "titulo": "Flexbox Froggy, para practicar jugando",
+        "url": "https://flexboxfroggy.com/#es"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Armá la fila del producto: la foto a la izquierda, después el texto y el precio empujado hasta la derecha. Todo centrado en vertical y con 16px de separación.",
+    "archivos": {
+      "index.html": "<div class=\"producto\">\n  <img src=\"yerba.svg\" alt=\"\" width=\"64\" height=\"64\">\n  <div class=\"datos\">\n    <strong>Yerba 1 kg</strong><br>\n    Con palo\n  </div>\n  <span class=\"precio\">$ 4.200</span>\n</div>",
+      "estilos.css": ".producto {\n  padding: 12px;\n  border: 1px solid #ddd;\n}"
+    },
+    "solucion": {
+      "estilos.css": ".producto {\n  display: flex;\n  align-items: center;\n  gap: 16px;\n  padding: 12px;\n  border: 1px solid #ddd;\n}\n\n.precio {\n  margin-left: auto;\n}"
+    },
+    "soloLectura": [
+      "index.html"
+    ],
+    "comprobaciones": [
+      {
+        "prueba": "caja('.datos').left >= caja('img').right && caja('.precio').left >= caja('.datos').right",
+        "mensaje": "La foto, el texto y el precio tienen que estar en la misma fila."
+      },
+      {
+        "prueba": "Math.round(caja('.datos').left - caja('img').right) === 16",
+        "mensaje": "Entre la foto y el texto tiene que haber 16px."
+      },
+      {
+        "prueba": "['.datos', '.precio'].every((s) => Math.abs((caja(s).top + caja(s).bottom) / 2 - (caja('img').top + caja('img').bottom) / 2) <= 1)",
+        "mensaje": "Los tres tienen que estar centrados en vertical."
+      },
+      {
+        "prueba": "Math.abs(caja('.producto').right - 13 - caja('.precio').right) <= 1",
+        "mensaje": "El precio tiene que llegar hasta la derecha (menos el padding)."
+      }
+    ],
+    "pistas": [
+      "`display: flex`, `align-items` y `gap` van en `.producto`.",
+      "Para empujar solo el precio: `margin-left: auto`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "En una columna (`flex-direction: column`), ¿qué centra de izquierda a derecha?",
+      "opciones": [
+        {
+          "texto": "`justify-content: center`",
+          "correcta": false,
+          "explicacion": "En una columna reparte de arriba abajo."
+        },
+        {
+          "texto": "`align-items: center`",
+          "correcta": true,
+          "explicacion": "Al cambiar la dirección, las dos propiedades se dan vuelta."
+        },
+        {
+          "texto": "`gap: center`",
+          "correcta": false,
+          "explicacion": "gap es una distancia."
+        }
+      ]
+    },
+    {
+      "pregunta": "Tres botones en fila, separados 12px entre sí. ¿Qué usás?",
+      "opciones": [
+        {
+          "texto": "`gap: 12px` en el contenedor.",
+          "correcta": true,
+          "explicacion": "No sobra espacio en las puntas."
+        },
+        {
+          "texto": "`margin: 12px` en cada botón.",
+          "correcta": false,
+          "explicacion": "Agrega también afuera, y entre botones serían 24."
+        },
+        {
+          "texto": "`justify-content: 12px`",
+          "correcta": false,
+          "explicacion": "No recibe medidas."
+        }
+      ]
+    },
+    {
+      "pregunta": "Le ponés `display: flex` a una lista. ¿Qué se acomoda?",
+      "opciones": [
+        {
+          "texto": "La lista entera, al lado de lo demás.",
+          "correcta": false,
+          "explicacion": "La lista sigue siendo un bloque."
+        },
+        {
+          "texto": "Todo lo de adentro, a cualquier nivel.",
+          "correcta": false,
+          "explicacion": "Solo el primer nivel."
+        },
+        {
+          "texto": "Sus hijos directos.",
+          "correcta": true,
+          "explicacion": "Los nietos no se enteran."
+        }
+      ]
+    }
+  ]
+}

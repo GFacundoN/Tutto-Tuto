@@ -1,0 +1,180 @@
+{
+  "id": "caja",
+  "titulo": "Todo es una caja",
+  "minutos": 11,
+  "objetivo": "controlar el tamaño y la separación de los elementos con padding, borde y margen.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Cada elemento es un rectángulo con cuatro capas, de adentro hacia afuera:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "El **contenido**.",
+        "El **padding**: aire adentro, entre el contenido y el borde. Lleva el fondo del elemento.",
+        "El **borde**.",
+        "El **margin**: distancia con los de afuera. Es transparente."
+      ],
+      "ordenada": true
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ".caja {\n  background: lightblue;\n  padding: 20px;\n  border: 4px solid steelblue;\n  margin: 30px;\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<div class=\"caja\">Tocá los números y mirá qué capa cambia.</div>\n<div class=\"caja\">Otra caja.</div>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "Mirá la distancia entre las dos cajas: son 30px, no 60. Los márgenes de arriba y abajo se **fusionan** y queda el más grande. Los de los costados, no. Los lados se pueden dar juntos o por separado:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": "padding: 10px;                /* los cuatro */\npadding: 10px 20px;           /* arriba y abajo | costados */\npadding: 10px 20px 5px 0;     /* arriba, derecha, abajo, izquierda */\nmargin-top: 1rem;             /* uno solo */\nmargin-inline: auto;          /* los dos costados, centrado */"
+    },
+    {
+      "tipo": "texto",
+      "md": "**El problema del ancho.** De fábrica, `width: 200px` es solo el contenido: el padding y el borde se suman, y la caja termina midiendo 248. Por eso casi todos los proyectos empiezan con esto:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": "*, *::before, *::after {\n  box-sizing: border-box;\n}\n\n.caja {\n  width: 200px;\n  padding: 20px;\n  border: 4px solid steelblue;\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<div class=\"caja\">Ahora mide 200 de verdad.</div>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "**Bloque o en línea.** `div`, `p` y `h1` son de **bloque**: ocupan todo el ancho y empiezan en renglón nuevo. `a`, `span` y `strong` van **en línea**, como una palabra más, y no aceptan `width` ni `height`. Con `display: inline-block` siguen en el renglón y aceptan tamaño."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Si un texto se sale de su caja, casi siempre hay una altura fija. Usá `min-height` en vez de `height`: la caja crece cuando el contenido lo necesita o cuando alguien agranda la letra."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "TlJbu0BMLaY",
+      "titulo": "CURSO DE CSS COMPLETO: De Principiante a Front-End 2024",
+      "canal": "midulive",
+      "inicio": 5220,
+      "fin": 6145,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: El modelo de caja",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model"
+      },
+      {
+        "titulo": "web.dev: El modelo de caja",
+        "url": "https://web.dev/learn/css/box-model"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Dale forma a la tarjeta: tiene que medir **300px de ancho en total**, con 24px de aire adentro, un borde de 1px y centrada en la página. Entre el título y el texto, 8px justos.",
+    "archivos": {
+      "index.html": "<div class=\"tarjeta\">\n  <h2>Termo 1 litro</h2>\n  <p>De acero, con pico cebador.</p>\n</div>",
+      "estilos.css": ".tarjeta {\n  border: 1px solid gray;\n}"
+    },
+    "solucion": {
+      "estilos.css": ".tarjeta {\n  box-sizing: border-box;\n  width: 300px;\n  padding: 24px;\n  border: 1px solid gray;\n  margin: 0 auto;\n}\n\n.tarjeta h2 {\n  margin: 0 0 8px;\n}\n\n.tarjeta p {\n  margin: 0;\n}"
+    },
+    "soloLectura": [
+      "index.html"
+    ],
+    "comprobaciones": [
+      {
+        "prueba": "Math.round(caja('.tarjeta').width) === 300",
+        "mensaje": "La tarjeta tiene que medir 300px en total, con padding y borde incluidos."
+      },
+      {
+        "prueba": "css('.tarjeta', 'padding-left') === '24px' && css('.tarjeta', 'padding-top') === '24px'",
+        "mensaje": "Faltan los 24px de aire adentro."
+      },
+      {
+        "prueba": "Math.abs((caja('.tarjeta').left + caja('.tarjeta').right) / 2 - document.documentElement.clientWidth / 2) <= 1",
+        "mensaje": "La tarjeta tiene que quedar centrada."
+      },
+      {
+        "prueba": "Math.round(caja('p').top - caja('h2').bottom) === 8",
+        "mensaje": "Entre el título y el texto tiene que haber 8px. Los dos traen margen propio."
+      }
+    ],
+    "pistas": [
+      "Para que 300 sea el total, `box-sizing: border-box`.",
+      "`margin-inline: auto` centra algo que tiene ancho. Al `h2` y al `p` hay que pisarles los márgenes que trae el navegador."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "Una caja tiene `width: 100px`, `padding: 10px` y `border: 2px`, sin `box-sizing`. ¿Cuánto mide de ancho?",
+      "opciones": [
+        {
+          "texto": "100px",
+          "correcta": false,
+          "explicacion": "Eso sería con border-box."
+        },
+        {
+          "texto": "124px",
+          "correcta": true,
+          "explicacion": "100 + 10 + 10 + 2 + 2."
+        },
+        {
+          "texto": "112px",
+          "correcta": false,
+          "explicacion": "El padding y el borde van de los dos lados."
+        }
+      ]
+    },
+    {
+      "pregunta": "Querés más aire entre el texto de un botón y su borde.",
+      "opciones": [
+        {
+          "texto": "padding",
+          "correcta": true,
+          "explicacion": "Es el espacio de adentro y lleva el fondo del botón."
+        },
+        {
+          "texto": "margin",
+          "correcta": false,
+          "explicacion": "Separa el botón de lo que tiene alrededor."
+        },
+        {
+          "texto": "border",
+          "correcta": false,
+          "explicacion": "Engrosaría el borde."
+        }
+      ]
+    },
+    {
+      "pregunta": "Un párrafo tiene 20px de margen abajo y el siguiente, 30px arriba. ¿Qué distancia queda?",
+      "opciones": [
+        {
+          "texto": "50px",
+          "correcta": false,
+          "explicacion": "Se sumarían solo dentro de flex o grid."
+        },
+        {
+          "texto": "20px",
+          "correcta": false,
+          "explicacion": "Queda el más grande, no el primero."
+        },
+        {
+          "texto": "30px",
+          "correcta": true,
+          "explicacion": "Los márgenes verticales se fusionan y queda el mayor."
+        }
+      ]
+    }
+  ]
+}

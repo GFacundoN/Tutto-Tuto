@@ -20,6 +20,27 @@
     ]
   },
   {
+    "id": "css",
+    "titulo": "CSS",
+    "descripcion": "Cómo se ve una página: tipografía, colores, distribución con flexbox y grid, y diseños que se acomodan solos en cualquier pantalla. Con lo que se usa hoy.",
+    "color": "#663399",
+    "logo": "css/logo.svg",
+    "estado": "disponible",
+    "area": "Frontend",
+    "usas": [
+      "Flexbox",
+      "Grid",
+      "Container queries"
+    ],
+    "logros": [
+      "Distribuir una página con flexbox y grid",
+      "Diseños que se ven bien en el celular y en la compu",
+      "Colores en variables y modo oscuro",
+      "Saber por qué un estilo no se aplica",
+      "Movimiento que ayuda en vez de molestar"
+    ]
+  },
+  {
     "id": "angular",
     "titulo": "Angular",
     "descripcion": "Del primer componente a una app que consume tu API de Spring Boot. Angular 22 con signals y componentes standalone.",

@@ -1,0 +1,415 @@
+{
+  "id": "css",
+  "titulo": "CSS",
+  "descripcion": "Cómo se ve una página: tipografía, colores, distribución con flexbox y grid, y diseños que se acomodan solos en cualquier pantalla. Con lo que se usa hoy.",
+  "color": "#663399",
+  "logo": "css/logo.svg",
+  "versionHerramienta": "CSS actual (Baseline)",
+  "tituloComparacion": "Si ya programás",
+  "caminos": {
+    "navegador": "Sin instalar nada. Cambiás el CSS y la página se actualiza mientras escribís, en tamaño celular o compu.",
+    "local": "Usás VS Code y tu navegador, sobre la página que armaste en el curso de HTML o una nueva."
+  },
+  "versiones": [
+    {
+      "id": "semana",
+      "titulo": "En una semana",
+      "descripcion": "Para quien ya escribió CSS a prueba y error y quiere entenderlo. La cascada, la caja, flexbox y grid, y lo que cambió en los últimos años. Alrededor de 40 minutos por día.",
+      "niveles": [
+        {
+          "id": "n0",
+          "dia": "Día 1",
+          "titulo": "Las reglas del juego",
+          "descripcion": "Selectores y quién gana cuando se contradicen.",
+          "lecciones": [
+            "primer-estilo",
+            "selectores",
+            "cascada"
+          ]
+        },
+        {
+          "id": "n1",
+          "dia": "Día 2",
+          "titulo": "Texto y cajas",
+          "descripcion": "Tipografía, contraste, espacios y medidas.",
+          "lecciones": [
+            "texto-y-color",
+            "caja",
+            "unidades"
+          ]
+        },
+        {
+          "id": "n2",
+          "dia": "Día 3",
+          "titulo": "Distribuir",
+          "descripcion": "Filas, columnas y grillas.",
+          "lecciones": [
+            "flexbox",
+            "flexbox-tamanos",
+            "grid"
+          ]
+        },
+        {
+          "id": "n3",
+          "dia": "Día 4",
+          "titulo": "Cualquier pantalla",
+          "descripcion": "Grillas que se acomodan y piezas que miran su espacio.",
+          "lecciones": [
+            "grid-adaptable",
+            "responsive",
+            "container-queries"
+          ]
+        },
+        {
+          "id": "n4",
+          "dia": "Día 5",
+          "titulo": "Terminación",
+          "descripcion": "Capas, temas, movimiento y CSS moderno.",
+          "lecciones": [
+            "posicion",
+            "variables-y-tema",
+            "movimiento",
+            "css-moderno"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "principiantes",
+      "titulo": "Desde cero",
+      "descripcion": "Para quien sabe algo de HTML y nunca escribió CSS. Una idea por lección, desde el primer color hasta una página completa que se adapta. A tu ritmo.",
+      "niveles": [
+        {
+          "id": "n0",
+          "titulo": "Tus primeros estilos",
+          "descripcion": "Cambiar colores y elegir a quién.",
+          "lecciones": [
+            "primer-estilo",
+            "selectores"
+          ]
+        },
+        {
+          "id": "n1",
+          "titulo": "Texto y cajas",
+          "descripcion": "Que se lea bien y respire.",
+          "lecciones": [
+            "texto-y-color",
+            "caja",
+            "unidades"
+          ]
+        },
+        {
+          "id": "n2",
+          "titulo": "Por qué no me toma el estilo",
+          "descripcion": "La cascada, explicada.",
+          "lecciones": [
+            "cascada"
+          ]
+        },
+        {
+          "id": "n3",
+          "titulo": "Distribuir",
+          "descripcion": "Uno al lado del otro, y en grilla.",
+          "lecciones": [
+            "flexbox",
+            "flexbox-tamanos",
+            "grid",
+            "grid-adaptable"
+          ]
+        },
+        {
+          "id": "n4",
+          "titulo": "Cualquier pantalla",
+          "descripcion": "Celular, compu y todo lo del medio.",
+          "lecciones": [
+            "responsive",
+            "container-queries"
+          ]
+        },
+        {
+          "id": "n5",
+          "titulo": "Terminación",
+          "descripcion": "Superponer, temas, movimiento y lo más nuevo.",
+          "lecciones": [
+            "posicion",
+            "variables-y-tema",
+            "movimiento",
+            "css-moderno"
+          ]
+        }
+      ]
+    }
+  ],
+  "instalacion": [
+    {
+      "tipo": "texto",
+      "md": "Para seguir en tu PC alcanza con un navegador y un editor. Los dos son gratuitos."
+    },
+    {
+      "tipo": "texto",
+      "md": "**1. Instalá VS Code** desde [code.visualstudio.com](https://code.visualstudio.com/) o desde PowerShell:"
+    },
+    {
+      "tipo": "comando",
+      "comando": "winget install --id Microsoft.VisualStudioCode -e --source winget"
+    },
+    {
+      "tipo": "texto",
+      "md": "**2. Creá una carpeta** llamada `mercadito` y abrila en VS Code con **Archivo → Abrir carpeta**. Todos los archivos del curso van ahí."
+    },
+    {
+      "tipo": "texto",
+      "md": "**3. Instalá la extensión Live Server** (de Ritwick Dey). Con clic derecho sobre `index.html` y **Open with Live Server**, la página se abre en el navegador y se recarga sola cada vez que guardás."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "También podés abrir el archivo con doble clic. La diferencia aparece con JavaScript: los módulos y `fetch` no funcionan desde `file://`, necesitan un servidor como el que levanta esa extensión."
+    },
+    {
+      "tipo": "texto",
+      "md": "**4. Conocé las herramientas del navegador.** Apretá F12: en **Elementos** ves el HTML y el CSS de cualquier página y los podés cambiar ahí mismo; en **Consola**, los errores y los `console.log`."
+    },
+    {
+      "tipo": "texto",
+      "md": "**5. Probá en tamaño celular.** Con F12 abierto, Ctrl+Shift+M muestra la página en la medida de un teléfono. Cambiala arrastrando el borde y mirá dónde se rompe."
+    }
+  ],
+  "proyectoFinal": {
+    "titulo": "Vestir la página del negocio",
+    "descripcion": [
+      {
+        "tipo": "texto",
+        "md": "Tomá la página que hiciste en el curso de HTML (o armá una de tres pantallas) y dale estilo. **Sin tocar el HTML más que para agregar clases**, y sin ninguna librería."
+      },
+      {
+        "tipo": "texto",
+        "md": "Antes de escribir, elegí tres cosas y anotalas arriba de la hoja: una tipografía, un color de marca y una medida de espacio que se repita. Con eso solo ya va a parecer pensada."
+      },
+      {
+        "tipo": "texto",
+        "md": "La prueba final: abrila en un celular de verdad, al sol, y pedile a otra persona que encuentre el horario."
+      }
+    ],
+    "criterios": [
+      {
+        "id": "una-hoja",
+        "texto": "Las tres páginas usan la misma hoja de estilos, sin atributos style.",
+        "leccion": "primer-estilo"
+      },
+      {
+        "id": "clases",
+        "texto": "Los selectores son clases cortas: ningún id y ningún !important.",
+        "leccion": "cascada"
+      },
+      {
+        "id": "lectura",
+        "texto": "El texto usa rem, renglones de hasta 75 caracteres y buen alto de renglón.",
+        "leccion": "texto-y-color"
+      },
+      {
+        "id": "contraste",
+        "texto": "Todo el texto da 4,5 a 1 o más contra su fondo.",
+        "leccion": "texto-y-color"
+      },
+      {
+        "id": "encabezado",
+        "texto": "El encabezado está hecho con flexbox y se queda pegado al bajar.",
+        "leccion": "posicion"
+      },
+      {
+        "id": "grilla",
+        "texto": "Los productos van en una grilla que cambia de columnas sola.",
+        "leccion": "grid-adaptable"
+      },
+      {
+        "id": "celular",
+        "texto": "A 320px no hay scroll horizontal y todo se toca con el dedo.",
+        "leccion": "responsive"
+      },
+      {
+        "id": "contenedor",
+        "texto": "La tarjeta de producto cambia según su lugar con @container.",
+        "leccion": "container-queries"
+      },
+      {
+        "id": "variables",
+        "texto": "Los colores y espacios están en variables, definidos una sola vez.",
+        "leccion": "variables-y-tema"
+      },
+      {
+        "id": "oscuro",
+        "texto": "Funciona en modo claro y oscuro.",
+        "leccion": "variables-y-tema"
+      },
+      {
+        "id": "foco",
+        "texto": "Al recorrer con Tab se ve siempre dónde estás.",
+        "leccion": "selectores"
+      },
+      {
+        "id": "movimiento",
+        "texto": "Los botones responden al tocarlos y se respeta prefers-reduced-motion.",
+        "leccion": "movimiento"
+      }
+    ]
+  },
+  "referencia": [
+    {
+      "titulo": "Selectores",
+      "items": [
+        {
+          "titulo": "Clase, dos clases, adentro",
+          "codigo": ".a   .a.b   .a .b   .a > .b"
+        },
+        {
+          "titulo": "Hermano que sigue",
+          "codigo": "h2 + p"
+        },
+        {
+          "titulo": "Posición",
+          "codigo": "li:first-child  li:last-child  li:nth-child(2n)"
+        },
+        {
+          "titulo": "Estado",
+          "codigo": "a:hover  :focus-visible  :user-invalid  :checked"
+        },
+        {
+          "titulo": "Por lo que contiene",
+          "codigo": ".tarjeta:has(img)"
+        },
+        {
+          "titulo": "Fuerza",
+          "codigo": "id 1,0,0 · clase 0,1,0 · etiqueta 0,0,1",
+          "nota": "Si empatan, gana la última."
+        }
+      ]
+    },
+    {
+      "titulo": "Texto y color",
+      "items": [
+        {
+          "titulo": "Base cómoda",
+          "codigo": "body {\n  font: 1rem/1.6 system-ui, sans-serif;\n  color: #1f2937;\n}\np { max-width: 65ch; }"
+        },
+        {
+          "titulo": "Título que crece",
+          "codigo": "font-size: clamp(1.5rem, 1rem + 4vw, 3.5rem);"
+        },
+        {
+          "titulo": "Colores",
+          "codigo": "#15803d   rgb(21 128 61 / 50%)   oklch(0.55 0.15 150)"
+        }
+      ]
+    },
+    {
+      "titulo": "Caja",
+      "items": [
+        {
+          "titulo": "Medir con todo incluido",
+          "codigo": "*, *::before, *::after { box-sizing: border-box; }"
+        },
+        {
+          "titulo": "Lados",
+          "codigo": "margin: 0 auto;  padding: 10px 20px;"
+        },
+        {
+          "titulo": "Tope de ancho",
+          "codigo": "width: min(100%, 800px);"
+        },
+        {
+          "titulo": "Imagen sin deformar",
+          "codigo": "img { max-width: 100%; height: auto; }\n.foto { aspect-ratio: 1; object-fit: cover; }"
+        }
+      ]
+    },
+    {
+      "titulo": "Flexbox",
+      "items": [
+        {
+          "titulo": "Fila centrada",
+          "codigo": "display: flex;\nalign-items: center;\ngap: 1rem;"
+        },
+        {
+          "titulo": "Puntas",
+          "codigo": "justify-content: space-between;"
+        },
+        {
+          "titulo": "Crecer o quedarse",
+          "codigo": "flex: 1;   flex: 0 0 200px;"
+        },
+        {
+          "titulo": "Empujar uno",
+          "codigo": "margin-left: auto;"
+        },
+        {
+          "titulo": "Saltar de renglón",
+          "codigo": "flex-wrap: wrap;"
+        }
+      ]
+    },
+    {
+      "titulo": "Grid",
+      "items": [
+        {
+          "titulo": "Dos columnas",
+          "codigo": "display: grid;\ngrid-template-columns: 1fr 240px;\ngap: 1rem;"
+        },
+        {
+          "titulo": "Tarjetas adaptables",
+          "codigo": "grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));"
+        },
+        {
+          "titulo": "De punta a punta",
+          "codigo": "grid-column: 1 / -1;"
+        },
+        {
+          "titulo": "Centrar en los dos sentidos",
+          "codigo": "display: grid; place-items: center;"
+        }
+      ]
+    },
+    {
+      "titulo": "Adaptar",
+      "items": [
+        {
+          "titulo": "Por pantalla",
+          "codigo": "@media (width >= 640px) { … }"
+        },
+        {
+          "titulo": "Por contenedor",
+          "codigo": ".lugar { container-type: inline-size; }\n@container (width >= 400px) { … }"
+        },
+        {
+          "titulo": "Menos movimiento",
+          "codigo": "@media (prefers-reduced-motion: reduce) { … }"
+        },
+        {
+          "titulo": "Claro y oscuro",
+          "codigo": ":root {\n  color-scheme: light dark;\n  --fondo: light-dark(#fff, #0f172a);\n}"
+        }
+      ]
+    },
+    {
+      "titulo": "Posición y movimiento",
+      "items": [
+        {
+          "titulo": "Insignia sobre la tarjeta",
+          "codigo": ".tarjeta { position: relative; }\n.insignia { position: absolute; top: 8px; right: 8px; }"
+        },
+        {
+          "titulo": "Pegado al bajar",
+          "codigo": "position: sticky; top: 0;"
+        },
+        {
+          "titulo": "Transición",
+          "codigo": "transition: transform 150ms ease-out;"
+        },
+        {
+          "titulo": "Animación",
+          "codigo": "@keyframes aparecer { from { opacity: 0; } }\nanimation: aparecer 300ms ease-out;"
+        }
+      ]
+    }
+  ]
+}

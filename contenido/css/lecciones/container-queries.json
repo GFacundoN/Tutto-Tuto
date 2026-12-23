@@ -1,0 +1,161 @@
+{
+  "id": "container-queries",
+  "titulo": "Componentes que miran su espacio",
+  "minutos": 9,
+  "objetivo": "hacer que una tarjeta cambie según el lugar que le toca y no según la pantalla.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "La misma tarjeta de producto aparece en la grilla principal, bien ancha, y en el costado, angosta. `@media` no puede distinguirlas: la pantalla es una sola. `@container` pregunta por el **contenedor**:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ".lugar {\n  container-type: inline-size;\n}\n\n.tarjeta {\n  padding: 12px;\n  background: #fce7f3;\n}\n\n@container (width >= 300px) {\n  .tarjeta {\n    display: flex;\n    align-items: center;\n    gap: 16px;\n  }\n}\n\n.pagina {\n  display: grid;\n  grid-template-columns: 2fr 1fr;\n  gap: 12px;\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<div class=\"pagina\">\n  <div class=\"lugar\">\n    <div class=\"tarjeta\">\n      <img src=\"mate.svg\" alt=\"\" width=\"64\" height=\"64\">\n      <p>Mate de calabaza</p>\n    </div>\n  </div>\n  <div class=\"lugar\">\n    <div class=\"tarjeta\">\n      <img src=\"mate.svg\" alt=\"\" width=\"64\" height=\"64\">\n      <p>Mate de calabaza</p>\n    </div>\n  </div>\n</div>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "En **Compu**, son la misma tarjeta y el mismo CSS, y una se acuesta y la otra no. Son dos pasos:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Decir quién es el contenedor, con `container-type: inline-size`. \"Inline size\" es el ancho.",
+        "Preguntar por él con `@container`, igual que con `@media`."
+      ],
+      "ordenada": true
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Un elemento no se puede preguntar por sí mismo. El `container-type` va en un **padre** de lo que querés cambiar. Si lo ponés en la misma tarjeta, la regla `@container` que la toca no la va a encontrar."
+    },
+    {
+      "tipo": "texto",
+      "md": "Si hay contenedores anidados, se les pone nombre: `container: catalogo / inline-size` y después `@container catalogo (width >= 300px)`. También hay unidades: `1cqi` es una centésima del ancho del contenedor. Sirve para que un título crezca con su tarjeta: `font-size: clamp(1rem, 6cqi, 2rem)`."
+    },
+    {
+      "tipo": "nota",
+      "variante": "dato",
+      "md": "¿Cuál uso? `@media` para la distribución de la **página**. `@container` para las piezas que se repiten en lugares distintos."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "cihfapXEqOs",
+      "titulo": "Container queries en CSS - #programacionenespañol",
+      "canal": "Programación en español",
+      "inicio": 0,
+      "fin": 470,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Container queries",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries"
+      },
+      {
+        "titulo": "web.dev: Container queries",
+        "url": "https://web.dev/learn/css/container-queries"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Hacé que la tarjeta se ponga en fila cuando **su lugar** mida 400px o más. La pantalla no cambia: el de la izquierda es ancho y el de la derecha, angosto.",
+    "archivos": {
+      "index.html": "<div class=\"pagina\">\n  <div class=\"lugar ancho\">\n    <article class=\"tarjeta\"><img src=\"termo.svg\" alt=\"\" width=\"80\" height=\"80\"><p>Termo</p></article>\n  </div>\n  <div class=\"lugar angosto\">\n    <article class=\"tarjeta\"><img src=\"termo.svg\" alt=\"\" width=\"80\" height=\"80\"><p>Termo</p></article>\n  </div>\n</div>",
+      "estilos.css": ".pagina {\n  display: flex;\n  gap: 16px;\n}\n\n.ancho {\n  width: 500px;\n}\n\n.angosto {\n  width: 200px;\n}\n\n.tarjeta {\n  background: #fce7f3;\n}"
+    },
+    "solucion": {
+      "estilos.css": ".pagina {\n  display: flex;\n  gap: 16px;\n}\n\n.ancho {\n  width: 500px;\n}\n\n.angosto {\n  width: 200px;\n}\n\n.lugar {\n  container-type: inline-size;\n}\n\n.tarjeta {\n  background: #fce7f3;\n}\n\n@container (width >= 400px) {\n  .tarjeta {\n    display: flex;\n  }\n}"
+    },
+    "soloLectura": [
+      "index.html"
+    ],
+    "comprobaciones": [
+      {
+        "prueba": "caja('.ancho p').left >= caja('.ancho img').right",
+        "mensaje": "En el lugar ancho, la foto y el texto van en fila."
+      },
+      {
+        "prueba": "caja('.angosto p').top >= caja('.angosto img').bottom - 1 && caja('.ancho p').left >= caja('.ancho img').right",
+        "mensaje": "En el angosto, uno debajo del otro."
+      },
+      {
+        "prueba": "(buscar('.ancho').style.width = '300px', await esperar(60), caja('.ancho p').top >= caja('.ancho img').bottom - 1 && css('.lugar', 'container-type') === 'inline-size')",
+        "mensaje": "Tiene que decidirlo el contenedor: si el ancho pasa a 300px, la tarjeta vuelve a apilarse."
+      }
+    ],
+    "pistas": [
+      "El contenedor es `.lugar`, no `.tarjeta`.",
+      "La pregunta es `@container (width >= 400px) { … }`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué mira `@container`?",
+      "opciones": [
+        {
+          "texto": "El tamaño de la pantalla.",
+          "correcta": false,
+          "explicacion": "Eso es @media."
+        },
+        {
+          "texto": "El tamaño del propio elemento.",
+          "correcta": false,
+          "explicacion": "Tiene que ser un antepasado."
+        },
+        {
+          "texto": "El tamaño de un padre marcado como contenedor.",
+          "correcta": true,
+          "explicacion": "Por eso la misma pieza se ve distinta en cada lugar."
+        }
+      ]
+    },
+    {
+      "pregunta": "Escribiste `@container (width >= 300px)` y no pasa nada. ¿Qué falta?",
+      "opciones": [
+        {
+          "texto": "Un `@media` alrededor.",
+          "correcta": false,
+          "explicacion": "Son independientes."
+        },
+        {
+          "texto": "`container-type: inline-size` en un padre.",
+          "correcta": true,
+          "explicacion": "Sin eso no hay contenedor al que preguntarle."
+        },
+        {
+          "texto": "`position: relative` en el padre.",
+          "correcta": false,
+          "explicacion": "No tiene relación."
+        }
+      ]
+    },
+    {
+      "pregunta": "El menú principal pasa de fila a columna según el dispositivo. ¿Qué usás?",
+      "opciones": [
+        {
+          "texto": "`@media`",
+          "correcta": true,
+          "explicacion": "Es de la página entera."
+        },
+        {
+          "texto": "`@container` en cada enlace.",
+          "correcta": false,
+          "explicacion": "El menú está una sola vez y ocupa todo el ancho."
+        },
+        {
+          "texto": "Las dos a la vez.",
+          "correcta": false,
+          "explicacion": "Con una alcanza."
+        }
+      ]
+    }
+  ]
+}

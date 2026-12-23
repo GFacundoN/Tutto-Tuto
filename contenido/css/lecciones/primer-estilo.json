@@ -1,0 +1,168 @@
+{
+  "id": "primer-estilo",
+  "titulo": "Tu primera regla de CSS",
+  "minutos": 9,
+  "objetivo": "conectar una hoja de estilos con una página y escribir reglas que cambien cómo se ve.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "CSS es una lista de **reglas**. Cada una elige algo de la página y dice cómo se tiene que ver:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": "h1 {\n  color: darkgreen;\n  font-size: 40px;\n}\n\np {\n  color: dimgray;\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<h1>Mercadito</h1>\n<p>Todo para el mate, a dos cuadras de tu casa.</p>"
+      }
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`h1` es el **selector**: a quién le toca.",
+        "`color` es la **propiedad**: qué cambia.",
+        "`darkgreen` es el **valor**: cómo queda.",
+        "Cada renglón termina en punto y coma, y todo va entre llaves."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "Cambiá `darkgreen` por `tomato` y mirá la vista previa. Después sacale una llave: la regla deja de funcionar, y las que siguen también. En un proyecto, el CSS va en su propio archivo y la página lo enlaza desde el `head`:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "html",
+      "codigo": "<link rel=\"stylesheet\" href=\"estilos.css\">"
+    },
+    {
+      "tipo": "texto",
+      "md": "Una sola hoja sirve para todas las páginas. Cambiás el verde una vez y cambia en todo el sitio."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "CSS no avisa cuando algo está mal: lo ignora y sigue. Si escribís `colour: red` no pasa nada, y no aparece ningún mensaje. En el inspector del navegador (F12), la propiedad que no entendió sale tachada y con un triángulo amarillo."
+    },
+    {
+      "tipo": "texto",
+      "md": "También vas a ver estilos escritos en la etiqueta, `<p style=\"color: red\">`. Funciona, pero hay que repetirlo en cada párrafo y después cuesta pisarlo. Dejalo para valores que calcula JavaScript."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "XqFR2lqBYPs",
+      "titulo": "Aprende HTML y CSS - Curso Desde Cero",
+      "canal": "freeCodeCamp Español",
+      "inicio": 7762,
+      "fin": 8965,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: Primeros pasos con CSS",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Getting_started"
+      },
+      {
+        "titulo": "MDN: Sintaxis de CSS",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/What_is_CSS"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "La página ya tiene todo menos la conexión con su hoja de estilos. Enlazala, y hacé que los `h2` sean de color `crimson` y midan `28px`.",
+    "archivos": {
+      "index.html": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Ofertas</title>\n  </head>\n  <body>\n    <h1>Ofertas</h1>\n    <h2>Yerba 1 kg</h2>\n    <p>Segunda unidad al 50%.</p>\n  </body>\n</html>",
+      "estilos.css": "h1 {\n  color: darkgreen;\n}"
+    },
+    "solucion": {
+      "index.html": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Ofertas</title>\n    <link rel=\"stylesheet\" href=\"estilos.css\">\n  </head>\n  <body>\n    <h1>Ofertas</h1>\n    <h2>Yerba 1 kg</h2>\n    <p>Segunda unidad al 50%.</p>\n  </body>\n</html>",
+      "estilos.css": "h1 {\n  color: darkgreen;\n}\n\nh2 {\n  color: crimson;\n  font-size: 28px;\n}"
+    },
+    "comprobaciones": [
+      {
+        "prueba": "css('h1', 'color') === 'rgb(0, 100, 0)'",
+        "mensaje": "La página no está enlazada con estilos.css."
+      },
+      {
+        "prueba": "css('h2', 'color') === 'rgb(220, 20, 60)'",
+        "mensaje": "El h2 tiene que ser crimson."
+      },
+      {
+        "prueba": "css('h2', 'font-size') === '28px'",
+        "mensaje": "El h2 tiene que medir 28px."
+      },
+      {
+        "prueba": "!buscar('[style]') && css('h2', 'font-size') === '28px'",
+        "mensaje": "Los estilos van en el archivo, no en la etiqueta."
+      }
+    ],
+    "pistas": [
+      "El enlace va en el `head`: `<link rel=\"stylesheet\" href=\"estilos.css\">`.",
+      "La regla nueva tiene la misma forma que la del `h1`, con dos renglones adentro."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "En `p { color: gray; }`, ¿qué es `color`?",
+      "opciones": [
+        {
+          "texto": "El selector.",
+          "correcta": false,
+          "explicacion": "El selector es p."
+        },
+        {
+          "texto": "La propiedad.",
+          "correcta": true,
+          "explicacion": "Dice qué se cambia."
+        },
+        {
+          "texto": "El valor.",
+          "correcta": false,
+          "explicacion": "El valor es gray."
+        }
+      ]
+    },
+    {
+      "pregunta": "Escribís `font-sise: 20px` y no pasa nada. ¿Por qué no hay un error?",
+      "opciones": [
+        {
+          "texto": "CSS ignora lo que no entiende y sigue.",
+          "correcta": true,
+          "explicacion": "Por eso conviene mirar el inspector."
+        },
+        {
+          "texto": "Porque falta recargar la página.",
+          "correcta": false,
+          "explicacion": "Aunque recargues, sigue mal escrito."
+        },
+        {
+          "texto": "Porque 20px es muy parecido al tamaño normal.",
+          "correcta": false,
+          "explicacion": "El valor está bien; lo que no existe es la propiedad."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Por qué conviene un archivo aparte?",
+      "opciones": [
+        {
+          "texto": "Porque los estilos en la etiqueta no funcionan.",
+          "correcta": false,
+          "explicacion": "Funcionan, pero no se pueden reutilizar."
+        },
+        {
+          "texto": "Porque es obligatorio.",
+          "correcta": false,
+          "explicacion": "No lo es; es lo práctico."
+        },
+        {
+          "texto": "Porque una regla sirve para todas las páginas.",
+          "correcta": true,
+          "explicacion": "Y el navegador lo baja una sola vez."
+        }
+      ]
+    }
+  ]
+}

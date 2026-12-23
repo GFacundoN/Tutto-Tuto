@@ -1,0 +1,183 @@
+{
+  "id": "grid-adaptable",
+  "titulo": "Tarjetas que se acomodan solas",
+  "minutos": 9,
+  "objetivo": "hacer una grilla que cambia la cantidad de columnas según el espacio, sin decirle cuándo.",
+  "explicacion": [
+    {
+      "tipo": "texto",
+      "md": "Una lista de productos tiene que verse en cuatro columnas en la compu y en una en el celular. Sale en un solo renglón:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ".productos {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));\n  gap: 12px;\n}\n\n.productos > * {\n  padding: 16px;\n  background: #fef3c7;\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<div class=\"productos\">\n  <div>Yerba</div>\n  <div>Termo</div>\n  <div>Mate</div>\n  <div>Bombilla</div>\n  <div>Azúcar</div>\n</div>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "Se lee de adentro hacia afuera:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "`minmax(150px, 1fr)`: cada columna mide **al menos** 150px y, si sobra, crece.",
+        "`repeat(auto-fill, …)`: poné **todas las que entren**."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "md": "Probá con **Celular** y **Compu**. No hay ninguna medida de pantalla en el código: la grilla mira el espacio que tiene. `auto-fit` hace casi lo mismo. La diferencia aparece cuando hay pocos elementos: `auto-fill` deja las columnas vacías guardando el lugar, y `auto-fit` estira los que hay hasta llenar la fila."
+    },
+    {
+      "tipo": "nota",
+      "variante": "error-comun",
+      "md": "Si el mínimo es más grande que la pantalla, la columna se sale. Con `minmax(min(100%, 280px), 1fr)`, en un celular angosto baja al ancho disponible."
+    },
+    {
+      "tipo": "texto",
+      "md": "**Que las tarjetas midan lo mismo.** En una grilla, las de una misma fila ya tienen igual altura. Para que además el botón quede siempre abajo, cada tarjeta es una columna flexible:"
+    },
+    {
+      "tipo": "codigo",
+      "lenguaje": "css",
+      "codigo": ".productos {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));\n  gap: 12px;\n}\n\n.tarjeta {\n  display: flex;\n  flex-direction: column;\n  padding: 16px;\n  background: #fef3c7;\n}\n\n.tarjeta button {\n  margin-top: auto;\n}",
+      "ejecutable": true,
+      "acompanan": {
+        "index.html": "<div class=\"productos\">\n  <div class=\"tarjeta\"><p>Yerba</p><button>Agregar</button></div>\n  <div class=\"tarjeta\"><p>Termo de acero inoxidable de un litro con pico cebador</p><button>Agregar</button></div>\n</div>"
+      }
+    },
+    {
+      "tipo": "texto",
+      "md": "Para las fotos de distinta forma, `aspect-ratio: 1` fija la proporción y `object-fit: cover` la recorta sin deformarla."
+    }
+  ],
+  "recursos": {
+    "video": {
+      "id": "TlJbu0BMLaY",
+      "titulo": "CURSO DE CSS COMPLETO: De Principiante a Front-End 2024",
+      "canal": "midulive",
+      "inicio": 14599,
+      "fin": 15263,
+      "idioma": "es"
+    },
+    "docs": [
+      {
+        "titulo": "MDN: repeat() y auto-fill",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/repeat"
+      },
+      {
+        "titulo": "MDN: object-fit",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-fit"
+      }
+    ]
+  },
+  "ejercicio": {
+    "tipo": "web",
+    "enunciado": "Hacé la grilla del catálogo: columnas de **al menos 200px** que se repartan el espacio, 20px de separación, y el botón de cada tarjeta siempre abajo.",
+    "archivos": {
+      "index.html": "<div class=\"catalogo\">\n  <article class=\"tarjeta\"><h2>Yerba</h2><p>Con palo.</p><button>Agregar</button></article>\n  <article class=\"tarjeta\"><h2>Termo</h2><p>De acero inoxidable, un litro, con pico cebador y manija que se pliega para guardarlo en la mochila.</p><button>Agregar</button></article>\n  <article class=\"tarjeta\"><h2>Mate</h2><p>De calabaza.</p><button>Agregar</button></article>\n  <article class=\"tarjeta\"><h2>Bombilla</h2><p>De alpaca.</p><button>Agregar</button></article>\n  <article class=\"tarjeta\"><h2>Azúcar</h2><p>1 kg.</p><button>Agregar</button></article>\n</div>",
+      "estilos.css": "* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n}\n\n.tarjeta {\n  padding: 16px;\n  background: #fef3c7;\n}"
+    },
+    "solucion": {
+      "estilos.css": "* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n}\n\n.catalogo {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));\n  gap: 20px;\n}\n\n.tarjeta {\n  display: flex;\n  flex-direction: column;\n  padding: 16px;\n  background: #fef3c7;\n}\n\n.tarjeta button {\n  margin-top: auto;\n}"
+    },
+    "soloLectura": [
+      "index.html"
+    ],
+    "comprobaciones": [
+      {
+        "prueba": "todos('.tarjeta').filter((t) => Math.abs(caja(t).top - caja('.tarjeta').top) < 1).length === 4",
+        "ancho": 900,
+        "mensaje": "En 900px de ancho tienen que entrar 4 columnas."
+      },
+      {
+        "prueba": "todos('.tarjeta').filter((t) => Math.abs(caja(t).top - caja('.tarjeta').top) < 1).length === 2",
+        "ancho": 500,
+        "mensaje": "En 500px, 2 columnas."
+      },
+      {
+        "prueba": "((t) => caja(t[1]).top > caja(t[0]).top && Math.abs(caja(t[0]).width - document.documentElement.clientWidth) < 1 && Math.round(caja(t[1]).top - caja(t[0]).bottom) === 20)(todos('.tarjeta'))",
+        "ancho": 320,
+        "mensaje": "En un celular de 320px, 1 columna sin salirse."
+      },
+      {
+        "prueba": "((t) => Math.round(caja(t[1]).left - caja(t[0]).right) === 20)(todos('.tarjeta'))",
+        "mensaje": "Entre tarjetas tiene que haber 20px."
+      },
+      {
+        "prueba": "((b) => Math.abs(caja(b[0]).bottom - caja(b[1]).bottom) < 1 && caja('.tarjeta').bottom - caja(b[0]).bottom <= 17)(todos('.tarjeta button'))",
+        "mensaje": "Los botones de una misma fila tienen que quedar alineados abajo."
+      }
+    ],
+    "pistas": [
+      "La grilla es `repeat(auto-fill, minmax(200px, 1fr))`.",
+      "Para el botón: la tarjeta en columna flexible y `margin-top: auto`."
+    ]
+  },
+  "quiz": [
+    {
+      "pregunta": "¿Qué quiere decir `minmax(200px, 1fr)`?",
+      "opciones": [
+        {
+          "texto": "Entre 200px y 201px.",
+          "correcta": false,
+          "explicacion": "1fr no es un píxel: es una parte de lo que sobra."
+        },
+        {
+          "texto": "200px en celular y 1fr en compu.",
+          "correcta": false,
+          "explicacion": "No mira la pantalla, mira el espacio de la grilla."
+        },
+        {
+          "texto": "Nunca menos de 200px, y si sobra lugar, crece.",
+          "correcta": true,
+          "explicacion": "El mínimo decide cuántas columnas entran."
+        }
+      ]
+    },
+    {
+      "pregunta": "Hay dos productos y la fila tiene lugar para cuatro. ¿Qué hace `auto-fit`?",
+      "opciones": [
+        {
+          "texto": "Deja dos lugares vacíos.",
+          "correcta": false,
+          "explicacion": "Eso lo hace auto-fill."
+        },
+        {
+          "texto": "Estira los dos hasta llenar la fila.",
+          "correcta": true,
+          "explicacion": "Colapsa las columnas vacías."
+        },
+        {
+          "texto": "Repite los productos.",
+          "correcta": false,
+          "explicacion": "Nunca crea contenido."
+        }
+      ]
+    },
+    {
+      "pregunta": "Una foto se ve aplastada dentro de su tarjeta. ¿Qué falta?",
+      "opciones": [
+        {
+          "texto": "`object-fit: cover`",
+          "correcta": true,
+          "explicacion": "La recorta manteniendo la proporción."
+        },
+        {
+          "texto": "`overflow: hidden`",
+          "correcta": false,
+          "explicacion": "Recorta la caja, pero no corrige la deformación."
+        },
+        {
+          "texto": "`flex: 1`",
+          "correcta": false,
+          "explicacion": "Cambia el tamaño de la caja, no cómo entra la foto."
+        }
+      ]
+    }
+  ]
+}
