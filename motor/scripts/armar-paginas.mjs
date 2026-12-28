@@ -104,13 +104,22 @@ escribir('carreras', {
   cuerpo: `<ul>${carreras.map((c) => `<li>${escapar(`${c.titulo}, ${c.universidad}`)}</li>`).join('')}</ul>`,
 });
 for (const [sigla, u] of Object.entries(universidades)) {
-  const suyas = carreras.filter((c) => c.sigla === sigla);
-  // La misma regla que rutaDeUniversidad() en la app.
-  escribir(`carreras/${sigla.toLowerCase().replace(/ /g, '-')}`, {
-    titulo: `Carreras de tecnología en ${u.nombre}${u.nombre.includes(sigla) ? '' : ` (${sigla})`} | Tutto-Tuto`,
+  // Las mismas reglas que rutaDeUniversidad() y rutaDeCarrera() en la app.
+  const ruta = `carreras/${sigla.toLowerCase().replace(/ /g, '-')}`;
+  const suyas = [...carreras.filter((c) => c.sigla === sigla), ...(u.otras ? leer(`${ruta}.json`).carreras : [])];
+  const rutaDe = (c) => `${ruta}/${c.id.slice(c.id.indexOf('-') + 1)}`;
+  escribir(ruta, {
+    titulo: `Carreras${u.otras ? '' : ' de tecnología'} en ${u.nombre}${u.nombre.includes(sigla) ? '' : ` (${sigla})`} | Tutto-Tuto`,
     descripcion: `${suyas.map((c) => c.titulo).slice(0, 4).join(', ')}${suyas.length > 4 ? ' y más' : ''}: duración, costo, modalidad y materias del plan oficial.`,
-    cuerpo: `<ul>${suyas.map((c) => `<li>${escapar(c.titulo)}</li>`).join('')}</ul>`,
+    cuerpo: `<ul>${suyas.map((c) => enlace(rutaDe(c), c.titulo)).join('')}</ul>`,
   });
+  for (const c of suyas) {
+    escribir(rutaDe(c), {
+      titulo: `${c.titulo} en ${sigla}: plan de estudios | Tutto-Tuto`,
+      descripcion: `${c.titulo} en ${u.nombre}: ${c.materias.length ? `las ${c.materias.length} materias del plan, ` : ''}duración, costo y modalidad.`,
+      cuerpo: `<ul>${c.materias.map(([m]) => `<li>${escapar(m)}</li>`).join('')}</ul>`,
+    });
+  }
 }
 escribir('logros', { titulo: 'Tus logros | Tutto-Tuto', descripcion: 'Los logros que ganaste aprendiendo.', indexar: false });
 escribir('laboratorio', {
