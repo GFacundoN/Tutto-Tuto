@@ -1,7 +1,44 @@
 // Filtros y orden del buscador de carreras, como funciones puras y testeables.
-import type { Carrera, Lugar, Tema } from './modelos';
+import type { Carrera, Lugar, Tema, TipoTitulo } from './modelos';
+
+export type Nivel = 'pregrado' | 'grado' | 'posgrado';
+
+export const NIVELES: { id: Nivel; nombre: string; tipos: { id: TipoTitulo; nombre: string; plural: string }[] }[] = [
+  {
+    id: 'pregrado',
+    nombre: 'Pregrado',
+    tipos: [
+      { id: 'tecnicatura', nombre: 'Tecnicatura', plural: 'Tecnicaturas' },
+      { id: 'analista', nombre: 'Analista', plural: 'Analistas' },
+    ],
+  },
+  {
+    id: 'grado',
+    nombre: 'Grado',
+    tipos: [
+      { id: 'licenciatura', nombre: 'Licenciatura', plural: 'Licenciaturas' },
+      { id: 'ingenieria', nombre: 'Ingeniería', plural: 'Ingenierías' },
+    ],
+  },
+  {
+    id: 'posgrado',
+    nombre: 'Posgrado',
+    tipos: [
+      { id: 'especializacion', nombre: 'Especialización', plural: 'Especializaciones' },
+      { id: 'maestria', nombre: 'Maestría', plural: 'Maestrías' },
+      { id: 'doctorado', nombre: 'Doctorado', plural: 'Doctorados' },
+      { id: 'postitulo', nombre: 'Postítulo', plural: 'Postítulos' },
+    ],
+  },
+];
+
+export function nivelDe(tipo: TipoTitulo) {
+  return NIVELES.find((n) => n.tipos.some((t) => t.id === tipo))!;
+}
 
 export interface Filtros {
+  /** Un nivel entero ("grado") o un solo tipo de título ("ingenieria"). */
+  titulo: 'todos' | Nivel | TipoTitulo;
   gestion: 'todas' | 'publica' | 'privada';
   modalidad: 'todas' | 'presencial' | 'distancia';
   /** Años como máximo. 0 = sin límite. */
@@ -9,7 +46,7 @@ export interface Filtros {
   soloGratis: boolean;
 }
 
-export const SIN_FILTROS: Filtros = { gestion: 'todas', modalidad: 'todas', anios: 0, soloGratis: false };
+export const SIN_FILTROS: Filtros = { titulo: 'todos', gestion: 'todas', modalidad: 'todas', anios: 0, soloGratis: false };
 
 export type Orden = 'relacion' | 'precio' | 'cercania' | 'duracion';
 
@@ -57,6 +94,7 @@ export function medirCarrera(carrera: Carrera, temas: Tema[], lugar?: Lugar): Ca
 export function filtrar(carreras: Carrera[], f: Filtros): Carrera[] {
   return carreras.filter(
     (c) =>
+      (f.titulo === 'todos' || c.tipo === f.titulo || nivelDe(c.tipo).id === f.titulo) &&
       (f.gestion === 'todas' || c.gestion === f.gestion) &&
       (f.modalidad === 'todas' || c.modalidad === f.modalidad || c.modalidad === 'ambas') &&
       (!f.anios || c.anios <= f.anios) &&

@@ -1,4 +1,14 @@
-<article>
+<article [style.--uni]="uni()?.color">
+  <div class="franja">
+    @if (uni(); as u) {
+      <!-- El nombre de la universidad está escrito abajo: el logo no lo repite para un lector de pantalla. -->
+      <span class="logo" [class.sin-placa]="u.logoClaro"><img [src]="'contenido/' + u.logo" alt="" loading="lazy" /></span>
+    }
+    <p>
+      <strong>{{ nivel().titulo }}</strong>
+      {{ nivel().nombre }}
+    </p>
+  </div>
   <header>
     <h3>{{ c().titulo }}</h3>
     <p>{{ c().universidad }}</p>
@@ -35,14 +45,16 @@
     </p>
     <!-- La barra repite el dato de arriba: para un lector de pantalla alcanza con el texto. -->
     <span class="barra" aria-hidden="true" [style.--p]="medida().relacionadas.length / c().materias.length"></span>
-    <details>
-      <summary>Ver cuáles</summary>
-      <ul>
-        @for (m of medida().relacionadas; track m) {
-          <li>{{ m }}</li>
-        }
-      </ul>
-    </details>
+    @if (medida().relacionadas.length) {
+      <details>
+        <summary>Ver cuáles</summary>
+        <ul>
+          @for (m of medida().relacionadas; track m) {
+            <li>{{ m }}</li>
+          }
+        </ul>
+      </details>
+    }
   </div>
 
   @if (c().intermedio; as i) {
@@ -61,7 +73,7 @@
   }
 
   <footer>
-    <a [href]="c().web" target="_blank" rel="noopener noreferrer">Página oficial<span class="solo-lectores"> de {{ c().titulo }}, {{ c().sigla }} (abre en otra pestaña)</span></a>
+    <a [href]="c().web" target="_blank" rel="noopener noreferrer">Ver la carrera<span class="solo-lectores"> de {{ c().titulo }}, {{ c().sigla }} (abre en otra pestaña)</span></a>
     <a [href]="c().plan.fuente" target="_blank" rel="noopener noreferrer">Plan de estudios<span class="solo-lectores"> de {{ c().titulo }}, {{ c().sigla }} (abre en otra pestaña)</span></a>
   </footer>
 </article>

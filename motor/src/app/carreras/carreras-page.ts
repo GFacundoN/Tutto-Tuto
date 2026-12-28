@@ -1,6 +1,6 @@
 import { ApplicationRef, Component, computed, inject, input, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { Filtros, filtrar, medirCarrera, Orden, ordenar, SIN_FILTROS } from '../core/contenido/carreras';
+import { Filtros, filtrar, medirCarrera, NIVELES, nivelDe, Orden, ordenar, SIN_FILTROS } from '../core/contenido/carreras';
 import { Tema } from '../core/contenido/modelos';
 import { Roadmaps } from '../core/contenido/roadmaps';
 import { CursoActual } from '../core/curso-actual';
@@ -50,6 +50,16 @@ export class CarrerasPage {
       { titulo: 'Desde cualquier lugar, a distancia', lista: todas.filter((m) => m.km === null) },
     ].filter((g) => g.lista.length);
   });
+
+  /** Los niveles y títulos que hay en la lista, para no ofrecer filtros que no traen nada. */
+  protected readonly niveles = computed(() => {
+    const hay = new Set(this.datos.carreras().map((c) => c.tipo));
+    return NIVELES.map((n) => ({ ...n, tipos: n.tipos.filter((t) => hay.has(t.id)) })).filter((n) => n.tipos.length);
+  });
+
+  protected readonly hayPosgrados = computed(() =>
+    this.resultados().some((m) => nivelDe(m.carrera.tipo).id === 'posgrado'),
+  );
 
   protected readonly hayFiltros = computed(() => this.filtros() !== SIN_FILTROS);
 

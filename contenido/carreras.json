@@ -1,5 +1,57 @@
 {
   "revisado": "2026-12-28",
+  "universidades": {
+    "UNAHUR": {
+      "logo": "universidades/unahur.webp",
+      "color": "#2f7d1f"
+    },
+    "UTN": {
+      "logo": "universidades/utn.webp",
+      "color": "#a8480a"
+    },
+    "UNER": {
+      "logo": "universidades/uner.webp",
+      "color": "#0a6fa8"
+    },
+    "UNICEN": {
+      "logo": "universidades/unicen.webp",
+      "color": "#a21560",
+      "logoClaro": true
+    },
+    "UNLP": {
+      "logo": "universidades/unlp.webp",
+      "color": "#0f766e"
+    },
+    "UNC": {
+      "logo": "universidades/unc.svg",
+      "color": "#7a2f96",
+      "logoClaro": true
+    },
+    "UBA": {
+      "logo": "universidades/uba.webp",
+      "color": "#0e6f8a"
+    },
+    "UNNE": {
+      "logo": "universidades/unne.webp",
+      "color": "#806012"
+    },
+    "UNRN": {
+      "logo": "universidades/unrn.webp",
+      "color": "#c80f3d"
+    },
+    "UNQ": {
+      "logo": "universidades/unq.webp",
+      "color": "#b81230"
+    },
+    "UADE": {
+      "logo": "universidades/uade.svg",
+      "color": "#0b4a63"
+    },
+    "UP": {
+      "logo": "universidades/up.webp",
+      "color": "#b83a0b"
+    }
+  },
   "lugares": [
     { "nombre": "CABA y Gran Buenos Aires", "lat": -34.61, "lon": -58.44 },
     { "nombre": "La Plata", "lat": -34.92, "lon": -57.95 },
@@ -35,6 +87,7 @@
     {
       "id": "unahur-informatica",
       "titulo": "Licenciatura en Informática",
+      "tipo": "licenciatura",
       "universidad": "Universidad Nacional de Hurlingham",
       "sigla": "UNAHUR",
       "gestion": "publica",
@@ -55,7 +108,7 @@
         "fuente": "https://unahur.edu.ar/wp-content/uploads/2026/08/lic-informatica-2026.pdf",
         "nota": "Sus documentos la definen como universidad pública y gratuita."
       },
-      "web": "https://unahur.edu.ar/licenciatura-informatica",
+      "web": "https://unahur.edu.ar/licenciatura-informatica/",
       "plan": {
         "anio": 2026,
         "fuente": "https://unahur.edu.ar/wp-content/uploads/2026/08/lic-informatica-2026.pdf"
@@ -110,12 +163,17 @@
     },
     {
       "id": "unahur-videojuegos",
-      "titulo": "Tecnicatura Universitaria en Programación de Videojuegos",
+      "titulo": "Licenciatura en Desarrollo de Videojuegos y Simulaciones",
+      "tipo": "licenciatura",
       "universidad": "Universidad Nacional de Hurlingham",
       "sigla": "UNAHUR",
       "gestion": "publica",
       "modalidad": "presencial",
-      "anios": 2,
+      "anios": 4,
+      "intermedio": {
+        "titulo": "Técnico/a Universitario/a en Programación de Videojuegos",
+        "anios": 2
+      },
       "sede": {
         "ciudad": "Hurlingham",
         "provincia": "Buenos Aires",
@@ -127,10 +185,10 @@
         "fuente": "https://unahur.edu.ar/wp-content/uploads/2026/08/lic-informatica-2026.pdf",
         "nota": "Sus documentos la definen como universidad pública y gratuita."
       },
-      "web": "https://unahur.edu.ar/oferta-academica/",
+      "web": "https://unahur.edu.ar/licenciatura-en-desarrollo-de-videojuegos-y-simulaciones/",
       "plan": {
         "anio": 2026,
-        "fuente": "https://unahur.edu.ar/wp-content/uploads/2026/01/Tec.-Univ.-en-Programacion-de-Videojuegos.pdf"
+        "fuente": "https://unahur.edu.ar/wp-content/uploads/2026/08/lic-en-desarrollo-de-videojuegos-y-simulaciones-2026.pdf"
       },
       "materias": [
         ["Matemática para informática I", "matematica"],
@@ -140,7 +198,7 @@
         ["Taller de diseño conceptual de juegos", "juegos", "diseno"],
         ["Taller de programación", "programacion"],
         ["Arte digital para videojuegos", "juegos", "diseno"],
-        ["Materia UNAHUR"],
+        ["Asignatura UNAHUR"],
         ["Programación con objetos", "programacion"],
         ["Diseño de interfaces y experiencia de usuario", "diseno", "web"],
         ["Introducción a motores de videojuegos", "juegos"],
@@ -148,12 +206,28 @@
         ["Planificación de negocios"],
         ["Bases de datos", "datos"],
         ["Elementos de ingeniería de Software", "software"],
-        ["Programación de videojuegos II", "juegos", "programacion"]
+        ["Programación de videojuegos II", "juegos", "programacion"],
+        ["Diseño Lúdico", "juegos", "diseno"],
+        ["Tecnologías interactivas", "juegos"],
+        ["Ciencias aplicadas al Diseño", "matematica"],
+        ["Simulación I", "juegos"],
+        ["Diseño y animación 3d", "juegos", "diseno"],
+        ["Simulación II", "juegos"],
+        ["Tecnología y sociedad"],
+        ["Matemática para informática II", "matematica"],
+        ["Simulación III", "juegos"],
+        ["Programación de videojuegos III", "juegos", "programacion"],
+        ["Computación gráfica", "juegos", "programacion"],
+        ["Práctica Profesional Supervisada"],
+        ["Robótica"],
+        ["Entornos Virtuales", "juegos"],
+        ["Proyecto final"]
       ]
     },
     {
       "id": "unahur-ia",
       "titulo": "Tecnicatura Universitaria en Inteligencia Artificial",
+      "tipo": "tecnicatura",
       "universidad": "Universidad Nacional de Hurlingham",
       "sigla": "UNAHUR",
       "gestion": "publica",
@@ -170,7 +244,7 @@
         "fuente": "https://unahur.edu.ar/wp-content/uploads/2026/08/lic-informatica-2026.pdf",
         "nota": "Sus documentos la definen como universidad pública y gratuita."
       },
-      "web": "https://unahur.edu.ar/oferta-academica/",
+      "web": "https://unahur.edu.ar/tecnicatura-universitaria-en-inteligencia-artificial/",
       "plan": {
         "anio": 2026,
         "fuente": "https://unahur.edu.ar/wp-content/uploads/2026/01/Tec.-Univ.-en-Inteligencia-Artificial.pdf"
@@ -201,6 +275,7 @@
     {
       "id": "unahur-ciberseguridad",
       "titulo": "Licenciatura en Ciberseguridad",
+      "tipo": "licenciatura",
       "universidad": "Universidad Nacional de Hurlingham",
       "sigla": "UNAHUR",
       "gestion": "publica",
@@ -221,7 +296,7 @@
         "fuente": "https://unahur.edu.ar/wp-content/uploads/2026/08/lic-informatica-2026.pdf",
         "nota": "Sus documentos la definen como universidad pública y gratuita."
       },
-      "web": "https://unahur.edu.ar/oferta-academica/",
+      "web": "https://unahur.edu.ar/licenciatura-en-ciberseguridad/",
       "plan": {
         "anio": 2025,
         "fuente": "https://boletinoficial.unahur.edu.ar/wp-content/uploads/2025/12/RCS.-305-10-12-2025-EXP.-1010-2025-Plan-de-estudios-de-Licenciatura-en-Ciberseguridad-con-titulo-intermedio-en-Tec.-en-Redes-y-operaciones-informaticas.pdf"
@@ -263,6 +338,7 @@
     {
       "id": "utn-programacion",
       "titulo": "Tecnicatura Universitaria en Programación",
+      "tipo": "tecnicatura",
       "universidad": "Universidad Tecnológica Nacional, Regional Bahía Blanca",
       "sigla": "UTN",
       "gestion": "publica",
@@ -281,12 +357,12 @@
         "fuente": "https://www.frbb.utn.edu.ar/frbb/info/secretarias/academica/carreras/pregrado/tup/instructivo-pagos-tup.pdf",
         "nota": "Más una matrícula del valor de una cuota."
       },
-      "web": "https://www.frbb.utn.edu.ar/",
+      "web": "https://www.frbb.utn.edu.ar/frbb/sacad/carreras/tup/",
       "plan": {
         "anio": 2024,
         "fuente": "https://fra.utn.edu.ar/wp-content/uploads/2025/02/TUPaD_Plan-de-Estudio-2024.pdf"
       },
-      "nota": "Se cursa en muchas regionales de la UTN y también a distancia. Las materias son las del plan 2024 que publica la regional Avellaneda y la cuota es la de Bahía Blanca: confirmá las dos cosas en la regional donde vayas a cursar.",
+      "nota": "Se cursa en muchas regionales de la UTN y también a distancia. La cuota es la de Bahía Blanca: en otra regional puede ser distinta.",
       "materias": [
         ["Programación I", "programacion"],
         ["Arquitectura y Sistemas Operativos", "infra"],
@@ -311,6 +387,7 @@
     {
       "id": "uner-web",
       "titulo": "Tecnicatura Universitaria en Desarrollo Web",
+      "tipo": "tecnicatura",
       "universidad": "Universidad Nacional de Entre Ríos",
       "sigla": "UNER",
       "gestion": "publica",
@@ -352,6 +429,7 @@
     {
       "id": "unicen-tudai",
       "titulo": "Tecnicatura Universitaria en Desarrollo de Aplicaciones Informáticas",
+      "tipo": "tecnicatura",
       "universidad": "Universidad Nacional del Centro de la Provincia de Buenos Aires",
       "sigla": "UNICEN",
       "gestion": "publica",
@@ -367,7 +445,7 @@
         "tipo": "consultar",
         "nota": "Es una universidad pública, pero no encontramos el costo publicado para esta carrera."
       },
-      "web": "https://exa.unicen.edu.ar/es/carreras/tudai",
+      "web": "https://exa.unicen.edu.ar/tudai/",
       "plan": {
         "anio": 2014,
         "fuente": "https://exa.unicen.edu.ar/sites/default/files/plan_completo_tudai.pdf"
@@ -397,6 +475,7 @@
     {
       "id": "unlp-analista",
       "titulo": "Analista Programador Universitario",
+      "tipo": "analista",
       "universidad": "Universidad Nacional de La Plata",
       "sigla": "UNLP",
       "gestion": "publica",
@@ -412,7 +491,7 @@
         "tipo": "consultar",
         "nota": "Es una universidad pública, pero no encontramos el costo publicado para esta carrera."
       },
-      "web": "https://www.info.unlp.edu.ar/",
+      "web": "https://www.info.unlp.edu.ar/analista-programador-universitario/",
       "plan": {
         "anio": 2023,
         "fuente": "https://www.info.unlp.edu.ar/wp-content/uploads/2023/09/Planes-de-estudios-APU.pdf"
@@ -447,6 +526,7 @@
     {
       "id": "unlp-informatica",
       "titulo": "Licenciatura en Informática",
+      "tipo": "licenciatura",
       "universidad": "Universidad Nacional de La Plata",
       "sigla": "UNLP",
       "gestion": "publica",
@@ -511,6 +591,7 @@
     {
       "id": "unc-computacion",
       "titulo": "Licenciatura en Ciencias de la Computación",
+      "tipo": "licenciatura",
       "universidad": "Universidad Nacional de Córdoba",
       "sigla": "UNC",
       "gestion": "publica",
@@ -531,7 +612,7 @@
         "fuente": "https://www.argentina.gob.ar/normativa/nacional/ley-24521-1995-25394/actualizacion",
         "nota": "Carrera de grado en una universidad nacional: gratuita por ley."
       },
-      "web": "https://www.famaf.unc.edu.ar/",
+      "web": "https://www.famaf.unc.edu.ar/academica/grado/licenciatura-en-ciencias-de-la-computaci%C3%B3n/",
       "plan": {
         "anio": 2025,
         "fuente": "https://muestra.unc.edu.ar/wp-content/uploads/sites/130/2025/08/ciencias-de-la-computacion.pdf"
@@ -570,6 +651,7 @@
     {
       "id": "uba-ingenieria-informatica",
       "titulo": "Ingeniería en Informática",
+      "tipo": "ingenieria",
       "universidad": "Universidad de Buenos Aires",
       "sigla": "UBA",
       "gestion": "publica",
@@ -586,7 +668,7 @@
         "fuente": "https://www.argentina.gob.ar/normativa/nacional/ley-24521-1995-25394/actualizacion",
         "nota": "Carrera de grado en una universidad nacional: gratuita por ley."
       },
-      "web": "https://www.fi.uba.ar/",
+      "web": "https://www.fi.uba.ar/grado/carreras/ingenieria-en-informatica",
       "plan": {
         "anio": 2023,
         "fuente": "https://cms.fi.uba.ar/uploads/RESCS_2023_1215_INGENIERIA_INFORMATICA_2_beadb53b70.pdf"
@@ -629,6 +711,7 @@
     {
       "id": "unne-sistemas",
       "titulo": "Licenciatura en Sistemas de Información",
+      "tipo": "licenciatura",
       "universidad": "Universidad Nacional del Nordeste",
       "sigla": "UNNE",
       "gestion": "publica",
@@ -649,7 +732,7 @@
         "fuente": "https://www.argentina.gob.ar/normativa/nacional/ley-24521-1995-25394/actualizacion",
         "nota": "Carrera de grado en una universidad nacional: gratuita por ley."
       },
-      "web": "https://exa.unne.edu.ar/",
+      "web": "https://exa.unne.edu.ar/r/?page_id=8390",
       "plan": {
         "anio": 2024,
         "fuente": "https://exa.unne.edu.ar/docs/2026/RES.%202024-723-CS-UNNE.pdf"
@@ -691,6 +774,7 @@
     {
       "id": "unrn-sistemas",
       "titulo": "Licenciatura en Sistemas",
+      "tipo": "licenciatura",
       "universidad": "Universidad Nacional de Río Negro",
       "sigla": "UNRN",
       "gestion": "publica",
@@ -760,6 +844,7 @@
     {
       "id": "unq-programacion",
       "titulo": "Tecnicatura Universitaria en Programación Informática",
+      "tipo": "tecnicatura",
       "universidad": "Universidad Nacional de Quilmes",
       "sigla": "UNQ",
       "gestion": "publica",
@@ -775,7 +860,7 @@
         "tipo": "consultar",
         "nota": "Es una universidad pública, pero no encontramos el costo publicado para esta carrera."
       },
-      "web": "https://www.unq.edu.ar/",
+      "web": "https://www.unq.edu.ar/carrera/32-tecnicatura-universitaria-en-programacion-informatica/",
       "plan": {
         "anio": 2015,
         "fuente": "https://www.unq.edu.ar/wp-content/uploads/2024/07/TECN.PROGR_.INF-2024s2.pdf"
@@ -809,6 +894,7 @@
     {
       "id": "uade-software",
       "titulo": "Tecnicatura Universitaria en Desarrollo de Software",
+      "tipo": "tecnicatura",
       "universidad": "Universidad Argentina de la Empresa",
       "sigla": "UADE",
       "gestion": "privada",
@@ -825,7 +911,7 @@
         "monto": 456736,
         "vigencia": "diciembre de 2026",
         "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/tecnicatura-universitaria-en-desarrollo-de-software/aranceles/",
-        "nota": "Desde, por 5 materias por cuatrimestre. La matrícula no figura en su página."
+        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
       },
       "web": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/tecnicatura-universitaria-en-desarrollo-de-software/",
       "plan": {
@@ -859,6 +945,7 @@
     {
       "id": "up-informatica",
       "titulo": "Licenciatura en Informática",
+      "tipo": "licenciatura",
       "universidad": "Universidad de Palermo",
       "sigla": "UP",
       "gestion": "privada",
@@ -934,6 +1021,7 @@
     {
       "id": "up-ciberseguridad",
       "titulo": "Licenciatura en Ciberseguridad",
+      "tipo": "licenciatura",
       "universidad": "Universidad de Palermo",
       "sigla": "UP",
       "gestion": "privada",
@@ -953,7 +1041,7 @@
         "tipo": "consultar",
         "nota": "La universidad no publica la cuota en la página de la carrera."
       },
-      "web": "https://www.palermo.edu/ingenieria/licenciatura-en-ciberseguridad/plan_estudio.html",
+      "web": "https://www.palermo.edu/ingenieria/licenciatura-en-ciberseguridad/",
       "plan": {
         "anio": 2026,
         "fuente": "https://www.palermo.edu/ingenieria/licenciatura-en-ciberseguridad/plan_estudio.html"
@@ -999,6 +1087,302 @@
         ["Electiva 6"],
         ["Continuidad de Negocio - Ciberresiliencia", "seguridad"],
         ["Proyecto de Integración"]
+      ]
+    },
+    {
+      "id": "unlp-esp-ciberseguridad",
+      "titulo": "Especialización en Ciberseguridad y Redes",
+      "tipo": "especializacion",
+      "universidad": "Universidad Nacional de La Plata",
+      "sigla": "UNLP",
+      "gestion": "publica",
+      "sede": {
+        "ciudad": "La Plata",
+        "provincia": "Buenos Aires",
+        "lat": -34.92,
+        "lon": -57.95
+      },
+      "costo": {
+        "tipo": "consultar",
+        "nota": "La facultad pasa el arancel por consulta."
+      },
+      "modalidad": "ambas",
+      "anios": 1,
+      "web": "https://postgrado.info.unlp.edu.ar/especializacion-en-ciberseguridad-y-redes/",
+      "plan": {
+        "fuente": "https://postgrado.info.unlp.edu.ar/plan-de-estudios-ciberseguridad-y-redes/"
+      },
+      "nota": "Un año es lo mínimo: hay hasta cuatro para terminarla.",
+      "materias": [
+        ["Introducción a Redes", "infra"],
+        ["Introducción a los Sistemas Operativos", "infra"],
+        ["Redes", "infra"],
+        ["Sistemas Distribuidos", "infra"],
+        ["Seguridad y Privacidad en Redes", "seguridad", "infra"],
+        ["Trabajo Final Integrador"]
+      ]
+    },
+    {
+      "id": "unlp-esp-software",
+      "titulo": "Especialización en Ingeniería de Software",
+      "tipo": "especializacion",
+      "universidad": "Universidad Nacional de La Plata",
+      "sigla": "UNLP",
+      "gestion": "publica",
+      "sede": {
+        "ciudad": "La Plata",
+        "provincia": "Buenos Aires",
+        "lat": -34.92,
+        "lon": -57.95
+      },
+      "costo": {
+        "tipo": "consultar",
+        "nota": "La facultad pasa el arancel por consulta."
+      },
+      "modalidad": "distancia",
+      "anios": 1.5,
+      "web": "https://postgrado.info.unlp.edu.ar/distancia-especializacion-en-ingenieria-de-software/",
+      "plan": {
+        "fuente": "https://postgrado.info.unlp.edu.ar/distancia-especializacion-en-ingenieria-de-software/plan-de-estudios-d/"
+      },
+      "materias": [
+        ["Administración de Proyectos", "software"],
+        ["Técnicas y Herramientas", "software"],
+        ["Tópicos de Ingeniería de Software I", "software"],
+        ["Diseño de Bases de Datos", "datos"],
+        ["Tópicos de Ingeniería de Software II", "software"],
+        ["Trabajo Final Integrador"]
+      ]
+    },
+    {
+      "id": "unlp-maestria-software",
+      "titulo": "Maestría en Ingeniería de Software",
+      "tipo": "maestria",
+      "universidad": "Universidad Nacional de La Plata",
+      "sigla": "UNLP",
+      "gestion": "publica",
+      "sede": {
+        "ciudad": "La Plata",
+        "provincia": "Buenos Aires",
+        "lat": -34.92,
+        "lon": -57.95
+      },
+      "costo": {
+        "tipo": "consultar",
+        "nota": "La facultad pasa el arancel por consulta."
+      },
+      "modalidad": "distancia",
+      "anios": 2,
+      "web": "https://postgrado.info.unlp.edu.ar/maestria-en-ingenieria-de-software-a-distancia/",
+      "plan": {
+        "fuente": "https://postgrado.info.unlp.edu.ar/maestria-en-ingenieria-de-software-a-distancia/plan-de-estudios-isd-mg/"
+      },
+      "materias": [
+        ["Administración de Proyectos", "software"],
+        ["Técnicas y Herramientas", "software"],
+        ["Tópicos de Ingeniería de Software I", "software"],
+        ["Diseño de Bases de Datos", "datos"],
+        ["Tópicos de Ingeniería de Software II", "software"],
+        ["Metodología de investigación"],
+        ["Taller de Redacción Tesis"],
+        ["Trabajo de tesis"]
+      ]
+    },
+    {
+      "id": "unlp-esp-big-data",
+      "titulo": "Especialización en Inteligencia de Datos orientada a Big Data",
+      "tipo": "especializacion",
+      "universidad": "Universidad Nacional de La Plata",
+      "sigla": "UNLP",
+      "gestion": "publica",
+      "sede": {
+        "ciudad": "La Plata",
+        "provincia": "Buenos Aires",
+        "lat": -34.92,
+        "lon": -57.95
+      },
+      "costo": {
+        "tipo": "consultar",
+        "nota": "La facultad pasa el arancel por consulta."
+      },
+      "modalidad": "presencial",
+      "anios": 1,
+      "web": "https://postgrado.info.unlp.edu.ar/especializacion-en-inteligencia-de-datos-orientada-a-big-data/",
+      "plan": {
+        "fuente": "https://postgrado.info.unlp.edu.ar/especializacion-en-inteligencia-de-datos-orientada-a-big-data/plan-de-estudios/"
+      },
+      "nota": "Un año es lo mínimo: hay hasta cuatro para terminarla.",
+      "materias": [
+        ["Programación", "programacion"],
+        ["Estadística", "matematica"],
+        ["Bases de Datos", "datos"],
+        ["Captura y almacenamiento de información", "datos"],
+        ["Minería de Datos", "datos", "ia"],
+        ["Aprendizaje Automático", "ia"],
+        ["Visualización de Grandes Volúmenes de Datos", "datos"],
+        ["Análisis Inteligente de Datos en entornos Big Data", "datos", "ia"],
+        ["Conceptos y aplicaciones en Big Data", "datos"],
+        ["Optativa"],
+        ["Trabajo Final Integrador"]
+      ]
+    },
+    {
+      "id": "uba-esp-seguridad",
+      "titulo": "Especialización en Seguridad Informática",
+      "tipo": "especializacion",
+      "universidad": "Universidad de Buenos Aires",
+      "sigla": "UBA",
+      "gestion": "publica",
+      "modalidad": "presencial",
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "consultar",
+        "nota": "El arancel no figura en la página de la carrera."
+      },
+      "anios": 1,
+      "web": "https://www.fi.uba.ar/posgrado/carreras-de-especializacion/seguridad-informatica",
+      "plan": {
+        "fuente": "https://www.fi.uba.ar/posgrado/carreras-de-especializacion/seguridad-informatica/plan-de-estudios"
+      },
+      "nota": "Con un segundo año y la tesis se llega a la maestría.",
+      "materias": [
+        ["Ejes Temáticos de la Seguridad", "seguridad"],
+        ["Seguridad en Redes I", "seguridad", "infra"],
+        ["Criptografía I", "seguridad"],
+        ["Seguridad en Sistemas Operativos y Aplicaciones", "seguridad", "infra"],
+        ["Gestión Estratégica de la Seguridad I", "seguridad"],
+        ["Documentación y Proyectos de Seguridad", "seguridad"],
+        ["Seguridad en Redes II", "seguridad", "infra"],
+        ["Comportamiento Organizacional"],
+        ["Marco Legal, Ética y Privacidad", "seguridad"]
+      ]
+    },
+    {
+      "id": "uba-maestria-datos",
+      "titulo": "Maestría en Explotación de Datos y Descubrimiento de Conocimiento",
+      "tipo": "maestria",
+      "universidad": "Universidad de Buenos Aires",
+      "sigla": "UBA",
+      "gestion": "publica",
+      "modalidad": "consultar",
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "consultar",
+        "nota": "El arancel no figura en la página de la carrera."
+      },
+      "anios": 2,
+      "web": "https://www.fi.uba.ar/posgrado/maestrias/explotacion-de-datos-y-descubrimiento-de-conocimiento",
+      "plan": {
+        "fuente": "https://www.fi.uba.ar/posgrado/maestrias/explotacion-de-datos-y-descubrimiento-de-conocimiento/plan-de-estudios"
+      },
+      "nota": "Además tiene materias electivas.",
+      "materias": [
+        ["Aprendizaje Automático", "ia"],
+        ["Análisis Inteligente de Datos", "datos", "ia"],
+        ["Data Mining", "datos", "ia"],
+        ["Enfoque Estadístico del Aprendizaje y Descubrimiento", "ia", "matematica"],
+        ["Data Mining y Knowledge Discovery en Economía y Finanzas", "datos"],
+        ["Data Mining y Knowledge Discovery en Ciencia y Tecnología", "datos"],
+        ["Taller de Tesis I"],
+        ["Taller de Tesis II"]
+      ]
+    },
+    {
+      "id": "up-maestria-ciberseguridad",
+      "titulo": "Maestría en Ciberseguridad",
+      "tipo": "maestria",
+      "universidad": "Universidad de Palermo",
+      "sigla": "UP",
+      "gestion": "privada",
+      "modalidad": "distancia",
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "anios": 2,
+      "costo": {
+        "tipo": "consultar",
+        "nota": "La universidad no publica la cuota en la página de la carrera."
+      },
+      "web": "https://www.palermo.edu/ingenieria/maestria-en-ciberseguridad/",
+      "plan": {
+        "fuente": "https://www.palermo.edu/ingenieria/maestria-en-ciberseguridad/plan.html"
+      },
+      "materias": [
+        ["Fundamentos de Ciberseguridad", "seguridad"],
+        ["Seguridad Ofensiva", "seguridad"],
+        ["Seguridad en Infraestructura, Cloud e Infraestructuras Críticas", "seguridad", "infra"],
+        ["Redes y Comunicaciones Seguras", "seguridad", "infra"],
+        ["Criptografía y Protección de Datos", "seguridad"],
+        ["Ciberseguridad e Inteligencia Artificial Aplicada", "seguridad", "ia"],
+        ["Seguridad en Sistemas Operativos", "seguridad", "infra"],
+        ["Gestión de Incidentes, Respuesta y Análisis Forense", "seguridad"],
+        ["Proyecto de Desarrollo en Ciberseguridad I", "seguridad"],
+        ["Proyecto de Desarrollo en Ciberseguridad II", "seguridad"],
+        ["Electiva 1"],
+        ["Electiva 2"],
+        ["Electiva 3"],
+        ["Electiva 4"],
+        ["Electiva 5"],
+        ["Electiva 6"],
+        ["Taller de Preparación del Trabajo Final"],
+        ["Trabajo Final de Maestría"]
+      ]
+    },
+    {
+      "id": "up-maestria-ia",
+      "titulo": "Maestría en Inteligencia Artificial",
+      "tipo": "maestria",
+      "universidad": "Universidad de Palermo",
+      "sigla": "UP",
+      "gestion": "privada",
+      "modalidad": "distancia",
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "anios": 2,
+      "costo": {
+        "tipo": "consultar",
+        "nota": "La universidad no publica la cuota en la página de la carrera."
+      },
+      "web": "https://www.palermo.edu/ingenieria/maestria-en-inteligencia-artificial/",
+      "plan": {
+        "fuente": "https://www.palermo.edu/ingenieria/maestria-en-inteligencia-artificial/plan.html"
+      },
+      "materias": [
+        ["Fundamentos de IA", "ia"],
+        ["Programación para IA", "programacion", "ia"],
+        ["Matemáticas para IA", "matematica", "ia"],
+        ["Machine Learning", "ia"],
+        ["Redes Neuronales y Deep Learning", "ia"],
+        ["Proyecto de Desarrollo en IA - I", "ia"],
+        ["Proyecto de Desarrollo en IA - II", "ia"],
+        ["Electiva 1"],
+        ["Electiva 2"],
+        ["Electiva 3"],
+        ["Electiva 4"],
+        ["Electiva 5"],
+        ["Electiva 6"],
+        ["Electiva 7"],
+        ["Electiva 8"],
+        ["Electiva 9"],
+        ["Taller de Preparación de Trabajo Final"],
+        ["Trabajo Final de Maestría"]
       ]
     }
   ]

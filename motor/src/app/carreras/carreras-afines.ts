@@ -1,6 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { masAfines } from '../core/contenido/carreras';
+import { masAfines, nivelDe } from '../core/contenido/carreras';
 import { Roadmap } from '../core/contenido/modelos';
 import { DatosCarreras } from './datos-carreras';
 import { TarjetaCarrera } from './tarjeta-carrera';
@@ -50,7 +50,9 @@ export class CarrerasAfines {
   readonly roadmap = input.required<Roadmap>();
   private readonly datos = inject(DatosCarreras);
 
-  protected readonly primeras = computed(() =>
-    masAfines(this.datos.carreras(), this.roadmap().temas, this.datos.lugar()).slice(0, 3),
-  );
+  /** Sin posgrados: a esta página llega gente que recién elige qué estudiar, y para esos hace falta un título previo. */
+  protected readonly primeras = computed(() => {
+    const paraEmpezar = this.datos.carreras().filter((c) => nivelDe(c.tipo).id !== 'posgrado');
+    return masAfines(paraEmpezar, this.roadmap().temas, this.datos.lugar()).slice(0, 3);
+  });
 }

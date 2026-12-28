@@ -17,6 +17,20 @@
   } @else {
     <form class="controles" (submit)="$event.preventDefault()" aria-label="Filtros y orden">
       <label>
+        Nivel
+        <select [value]="filtros().titulo" (change)="cambiar({ titulo: $any($event.target).value })">
+          <option value="todos">Todos los niveles</option>
+          @for (n of niveles(); track n.id) {
+            <optgroup [label]="n.nombre">
+              <option [value]="n.id">{{ n.nombre }}, todos</option>
+              @for (t of n.tipos; track t.id) {
+                <option [value]="t.id">{{ t.plural }}</option>
+              }
+            </optgroup>
+          }
+        </select>
+      </label>
+      <label>
         Comparar con
         <select (change)="compararCon($any($event.target).value)">
           <option value="todos" [selected]="!elegido()">Todos los caminos</option>
@@ -82,6 +96,9 @@
         La distancia es en línea recta hasta la ciudad de la sede.
       } @else if (orden() === 'precio') {
         Las que no publican el precio van al final.
+      }
+      @if (hayPosgrados()) {
+        Para un posgrado necesitás un título previo.
       }
       @if (hayFiltros()) {
         <button type="button" class="boton boton-texto" (click)="limpiar()">Sacar los filtros</button>

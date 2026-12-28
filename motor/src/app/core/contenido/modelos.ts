@@ -94,20 +94,41 @@ export interface Lugar {
   lon: number;
 }
 
+export type TipoTitulo =
+  | 'tecnicatura'
+  | 'analista'
+  | 'licenciatura'
+  | 'ingenieria'
+  | 'especializacion'
+  | 'maestria'
+  | 'doctorado'
+  | 'postitulo';
+
+/** Cómo se ve cada universidad en su tarjeta. La clave en carreras.json es la sigla. */
+export interface Universidad {
+  logo: string;
+  /** Elegido por nosotros para distinguir las tarjetas: lleva texto blanco encima. */
+  color: string;
+  /** El logo es blanco: va directo sobre el color, sin placa. */
+  logoClaro?: boolean;
+}
+
 /** Entrada de contenido/carreras.json. Todo sale de la página oficial de cada universidad. */
 export interface Carrera {
   id: string;
   titulo: string;
+  tipo: TipoTitulo;
   universidad: string;
   sigla: string;
   gestion: 'publica' | 'privada';
-  modalidad: 'presencial' | 'distancia' | 'ambas';
+  modalidad: 'presencial' | 'distancia' | 'ambas' | 'consultar';
   anios: number;
   intermedio?: { titulo: string; anios: number | null };
   sede: { ciudad: string; provincia: string; lat: number; lon: number };
   costo: Costo;
+  /** La página de esta carrera, no la portada de la universidad. */
   web: string;
-  plan: { anio: number; fuente: string };
+  plan: { anio?: number; fuente: string };
   nota?: string;
   /** Todas las materias del plan: el nombre y, después, las áreas que toca. */
   materias: [string, ...Tema[]][];

@@ -21,7 +21,10 @@ Los roadmaps están en `contenido/roadmaps.json`. Un paso que todavía no es un 
 En `contenido/carreras.json` cada dato sale de la página o del plan oficial de la universidad:
 
 - `materias` lleva todas las del plan. Después del nombre van las áreas que toca; con eso se cuenta cuántas tienen que ver con cada roadmap.
-- `costo` es `gratuita` o `mensual` solo con un enlace que lo confirme. Si no lo encontrás, va `consultar`: no se supone.
+- `tipo` es el título que da (`tecnicatura`, `licenciatura`, `maestria`…). De ahí sale el nivel del filtro: pregrado, grado o posgrado.
+- `web` va directo a la página de esa carrera, no a la portada de la universidad.
+- El logo y el color de cada universidad están una sola vez, en `universidades`. El logo es el oficial y se guarda en `contenido/universidades/`. El color lo elegimos nosotros y tiene que leerse con texto blanco encima.
+- `costo` es `gratuita` o `mensual` solo con un enlace que lo confirme. Si no lo encontrás, va `consultar`: no se supone. En la tarjeta la cuota se muestra redondeada, como "Desde $ 144.000".
 - Al revisar los datos, actualizá la fecha de `revisado`.
 
 Los campos de una lección están en `motor/src/app/core/contenido/modelos.ts`. Los obligatorios son `titulo`, `minutos`, `objetivo`, `explicacion`, `recursos`, `ejercicio` y `quiz`.

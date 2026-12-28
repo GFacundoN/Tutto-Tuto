@@ -1,4 +1,4 @@
-import { distanciaKm, filtrar, masAfines, materiasRelacionadas, medirCarrera, ordenar, SIN_FILTROS } from './carreras';
+import { distanciaKm, filtrar, Filtros, masAfines, materiasRelacionadas, medirCarrera, ordenar, SIN_FILTROS } from './carreras';
 import { Carrera } from './modelos';
 
 const CABA = { nombre: 'CABA', lat: -34.6, lon: -58.42 };
@@ -7,6 +7,7 @@ function carrera(id: string, datos: Partial<Carrera> = {}): Carrera {
   return {
     id,
     titulo: id,
+    tipo: 'licenciatura',
     universidad: 'U',
     sigla: 'U',
     gestion: 'publica',
@@ -70,6 +71,20 @@ describe('masAfines', () => {
 });
 
 describe('filtrar', () => {
+  it('por nivel trae todos sus títulos y por tipo trae solo ese', () => {
+    const lista = [
+      carrera('tecnica', { tipo: 'tecnicatura' }),
+      carrera('lic'),
+      carrera('ing', { tipo: 'ingenieria' }),
+      carrera('maestria', { tipo: 'maestria' }),
+    ];
+    const con = (titulo: Filtros['titulo']) => filtrar(lista, { ...SIN_FILTROS, titulo }).map((c) => c.id);
+    expect(con('todos')).toHaveLength(4);
+    expect(con('pregrado')).toEqual(['tecnica']);
+    expect(con('grado')).toEqual(['lic', 'ing']);
+    expect(con('ingenieria')).toEqual(['ing']);
+    expect(con('posgrado')).toEqual(['maestria']);
+  });
   it('la que se puede cursar de las dos formas pasa los dos filtros de modalidad', () => {
     const ambas = [carrera('a', { modalidad: 'ambas' })];
     expect(filtrar(ambas, { ...SIN_FILTROS, modalidad: 'presencial' })).toHaveLength(1);

@@ -1,16 +1,21 @@
 import { httpResource } from '@angular/common/http';
 import { computed, Injectable, signal } from '@angular/core';
 import { borrar, claveDe, guardar, leer } from '../core/almacenamiento';
-import { Carrera, Lugar } from '../core/contenido/modelos';
+import { Carrera, Lugar, Universidad } from '../core/contenido/modelos';
 
 /** contenido/carreras.json y desde dónde estás buscando (se guarda solo en este navegador). */
 @Injectable({ providedIn: 'root' })
 export class DatosCarreras {
-  private readonly recurso = httpResource<{ revisado: string; lugares: Lugar[]; carreras: Carrera[] }>(
-    () => 'contenido/carreras.json',
-  );
+  private readonly recurso = httpResource<{
+    revisado: string;
+    universidades: Record<string, Universidad>;
+    lugares: Lugar[];
+    carreras: Carrera[];
+  }>(() => 'contenido/carreras.json');
   readonly error = this.recurso.error;
   readonly carreras = computed(() => (this.recurso.hasValue() ? this.recurso.value().carreras : []));
+  /** Logo y color de cada universidad, por sigla. */
+  readonly universidades = computed(() => (this.recurso.hasValue() ? this.recurso.value().universidades : {}));
   readonly lugares = computed(() => (this.recurso.hasValue() ? this.recurso.value().lugares : []));
   readonly revisado = computed(() => {
     if (!this.recurso.hasValue()) return '';

@@ -302,23 +302,28 @@ for (const p of preguntas) {
 }
 
 // Carreras: sin fuente oficial no se publica, y un costo sin dato se marca como tal.
-const { carreras = [], lugares = [], revisado } = leerJson(join(raiz, 'carreras.json')) ?? {};
+const { carreras = [], lugares = [], universidades = {}, revisado } = leerJson(join(raiz, 'carreras.json')) ?? {};
 if (!/^\d{4}-\d{2}-\d{2}$/.test(revisado ?? '')) error('carreras.json', 'falta la fecha de revisión');
 const enArgentina = ({ lat, lon }) => lat < -21 && lat > -56 && lon < -53 && lon > -74;
 for (const l of lugares) if (!enArgentina(l)) error('carreras.json', `el lugar "${l.nombre}" no cae en Argentina`);
 if (new Set(carreras.map((c) => c.id)).size !== carreras.length) error('carreras.json', 'hay ids repetidos');
 for (const c of carreras) {
   const donde = `carrera ${c.id}`;
+  const posgrado = ['especializacion', 'maestria', 'doctorado', 'postitulo'].includes(c.tipo);
+  if (!posgrado && !['tecnicatura', 'analista', 'licenciatura', 'ingenieria'].includes(c.tipo)) error(donde, `tipo de título desconocido "${c.tipo}"`);
+  const { logo, color } = universidades[c.sigla] ?? {};
+  if (!logo || !existsSync(join(raiz, logo)) || !/^#[0-9a-f]{6}$/.test(color ?? '')) error(donde, `falta el logo o el color de ${c.sigla} en "universidades"`);
+  if (/^https:\/\/[^/]+\/?$/.test(c.web ?? '')) error(donde, 'el enlace tiene que ir a la carrera, no a la portada de la universidad');
   for (const campo of ['titulo', 'universidad', 'sigla', 'anios']) if (!c[campo]) error(donde, `falta ${campo}`);
   for (const url of [c.web, c.plan?.fuente]) if (!url?.startsWith('https://')) error(donde, 'falta la página oficial o el plan');
   if (!['publica', 'privada'].includes(c.gestion)) error(donde, 'gestion tiene que ser publica o privada');
-  if (!['presencial', 'distancia', 'ambas'].includes(c.modalidad)) error(donde, 'modalidad desconocida');
+  if (!['presencial', 'distancia', 'ambas', 'consultar'].includes(c.modalidad)) error(donde, 'modalidad desconocida');
   if (!c.sede || !enArgentina(c.sede)) error(donde, 'la sede no cae en Argentina');
   const { tipo, monto, vigencia, fuente, nota } = c.costo ?? {};
   if (tipo === 'consultar' ? !nota : !['gratuita', 'mensual'].includes(tipo) || !fuente?.startsWith('https://')) error(donde, 'el costo necesita fuente o, si no hay dato, una nota');
   if (tipo === 'mensual' && !(monto > 0 && vigencia)) error(donde, 'la cuota necesita monto y de cuándo es');
   const nombres = (c.materias ?? []).map(([nombre]) => nombre);
-  if (nombres.length < 10) error(donde, 'faltan materias');
+  if (nombres.length < (posgrado ? 5 : 10)) error(donde, 'faltan materias');
   if (new Set(nombres).size !== nombres.length) error(donde, 'hay materias repetidas');
   for (const t of (c.materias ?? []).flatMap(([, ...temas]) => temas)) if (!TEMAS.includes(t)) error(donde, `tema desconocido "${t}"`);
 }
