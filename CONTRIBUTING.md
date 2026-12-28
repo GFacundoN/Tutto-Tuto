@@ -25,7 +25,7 @@ En `contenido/carreras.json` cada dato sale de la página o del plan oficial de 
 - `materias` lleva todas las del plan. Después del nombre van las áreas que toca; con eso se cuenta cuántas tienen que ver con cada roadmap.
 - `tipo` es el título que da (`tecnicatura`, `licenciatura`, `maestria`…). De ahí sale el nivel del filtro: pregrado, grado o posgrado.
 - `web` va directo a la página de esa carrera, no a la portada de la universidad.
-- El logo y el color de cada universidad están una sola vez, en `universidades`. El logo es el oficial y se guarda en `contenido/universidades/`. El color lo elegimos nosotros y tiene que leerse con texto blanco encima.
+- El nombre, la web, el logo y el color de cada universidad están una sola vez, en `universidades`. Con su sigla se arma sola su página, `/carreras/uade`. El logo es el oficial y se guarda en `contenido/universidades/`; si es blanco, va con `logoClaro`. El color lo elegimos nosotros y tiene que leerse con texto blanco encima.
 - `costo` es `gratuita` o `mensual` solo con un enlace que lo confirme. Si no lo encontrás, va `consultar`: no se supone. En la tarjeta la cuota se muestra redondeada, como "Desde $ 144.000".
 - Al revisar los datos, actualizá la fecha de `revisado`.
 

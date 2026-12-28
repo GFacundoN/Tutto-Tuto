@@ -310,6 +310,11 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(revisado ?? '')) error('carreras.json', 'falta l
 const enArgentina = ({ lat, lon }) => lat < -21 && lat > -56 && lon < -53 && lon > -74;
 for (const l of lugares) if (!enArgentina(l)) error('carreras.json', `el lugar "${l.nombre}" no cae en Argentina`);
 if (new Set(carreras.map((c) => c.id)).size !== carreras.length) error('carreras.json', 'hay ids repetidos');
+for (const [sigla, u] of Object.entries(universidades)) {
+  if (!u.nombre || !u.web?.startsWith('https://')) error('carreras.json', `a ${sigla} le falta el nombre o la página oficial`);
+  if (!/^[a-z0-9 ]+$/i.test(sigla)) error('carreras.json', `la sigla "${sigla}" arma la dirección de su página: solo letras, números y espacios`);
+  if (!carreras.some((c) => c.sigla === sigla)) error('carreras.json', `${sigla} no tiene ninguna carrera`);
+}
 for (const c of carreras) {
   const donde = `carrera ${c.id}`;
   const posgrado = ['especializacion', 'maestria', 'doctorado', 'postitulo'].includes(c.tipo);

@@ -108,6 +108,9 @@ export type TipoTitulo =
 
 /** Cómo se ve cada universidad en su tarjeta. La clave en carreras.json es la sigla. */
 export interface Universidad {
+  nombre: string;
+  /** La portada de su sitio oficial. */
+  web: string;
   logo: string;
   /** Elegido por nosotros para distinguir las tarjetas: lleva texto blanco encima. */
   color: string;
