@@ -4,7 +4,7 @@ import { TarjetaCurso } from '../../core/contenido/tarjeta-curso';
 import type { EscenaHero, Paleta } from './escena';
 
 /**
- * Hero 3D: los logos oficiales de los cursos, en relieve, flotando dispersos como en una atmósfera.
+ * Hero 3D: los logos oficiales de los cursos, en relieve, flotando como en una atmósfera.
  * La atmósfera gira sola muy despacio y se puede girar arrastrando. Al pasar el mouse por un logo
  * se agranda un poco y aparece su nombre; con un clic se entra al curso.
  *
