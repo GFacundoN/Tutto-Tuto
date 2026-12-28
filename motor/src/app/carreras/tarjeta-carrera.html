@@ -1,0 +1,67 @@
+<article>
+  <header>
+    <h3>{{ c().titulo }}</h3>
+    <p>{{ c().universidad }}</p>
+  </header>
+
+  <dl>
+    <div>
+      <dt>Costo</dt>
+      <dd [class.gratis]="c().costo.tipo === 'gratuita'">{{ costo().valor }}</dd>
+    </div>
+    <div>
+      <dt>Dónde</dt>
+      <dd>
+        {{ c().sede.ciudad }}@if (c().sede.provincia !== 'CABA' && c().sede.provincia !== c().sede.ciudad) {, {{ c().sede.provincia }}}
+        @if (km()) {
+          <small>{{ km() }}</small>
+        }
+      </dd>
+    </div>
+    <div>
+      <dt>Cursada</dt>
+      <dd>{{ modalidad() }}</dd>
+    </div>
+    <div>
+      <dt>Duración</dt>
+      <dd>{{ anios(c().anios) }}</dd>
+    </div>
+  </dl>
+
+  <div class="relacion">
+    <p>
+      <strong>{{ medida().relacionadas.length }} de {{ c().materias.length }} materias</strong>
+      tienen que ver con {{ con() ?? 'programación y tecnología' }}
+    </p>
+    <!-- La barra repite el dato de arriba: para un lector de pantalla alcanza con el texto. -->
+    <span class="barra" aria-hidden="true" [style.--p]="medida().relacionadas.length / c().materias.length"></span>
+    <details>
+      <summary>Ver cuáles</summary>
+      <ul>
+        @for (m of medida().relacionadas; track m) {
+          <li>{{ m }}</li>
+        }
+      </ul>
+    </details>
+  </div>
+
+  @if (c().intermedio; as i) {
+    <p class="nota">Tiene título intermedio: {{ i.titulo }}@if (i.anios) {, a los {{ anios(i.anios) }}}.</p>
+  }
+  @if (costo().nota) {
+    <p class="nota">
+      {{ costo().nota }}
+      @if (costo().fuente; as f) {
+        <a [href]="f" target="_blank" rel="noopener noreferrer">Fuente<span class="solo-lectores"> del costo (abre en otra pestaña)</span></a>
+      }
+    </p>
+  }
+  @if (c().nota) {
+    <p class="nota">{{ c().nota }}</p>
+  }
+
+  <footer>
+    <a [href]="c().web" target="_blank" rel="noopener noreferrer">Página oficial<span class="solo-lectores"> de {{ c().titulo }}, {{ c().sigla }} (abre en otra pestaña)</span></a>
+    <a [href]="c().plan.fuente" target="_blank" rel="noopener noreferrer">Plan de estudios<span class="solo-lectores"> de {{ c().titulo }}, {{ c().sigla }} (abre en otra pestaña)</span></a>
+  </footer>
+</article>

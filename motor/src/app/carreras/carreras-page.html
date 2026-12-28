@@ -1,0 +1,124 @@
+<div class="contenedor">
+  <header>
+    <div>
+      <h1>Carreras para seguir</h1>
+      <p>
+        Si además de los cursos querés un título, acá podés comparar carreras de universidades argentinas y ver cuántas
+        materias tienen que ver con lo que te gusta.
+      </p>
+    </div>
+    <app-tuto [gorro]="true" animo="saluda" />
+  </header>
+
+  @if (datos.error()) {
+    <p role="alert">No pude cargar las carreras. Revisá tu conexión y recargá la página.</p>
+  } @else if (!datos.carreras().length || !roadmaps.lista().length) {
+    <div class="esqueleto" role="status" aria-label="Cargando"><span class="alto"></span><span class="bloque"></span></div>
+  } @else {
+    <form class="controles" (submit)="$event.preventDefault()" aria-label="Filtros y orden">
+      <label>
+        Comparar con
+        <select (change)="compararCon($any($event.target).value)">
+          <option value="todos" [selected]="!elegido()">Todos los caminos</option>
+          @for (r of roadmaps.lista(); track r.id) {
+            <option [value]="r.id" [selected]="r.id === elegido()?.id">{{ r.titulo }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        Estoy en
+        <select #lugar (change)="desde(lugar.value)">
+          <option value="" [selected]="!datos.lugar()">Elegí un lugar</option>
+          @for (l of datos.lugares(); track l.nombre) {
+            <option [value]="l.nombre" [selected]="l === datos.lugar()">{{ l.nombre }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        Ordenar por
+        <select #por (change)="ordenarPor(por.value)">
+          <option value="relacion">Materias relacionadas</option>
+          <option value="precio">Precio, de menor a mayor</option>
+          <option value="cercania">Cercanía</option>
+          <option value="duracion">Duración, la más corta</option>
+        </select>
+      </label>
+      <label>
+        Universidad
+        <select [value]="filtros().gestion" (change)="cambiar({ gestion: $any($event.target).value })">
+          <option value="todas">Pública o privada</option>
+          <option value="publica">Pública</option>
+          <option value="privada">Privada</option>
+        </select>
+      </label>
+      <label>
+        Cursada
+        <select [value]="filtros().modalidad" (change)="cambiar({ modalidad: $any($event.target).value })">
+          <option value="todas">Cualquiera</option>
+          <option value="presencial">Presencial</option>
+          <option value="distancia">A distancia</option>
+        </select>
+      </label>
+      <label>
+        Duración
+        <select [value]="filtros().anios" (change)="cambiar({ anios: +$any($event.target).value })">
+          <option value="0">Cualquiera</option>
+          <option value="2">Hasta 2 años</option>
+          <option value="3">Hasta 3 años</option>
+          <option value="4">Hasta 4 años</option>
+        </select>
+      </label>
+      <label class="tilde">
+        <input type="checkbox" [checked]="filtros().soloGratis" (change)="cambiar({ soloGratis: $any($event.target).checked })" />
+        Solo gratuitas
+      </label>
+    </form>
+
+    <p class="resumen" role="status">
+      {{ resultados().length }} {{ resultados().length === 1 ? 'carrera' : 'carreras' }}.
+      @if (orden() === 'cercania' && !datos.lugar()) {
+        Para ordenar por cercanía, elegí dónde estás.
+      } @else if (orden() === 'cercania') {
+        La distancia es en línea recta hasta la ciudad de la sede.
+      } @else if (orden() === 'precio') {
+        Las que no publican el precio van al final.
+      }
+      @if (hayFiltros()) {
+        <button type="button" class="boton boton-texto" (click)="limpiar()">Sacar los filtros</button>
+      }
+    </p>
+
+    @for (g of grupos(); track g.titulo) {
+      @if (g.titulo) {
+        <h2>{{ g.titulo }}</h2>
+      } @else {
+        <h2 class="solo-lectores">Resultados</h2>
+      }
+      <ul class="lista">
+        @for (m of g.lista; track m.carrera.id) {
+          <li [style.view-transition-name]="'carrera-' + m.carrera.id">
+            <app-tarjeta-carrera [medida]="m" [con]="elegido()?.titulo" />
+          </li>
+        } @empty {
+          <li class="vacio">
+            <app-tuto animo="piensa" />
+            <p>No hay ninguna con esos filtros. Probá sacando alguno.</p>
+          </li>
+        }
+      </ul>
+    }
+
+    <section class="aviso" aria-labelledby="titulo-aviso">
+      <h2 id="titulo-aviso">Antes de decidir</h2>
+      <p>
+        Es una selección, no todas las carreras que hay. Los datos salen de los planes y páginas oficiales de cada
+        universidad, revisados el {{ datos.revisado() }}. Precios, planes y sedes cambian: confirmá siempre con la
+        universidad. Qué materias tienen que ver lo decidimos nosotros, por el nombre de cada una.
+      </p>
+      <p>
+        No tenemos ningún acuerdo con estas universidades. Para ver la oferta completa del país está la
+        <a href="https://guiadecarreras.siu.edu.ar/" target="_blank" rel="noopener noreferrer">Guía de Carreras oficial<span class="solo-lectores"> (abre en otra pestaña)</span></a>.
+      </p>
+    </section>
+  }
+</div>

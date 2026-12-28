@@ -1,0 +1,116 @@
+:host {
+  display: block;
+  padding-top: 48px;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+header app-tuto {
+  width: 150px;
+  margin-right: 24px;
+}
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2.3rem, 7vw, 3.6rem);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+header p {
+  max-width: 60ch;
+  font-size: 1.1rem;
+  color: var(--tinta-suave);
+}
+@media (max-width: 720px) {
+  header app-tuto {
+    display: none;
+  }
+}
+.controles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px 16px;
+  padding: 20px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+}
+label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.92rem;
+  color: var(--tinta-suave);
+}
+select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 10px;
+  border: 1px solid var(--borde-control);
+  border-radius: 10px;
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 500 1rem var(--fuente-texto);
+}
+.tilde {
+  display: flex;
+  align-items: center;
+  align-self: end;
+  gap: 10px;
+  min-height: 46px;
+  font-size: 1rem;
+  color: var(--tinta);
+  cursor: pointer;
+}
+.tilde input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--acento);
+}
+@media (max-width: 520px) {
+  .controles {
+    grid-template-columns: 1fr 1fr;
+    padding: 14px;
+  }
+}
+.resumen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-height: 48px;
+  margin: 16px 0;
+  color: var(--tinta-suave);
+}
+h2 {
+  margin: 8px 0 16px;
+}
+.lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+  margin: 0 0 40px;
+  padding: 0;
+  list-style: none;
+}
+.vacio {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  grid-column: 1 / -1;
+  padding: 24px 0;
+}
+.vacio app-tuto {
+  width: 90px;
+}
+.aviso {
+  margin: 56px 0 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--borde);
+}
+.aviso p {
+  max-width: 75ch;
+  color: var(--tinta-suave);
+}

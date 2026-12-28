@@ -1,0 +1,91 @@
+import { ApplicationRef, Component, computed, inject, input, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { Filtros, filtrar, medirCarrera, Orden, ordenar, SIN_FILTROS } from '../core/contenido/carreras';
+import { Tema } from '../core/contenido/modelos';
+import { Roadmaps } from '../core/contenido/roadmaps';
+import { CursoActual } from '../core/curso-actual';
+import { Tuto } from '../shared/tuto/tuto';
+import { DatosCarreras } from './datos-carreras';
+import { TarjetaCarrera } from './tarjeta-carrera';
+
+const TODOS: Tema[] = ['web', 'programacion', 'datos', 'ia', 'infra', 'seguridad', 'software', 'diseno', 'movil', 'juegos'];
+
+/** Buscador de carreras universitarias: filtros, orden y cuántas materias tienen que ver con un roadmap. */
+@Component({
+  selector: 'app-carreras-page',
+  imports: [TarjetaCarrera, Tuto],
+  templateUrl: './carreras-page.html',
+  styleUrl: './carreras-page.css',
+})
+export class CarrerasPage {
+  /** Viene de ?roadmap=: así un enlace lleva directo a las carreras de ese camino. */
+  readonly roadmap = input<string>();
+
+  protected readonly datos = inject(DatosCarreras);
+  protected readonly roadmaps = inject(Roadmaps);
+  private readonly router = inject(Router);
+  private readonly app = inject(ApplicationRef);
+
+  protected readonly filtros = signal<Filtros>(SIN_FILTROS);
+  protected readonly orden = signal<Orden>('relacion');
+
+  /** El de la dirección; si no hay, el camino que elegiste. "todos" es la opción explícita de no elegir. */
+  protected readonly elegido = computed(() => {
+    const id = this.roadmap() ?? this.roadmaps.elegido()?.id;
+    return this.roadmaps.lista().find((r) => r.id === id);
+  });
+
+  protected readonly resultados = computed(() => {
+    const temas = this.elegido()?.temas ?? TODOS;
+    const medidas = filtrar(this.datos.carreras(), this.filtros()).map((c) => medirCarrera(c, temas, this.datos.lugar()));
+    return ordenar(medidas, this.orden());
+  });
+
+  /** Al ordenar por cercanía, las que se cursan a distancia van en su propio grupo: no quedan ni cerca ni lejos. */
+  protected readonly grupos = computed(() => {
+    const todas = this.resultados();
+    if (this.orden() !== 'cercania' || !this.datos.lugar()) return [{ titulo: '', lista: todas }];
+    return [
+      { titulo: `Desde ${this.datos.lugar()?.nombre}`, lista: todas.filter((m) => m.km !== null) },
+      { titulo: 'Desde cualquier lugar, a distancia', lista: todas.filter((m) => m.km === null) },
+    ].filter((g) => g.lista.length);
+  });
+
+  protected readonly hayFiltros = computed(() => this.filtros() !== SIN_FILTROS);
+
+  constructor() {
+    inject(CursoActual).cursoId.set(null);
+  }
+
+  protected cambiar(cambio: Partial<Filtros>): void {
+    this.animar(() => this.filtros.update((f) => ({ ...f, ...cambio })));
+  }
+
+  protected limpiar(): void {
+    this.animar(() => this.filtros.set(SIN_FILTROS));
+  }
+
+  protected ordenarPor(orden: string): void {
+    this.animar(() => this.orden.set(orden as Orden));
+  }
+
+  protected desde(lugar: string): void {
+    this.animar(() => this.datos.elegirLugar(lugar));
+  }
+
+  protected compararCon(roadmap: string): void {
+    void this.router.navigate([], { queryParams: { roadmap }, replaceUrl: true });
+  }
+
+  /**
+   * View Transitions: el navegador saca una foto antes y otra después, y mueve cada tarjeta a su lugar
+   * nuevo. app.tick() hace que Angular actualice la pantalla dentro de esa transición.
+   */
+  private animar(cambio: () => void): void {
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return cambio();
+    document.startViewTransition(() => {
+      cambio();
+      this.app.tick();
+    });
+  }
+}
