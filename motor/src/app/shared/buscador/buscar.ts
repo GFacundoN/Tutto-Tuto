@@ -1,4 +1,4 @@
-/** contenido/buscador.json: lo arma scripts/copiar-contenido.mjs con todas las lecciones publicadas. */
+/** contenido/buscador.json: lo arma scripts/copiar-contenido.mjs con las lecciones publicadas y los roadmaps (curso "roadmaps"). */
 export interface LeccionBuscable {
   curso: string;
   nombreCurso: string;

@@ -37,13 +37,55 @@
               <a [routerLink]="['/', c.resumen.id]">
                 <img [src]="'contenido/' + c.resumen.logo" alt="" width="44" height="44" />
                 <strong>{{ c.resumen.titulo }}</strong>
-                <small>{{ c.completadas ? c.completadas + ' de ' + c.lecciones : c.lecciones }} lecciones</small>
+                <small>{{ avance.curso(c.resumen.id).terminado ? 'Terminado' : (c.completadas ? c.completadas + ' de ' + c.lecciones : c.lecciones) + ' lecciones' }}</small>
               </a>
             </li>
           }
         </ol>
       </section>
     }
+  }
+
+  @if (roadmaps.lista().length) {
+    <section class="caminos" aria-labelledby="titulo-caminos">
+      <div>
+        @if (roadmaps.elegido(); as r) {
+          @let c = roadmaps.camino(r);
+          <h2 id="titulo-caminos">Tu camino: {{ r.titulo }}</h2>
+          <p>
+            @if (c.siguiente; as s) {
+              Terminaste {{ c.terminados }} de {{ c.cursos }} cursos. Ahora toca {{ s.titulo }}.
+            } @else {
+              Terminaste todos los cursos que hay por ahora.
+            }
+          </p>
+          <progress [value]="c.porcentaje" max="100" aria-label="Tu avance en el camino"></progress>
+          <div class="portada-acciones">
+            @if (c.siguiente; as s) {
+              <a class="boton boton-principal" [routerLink]="['/', s.id]">Seguir con {{ s.titulo }}</a>
+            }
+            <a class="boton boton-secundario" [routerLink]="['/roadmaps', r.id]">Ver el camino</a>
+          </div>
+        } @else {
+          <h2 id="titulo-caminos">¿Qué querés llegar a ser?</h2>
+          <p>
+            Elegí un trabajo y te mostramos el camino: qué aprender primero, qué después y cómo es un día haciendo eso.
+          </p>
+          <a class="boton boton-principal" routerLink="/roadmaps">Encontrar mi camino</a>
+        }
+      </div>
+      <ul>
+        @for (r of roadmaps.lista(); track r.id) {
+          <li [style.--luz]="r.color">
+            <a [routerLink]="['/roadmaps', r.id]" [attr.aria-current]="r === roadmaps.elegido() ? 'true' : null">
+              <app-icono-roadmap [id]="r.id" />
+              {{ r.titulo }}
+            </a>
+          </li>
+        }
+      </ul>
+      <app-tuto [animo]="roadmaps.elegido() ? 'tranquilo' : 'piensa'" />
+    </section>
   }
 
   <!--
@@ -86,7 +128,7 @@
                 <p class="fila-meta">
                   {{ c.resumen.area }} · {{ c.lecciones }} lecciones en {{ c.modulos }} módulos
                   @if (c.completadas > 0) {
-                    · <strong>hiciste {{ c.completadas }}</strong>
+                    · <strong>{{ avance.curso(c.resumen.id).terminado ? 'terminado' : 'hiciste ' + c.completadas }}</strong>
                   }
                 </p>
                 @if (c.completadas > 0) {
@@ -111,7 +153,7 @@
               @if (!c.disponible) {
                 Próximamente
               } @else {
-                {{ c.completadas > 0 ? 'Continuar' : 'Empezar' }}
+                {{ avance.curso(c.resumen.id).terminado ? 'Repasar' : c.completadas > 0 ? 'Continuar' : 'Empezar' }}
                 <svg viewBox="0 0 16 16" width="16" height="16"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
               }
             </span>

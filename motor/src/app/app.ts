@@ -6,6 +6,7 @@ import { filter } from 'rxjs';
 import { claveDe, leer } from './core/almacenamiento';
 import { CursoResumen } from './core/contenido/modelos';
 import { Programas } from './core/contenido/programas';
+import { Roadmaps } from './core/contenido/roadmaps';
 import { Cuenta } from './core/cuenta/cuenta';
 import { CursoActual } from './core/curso-actual';
 import { Progreso } from './core/progreso/progreso';
@@ -31,6 +32,7 @@ export class App {
   protected readonly progreso = inject(Progreso);
   protected readonly cuenta = inject(Cuenta);
   protected readonly programas = inject(Programas).lista;
+  protected readonly roadmaps = inject(Roadmaps);
   private readonly router = inject(Router);
 
   // "protected": el template puede leerlo, pero no queda expuesto como API pública de la clase.

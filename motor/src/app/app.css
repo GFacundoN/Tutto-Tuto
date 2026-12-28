@@ -126,7 +126,7 @@
   padding-left: 12px;
   border-left: 1px solid var(--borde);
 }
-.menu-extra ul + h2 {
+#menu-explorar ul + h2 {
   margin-top: 20px;
 }
 .opcion {

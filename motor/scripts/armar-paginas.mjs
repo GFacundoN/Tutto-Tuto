@@ -77,6 +77,33 @@ for (const p of leer('programas.json')) {
     cuerpo: `<ol>${p.cursos.map((id) => enlace(id, cursos.find((c) => c.id === id).titulo)).join('')}</ol>`,
   });
 }
+const { roadmaps } = leer('roadmaps.json');
+escribir('roadmaps', {
+  titulo: 'Roadmaps de programación: qué aprender para cada trabajo | Tutto-Tuto',
+  descripcion: `Caminos paso a paso para ser ${roadmaps.map((r) => r.puestos[0].toLowerCase()).slice(0, 5).join(', ')} y más. Con cursos gratis en español y un test para elegir.`,
+  cuerpo: `<ul>${roadmaps.map((r) => enlace(`roadmaps/${r.id}`, r.titulo)).join('')}</ul>`,
+});
+for (const r of roadmaps) {
+  escribir(`roadmaps/${r.id}`, {
+    titulo: `Roadmap de ${r.titulo}: qué aprender y en qué orden | Tutto-Tuto`,
+    descripcion: `${r.gancho} ${r.descripcion}`,
+    cuerpo: `<ol>${r.etapas
+      .flatMap((e) => e.pasos)
+      .map((p) => {
+        const curso = cursos.find((c) => c.id === p.id);
+        return curso ? enlace(curso.id, curso.titulo) : `<li>${escapar(p.titulo)}</li>`;
+      })
+      .join('')}</ol>`,
+  });
+}
+const { carreras } = leer('carreras.json');
+escribir('carreras', {
+  titulo: 'Carreras de programación y tecnología en universidades argentinas | Tutto-Tuto',
+  descripcion:
+    'Compará carreras de informática, programación, inteligencia artificial, ciberseguridad y videojuegos por precio, cercanía, duración y materias relacionadas.',
+  cuerpo: `<ul>${carreras.map((c) => `<li>${escapar(`${c.titulo}, ${c.universidad}`)}</li>`).join('')}</ul>`,
+});
+escribir('logros', { titulo: 'Tus logros | Tutto-Tuto', descripcion: 'Los logros que ganaste aprendiendo.', indexar: false });
 escribir('laboratorio', {
   titulo: 'Laboratorio de Git: probá comandos y mirá el historial en vivo',
   descripcion:

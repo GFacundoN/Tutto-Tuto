@@ -42,6 +42,31 @@
         </ul>
       </div>
       <div class="menu-extra">
+        <h2>Tu camino</h2>
+        <ul>
+          @if (roadmaps.elegido(); as r) {
+            <li>
+              <a class="opcion" [routerLink]="['/roadmaps', r.id]">
+                <span><strong>{{ r.titulo }}</strong><small>El camino que elegiste</small></span>
+              </a>
+            </li>
+          }
+          <li>
+            <a class="opcion" routerLink="/roadmaps">
+              <span><strong>Roadmaps</strong><small>Qué aprender para llegar a cada trabajo</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="opcion" routerLink="/carreras">
+              <span><strong>Carreras</strong><small>Universidades argentinas para comparar</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="opcion" routerLink="/logros">
+              <span><strong>Tus logros</strong><small>Lo que ganaste y lo que te falta</small></span>
+            </a>
+          </li>
+        </ul>
         @if (programas().length) {
           <h2>Programas</h2>
           <ul>
@@ -73,6 +98,7 @@
     <app-buscador />
 
     <div class="acciones">
+      <a class="laboratorio" routerLink="/roadmaps" routerLinkActive="activo">Roadmaps</a>
       <a class="laboratorio" routerLink="/laboratorio" routerLinkActive="activo">Laboratorio</a>
       <app-selector-tema />
       <app-menu-cuenta />
@@ -187,6 +213,9 @@
         @for (p of programas(); track p.id) {
           <li><a [routerLink]="['/programa', p.id]">{{ p.titulo }}</a></li>
         }
+        <li><a routerLink="/roadmaps">Roadmaps</a></li>
+        <li><a routerLink="/carreras">Carreras</a></li>
+        <li><a routerLink="/logros">Tus logros</a></li>
         <li><a routerLink="/laboratorio">Laboratorio de Git</a></li>
         <li><button type="button" (click)="irASeccion('seccion-areas')">Áreas</button></li>
         <li><button type="button" (click)="irASeccion('seccion-como')">Cómo es cada lección</button></li>

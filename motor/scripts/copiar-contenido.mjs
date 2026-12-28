@@ -53,7 +53,17 @@ function armarBuscador() {
       return { curso: c.id, nombreCurso: c.titulo, logo: c.logo, id, titulo: l.titulo, objetivo: l.objetivo, minutos: l.minutos, claves: [...claves].join(' ') };
     });
   });
-  writeFileSync(join(destino, 'buscador.json'), JSON.stringify(indice));
+  // Los roadmaps también se encuentran: por su nombre, por los puestos y por lo que se aprende en cada uno.
+  const roadmaps = leer('roadmaps.json').roadmaps.map((r) => ({
+    curso: 'roadmaps',
+    nombreCurso: 'Roadmap',
+    id: r.id,
+    titulo: r.titulo,
+    objetivo: r.gancho,
+    minutos: 0,
+    claves: [...r.puestos, ...r.etapas.flatMap((e) => e.pasos.map((p) => p.titulo)).filter(Boolean)].join(' '),
+  }));
+  writeFileSync(join(destino, 'buscador.json'), JSON.stringify([...roadmaps, ...indice]));
 }
 
 copiar();

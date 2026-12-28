@@ -3,9 +3,13 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { Catalogo } from '../core/contenido/catalogo';
 import { Programas } from '../core/contenido/programas';
+import { Roadmaps } from '../core/contenido/roadmaps';
 import { TarjetaCurso } from '../core/contenido/tarjeta-curso';
 import { CursoActual } from '../core/curso-actual';
+import { AvanceGeneral } from '../core/progreso/avance-general';
+import { IconoRoadmap } from '../shared/icono-roadmap/icono-roadmap';
 import { IlustracionHero } from '../shared/ilustraciones/ilustracion-hero';
+import { Tuto } from '../shared/tuto/tuto';
 import { Hero3d } from './hero-3d/hero-3d';
 import { PanelesModulos } from './paneles-modulos/paneles-modulos';
 import { RecorridoLeccion } from './recorrido-leccion/recorrido-leccion';
@@ -17,7 +21,7 @@ import { RecorridoLeccion } from './recorrido-leccion/recorrido-leccion';
  */
 @Component({
   selector: 'app-catalogo-page',
-  imports: [RouterLink, IlustracionHero, Hero3d, PanelesModulos, RecorridoLeccion],
+  imports: [RouterLink, IconoRoadmap, Tuto, IlustracionHero, Hero3d, PanelesModulos, RecorridoLeccion],
   templateUrl: './catalogo-page.html',
   styleUrl: './catalogo-page.css',
 })
@@ -27,6 +31,8 @@ export class CatalogoPage {
   // rxResource: convierte un Observable en un signal con value(), isLoading() y error().
   protected readonly cursos = rxResource({ stream: () => this.catalogo.tarjetas() });
   protected readonly programas = inject(Programas).lista;
+  protected readonly roadmaps = inject(Roadmaps);
+  protected readonly avance = inject(AvanceGeneral);
 
   protected readonly lista = computed(() => (this.cursos.hasValue() ? this.cursos.value() : []));
   protected readonly disponibles = computed(() => this.lista().filter((c) => c.disponible).length);

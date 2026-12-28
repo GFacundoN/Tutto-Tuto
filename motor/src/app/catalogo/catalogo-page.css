@@ -55,6 +55,74 @@ h2 {
   margin-bottom: 16px;
 }
 
+/* Roadmaps: Tuto parado en la esquina y todos los caminos a la vista. */
+.caminos {
+  position: relative;
+  display: grid;
+  gap: 28px 56px;
+  margin-bottom: 80px;
+}
+.caminos h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+}
+.caminos p {
+  max-width: 48ch;
+  margin: 0 0 20px;
+  color: var(--tinta-suave);
+}
+.caminos progress {
+  margin-bottom: 4px;
+  width: 100%;
+  max-width: 340px;
+}
+.caminos ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.caminos li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 18px 8px 14px;
+  border: 1px solid var(--borde-control);
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 220ms var(--ease-salida),
+    background 220ms;
+}
+.caminos li a:hover,
+.caminos li a[aria-current] {
+  background: color-mix(in srgb, var(--luz) 20%, var(--superficie));
+}
+.caminos li a:hover {
+  transform: translateY(-2px);
+}
+.caminos app-icono-roadmap {
+  width: 26px;
+}
+.caminos app-tuto {
+  display: none;
+}
+@media (min-width: 960px) {
+  .caminos {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) auto;
+    align-items: center;
+  }
+  .caminos app-tuto {
+    display: block;
+    width: 130px;
+  }
+}
+
 /*
   Sección de cursos al estilo del portfolio: título a la izquierda (fijo mientras scrolleás la lista en
   desktop) y filas separadas por líneas finas a la derecha. Solo colores del sitio.

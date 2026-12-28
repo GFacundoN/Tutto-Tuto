@@ -275,6 +275,27 @@ pre {
   padding-inline: 6px;
 }
 
+/* Barra de avance: la misma en todo el sitio. Cada pantalla puede cambiarle el alto y el ancho. */
+progress {
+  display: block;
+  appearance: none;
+  height: 6px;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--superficie-2);
+}
+progress::-webkit-progress-bar {
+  background: var(--superficie-2);
+}
+progress::-webkit-progress-value {
+  background: var(--acento);
+  transition: inline-size 500ms var(--ease-salida);
+}
+progress::-moz-progress-bar {
+  background: var(--acento);
+}
+
 .contenedor {
   width: 100%;
   max-width: calc(var(--ancho-pagina) + 2 * var(--gutter));

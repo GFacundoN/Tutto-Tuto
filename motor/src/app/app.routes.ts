@@ -21,6 +21,26 @@ export const routes: Routes = [
     loadComponent: () => import('./laboratorio/laboratorio-page').then((m) => m.LaboratorioPage),
   },
   {
+    path: 'roadmaps',
+    title: 'Roadmaps | Tutto-Tuto',
+    loadComponent: () => import('./roadmaps/roadmaps-page').then((m) => m.RoadmapsPage),
+  },
+  {
+    path: 'roadmaps/:roadmapId',
+    title: 'Roadmap',
+    loadComponent: () => import('./roadmaps/roadmap-page').then((m) => m.RoadmapPage),
+  },
+  {
+    path: 'carreras',
+    title: 'Carreras para seguir | Tutto-Tuto',
+    loadComponent: () => import('./carreras/carreras-page').then((m) => m.CarrerasPage),
+  },
+  {
+    path: 'logros',
+    title: 'Tus logros',
+    loadComponent: () => import('./logros/logros-page').then((m) => m.LogrosPage),
+  },
+  {
     // Va antes que :cursoId: el router usa la primera ruta que coincide.
     path: 'programa/:programaId',
     title: 'Programa',
