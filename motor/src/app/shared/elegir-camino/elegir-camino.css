@@ -1,0 +1,115 @@
+:host {
+  display: block;
+  text-align: left;
+}
+.opciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+.opciones button {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-height: 96px;
+  padding: 14px 8px;
+  border: 1px solid var(--borde-control);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  color: var(--tinta);
+  font: 600 0.95rem/1.25 var(--fuente-texto);
+  cursor: pointer;
+  transition:
+    transform var(--dur) var(--ease-salida),
+    background var(--dur);
+}
+.opciones app-icono-roadmap {
+  transition: transform 260ms var(--ease-salida);
+}
+.opciones button:hover app-icono-roadmap {
+  transform: translateY(-3px);
+}
+.opciones button:active {
+  transform: scale(0.97);
+}
+.opciones button[aria-pressed='true'] {
+  border-color: var(--tinta);
+  background:
+    radial-gradient(90% 90% at 50% 0%, color-mix(in srgb, var(--luz) 34%, transparent), transparent), var(--superficie);
+  box-shadow: inset 0 0 0 1px var(--tinta);
+}
+article {
+  display: grid;
+  gap: 28px 56px;
+  margin-top: 16px;
+  padding: clamp(20px, 4vw, 40px);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background:
+    radial-gradient(34rem 20rem at 100% 0%, color-mix(in srgb, var(--luz) 26%, transparent), transparent 75%),
+    var(--superficie);
+}
+@media (min-width: 820px) {
+  article {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+article.entrar {
+  animation: entrar 280ms var(--ease-salida);
+}
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+h3 {
+  margin: 0 0 10px;
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+  letter-spacing: -0.02em;
+}
+h4 {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+}
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  position: relative;
+  padding: 0 0 16px 26px;
+}
+.entrar li {
+  animation: entrar 320ms calc(80ms + var(--i) * 70ms) var(--ease-salida) backwards;
+}
+li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--luz);
+}
+li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 22px;
+  bottom: -4px;
+  width: 2px;
+  background: var(--borde);
+}
+.pie {
+  margin: 14px 0 0;
+  font-size: 0.95rem;
+}

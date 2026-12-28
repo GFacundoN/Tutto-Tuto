@@ -1,0 +1,86 @@
+section {
+  display: grid;
+  gap: 24px 48px;
+  align-items: center;
+  padding: clamp(24px, 4vw, 44px);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: radial-gradient(36rem 22rem at 0% 100%, var(--luz-1), transparent 72%), var(--superficie);
+}
+app-tuto {
+  width: 110px;
+}
+@media (min-width: 720px) {
+  section {
+    grid-template-columns: auto minmax(0, 1fr);
+    min-height: 330px;
+  }
+  app-tuto {
+    width: 190px;
+  }
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.5rem, 3.4vw, 2rem);
+}
+h2:focus {
+  outline: none;
+}
+.paso {
+  margin: 0 0 6px;
+  color: var(--tinta-suave);
+}
+.entrar {
+  animation: entrar 280ms var(--ease-salida);
+}
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+.opciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+}
+.opciones button {
+  min-height: 60px;
+  padding: 12px 18px;
+  border: 1px solid var(--borde-control);
+  border-radius: 12px;
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 500 1rem/1.35 var(--fuente-texto);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--dur) var(--ease-salida),
+    background var(--dur);
+}
+.opciones button:hover {
+  background: var(--acento-suave);
+}
+.opciones button:active {
+  transform: scale(0.98);
+}
+.boton-texto {
+  margin-top: 10px;
+}
+ul {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  animation: entrar 320ms calc(120ms + var(--i) * 90ms) var(--ease-salida) backwards;
+}
+li a {
+  display: block;
+  font-weight: 700;
+}

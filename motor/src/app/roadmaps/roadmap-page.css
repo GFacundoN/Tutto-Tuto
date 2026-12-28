@@ -1,0 +1,259 @@
+:host {
+  display: block;
+  padding-top: 32px;
+}
+.volver a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+header {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 56px;
+  padding: clamp(24px, 5vw, 56px);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background:
+    radial-gradient(40rem 24rem at 100% 0%, color-mix(in srgb, var(--luz) 38%, transparent), transparent 75%),
+    var(--superficie);
+}
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+.gancho {
+  margin: 0 0 12px;
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  font-weight: 600;
+}
+.bajada {
+  max-width: 58ch;
+  color: var(--tinta-suave);
+}
+.grande {
+  display: none;
+}
+@media (min-width: 820px) {
+  header {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .grande {
+    display: block;
+    width: 190px;
+    animation: flotar 6s ease-in-out infinite alternate;
+  }
+  .grande ::ng-deep svg {
+    stroke-width: 1;
+  }
+}
+@keyframes flotar {
+  to {
+    transform: translateY(-10px) rotate(-3deg);
+  }
+}
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+.estado {
+  min-height: 1.5em;
+  margin: 12px 0 0;
+  font-size: 0.95rem;
+}
+.cuerpo {
+  display: grid;
+  gap: 56px 80px;
+}
+@media (min-width: 960px) {
+  .cuerpo {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  aside {
+    position: sticky;
+    top: 100px;
+  }
+}
+.avance {
+  display: grid;
+  gap: 6px;
+  max-width: 380px;
+  margin: 16px 0 0;
+  font-size: 0.95rem;
+}
+.avance progress {
+  width: 100%;
+}
+h3 {
+  margin: 36px 0 20px;
+  font-size: 1.35rem;
+}
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cuerpo > section li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 20px;
+  padding-bottom: 28px;
+}
+/* El tramo que une cada parada con la que sigue; se pinta al terminarla. */
+.cuerpo > section li::before {
+  content: '';
+  position: absolute;
+  left: 26px;
+  top: 62px;
+  bottom: 6px;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--borde);
+}
+.cuerpo > section li.terminado::before {
+  background: var(--exito);
+}
+.cuerpo > section li.pronto::before {
+  background: repeating-linear-gradient(var(--borde-control) 0 4px, transparent 4px 10px);
+  opacity: 0.6;
+}
+.nodo {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--borde-control);
+  border-radius: 50%;
+  background: var(--superficie);
+  transition: transform 260ms var(--ease-salida);
+}
+li:hover > .nodo {
+  transform: scale(1.08);
+}
+.nodo img {
+  object-fit: contain;
+}
+.nodo svg {
+  width: 26px;
+  fill: none;
+  stroke: var(--fondo);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.terminado .nodo {
+  border-color: var(--exito);
+  background: var(--exito);
+}
+.pronto .nodo {
+  border-style: dashed;
+  background: none;
+}
+/* La parada que sigue late despacio. */
+.sigue .nodo {
+  border-color: var(--luz);
+  position: relative;
+}
+.sigue .nodo::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--luz);
+  border-radius: 50%;
+  animation: onda 2.4s ease-out infinite;
+}
+@keyframes onda {
+  from {
+    opacity: 0.8;
+  }
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+/* Las paradas aparecen a medida que se llega a ellas (en navegadores que lo permiten). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .nodo {
+      animation: llegar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+@keyframes llegar {
+  from {
+    scale: 0.6;
+    opacity: 0.2;
+  }
+}
+h4 {
+  margin: 4px 0;
+  font-size: 1.2rem;
+}
+.cuerpo > section li p {
+  margin: 0 0 4px;
+  max-width: 56ch;
+  color: var(--tinta-suave);
+}
+.cuerpo > section li .datos {
+  font-size: 0.93rem;
+}
+.datos a {
+  margin-left: 8px;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 8px;
+}
+.meta app-tuto {
+  width: 96px;
+}
+.meta h3 {
+  margin: 0 0 4px;
+}
+.meta p {
+  margin: 0;
+}
+aside {
+  display: grid;
+  gap: 36px;
+}
+aside h2 {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+}
+aside li {
+  position: relative;
+  padding: 0 0 12px 24px;
+}
+aside li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--luz);
+}
+.dia li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 5.5px;
+  top: 21px;
+  bottom: -4px;
+  width: 2px;
+  background: var(--borde);
+}

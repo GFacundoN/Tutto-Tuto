@@ -1,0 +1,125 @@
+@if (roadmap(); as r) {
+  @let c = camino()!;
+  <div class="contenedor" [style.--luz]="r.color">
+    <p class="volver"><a routerLink="/roadmaps">Todos los roadmaps</a></p>
+    <header>
+      <div>
+        <h1>{{ r.titulo }}</h1>
+        <p class="gancho">{{ r.gancho }}</p>
+        <p class="bajada">{{ r.descripcion }}</p>
+        <div class="botones">
+          @if (c.siguiente; as s) {
+            <a class="boton boton-principal" [routerLink]="['/', s.id]">
+              {{ c.porcentaje ? 'Seguir con' : 'Empezar por' }} {{ s.titulo }}
+            </a>
+          }
+          @if (esMio()) {
+            <button type="button" class="boton boton-secundario" (click)="roadmaps.dejar()">Dejar este camino</button>
+          } @else {
+            <button type="button" class="boton boton-secundario" (click)="roadmaps.elegir(r.id)">Elegir este camino</button>
+          }
+        </div>
+        <p class="estado" role="status">
+          @if (esMio()) {
+            Es tu camino. Lo vas a encontrar en el inicio y en Explorar.
+          }
+        </p>
+      </div>
+      <app-icono-roadmap class="grande" [id]="r.id" />
+    </header>
+
+    <div class="cuerpo">
+      <section aria-labelledby="titulo-camino">
+        <h2 id="titulo-camino">El camino</h2>
+        <p class="tinta-suave">
+          {{ c.cursos }} {{ c.cursos === 1 ? 'curso ya está' : 'cursos ya están' }} en el sitio.
+          @if (c.pronto) {
+            {{ c.pronto === 1 ? 'Falta 1' : 'Faltan ' + c.pronto }}: mientras tanto, te dejamos por dónde ir avanzando.
+          }
+        </p>
+        @if (c.porcentaje) {
+          <div class="avance">
+            <progress [value]="c.porcentaje" max="100" aria-label="Tu avance en el camino"></progress>
+            <span>Llevás el {{ c.porcentaje }}% de lo que ya está</span>
+          </div>
+        }
+
+        @for (etapa of c.etapas; track etapa.titulo) {
+          <h3>{{ etapa.titulo }}</h3>
+          <ol>
+            @for (p of etapa.pasos; track p.id) {
+              <li [class]="p.estado" [class.sigue]="p === c.siguiente">
+                <span class="nodo" aria-hidden="true">
+                  @if (p.estado === 'terminado') {
+                    <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                  } @else if (p.logo) {
+                    <img [src]="'contenido/' + p.logo" alt="" width="28" height="28" />
+                  }
+                </span>
+                <div>
+                  <h4>
+                    @if (p.estado === 'pronto') {
+                      {{ p.titulo }}
+                    } @else {
+                      <a [routerLink]="['/', p.id]">{{ p.titulo }}</a>
+                    }
+                  </h4>
+                  <p>{{ p.porque }}</p>
+                  <p class="datos">
+                    {{ etiqueta[p.estado] }}@if (p.estado === 'empezado') {: hiciste {{ p.hechas }} de {{ p.total }} lecciones}
+                    @if (p.mientras; as m) {
+                      <a [href]="m.url" target="_blank" rel="noopener noreferrer">{{ m.titulo }}<span class="solo-lectores"> (abre en otra pestaña)</span></a>
+                    }
+                  </p>
+                </div>
+              </li>
+            }
+          </ol>
+        }
+        <div class="meta">
+          <app-tuto [gorro]="true" />
+          <div>
+            <h3>La meta</h3>
+            <p>Con el camino hecho y proyectos propios para mostrar, estos son los puestos a los que apuntar: {{ r.puestos.join(', ') }}.</p>
+          </div>
+        </div>
+      </section>
+
+      <aside>
+        <section>
+          <h2>Un día cualquiera</h2>
+          <ol class="dia">
+            @for (m of r.dia; track $index) {
+              <li>{{ m }}</li>
+            }
+          </ol>
+        </section>
+        <section>
+          <h2>Va con vos si…</h2>
+          <ul>
+            @for (v of r.vaConVos; track v) {
+              <li>{{ v }}</li>
+            }
+          </ul>
+        </section>
+        <section>
+          <h2>Vas a poder hacer</h2>
+          <ul>
+            @for (v of r.construis; track v) {
+              <li>{{ v }}</li>
+            }
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <app-carreras-afines [roadmap]="r" />
+  </div>
+} @else if (roadmaps.cargando()) {
+  <div class="contenedor esqueleto" role="status" aria-label="Cargando"><span class="alto"></span><span></span><span class="bloque"></span></div>
+} @else {
+  <div class="contenedor">
+    <h1>No encontré este roadmap</h1>
+    <a class="boton boton-principal" routerLink="/roadmaps">Ver todos</a>
+  </div>
+}

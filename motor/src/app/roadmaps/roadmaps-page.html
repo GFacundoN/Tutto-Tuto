@@ -1,0 +1,79 @@
+<div class="contenedor">
+  <header class="portada">
+    <h1>¿Qué querés llegar a ser?</h1>
+    <p>
+      Cada roadmap es un camino completo hasta un trabajo: qué se aprende, en qué orden y para qué. Los cursos que ya
+      están se hacen acá, y para los que faltan te dejamos por dónde ir avanzando.
+    </p>
+  </header>
+
+  @if (roadmaps.error()) {
+    <p role="alert">No pude cargar los roadmaps. Revisá tu conexión y recargá la página.</p>
+  } @else if (!roadmaps.lista().length) {
+    <div class="esqueleto" role="status" aria-label="Cargando"><span class="alto"></span><span class="bloque"></span></div>
+  } @else {
+    @if (elegido(); as e) {
+      <section class="elegido" [style.--luz]="e.r.color" aria-labelledby="titulo-elegido">
+        <app-icono-roadmap [id]="e.r.id" />
+        <div>
+          <h2 id="titulo-elegido">Tu camino: {{ e.r.titulo }}</h2>
+          <p>
+            @if (e.camino.siguiente; as s) {
+              Terminaste {{ e.camino.terminados }} de {{ e.camino.cursos }} cursos. Ahora toca {{ s.titulo }}.
+            } @else {
+              Terminaste todos los cursos que hay por ahora.
+            }
+          </p>
+          <progress [value]="e.camino.porcentaje" max="100" aria-label="Tu avance en el camino"></progress>
+        </div>
+        @if (e.camino.siguiente; as s) {
+          <a class="boton boton-principal" [routerLink]="['/', s.id]">Seguir con {{ s.titulo }}</a>
+        }
+        <a class="boton boton-secundario" [routerLink]="['/roadmaps', e.r.id]">Ver el camino</a>
+      </section>
+    } @else {
+      <app-test-camino />
+    }
+
+    @for (g of grupos(); track g.titulo) {
+      <section class="grupo">
+        <div class="intro">
+          <h2>{{ g.titulo }}</h2>
+          <p class="tinta-suave">{{ g.texto }}</p>
+        </div>
+        <ul>
+          @for (x of g.lista; track x.r.id) {
+            <li [style.--luz]="x.r.color">
+              <app-icono-roadmap [id]="x.r.id" />
+              <h3><a [routerLink]="['/roadmaps', x.r.id]">{{ x.r.titulo }}</a></h3>
+              <p>{{ x.r.gancho }}</p>
+              <p class="datos">
+                {{ x.camino.cursos }} {{ x.camino.cursos === 1 ? 'curso listo' : 'cursos listos' }}
+                @if (x.camino.pronto) {
+                  y {{ x.camino.pronto }} por venir
+                }
+              </p>
+              @if (x.camino.porcentaje) {
+                <progress [value]="x.camino.porcentaje" max="100" [attr.aria-label]="'Tu avance en ' + x.r.titulo"></progress>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (elegido()) {
+      <app-test-camino />
+    }
+
+    <section class="universidad" aria-labelledby="titulo-universidad">
+      <div>
+        <h2 id="titulo-universidad">¿Y si además estudio una carrera?</h2>
+        <p class="tinta-suave">
+          Buscá carreras de universidades argentinas por precio, cercanía o cuántas materias tienen que ver con tu camino.
+        </p>
+      </div>
+      <a class="boton boton-secundario" routerLink="/carreras">Buscar carreras</a>
+    </section>
+  }
+</div>

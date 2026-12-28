@@ -1,0 +1,42 @@
+<section aria-labelledby="titulo-test">
+  <app-tuto [animo]="!empezado() ? 'saluda' : pregunta() ? 'piensa' : 'festeja'" />
+
+  @if (!empezado()) {
+    <div class="cuerpo">
+      <h2 id="titulo-test" tabindex="-1">¿No sabés cuál elegir?</h2>
+      <p class="tinta-suave">Contestá tres preguntas y Tuto te dice qué caminos van con vos.</p>
+      <button type="button" class="boton boton-principal" (click)="empezar()">Hacer el test</button>
+    </div>
+  } @else if (pregunta(); as p) {
+    @for (n of [numero()]; track n) {
+      <div class="cuerpo" animate.enter="entrar">
+        <p class="paso">Pregunta {{ n + 1 }} de {{ roadmaps.preguntas().length }}</p>
+        <h2 id="titulo-test" tabindex="-1">{{ p.pregunta }}</h2>
+        <div class="opciones">
+          @for (o of p.opciones; track o.texto) {
+            <button type="button" (click)="responder(o.suma)">{{ o.texto }}</button>
+          }
+        </div>
+        @if (n) {
+          <button type="button" class="boton boton-texto" (click)="volver()">Volver a la anterior</button>
+        }
+      </div>
+    }
+  } @else {
+    <div class="cuerpo" animate.enter="entrar">
+      <h2 id="titulo-test" tabindex="-1">Lo tuyo parece ser {{ resultado()[0]?.titulo }}</h2>
+      <ul>
+        @for (r of resultado(); track r.id; let i = $index) {
+          <li [style.--i]="i" [style.--luz]="r.color">
+            <app-icono-roadmap [id]="r.id" />
+            <span>
+              <a [routerLink]="['/roadmaps', r.id]">{{ r.titulo }}</a>
+              {{ r.gancho }}
+            </span>
+          </li>
+        }
+      </ul>
+      <button type="button" class="boton boton-secundario" (click)="empezar()">Hacerlo de nuevo</button>
+    </div>
+  }
+</section>
