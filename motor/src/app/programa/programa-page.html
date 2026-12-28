@@ -14,11 +14,11 @@
       @if (hechas()) {
         <div class="avance">
           <progress
-            [value]="hechas()"
-            [max]="lecciones()"
+            [value]="avance().hechas"
+            [max]="avance().total"
             aria-label="Tu avance en el programa"
           ></progress>
-          <span>Hiciste {{ hechas() }} de {{ lecciones() }} lecciones</span>
+          <span>Hiciste {{ avance().hechas }} de {{ avance().total }} lecciones de tu recorrido</span>
         </div>
       }
     </header>
@@ -31,7 +31,7 @@
         </p>
         <ol class="pasos">
           @for (c of cursos(); track c.resumen.id; let i = $index) {
-            <li [class.terminado]="c.lecciones > 0 && c.completadas === c.lecciones">
+            <li [class.terminado]="estaTerminado(c)">
               <img [src]="'contenido/' + c.resumen.logo" alt="" width="40" height="40" />
               <div>
                 <h3>
@@ -40,7 +40,7 @@
                 <p>{{ programa.pasos[i] }}</p>
                 <p class="datos">
                   {{ c.lecciones }} lecciones
-                  @if (c.lecciones > 0 && c.completadas === c.lecciones) {
+                  @if (estaTerminado(c)) {
                     <strong>Terminado</strong>
                   } @else if (c.completadas) {
                     <strong>Hiciste {{ c.completadas }}</strong>
@@ -59,14 +59,29 @@
             <li>{{ l }}</li>
           }
         </ul>
-        @if (despues(); as d) {
-          <p>
-            ¿Y después? Con esto ya podés entrar al curso de
-            <a [routerLink]="['/', d.resumen.id]">{{ d.resumen.titulo }}</a>.
-          </p>
-        }
       </section>
     </div>
+
+    @if (caminos().length) {
+      <section class="despues" aria-labelledby="titulo-despues">
+        <div class="titulo-despues">
+          @if (terminado()) {
+            <app-tuto animo="festeja" [gorro]="true" />
+          }
+          <div>
+            <h2 id="titulo-despues">{{ terminado() ? 'Terminaste. ¿Qué querés ser?' : 'Y después, elegís tu camino' }}</h2>
+            <p class="tinta-suave">
+              {{
+                terminado()
+                  ? 'Ya tenés la base. Mirá cómo es cada trabajo y elegí por dónde seguir.'
+                  : 'Con esta base se abren varios caminos. Podés ir mirando cómo es cada uno.'
+              }}
+            </p>
+          </div>
+        </div>
+        <app-elegir-camino [programa]="programa.id" />
+      </section>
+    }
   } @else if (programas.cargando()) {
     <div class="esqueleto" role="status" aria-label="Cargando">
       <span class="alto"></span><span></span><span class="bloque"></span>

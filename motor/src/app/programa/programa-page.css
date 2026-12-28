@@ -101,6 +101,25 @@
   color: var(--tinta);
   font-weight: 600;
 }
+.despues {
+  margin: 0 0 64px;
+}
+.titulo-despues {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+.titulo-despues h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.6rem, 3.6vw, 2.3rem);
+}
+.titulo-despues p {
+  margin: 0;
+}
+.titulo-despues app-tuto {
+  width: 96px;
+}
 .cierre li {
   margin-bottom: 8px;
 }

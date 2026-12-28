@@ -26,7 +26,7 @@ export class Programas {
     const programa = this.lista().find((p) => p.cursos.includes(cursoId));
     if (!programa) return undefined;
     const i = programa.cursos.indexOf(cursoId);
-    const id = programa.cursos[i + 1] ?? programa.despues;
+    const id = programa.cursos[i + 1];
     return { programa, numero: i + 1, siguiente: id ? { id, titulo: this.titulos().get(id) ?? id } : undefined };
   }
 }

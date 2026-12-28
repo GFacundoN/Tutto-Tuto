@@ -31,8 +31,86 @@ export interface Programa {
   pasos: string[];
   /** Lo que vas a poder hacer al terminar el programa. */
   logros: string[];
-  /** Curso para seguir después. */
-  despues?: string;
+}
+
+/** Áreas que comparten los roadmaps y las materias de las carreras: así se sabe cuánto tienen que ver. */
+export type Tema =
+  | 'web'
+  | 'programacion'
+  | 'datos'
+  | 'ia'
+  | 'infra'
+  | 'seguridad'
+  | 'software'
+  | 'diseno'
+  | 'movil'
+  | 'juegos'
+  | 'matematica';
+
+/**
+ * Un paso de un roadmap. Si el id es el de un curso publicado, se muestra con tu avance; si no, sale
+ * como "todavía no está" con un recurso oficial. Al publicar un curso con ese id, el paso se enciende solo.
+ */
+export interface PasoRoadmap {
+  id: string;
+  /** Solo hace falta si todavía no hay un curso con ese id. */
+  titulo?: string;
+  porque: string;
+  mientras?: { titulo: string; url: string };
+}
+
+/** Entrada de contenido/roadmaps.json: un camino completo hasta un trabajo. */
+export interface Roadmap {
+  id: string;
+  titulo: string;
+  gancho: string;
+  descripcion: string;
+  /** Color de la luz de su página. */
+  color: string;
+  /** Programa que se hace primero. Al terminarlo se ofrece elegir entre los roadmaps que lo comparten. */
+  programa?: string;
+  puestos: string[];
+  vaConVos: string[];
+  construis: string[];
+  dia: string[];
+  temas: Tema[];
+  etapas: { titulo: string; pasos: PasoRoadmap[] }[];
+}
+
+export interface PreguntaRoadmap {
+  pregunta: string;
+  /** suma: los roadmaps que ganan un punto con esa respuesta. */
+  opciones: { texto: string; suma: string[] }[];
+}
+
+export type Costo =
+  | { tipo: 'gratuita'; fuente: string; nota?: string }
+  | { tipo: 'mensual'; monto: number; vigencia: string; fuente: string; nota?: string }
+  | { tipo: 'consultar'; nota: string };
+
+export interface Lugar {
+  nombre: string;
+  lat: number;
+  lon: number;
+}
+
+/** Entrada de contenido/carreras.json. Todo sale de la página oficial de cada universidad. */
+export interface Carrera {
+  id: string;
+  titulo: string;
+  universidad: string;
+  sigla: string;
+  gestion: 'publica' | 'privada';
+  modalidad: 'presencial' | 'distancia' | 'ambas';
+  anios: number;
+  intermedio?: { titulo: string; anios: number | null };
+  sede: { ciudad: string; provincia: string; lat: number; lon: number };
+  costo: Costo;
+  web: string;
+  plan: { anio: number; fuente: string };
+  nota?: string;
+  /** Todas las materias del plan: el nombre y, después, las áreas que toca. */
+  materias: [string, ...Tema[]][];
 }
 
 /** contenido/<curso>/curso.json */

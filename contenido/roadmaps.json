@@ -1,0 +1,403 @@
+{
+  "roadmaps": [
+    {
+      "id": "frontend",
+      "titulo": "Frontend",
+      "gancho": "Hacés lo que la gente ve y toca.",
+      "descripcion": "Armás las pantallas de un sitio o una app: que se entiendan, que respondan rápido y que funcionen en cualquier dispositivo.",
+      "color": "#8b5cf6",
+      "programa": "desarrollo-web",
+      "puestos": ["Desarrollador/a frontend", "Maquetador/a web", "Desarrollador/a Angular o React"],
+      "vaConVos": ["Te fijás en los detalles de una pantalla", "Te gusta ver el resultado enseguida", "Te importa que algo sea fácil de usar"],
+      "construis": ["Una tienda con carrito y filtros", "El panel donde un negocio ve sus ventas", "Un sitio que se usa igual de bien con teclado"],
+      "dia": [
+        "Charlás con diseño cómo se tiene que comportar un formulario nuevo.",
+        "Lo programás y lo probás en el celular y en la compu.",
+        "Revisás el código de alguien del equipo y dejás un comentario.",
+        "Antes de irte, tu cambio ya está publicado y lo usa gente real."
+      ],
+      "temas": ["web", "programacion", "diseno", "software"],
+      "etapas": [
+        { "titulo": "Entrás al equipo", "pasos": [{ "id": "git-equipo", "porque": "Nadie programa solo: aprendés a sumar tus cambios sin pisar los de otros." }] },
+        {
+          "titulo": "Armás aplicaciones",
+          "pasos": [
+            { "id": "angular", "porque": "Un framework completo, muy usado en empresas grandes." },
+            { "id": "react", "titulo": "React", "porque": "La otra gran opción del mercado. Con uno de los dos ya podés arrancar.", "mientras": { "titulo": "Guía oficial de React", "url": "https://react.dev/learn" } }
+          ]
+        },
+        {
+          "titulo": "Hacés las cosas bien",
+          "pasos": [
+            { "id": "cypress", "porque": "Un robot que usa tu página por vos y avisa si algo se rompió." },
+            { "id": "accesibilidad", "titulo": "Accesibilidad", "porque": "Que tu sitio lo pueda usar cualquier persona, con el dispositivo que tenga.", "mientras": { "titulo": "Patrones accesibles de la W3C (en inglés)", "url": "https://www.w3.org/WAI/ARIA/apg/" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "titulo": "Backend",
+      "gancho": "Hacés que todo funcione por detrás.",
+      "descripcion": "Construís los servidores y las bases de datos que guardan la información, aplican las reglas del negocio y responden a cada clic.",
+      "color": "#10b981",
+      "programa": "desarrollo-web",
+      "puestos": ["Desarrollador/a backend", "Desarrollador/a Java", "Desarrollador/a de APIs"],
+      "vaConVos": ["Te gusta la lógica más que lo visual", "Disfrutás ordenar información", "Querés saber qué pasa después de apretar el botón"],
+      "construis": ["La API que usa una app de turnos", "Un sistema de pagos que nunca cobra dos veces", "El login de un sitio"],
+      "dia": [
+        "Mirás por qué una consulta tarda cuatro segundos.",
+        "Agregás un índice y pasa a tardar milisegundos.",
+        "Diseñás con frontend qué datos va a devolver la API nueva.",
+        "Escribís los tests para que nadie la rompa el mes que viene."
+      ],
+      "temas": ["programacion", "datos", "infra", "software"],
+      "etapas": [
+        { "titulo": "Entrás al equipo", "pasos": [{ "id": "git-equipo", "porque": "Ramas, revisiones y conflictos: el día a día de cualquier trabajo." }] },
+        {
+          "titulo": "Datos y servidor",
+          "pasos": [
+            { "id": "sql", "porque": "Casi todo sistema guarda sus datos en una base como PostgreSQL." },
+            { "id": "java-spring", "porque": "La API completa: endpoints, reglas, seguridad y tests." },
+            { "id": "node", "titulo": "Node.js", "porque": "Para hacer backend con el JavaScript que ya sabés.", "mientras": { "titulo": "Guía oficial de Node.js", "url": "https://nodejs.org/es/learn" } }
+          ]
+        },
+        {
+          "titulo": "Lo ponés en marcha",
+          "pasos": [
+            { "id": "docker", "porque": "Tu aplicación corre igual en tu compu y en el servidor." },
+            { "id": "seguridad-web", "titulo": "Seguridad web", "porque": "Los ataques más comunes y cómo evitarlos desde el código.", "mientras": { "titulo": "OWASP Top 10 (en inglés)", "url": "https://owasp.org/www-project-top-ten/" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-stack",
+      "titulo": "Full stack",
+      "gancho": "Llevás una idea de cero a publicada.",
+      "descripcion": "Trabajás en las dos puntas: la pantalla y el servidor. Es el camino más largo y el que te deja hacer un producto entero.",
+      "color": "#6366f1",
+      "programa": "desarrollo-web",
+      "puestos": ["Desarrollador/a full stack", "Desarrollador/a en una startup", "Freelance"],
+      "vaConVos": ["Te cuesta elegir una sola cosa", "Tenés ideas y querés hacerlas vos", "Te gusta entender el sistema completo"],
+      "construis": ["Tu propio producto, con usuarios y todo", "El sistema de gestión de un comercio", "Un prototipo para mostrar en una semana"],
+      "dia": [
+        "Te piden que se pueda exportar un listado.",
+        "Agregás la consulta y el endpoint.",
+        "Sumás el botón en la pantalla y el mensaje de error.",
+        "Lo publicás y avisás que ya está."
+      ],
+      "temas": ["web", "programacion", "datos", "software", "infra"],
+      "etapas": [
+        { "titulo": "Entrás al equipo", "pasos": [{ "id": "git-equipo", "porque": "Para tocar muchas partes sin romper el trabajo de nadie." }] },
+        {
+          "titulo": "Las dos puntas",
+          "pasos": [
+            { "id": "angular", "porque": "La cara de tu aplicación." },
+            { "id": "sql", "porque": "Dónde y cómo se guardan los datos." },
+            { "id": "java-spring", "porque": "La API que une la pantalla con la base." }
+          ]
+        },
+        {
+          "titulo": "De tu compu al mundo",
+          "pasos": [
+            { "id": "docker", "porque": "Empaquetás las tres partes para que corran en cualquier lado." },
+            { "id": "cypress", "porque": "Probás el recorrido completo, como lo haría un usuario." },
+            { "id": "github-actions", "titulo": "Integración y publicación automática", "porque": "Cada cambio se prueba y se publica solo.", "mientras": { "titulo": "Documentación de GitHub Actions", "url": "https://docs.github.com/es/actions" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "titulo": "Apps móviles",
+      "gancho": "Tu trabajo vive en el bolsillo de la gente.",
+      "descripcion": "Hacés aplicaciones para Android y iPhone. Si ya sabés desarrollo web, con React Native aprovechás casi todo lo que aprendiste.",
+      "color": "#f97316",
+      "programa": "desarrollo-web",
+      "puestos": ["Desarrollador/a mobile", "Desarrollador/a React Native", "Desarrollador/a Android"],
+      "vaConVos": ["Notás cuando una app se siente bien", "Te divierten la cámara, el GPS y los gestos", "Querés mostrarle a alguien lo que hiciste en su teléfono"],
+      "construis": ["Una app de hábitos con recordatorios", "Un mapa con los lugares que te gustan", "Una app que funciona sin conexión"],
+      "dia": [
+        "Reproducís un error que solo pasa en un teléfono viejo.",
+        "Ajustás una animación hasta que responde al dedo.",
+        "Probás la app en modo avión.",
+        "Mandás la versión nueva a la tienda."
+      ],
+      "temas": ["movil", "programacion", "diseno", "web"],
+      "etapas": [
+        { "titulo": "Entrás al equipo", "pasos": [{ "id": "git-equipo", "porque": "Las versiones de una app se preparan entre varios." }] },
+        {
+          "titulo": "Tu primera app",
+          "pasos": [
+            { "id": "react", "titulo": "React", "porque": "La forma de pensar pantallas que usa React Native.", "mientras": { "titulo": "Guía oficial de React", "url": "https://react.dev/learn" } },
+            { "id": "react-native", "titulo": "React Native", "porque": "Un solo código para Android y iPhone.", "mientras": { "titulo": "Primeros pasos con React Native (en inglés)", "url": "https://reactnative.dev/docs/getting-started" } }
+          ]
+        },
+        {
+          "titulo": "Más cerca del teléfono",
+          "pasos": [
+            { "id": "sql", "porque": "Las apps también guardan datos en el dispositivo, y muchas usan SQL." },
+            { "id": "android", "titulo": "Android con Kotlin", "porque": "Para cuando necesites exprimir la plataforma.", "mientras": { "titulo": "Cursos oficiales de Android", "url": "https://developer.android.com/courses" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "titulo": "QA y automatización",
+      "gancho": "Encontrás el error antes que el usuario.",
+      "descripcion": "Pensás todo lo que puede salir mal y escribís pruebas que lo revisan solas. Es una de las puertas de entrada a la industria.",
+      "color": "#14b8a6",
+      "programa": "desarrollo-web",
+      "puestos": ["Tester", "QA automation", "Analista de calidad"],
+      "vaConVos": ["Sos de probar «¿y si hago esto?»", "Tenés paciencia y buen ojo", "Explicás bien un problema por escrito"],
+      "construis": ["Un robot que compra en una tienda y verifica el total", "Las pruebas que frenan una versión con errores", "Un informe de error que se entiende a la primera"],
+      "dia": [
+        "Leés una función nueva y anotás cómo podría fallar.",
+        "Automatizás los tres casos más importantes.",
+        "Una prueba falla: averiguás si es la prueba o la app.",
+        "Das el visto bueno para publicar."
+      ],
+      "temas": ["software", "web", "programacion", "datos"],
+      "etapas": [
+        { "titulo": "Entrás al equipo", "pasos": [{ "id": "git-equipo", "porque": "Las pruebas viven en el mismo repositorio que el código." }] },
+        {
+          "titulo": "Automatizás",
+          "pasos": [
+            { "id": "cypress", "porque": "Pruebas que usan el navegador como una persona." },
+            { "id": "playwright", "titulo": "Playwright", "porque": "La otra herramienta que vas a ver en los avisos de trabajo.", "mientras": { "titulo": "Primeros pasos con Playwright (en inglés)", "url": "https://playwright.dev/docs/intro" } }
+          ]
+        },
+        {
+          "titulo": "Mirás por detrás",
+          "pasos": [
+            { "id": "sql", "porque": "Para comprobar que lo que ves en pantalla es lo que quedó guardado." },
+            { "id": "api-testing", "titulo": "Pruebas de APIs", "porque": "Encontrás el error en el servidor, sin pasar por la pantalla.", "mientras": { "titulo": "Pruebas de APIs con Postman (en inglés)", "url": "https://www.postman.com/api-platform/api-testing/" } },
+            { "id": "github-actions", "titulo": "Integración y publicación automática", "porque": "Tus pruebas corren solas con cada cambio.", "mientras": { "titulo": "Documentación de GitHub Actions", "url": "https://docs.github.com/es/actions" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "datos",
+      "titulo": "Análisis de datos",
+      "gancho": "Encontrás la historia que cuentan los números.",
+      "descripcion": "Juntás datos, los limpiás y respondés preguntas concretas: qué se vende, a quién se pierde y por qué. No hace falta saber desarrollo web.",
+      "color": "#0ea5e9",
+      "puestos": ["Analista de datos", "Analista de BI", "Ingeniero/a de datos"],
+      "vaConVos": ["Desconfiás de un dato sin fuente", "Te gustan las planillas más de lo que admitís", "Sabés contar algo complejo de forma simple"],
+      "construis": ["Un tablero que se mira todos los lunes", "El análisis que cambia una decisión", "Un proceso que junta datos de cinco lugares"],
+      "dia": [
+        "Te preguntan por qué bajaron las ventas en noviembre.",
+        "Escribís la consulta y encontrás que fue en una sola provincia.",
+        "Armás un gráfico que lo muestra sin explicar nada.",
+        "En la reunión, la decisión se toma con tu gráfico."
+      ],
+      "temas": ["datos", "matematica", "programacion", "ia"],
+      "etapas": [
+        { "titulo": "Preguntarle a una base", "pasos": [{ "id": "sql", "porque": "La herramienta que más vas a usar, estés donde estés." }] },
+        {
+          "titulo": "Programar para analizar",
+          "pasos": [
+            { "id": "python", "titulo": "Python", "porque": "El lenguaje de los datos: simple de leer y con librerías para todo.", "mientras": { "titulo": "Tutorial oficial de Python en español", "url": "https://docs.python.org/es/3/tutorial/" } },
+            { "id": "pandas", "titulo": "Pandas", "porque": "Limpiar y cruzar tablas de miles de filas en pocas líneas.", "mientras": { "titulo": "Primeros pasos con Pandas (en inglés)", "url": "https://pandas.pydata.org/docs/getting_started/" } },
+            { "id": "git-equipo", "porque": "Para que tu análisis se pueda revisar y repetir." }
+          ]
+        },
+        {
+          "titulo": "Contarlo",
+          "pasos": [{ "id": "power-bi", "titulo": "Power BI", "porque": "Tableros que otros pueden mirar y filtrar.", "mientras": { "titulo": "Documentación de Power BI en español", "url": "https://learn.microsoft.com/es-es/power-bi/" } }]
+        }
+      ]
+    },
+    {
+      "id": "ia",
+      "titulo": "Inteligencia artificial",
+      "gancho": "Enseñás a una máquina a reconocer patrones.",
+      "descripcion": "Entrenás modelos con datos y los ponés a trabajar en algo útil. Lleva más matemática que los demás caminos, y se aprende por partes.",
+      "color": "#d946ef",
+      "puestos": ["Ingeniero/a de machine learning", "Científico/a de datos", "Desarrollador/a de IA"],
+      "vaConVos": ["Querés saber cómo funciona, además de usarlo", "La matemática no te asusta, o te da curiosidad", "Te bancás probar veinte veces hasta que mejora"],
+      "construis": ["Un clasificador de fotos", "Un buscador que entiende lo que quisiste decir", "Un asistente que responde sobre tus documentos"],
+      "dia": [
+        "Revisás los datos: la mitad del trabajo está ahí.",
+        "Entrenás una versión nueva del modelo.",
+        "Acierta más, pero falla siempre en el mismo caso.",
+        "Buscás más ejemplos de ese caso y volvés a probar."
+      ],
+      "temas": ["ia", "matematica", "datos", "programacion"],
+      "etapas": [
+        {
+          "titulo": "Programar y manejar datos",
+          "pasos": [
+            { "id": "python", "titulo": "Python", "porque": "Casi toda la inteligencia artificial se escribe en Python.", "mientras": { "titulo": "Tutorial oficial de Python en español", "url": "https://docs.python.org/es/3/tutorial/" } },
+            { "id": "sql", "porque": "Los datos para entrenar salen de algún lado." },
+            { "id": "pandas", "titulo": "Pandas", "porque": "Dejás los datos listos para que un modelo los use.", "mientras": { "titulo": "Primeros pasos con Pandas (en inglés)", "url": "https://pandas.pydata.org/docs/getting_started/" } }
+          ]
+        },
+        {
+          "titulo": "Entrenar modelos",
+          "pasos": [
+            { "id": "machine-learning", "titulo": "Machine learning", "porque": "Predecir y clasificar, y saber cuándo no creerle al resultado.", "mientras": { "titulo": "Primeros pasos con scikit-learn (en inglés)", "url": "https://scikit-learn.org/stable/getting_started.html" } },
+            { "id": "deep-learning", "titulo": "Redes neuronales", "porque": "Lo que hay detrás de reconocer imágenes, voz y texto.", "mientras": { "titulo": "Lo básico de PyTorch (en inglés)", "url": "https://docs.pytorch.org/tutorials/beginner/basics/intro.html" } },
+            { "id": "modelos-lenguaje", "titulo": "Modelos de lenguaje", "porque": "Usarlos y adaptarlos a un problema concreto.", "mientras": { "titulo": "Cursos gratuitos de Hugging Face", "url": "https://huggingface.co/learn" } }
+          ]
+        },
+        {
+          "titulo": "Llevarlo a producción",
+          "pasos": [
+            { "id": "git-equipo", "porque": "Para saber qué cambió entre un experimento y otro." },
+            { "id": "docker", "porque": "Que el modelo corra fuera de tu compu." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devops",
+      "titulo": "DevOps y nube",
+      "gancho": "Lográs que publicar sea aburrido.",
+      "descripcion": "Automatizás el camino del código hasta los servidores y cuidás que el sistema siga en pie cuando entra mucha gente.",
+      "color": "#3b82f6",
+      "puestos": ["Ingeniero/a DevOps", "Administrador/a de sistemas", "Ingeniero/a de nube"],
+      "vaConVos": ["Si algo se hace dos veces, lo automatizás", "Mantenés la calma cuando algo se cae", "Te gusta la terminal"],
+      "construis": ["Un servidor que se arma solo desde un archivo", "Una publicación sin cortar el servicio", "La alarma que avisa antes que los usuarios"],
+      "dia": [
+        "Una alerta avisa que un servidor se está quedando sin memoria.",
+        "Encontrás la causa y ajustás el límite.",
+        "Escribís el cambio como código para que quede para siempre.",
+        "El equipo publica ocho veces en el día y nadie se entera."
+      ],
+      "temas": ["infra", "software", "seguridad", "programacion"],
+      "etapas": [
+        {
+          "titulo": "La base",
+          "pasos": [
+            { "id": "linux", "titulo": "Linux y terminal", "porque": "La mayoría de los servidores corren Linux.", "mientras": { "titulo": "Manual de Bash (en inglés)", "url": "https://www.gnu.org/software/bash/manual/" } },
+            { "id": "git-equipo", "porque": "En DevOps, hasta la infraestructura se guarda en Git." }
+          ]
+        },
+        {
+          "titulo": "Empaquetar y publicar",
+          "pasos": [
+            { "id": "docker", "porque": "La pieza con la que se arma todo lo demás." },
+            { "id": "github-actions", "titulo": "Integración y publicación automática", "porque": "Del commit al servidor, sin pasos a mano.", "mientras": { "titulo": "Documentación de GitHub Actions", "url": "https://docs.github.com/es/actions" } }
+          ]
+        },
+        {
+          "titulo": "A gran escala",
+          "pasos": [
+            { "id": "kubernetes", "titulo": "Kubernetes", "porque": "Maneja muchos contenedores y reemplaza los que fallan.", "mientras": { "titulo": "Documentación de Kubernetes en español", "url": "https://kubernetes.io/es/docs/home/" } },
+            { "id": "terraform", "titulo": "Terraform", "porque": "Servidores descritos en archivos que se pueden revisar.", "mientras": { "titulo": "Tutoriales oficiales de Terraform (en inglés)", "url": "https://developer.hashicorp.com/terraform/tutorials" } },
+            { "id": "monitoreo", "titulo": "Monitoreo", "porque": "Ver qué está pasando antes de que alguien se queje.", "mientras": { "titulo": "Documentación de Grafana (en inglés)", "url": "https://grafana.com/docs/" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ciberseguridad",
+      "titulo": "Ciberseguridad",
+      "gancho": "Pensás como quien ataca para poder defender.",
+      "descripcion": "Buscás las fallas de un sistema con permiso de sus dueños y ayudás a cerrarlas antes de que alguien las aproveche.",
+      "color": "#ef4444",
+      "puestos": ["Analista de seguridad", "Pentester", "Analista de SOC"],
+      "vaConVos": ["Te preguntás cómo se podría hacer trampa", "Seguís una pista hasta el final", "Entendés que con permiso es un trabajo y sin permiso, un delito"],
+      "construis": ["Tu laboratorio para practicar ataques sin riesgo", "Un informe que una empresa usa para corregir", "Una regla que detecta un intento de ingreso raro"],
+      "dia": [
+        "Aparece un ingreso a las tres de la mañana desde otro país.",
+        "Revisás los registros y reconstruís qué pasó.",
+        "Bloqueás la cuenta y avisás a la persona.",
+        "Escribís qué hay que cambiar para que no se repita."
+      ],
+      "temas": ["seguridad", "infra", "programacion", "matematica"],
+      "etapas": [
+        {
+          "titulo": "Entender el sistema",
+          "pasos": [
+            { "id": "linux", "titulo": "Linux y terminal", "porque": "Donde corren los servidores y casi todas las herramientas.", "mientras": { "titulo": "Manual de Bash (en inglés)", "url": "https://www.gnu.org/software/bash/manual/" } },
+            { "id": "redes", "titulo": "Redes", "porque": "Para defender lo que viaja, primero hay que verlo viajar.", "mientras": { "titulo": "Documentación de Wireshark (en inglés)", "url": "https://www.wireshark.org/docs/" } },
+            { "id": "python", "titulo": "Python", "porque": "Para automatizar lo repetitivo.", "mientras": { "titulo": "Tutorial oficial de Python en español", "url": "https://docs.python.org/es/3/tutorial/" } }
+          ]
+        },
+        {
+          "titulo": "Aplicaciones web",
+          "pasos": [
+            { "id": "html", "porque": "Los formularios son la puerta de entrada más común." },
+            { "id": "sql", "porque": "Sin entender una consulta no se entiende una inyección SQL." },
+            { "id": "seguridad-web", "titulo": "Seguridad web", "porque": "Los ataques clásicos, practicados en laboratorios hechos para eso.", "mientras": { "titulo": "Web Security Academy (en inglés, gratis)", "url": "https://portswigger.net/web-security" } }
+          ]
+        },
+        {
+          "titulo": "Trabajar de esto",
+          "pasos": [
+            { "id": "docker", "porque": "Armás y tirás laboratorios enteros en segundos." },
+            { "id": "git-equipo", "porque": "Una clave subida por error a un repositorio es una filtración clásica." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "videojuegos",
+      "titulo": "Videojuegos",
+      "gancho": "Hacés los juegos que te gustaría jugar.",
+      "descripcion": "Programás reglas, enemigos y físicas, y las ajustás hasta que jugar da gusto. Se aprende terminando juegos chicos.",
+      "color": "#f59e0b",
+      "puestos": ["Programador/a de videojuegos", "Desarrollador/a de gameplay", "Creador/a de juegos independientes"],
+      "vaConVos": ["Jugás y pensás cómo lo hicieron", "Te gusta mezclar arte y lógica", "Podés ajustar un salto durante una hora"],
+      "construis": ["Un juego de plataformas de una pantalla", "Un juego para una game jam, en un fin de semana", "Un nivel que otras personas quieran repetir"],
+      "dia": [
+        "El salto se siente pesado: cambiás la gravedad.",
+        "Le das el juego a alguien y mirás sin decir nada.",
+        "Se pierde siempre en el mismo lugar.",
+        "Movés una luz y ahora todos encuentran la salida."
+      ],
+      "temas": ["juegos", "programacion", "matematica", "diseno"],
+      "etapas": [
+        {
+          "titulo": "Tu primer juego, en el navegador",
+          "pasos": [
+            { "id": "html", "porque": "El lugar donde va a vivir tu juego." },
+            { "id": "javascript", "porque": "Variables, condiciones y eventos: con eso ya hacés un juego." }
+          ]
+        },
+        {
+          "titulo": "Un motor de verdad",
+          "pasos": [
+            { "id": "godot", "titulo": "Godot", "porque": "Gratuito, liviano y con buena documentación en español.", "mientras": { "titulo": "Documentación de Godot en español", "url": "https://docs.godotengine.org/es/4.x/" } },
+            { "id": "unity", "titulo": "Unity y C#", "porque": "Uno de los motores más pedidos en los estudios.", "mientras": { "titulo": "Unity Learn (en inglés)", "url": "https://learn.unity.com" } }
+          ]
+        },
+        { "titulo": "Con otras personas", "pasos": [{ "id": "git-equipo", "porque": "Un juego lo hacen varios: arte, sonido y código en el mismo proyecto." }] }
+      ]
+    }
+  ],
+  "preguntas": [
+    {
+      "pregunta": "Abrís una app nueva. ¿Qué mirás primero?",
+      "opciones": [
+        { "texto": "Cómo se ve y cómo se siente", "suma": ["frontend", "mobile", "videojuegos"] },
+        { "texto": "Qué estará pasando por detrás", "suma": ["backend", "devops", "full-stack"] },
+        { "texto": "Si la puedo romper", "suma": ["qa", "ciberseguridad"] },
+        { "texto": "Qué sabe de mí y para qué lo usa", "suma": ["datos", "ia", "ciberseguridad"] }
+      ]
+    },
+    {
+      "pregunta": "¿Con qué perdés la noción del tiempo?",
+      "opciones": [
+        { "texto": "Dejando algo lindo hasta el último detalle", "suma": ["frontend", "mobile", "videojuegos"] },
+        { "texto": "Resolviendo un problema de lógica", "suma": ["backend", "ia", "videojuegos"] },
+        { "texto": "Siguiendo una pista hasta encontrar la causa", "suma": ["ciberseguridad", "qa", "datos"] },
+        { "texto": "Automatizando algo para no hacerlo más", "suma": ["devops", "qa", "full-stack"] }
+      ]
+    },
+    {
+      "pregunta": "¿Qué te daría más orgullo mostrar?",
+      "opciones": [
+        { "texto": "Algo que la gente use todos los días", "suma": ["mobile", "full-stack", "frontend"] },
+        { "texto": "Un descubrimiento que nadie había visto", "suma": ["datos", "ia"] },
+        { "texto": "Un sistema que no se cae nunca", "suma": ["devops", "backend", "ciberseguridad"] },
+        { "texto": "Un mundo inventado por mí", "suma": ["videojuegos"] }
+      ]
+    }
+  ]
+}
