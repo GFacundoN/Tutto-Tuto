@@ -66,13 +66,15 @@ import { Component, computed, input } from '@angular/core';
 })
 export class Confeti {
   readonly cantidad = input(28);
+  /** Cuánto se abre la explosión. */
+  readonly alcance = input(1);
   // Colores del sistema: acento, éxito, aviso y rosa del logo de Angular.
   private readonly colores = ['var(--acento)', 'var(--exito)', '#f5b400', '#f60a48', 'var(--acento)'];
 
   protected readonly piezas = computed(() =>
     Array.from({ length: this.cantidad() }, (_, i) => {
       const angulo = (i / this.cantidad()) * Math.PI * 2 + (i % 3) * 0.3;
-      const distancia = 90 + ((i * 37) % 80);
+      const distancia = (90 + ((i * 37) % 80)) * this.alcance();
       return {
         x: Math.round(Math.cos(angulo) * distancia),
         // Más hacia arriba que hacia abajo, y caen un poco al final.
