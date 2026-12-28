@@ -1,6 +1,14 @@
 // Filtros y orden del buscador de carreras, como funciones puras y testeables.
 import type { Carrera, Lugar, Tema, TipoTitulo } from './modelos';
 
+/** Todos los temas de tecnología: con esto se compara cuando no elegiste un roadmap. */
+export const TEMAS_TECNOLOGIA: Tema[] = ['web', 'programacion', 'datos', 'ia', 'infra', 'seguridad', 'software', 'diseno', 'movil', 'juegos'];
+
+/** "Siglo 21" → "siglo-21": la parte de la dirección de cada universidad (scripts/armar-paginas.mjs usa la misma regla). */
+export function rutaDeUniversidad(sigla: string): string {
+  return sigla.toLowerCase().replace(/ /g, '-');
+}
+
 export type Nivel = 'pregrado' | 'grado' | 'posgrado';
 
 export const NIVELES: { id: Nivel; nombre: string; tipos: { id: TipoTitulo; nombre: string; plural: string }[] }[] = [

@@ -1,4 +1,4 @@
-import { distanciaKm, filtrar, Filtros, masAfines, materiasRelacionadas, medirCarrera, ordenar, SIN_FILTROS } from './carreras';
+import { distanciaKm, filtrar, Filtros, masAfines, materiasRelacionadas, medirCarrera, ordenar, rutaDeUniversidad, SIN_FILTROS } from './carreras';
 import { Carrera } from './modelos';
 
 const CABA = { nombre: 'CABA', lat: -34.6, lon: -58.42 };
@@ -29,6 +29,13 @@ describe('materiasRelacionadas', () => {
   });
   it('no cuenta las que no tienen tema', () => {
     expect(materiasRelacionadas(carrera('a'), ['juegos'])).toEqual([]);
+  });
+});
+
+describe('rutaDeUniversidad', () => {
+  it('pasa a minúsculas y cambia los espacios, para que sirva de dirección', () => {
+    expect(rutaDeUniversidad('UADE')).toBe('uade');
+    expect(rutaDeUniversidad('Siglo 21')).toBe('siglo-21');
   });
 });
 
