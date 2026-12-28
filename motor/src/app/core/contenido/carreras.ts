@@ -26,6 +26,17 @@ export function materiasRelacionadas(carrera: Carrera, temas: Tema[]): string[] 
   return carrera.materias.filter(([, ...suyos]) => suyos.some((t) => temas.includes(t))).map(([nombre]) => nombre);
 }
 
+/**
+ * Las que más se parecen a un camino. Cuenta primero su tema propio (el primero de la lista) y después el
+ * total: si no, ganarían siempre las carreras más largas y la de videojuegos no saldría en Videojuegos.
+ */
+export function masAfines(carreras: Carrera[], temas: Tema[], lugar?: Lugar): CarreraMedida[] {
+  const propias = (m: CarreraMedida) => materiasRelacionadas(m.carrera, temas.slice(0, 1)).length;
+  return carreras
+    .map((c) => medirCarrera(c, temas, lugar))
+    .sort((a, b) => propias(b) - propias(a) || b.relacionadas.length - a.relacionadas.length);
+}
+
 /** Distancia en línea recta sobre la Tierra (fórmula del haversine). */
 export function distanciaKm(a: { lat: number; lon: number }, b: { lat: number; lon: number }): number {
   const rad = (g: number) => (g * Math.PI) / 180;

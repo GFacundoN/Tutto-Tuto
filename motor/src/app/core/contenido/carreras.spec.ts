@@ -1,4 +1,4 @@
-import { distanciaKm, filtrar, materiasRelacionadas, medirCarrera, ordenar, SIN_FILTROS } from './carreras';
+import { distanciaKm, filtrar, masAfines, materiasRelacionadas, medirCarrera, ordenar, SIN_FILTROS } from './carreras';
 import { Carrera } from './modelos';
 
 const CABA = { nombre: 'CABA', lat: -34.6, lon: -58.42 };
@@ -58,6 +58,14 @@ describe('ordenar', () => {
   it('a igual precio, primero la que tiene más materias relacionadas', () => {
     const poca = carrera('poca', { materias: [['Inglés']] });
     expect(ids(ordenar([poca, gratis].map((c) => medirCarrera(c, ['web'])), 'precio'))).toEqual(['gratis', 'poca']);
+  });
+});
+
+describe('masAfines', () => {
+  it('la específica le gana a una más larga con más materias generales', () => {
+    const larga = carrera('larga', { materias: [['A', 'programacion'], ['B', 'programacion'], ['C', 'programacion']] });
+    const deJuegos = carrera('de-juegos', { materias: [['Motores', 'juegos'], ['Inglés']] });
+    expect(ids(masAfines([larga, deJuegos], ['juegos', 'programacion']))).toEqual(['de-juegos', 'larga']);
   });
 });
 

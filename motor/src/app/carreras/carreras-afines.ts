@@ -1,11 +1,11 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { medirCarrera, ordenar } from '../core/contenido/carreras';
+import { masAfines } from '../core/contenido/carreras';
 import { Roadmap } from '../core/contenido/modelos';
 import { DatosCarreras } from './datos-carreras';
 import { TarjetaCarrera } from './tarjeta-carrera';
 
-/** Las tres carreras con más materias relacionadas con un roadmap, al pie de su página. */
+/** Las tres carreras que más se parecen a un roadmap, al pie de su página. */
 @Component({
   selector: 'app-carreras-afines',
   imports: [RouterLink, TarjetaCarrera],
@@ -14,8 +14,8 @@ import { TarjetaCarrera } from './tarjeta-carrera';
       <section aria-labelledby="titulo-afines">
         <h2 id="titulo-afines">Si querés un título</h2>
         <p class="tinta-suave">
-          Para trabajar de esto no siempre lo piden, pero suma. Estas son las carreras de nuestra lista con más materias
-          relacionadas.
+          Para trabajar de esto no siempre lo piden, pero suma. De nuestra lista, estas son las carreras que más se
+          parecen a este camino.
         </p>
         <ul>
           @for (m of primeras(); track m.carrera.id) {
@@ -51,9 +51,6 @@ export class CarrerasAfines {
   private readonly datos = inject(DatosCarreras);
 
   protected readonly primeras = computed(() =>
-    ordenar(
-      this.datos.carreras().map((c) => medirCarrera(c, this.roadmap().temas, this.datos.lugar())),
-      'relacion',
-    ).slice(0, 3),
+    masAfines(this.datos.carreras(), this.roadmap().temas, this.datos.lugar()).slice(0, 3),
   );
 }
