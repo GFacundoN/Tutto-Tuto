@@ -15,6 +15,12 @@
   } @else if (!datos.carreras().length || !roadmaps.lista().length) {
     <div class="esqueleto" role="status" aria-label="Cargando"><span class="alto"></span><span class="bloque"></span></div>
   } @else {
+    <section class="universidades" aria-labelledby="titulo-universidades">
+      <h2 id="titulo-universidades">Elegí una universidad</h2>
+      <app-mosaico-universidades />
+    </section>
+
+    <h2>O compará todas las carreras</h2>
     <form class="controles" (submit)="$event.preventDefault()" aria-label="Filtros y orden">
       <label>
         Nivel
@@ -123,6 +129,11 @@
           </li>
         }
       </ul>
+    }
+    @if (resultados().length > tope()) {
+      <button type="button" class="boton boton-secundario mas" (click)="tope.set(tope() + tanda)">
+        Ver más carreras<span class="solo-lectores">, quedan {{ resultados().length - tope() }}</span>
+      </button>
     }
 
     <section class="aviso" aria-labelledby="titulo-aviso">

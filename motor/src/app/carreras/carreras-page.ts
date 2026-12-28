@@ -1,19 +1,20 @@
 import { ApplicationRef, Component, computed, inject, input, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { Filtros, filtrar, medirCarrera, NIVELES, nivelDe, Orden, ordenar, SIN_FILTROS } from '../core/contenido/carreras';
-import { Tema } from '../core/contenido/modelos';
+import { Filtros, filtrar, medirCarrera, NIVELES, nivelDe, Orden, ordenar, SIN_FILTROS, TEMAS_TECNOLOGIA } from '../core/contenido/carreras';
 import { Roadmaps } from '../core/contenido/roadmaps';
 import { CursoActual } from '../core/curso-actual';
 import { Tuto } from '../shared/tuto/tuto';
 import { DatosCarreras } from './datos-carreras';
+import { MosaicoUniversidades } from './mosaico-universidades';
 import { TarjetaCarrera } from './tarjeta-carrera';
 
-const TODOS: Tema[] = ['web', 'programacion', 'datos', 'ia', 'infra', 'seguridad', 'software', 'diseno', 'movil', 'juegos'];
+/** Cuántas se muestran de entrada y cuántas suma cada "Ver más". */
+const TANDA = 24;
 
 /** Buscador de carreras universitarias: filtros, orden y cuántas materias tienen que ver con un roadmap. */
 @Component({
   selector: 'app-carreras-page',
-  imports: [TarjetaCarrera, Tuto],
+  imports: [TarjetaCarrera, MosaicoUniversidades, Tuto],
   templateUrl: './carreras-page.html',
   styleUrl: './carreras-page.css',
 })
@@ -28,6 +29,8 @@ export class CarrerasPage {
 
   protected readonly filtros = signal<Filtros>(SIN_FILTROS);
   protected readonly orden = signal<Orden>('relacion');
+  protected readonly tanda = TANDA;
+  protected readonly tope = signal(TANDA);
 
   /** El de la dirección; si no hay, el camino que elegiste. "todos" es la opción explícita de no elegir. */
   protected readonly elegido = computed(() => {
@@ -36,14 +39,14 @@ export class CarrerasPage {
   });
 
   protected readonly resultados = computed(() => {
-    const temas = this.elegido()?.temas ?? TODOS;
+    const temas = this.elegido()?.temas ?? TEMAS_TECNOLOGIA;
     const medidas = filtrar(this.datos.carreras(), this.filtros()).map((c) => medirCarrera(c, temas, this.datos.lugar()));
     return ordenar(medidas, this.orden());
   });
 
   /** Al ordenar por cercanía, las que se cursan a distancia van en su propio grupo: no quedan ni cerca ni lejos. */
   protected readonly grupos = computed(() => {
-    const todas = this.resultados();
+    const todas = this.resultados().slice(0, this.tope());
     if (this.orden() !== 'cercania' || !this.datos.lugar()) return [{ titulo: '', lista: todas }];
     return [
       { titulo: `Desde ${this.datos.lugar()?.nombre}`, lista: todas.filter((m) => m.km !== null) },
@@ -68,7 +71,10 @@ export class CarrerasPage {
   }
 
   protected cambiar(cambio: Partial<Filtros>): void {
-    this.animar(() => this.filtros.update((f) => ({ ...f, ...cambio })));
+    this.animar(() => {
+      this.filtros.update((f) => ({ ...f, ...cambio }));
+      this.tope.set(TANDA);
+    });
   }
 
   protected limpiar(): void {

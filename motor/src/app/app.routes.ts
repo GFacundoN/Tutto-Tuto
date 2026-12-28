@@ -36,6 +36,11 @@ export const routes: Routes = [
     loadComponent: () => import('./carreras/carreras-page').then((m) => m.CarrerasPage),
   },
   {
+    path: 'carreras/:universidadId',
+    title: 'Carreras por universidad | Tutto-Tuto',
+    loadComponent: () => import('./carreras/universidad-page').then((m) => m.UniversidadPage),
+  },
+  {
     path: 'logros',
     title: 'Tus logros',
     loadComponent: () => import('./logros/logros-page').then((m) => m.LogrosPage),

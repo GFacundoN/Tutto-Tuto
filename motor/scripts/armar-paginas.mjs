@@ -96,13 +96,22 @@ for (const r of roadmaps) {
       .join('')}</ol>`,
   });
 }
-const { carreras } = leer('carreras.json');
+const { carreras, universidades } = leer('carreras.json');
 escribir('carreras', {
   titulo: 'Carreras de programación y tecnología en universidades argentinas | Tutto-Tuto',
   descripcion:
     'Compará carreras de informática, programación, inteligencia artificial, ciberseguridad y videojuegos por precio, cercanía, duración y materias relacionadas.',
   cuerpo: `<ul>${carreras.map((c) => `<li>${escapar(`${c.titulo}, ${c.universidad}`)}</li>`).join('')}</ul>`,
 });
+for (const [sigla, u] of Object.entries(universidades)) {
+  const suyas = carreras.filter((c) => c.sigla === sigla);
+  // La misma regla que rutaDeUniversidad() en la app.
+  escribir(`carreras/${sigla.toLowerCase().replace(/ /g, '-')}`, {
+    titulo: `Carreras de tecnología en ${u.nombre}${u.nombre.includes(sigla) ? '' : ` (${sigla})`} | Tutto-Tuto`,
+    descripcion: `${suyas.map((c) => c.titulo).slice(0, 4).join(', ')}${suyas.length > 4 ? ' y más' : ''}: duración, costo, modalidad y materias del plan oficial.`,
+    cuerpo: `<ul>${suyas.map((c) => `<li>${escapar(c.titulo)}</li>`).join('')}</ul>`,
+  });
+}
 escribir('logros', { titulo: 'Tus logros | Tutto-Tuto', descripcion: 'Los logros que ganaste aprendiendo.', indexar: false });
 escribir('laboratorio', {
   titulo: 'Laboratorio de Git: probá comandos y mirá el historial en vivo',

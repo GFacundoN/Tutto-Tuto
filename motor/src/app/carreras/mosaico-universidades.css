@@ -1,0 +1,67 @@
+:host {
+  display: block;
+}
+/* Una pared de banderas: pegadas entre sí, cada una con los colores de su universidad. */
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 128px;
+  height: 100%;
+  padding: 14px 14px 10px;
+  border-bottom: 6px solid var(--uni);
+  background: #fff;
+  /* Fondo blanco también en modo oscuro: la tinta no sigue al tema. */
+  color: #0b0d1f;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: border-width var(--dur) var(--ease-salida);
+}
+a.claro {
+  background: var(--uni);
+  color: #fff;
+}
+img {
+  align-self: flex-start;
+  max-width: 100%;
+  max-height: 42px;
+}
+strong {
+  display: block;
+}
+@media (hover: hover) {
+  a:hover {
+    border-bottom-width: 14px;
+  }
+  a:hover span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+/* En el teléfono son dos filas que se deslizan: 27 logos apilados taparían el buscador. */
+@media (max-width: 600px) {
+  ul {
+    grid-template-columns: none;
+    grid-template-rows: auto auto;
+    grid-auto-columns: 148px;
+    grid-auto-flow: column;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scrollbar-width: thin;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  a {
+    transition: none;
+  }
+}

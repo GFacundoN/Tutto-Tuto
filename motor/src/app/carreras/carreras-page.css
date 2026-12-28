@@ -87,10 +87,17 @@ select {
 h2 {
   margin: 8px 0 16px;
 }
+.universidades {
+  margin-bottom: 48px;
+}
+.mas {
+  display: flex;
+  margin: 0 auto;
+}
 .lista {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 28px 24px;
   margin: 0 0 40px;
   padding: 0;
   list-style: none;

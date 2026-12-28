@@ -1,0 +1,58 @@
+@if (datos.error()) {
+  <p class="contenedor suelto" role="alert">No pude cargar las carreras. Revisá tu conexión y recargá la página.</p>
+} @else if (!datos.carreras().length) {
+  <div class="contenedor suelto esqueleto" role="status" aria-label="Cargando"><span class="alto"></span><span class="bloque"></span></div>
+} @else if (uni(); as u) {
+  <header [style.--uni]="u.color">
+    <div class="contenedor">
+      <div class="logo" [class.claro]="u.logoClaro"><img [src]="'contenido/' + u.logo" alt="" /></div>
+      <div class="texto">
+        <a routerLink="/carreras">Todas las carreras</a>
+        <h1>{{ u.nombre }}</h1>
+        <p>
+          Universidad {{ carreras()[0].gestion === 'publica' ? 'pública' : 'privada' }}.
+          @if (carreras().length === 1) {
+            Tenemos cargada una carrera de tecnología.
+          } @else {
+            Tenemos cargadas {{ carreras().length }} carreras de tecnología.
+          }
+        </p>
+        <a [href]="u.web" target="_blank" rel="noopener noreferrer">Ir al sitio de {{ u.sigla }}<span class="solo-lectores"> (abre en otra pestaña)</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="contenedor">
+    @for (g of grupos(); track g.id) {
+      <section [attr.aria-labelledby]="'nivel-' + g.id">
+        <h2 [id]="'nivel-' + g.id">{{ g.nombre }}</h2>
+        @if (g.id === 'posgrado') {
+          <p class="tinta-suave">Para un posgrado necesitás un título previo.</p>
+        }
+        <ul>
+          @for (m of g.lista; track m.carrera.id) {
+            <li><app-tarjeta-carrera renglon [medida]="m" [con]="roadmap()?.titulo" /></li>
+          }
+        </ul>
+      </section>
+    }
+
+    <p class="aviso tinta-suave">
+      Son las carreras de tecnología que revisamos, no toda la oferta de la universidad. Los datos salen de sus páginas y
+      planes oficiales, revisados el {{ datos.revisado() }}. Confirmá precios, sedes y planes con la universidad: no
+      tenemos ningún acuerdo con ella.
+    </p>
+
+    <section class="otras" aria-labelledby="titulo-otras">
+      <h2 id="titulo-otras">Otras universidades</h2>
+      <app-mosaico-universidades [menos]="u.sigla" />
+    </section>
+  </div>
+} @else {
+  <div class="contenedor suelto">
+    <app-tuto animo="piensa" />
+    <h1>Esa universidad todavía no está</h1>
+    <p>Estas son las que tenemos cargadas.</p>
+    <app-mosaico-universidades />
+  </div>
+}
