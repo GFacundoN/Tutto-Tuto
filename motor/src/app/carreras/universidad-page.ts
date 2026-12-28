@@ -1,17 +1,18 @@
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { CarreraMedida, medirCarrera, NIVELES, nivelDe, ordenar, sinAcentos, TEMAS_TECNOLOGIA } from '../core/contenido/carreras';
+import { medirCarrera, NIVELES, nivelDe, ordenar, sinAcentos, TEMAS_TECNOLOGIA } from '../core/contenido/carreras';
 import { CursoActual } from '../core/curso-actual';
 import { Tuto } from '../shared/tuto/tuto';
 import { DatosCarreras, universidadCompleta } from './datos-carreras';
+import { EntrevistasTecnicas } from './entrevistas';
 import { MosaicoUniversidades } from './mosaico-universidades';
 import { TarjetaCarrera } from './tarjeta-carrera';
 
 /** Una universidad con todas las carreras suyas que tenemos cargadas. */
 @Component({
   selector: 'app-universidad-page',
-  imports: [RouterLink, TarjetaCarrera, MosaicoUniversidades, Tuto],
+  imports: [RouterLink, TarjetaCarrera, MosaicoUniversidades, EntrevistasTecnicas, Tuto],
   templateUrl: './universidad-page.html',
   styleUrl: './universidad-page.css',
 })
@@ -35,22 +36,18 @@ export class UniversidadPage {
   protected readonly encontradas = computed(() => {
     const palabras = sinAcentos(this.texto()).split(/\s+/);
     return this.carreras().filter((c) => {
-      const donde = sinAcentos(`${c.titulo} ${c.area ?? ''}`);
+      const donde = sinAcentos(c.titulo);
       return (this.nivel() === 'todos' || nivelDe(c.tipo).id === this.nivel()) && palabras.every((p) => donde.includes(p));
     });
   });
 
-  /** Por área si la universidad tiene muchas; si no, por nivel. Lo de tecnología va primero. */
+  /** Por nivel, y adentro primero las que más materias de tecnología tienen. */
   protected readonly grupos = computed(() => {
     const medidas = ordenar(this.encontradas().map((c) => medirCarrera(c, TEMAS_TECNOLOGIA, this.datos.lugar())), 'relacion');
-    const grupos = new Map<string, CarreraMedida[]>();
-    for (const m of medidas) {
-      const nombre = m.carrera.area ?? nivelDe(m.carrera.tipo).nombre;
-      grupos.set(nombre, [...(grupos.get(nombre) ?? []), m]);
-    }
-    return [...grupos]
-      .map(([nombre, lista]) => ({ nombre, lista }))
-      .sort((a, b) => lugarDe(a.nombre) - lugarDe(b.nombre) || a.nombre.localeCompare(b.nombre, 'es'));
+    const deNivel = (id: string) => medidas.filter((m) => nivelDe(m.carrera.tipo).id === id);
+    return ['grado', 'pregrado', 'posgrado']
+      .map((id) => ({ nombre: NIVELES.find((n) => n.id === id)!.nombre, lista: deNivel(id) }))
+      .filter((g) => g.lista.length);
   });
 
   constructor() {
@@ -62,10 +59,4 @@ export class UniversidadPage {
       if (u) titulo.setTitle(`Carreras de ${u.nombre}${u.nombre.includes(u.sigla) ? '' : ` (${u.sigla})`} | Tutto-Tuto`);
     });
   }
-}
-
-const PRIMERO = ['Tecnología', 'Grado', 'Pregrado', 'Posgrado'];
-function lugarDe(grupo: string): number {
-  const i = PRIMERO.indexOf(grupo);
-  return i < 0 ? PRIMERO.length : i;
 }

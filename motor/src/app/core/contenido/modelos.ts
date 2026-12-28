@@ -113,13 +113,47 @@ export interface Universidad {
   nombre: string;
   /** La portada de su sitio oficial. */
   web: string;
-  logo: string;
+  /** El oficial. Si falta, se muestra la sigla. */
+  logo?: string;
   /** Elegido por nosotros para distinguir las tarjetas: lleva texto blanco encima. */
   color: string;
   /** El logo es blanco: va directo sobre el color, sin placa. */
   logoClaro?: boolean;
-  /** Cuántas carreras más tiene en contenido/carreras/<universidad>.json: las que no son de tecnología. */
-  otras?: number;
+  /** Cómo les fue a sus programadores en entrevistas técnicas, según el índice de Silver.dev. */
+  entrevistas?: Entrevistas;
+}
+
+/** Los datos son de toda la universidad, no de una carrera. "desde" y "hasta" son el margen del 95 %, en porcentaje. */
+export interface Entrevistas {
+  evaluados: number;
+  aprobados: number;
+  desde: number;
+  hasta: number;
+  contratados: number;
+}
+
+/** De dónde salen los datos de entrevistas. */
+export interface Indice {
+  nombre: string;
+  fuente: string;
+  actualizado: string;
+}
+
+export interface Sede {
+  ciudad: string;
+  provincia: string;
+  lat: number;
+  lon: number;
+}
+
+/** Cuánto tardaron de verdad quienes se recibieron, en años. Solo si la universidad o un estudio lo publica. */
+export interface DuracionReal {
+  promedio: number;
+  /** El rango: qué abarca lo explica "detalle". */
+  desde?: number;
+  hasta?: number;
+  detalle: string;
+  fuente: string;
 }
 
 /** Entrada de contenido/carreras.json. Todo sale de la página oficial de cada universidad. */
@@ -129,22 +163,26 @@ export interface Carrera {
   tipo: TipoTitulo;
   /** Clave de "fotos" en carreras.json. */
   foto?: string;
-  /** "Diseño", "Salud"…: agrupa la página de las universidades con muchas carreras. */
-  area?: string;
   universidad: string;
   sigla: string;
   gestion: 'publica' | 'privada';
   modalidad: 'presencial' | 'distancia' | 'ambas' | 'consultar';
+  /** Lo que dice el plan. */
   anios: number;
+  real?: DuracionReal;
+  /** Es un ciclo de complementación: hay que tener un título previo. */
+  ciclo?: boolean;
   intermedio?: { titulo: string; anios: number | null };
-  sede: { ciudad: string; provincia: string; lat: number; lon: number };
+  sede: Sede;
+  /** Las otras ciudades donde se cursa. */
+  otrasSedes?: Sede[];
   costo: Costo;
   /** La página de esta carrera, no la portada de la universidad. */
   web: string;
   /** etapas: [año, cuatrimestre (0 si es anual o no se aclara), cuántas materias], en el orden de "materias". */
   plan: { anio?: number; fuente: string; etapas?: [number, number, number][] };
   nota?: string;
-  /** Todas las materias del plan: el nombre y, después, las áreas que toca. */
+  /** Todas las materias del plan: el nombre y, después, las áreas que toca. Vacío si todavía no lo cargamos. */
   materias: [string, ...Tema[]][];
 }
 

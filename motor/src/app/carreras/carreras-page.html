@@ -3,9 +3,10 @@
     <div>
       <h1>Carreras para seguir</h1>
       <p>
-        Si además de los cursos querés un título, acá podés comparar carreras de universidades argentinas y ver cuántas
+        Si además de los cursos querés un título, acá podés comparar carreras de sistemas e informática y ver cuántas
         materias tienen que ver con lo que te gusta.
       </p>
+      <p><strong>Esta sección solo sirve para Argentina:</strong> todas las universidades son de acá.</p>
     </div>
     <app-tuto [gorro]="true" animo="saluda" />
   </header>
@@ -22,6 +23,10 @@
 
     <h2>O compará todas las carreras</h2>
     <form class="controles" (submit)="$event.preventDefault()" aria-label="Filtros y orden">
+      <label class="buscar">
+        Buscá una carrera, una universidad o una ciudad
+        <input #campo type="search" [value]="filtros().texto" (input)="buscar(campo.value)" placeholder="Ciencia de datos, UTN, Rosario…" />
+      </label>
       <label>
         Nivel
         <select [value]="filtros().titulo" (change)="cambiar({ titulo: $any($event.target).value })">
@@ -61,6 +66,7 @@
           <option value="precio">Precio, de menor a mayor</option>
           <option value="cercania">Cercanía</option>
           <option value="duracion">Duración, la más corta</option>
+          <option value="entrevistas">Entrevistas técnicas aprobadas</option>
         </select>
       </label>
       <label>
@@ -92,6 +98,10 @@
         <input type="checkbox" [checked]="filtros().soloGratis" (change)="cambiar({ soloGratis: $any($event.target).checked })" />
         Solo gratuitas
       </label>
+      <label class="tilde">
+        <input type="checkbox" [checked]="filtros().conEntrevistas" (change)="cambiar({ conEntrevistas: $any($event.target).checked })" />
+        Con datos de entrevistas
+      </label>
     </form>
 
     <p class="resumen" role="status">
@@ -102,6 +112,9 @@
         La distancia es en línea recta hasta la ciudad de la sede.
       } @else if (orden() === 'precio') {
         Las que no publican el precio van al final.
+      }
+      @if (orden() === 'entrevistas' || filtros().conEntrevistas) {
+        El dato es de toda la universidad y sale del índice de Silver.dev. Con pocos evaluados puede cambiar mucho.
       }
       @if (hayPosgrados()) {
         Para un posgrado necesitás un título previo.
@@ -139,9 +152,17 @@
     <section class="aviso" aria-labelledby="titulo-aviso">
       <h2 id="titulo-aviso">Antes de decidir</h2>
       <p>
-        Es una selección, no todas las carreras que hay. Los datos salen de los planes y páginas oficiales de cada
-        universidad, revisados el {{ datos.revisado() }}. Precios, planes y sedes cambian: confirmá siempre con la
+        Solo hay carreras relacionadas con sistemas o informática. Los datos salen de la Guía de Carreras oficial y de
+        las páginas de cada universidad, revisados el {{ datos.revisado() }}. Precios, planes y sedes cambian: confirmá siempre con la
         universidad. Qué materias tienen que ver lo decidimos nosotros, por el nombre de cada una.
+      </p>
+      <p>
+        El porcentaje de entrevistas técnicas sale del
+        @if (datos.indice(); as i) {
+          <a [href]="i.fuente" target="_blank" rel="noopener noreferrer">índice de {{ i.nombre }}<span class="solo-lectores"> (abre en otra pestaña)</span></a>.
+        }
+        Tomamos solo las {{ datos.puestos().length }} universidades argentinas que publica. Las demás no tienen al menos 10
+        personas evaluadas, y eso no quiere decir que sean peores.
       </p>
       <p>
         No tenemos ningún acuerdo con estas universidades. Para ver la oferta completa del país está la

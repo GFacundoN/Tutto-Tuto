@@ -1,6 +1,6 @@
 import { booleanAttribute, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CarreraMedida, rutaDeCarrera, rutaDeUniversidad } from '../core/contenido/carreras';
+import { CarreraMedida, porcentajeDeAprobados, rutaDeCarrera, rutaDeUniversidad } from '../core/contenido/carreras';
 import { DatosCarreras } from './datos-carreras';
 import { anios, ciudad, CURSADA, precio } from './textos';
 
@@ -16,8 +16,8 @@ export class TarjetaCarrera {
   readonly medida = input.required<CarreraMedida>();
   /** Con qué se comparan las materias: el nombre del roadmap, o nada para "tecnología". */
   readonly con = input<string>();
-  /** En la página de una universidad no hace falta repetir de cuál es. */
-  readonly sinUniversidad = input(false, { transform: booleanAttribute });
+  /** En la página de una universidad el logo ya está arriba. El nombre va siempre. */
+  readonly sinLogo = input(false, { transform: booleanAttribute });
 
   private readonly datos = inject(DatosCarreras);
   protected readonly c = computed(() => this.medida().carrera);
@@ -31,8 +31,15 @@ export class TarjetaCarrera {
   });
   protected readonly donde = computed(() => {
     if (this.c().modalidad === 'distancia') return '';
-    const km = this.medida().km;
-    return ciudad(this.c()) + (km === null ? '' : `, a ${Math.max(1, Math.round(km)).toLocaleString('es-AR')} km`);
+    const { km, sede } = this.medida();
+    const mas = this.c().otrasSedes?.length;
+    const lejos = km === null ? '' : `, a ${Math.max(1, Math.round(km)).toLocaleString('es-AR')} km`;
+    return ciudad(sede) + lejos + (mas ? ` y ${mas} ${mas === 1 ? 'sede' : 'sedes'} más` : '');
+  });
+  /** Es de la universidad entera: por eso la tarjeta dice de cuántas personas sale. */
+  protected readonly entrevistas = computed(() => {
+    const e = this.uni()?.entrevistas;
+    return e && { ...e, porcentaje: Math.round(porcentajeDeAprobados(e)) };
   });
   protected readonly precio = precio;
 }

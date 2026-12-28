@@ -37,8 +37,8 @@ export class CarrerasPage {
 
   protected readonly resultados = computed(() => {
     const temas = this.elegido()?.temas ?? TEMAS_TECNOLOGIA;
-    const medidas = filtrar(this.datos.carreras(), this.filtros()).map((c) => medirCarrera(c, temas, this.datos.lugar()));
-    return ordenar(medidas, this.orden());
+    const medidas = filtrar(this.datos.carreras(), this.filtros(), this.datos.universidades()).map((c) => medirCarrera(c, temas, this.datos.lugar()));
+    return ordenar(medidas, this.orden(), this.datos.universidades());
   });
 
   /** Al ordenar por cercanía, las que se cursan a distancia van en su propio grupo: no quedan ni cerca ni lejos. */
@@ -72,6 +72,12 @@ export class CarrerasPage {
       this.filtros.update((f) => ({ ...f, ...cambio }));
       this.tope.set(TANDA);
     });
+  }
+
+  /** Sin animación: mientras escribís, las tarjetas no tienen que salir volando. */
+  protected buscar(texto: string): void {
+    this.filtros.update((f) => ({ ...f, texto }));
+    this.tope.set(TANDA);
   }
 
   protected limpiar(): void {

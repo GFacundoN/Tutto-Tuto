@@ -1,20 +1,21 @@
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { materiasRelacionadas, masAfines, medirCarrera, planPorAnio, rutaDeCarrera, TEMAS_TECNOLOGIA } from '../core/contenido/carreras';
+import { DEMORA_NACIONAL, duracionEstimada, materiasRelacionadas, masAfines, nivelDe, planPorAnio, rutaDeCarrera, TEMAS_TECNOLOGIA } from '../core/contenido/carreras';
 import { Roadmaps } from '../core/contenido/roadmaps';
 import { CursoActual } from '../core/curso-actual';
 import { Tuto } from '../shared/tuto/tuto';
 import { DatosCarreras, universidadCompleta } from './datos-carreras';
+import { EntrevistasTecnicas } from './entrevistas';
 import { TarjetaCarrera } from './tarjeta-carrera';
-import { anios, ciudad, CURSADA, precio } from './textos';
+import { anios, ciudad, CURSADA, precio, tiempoReal } from './textos';
 
 const ORDINALES = ['', 'Primer', 'Segundo', 'Tercer', 'Cuarto', 'Quinto', 'Sexto', 'Séptimo'];
 
 /** El detalle de una carrera: lo práctico arriba y el plan de estudios completo abajo. */
 @Component({
   selector: 'app-carrera-page',
-  imports: [RouterLink, TarjetaCarrera, Tuto],
+  imports: [RouterLink, TarjetaCarrera, EntrevistasTecnicas, Tuto],
   templateUrl: './carrera-page.html',
   styleUrl: './carrera-page.css',
 })
@@ -42,22 +43,31 @@ export class CarreraPage {
     return new Set(c ? materiasRelacionadas(c, this.temas()) : []);
   });
 
-  /** Tres más de la misma universidad: primero las de la misma área. */
+  /** Lo que tardarían en promedio, si no hay un dato propio de la carrera. */
+  protected readonly estimada = computed(() => {
+    const c = this.c();
+    return c && !c.real ? duracionEstimada(c) : null;
+  });
+  protected readonly demora = computed(() => {
+    const c = this.c();
+    const nivel = c && nivelDe(c.tipo).id;
+    return nivel && nivel !== 'posgrado' ? DEMORA_NACIONAL[nivel].toLocaleString('es-AR') : '';
+  });
+  protected readonly fuenteDemora = DEMORA_NACIONAL.fuente;
+
+  /** Tres más de la misma universidad: las que más se parecen a tu camino. */
   protected readonly otras = computed(() => {
     const c = this.c();
     if (!c) return [];
     const resto = this.completa.carreras().filter((o) => o.id !== c.id);
-    const cerca = resto.filter((o) => o.area === c.area);
-    const lista = cerca.length ? cerca : resto;
-    const lugar = this.datos.lugar();
-    const afines = masAfines(lista, this.temas(), lugar);
-    return (afines.length ? afines : lista.map((o) => medirCarrera(o, this.temas(), lugar))).slice(0, 3);
+    return masAfines(resto, this.temas(), this.datos.lugar()).slice(0, 3);
   });
 
   protected readonly revisado = this.datos.revisado;
   protected readonly anios = anios;
   protected readonly precio = precio;
   protected readonly ciudad = ciudad;
+  protected readonly tiempoReal = tiempoReal;
   protected readonly cursada = CURSADA;
   protected readonly ordinales = ORDINALES;
 
@@ -66,7 +76,7 @@ export class CarreraPage {
     const titulo = inject(Title);
     effect(() => {
       const c = this.c();
-      if (c) titulo.setTitle(`${c.titulo} en ${c.sigla}: plan de estudios | Tutto-Tuto`);
+      if (c) titulo.setTitle(`${c.titulo} en ${c.sigla}: ${c.materias.length ? 'plan de estudios' : 'duración y costo'} | Tutto-Tuto`);
     });
   }
 }

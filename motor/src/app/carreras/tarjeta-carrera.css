@@ -49,6 +49,11 @@ article {
   max-width: 100%;
   object-fit: contain;
 }
+/* Sin logo oficial: la sigla en el color de la universidad. */
+.logo b {
+  color: var(--uni);
+  font-size: 1.15rem;
+}
 h3 {
   margin: 14px 0 6px;
   padding: 0 16px;
@@ -80,6 +85,12 @@ p {
   font-size: 0.95rem;
   line-height: 1.45;
   color: var(--tinta-suave);
+}
+/* El mismo peso que el título en la lectura: es lo segundo que se mira. */
+.universidad {
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--tinta);
 }
 strong {
   margin-top: auto;

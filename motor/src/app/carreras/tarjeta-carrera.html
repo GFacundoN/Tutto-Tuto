@@ -5,18 +5,28 @@
       <img [src]="'contenido/' + f.archivo" alt="" width="640" height="480" loading="lazy" />
     }
   </span>
-  @if (!sinUniversidad()) {
-    <span class="logo" [class.claro]="uni()?.logoClaro"><img [src]="'contenido/' + uni()?.logo" alt="" loading="lazy" /></span>
+  @if (!sinLogo()) {
+    <span class="logo" [class.claro]="uni()?.logoClaro">
+      @if (uni()?.logo; as logo) {
+        <img [src]="'contenido/' + logo" alt="" loading="lazy" />
+      } @else {
+        <b aria-hidden="true">{{ c().sigla }}</b>
+      }
+    </span>
   }
-  <h3><a [routerLink]="ruta()">{{ c().titulo }}<span class="solo-lectores">, {{ c().universidad }}</span></a></h3>
+  <h3><a [routerLink]="ruta()">{{ c().titulo }}</a></h3>
+  <p class="universidad">{{ c().universidad }}</p>
   <p>
     {{ cursada() }}
     @if (donde()) {
       <br />{{ donde() }}
     }
   </p>
-  @if (medida().relacionadas.length && !sinUniversidad()) {
+  @if (medida().relacionadas.length) {
     <p>{{ medida().relacionadas.length }} de {{ c().materias.length }} materias de {{ con() ?? 'tecnología' }}</p>
+  }
+  @if (entrevistas(); as e) {
+    <p>Entrevistas técnicas: aprobó el {{ e.porcentaje }} % ({{ e.aprobados }} de {{ e.evaluados }})</p>
   }
   <strong>{{ precio(c()) }}</strong>
 </article>

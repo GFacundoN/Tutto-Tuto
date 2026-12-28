@@ -44,7 +44,12 @@ label {
   font-size: 0.92rem;
   color: var(--tinta-suave);
 }
-select {
+/* Es lo primero que se usa: ocupa todo el ancho. */
+.buscar {
+  grid-column: 1 / -1;
+}
+select,
+input[type='search'] {
   width: 100%;
   min-height: 46px;
   padding: 0 10px;

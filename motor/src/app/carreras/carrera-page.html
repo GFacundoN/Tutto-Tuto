@@ -7,7 +7,9 @@
     <header>
       <div class="titulo">
         <a class="uni" [class.claro]="uni()?.logoClaro" [routerLink]="['/carreras', universidadId()]">
-          <img [src]="'contenido/' + uni()?.logo" alt="" />
+          @if (uni()?.logo; as logo) {
+            <img [src]="'contenido/' + logo" alt="" />
+          }
           <span class="solo-lectores">Todas las carreras de {{ c.universidad }}</span>
         </a>
         <h1>{{ c.titulo }}</h1>
@@ -38,17 +40,40 @@
         }
       </div>
       <div>
-        <dt>Duración</dt>
+        <dt>Duración según el plan</dt>
         <dd>{{ anios(c.anios) }}</dd>
+        @if (c.ciclo) {
+          <dd class="chico">Es un ciclo de complementación: necesitás un título previo.</dd>
+        }
         @if (c.intermedio; as i) {
           <dd class="chico">Título intermedio{{ i.anios ? ' a los ' + anios(i.anios) : '' }}: {{ i.titulo }}.</dd>
+        }
+      </div>
+      <div>
+        <dt>Lo que se tarda en la práctica</dt>
+        @if (c.real; as r) {
+          <dd>{{ tiempoReal(r) }}</dd>
+          <dd class="chico">{{ r.detalle }}</dd>
+          <dd class="chico"><a [href]="r.fuente" target="_blank" rel="noopener noreferrer">De dónde sale el dato<span class="solo-lectores"> de la duración (abre en otra pestaña)</span></a></dd>
+        } @else if (estimada(); as e) {
+          <dd>Unos {{ anios(e) }}, estimado</dd>
+          <dd class="chico">
+            {{ c.sigla }} no publica este dato, o no lo encontramos. En el país se tarda en promedio {{ demora() }} veces lo que dice el plan.
+          </dd>
+          <dd class="chico"><a [href]="fuenteDemora" target="_blank" rel="noopener noreferrer">De dónde sale el promedio<span class="solo-lectores"> (abre en otra pestaña)</span></a></dd>
+        } @else {
+          <dd>Sin datos</dd>
+          <dd class="chico">No encontramos cuánto se tarda de verdad en esta clase de título.</dd>
         }
       </div>
       <div>
         <dt>Cursada</dt>
         <dd>{{ cursada[c.modalidad] }}</dd>
         @if (c.modalidad !== 'distancia') {
-          <dd class="chico">{{ ciudad(c) }}</dd>
+          <dd class="chico">{{ ciudad(c.sede) }}</dd>
+          @if (c.otrasSedes; as otras) {
+            <dd class="chico">También en @for (s of otras; track $index) {{{ $first ? '' : $last ? ' y ' : ', ' }}{{ s.ciudad }}}.</dd>
+          }
         }
       </div>
     </dl>
@@ -97,7 +122,7 @@
           </ul>
         }
       } @else {
-        <p>No está publicado en la página de la carrera. Pedíselo a la universidad.</p>
+        <p>Todavía no cargamos las materias de esta carrera. Están en la página oficial o se las podés pedir a la universidad.</p>
       }
       <p class="fuente">
         <a [href]="c.plan.fuente" target="_blank" rel="noopener noreferrer">{{ c.materias.length ? 'Ver el plan oficial' : 'Ir a la página de la carrera' }}<span class="solo-lectores"> (abre en otra pestaña)</span></a>
@@ -105,12 +130,14 @@
       </p>
     </section>
 
+    <app-entrevistas [sigla]="c.sigla" />
+
     @if (otras().length) {
       <section aria-labelledby="titulo-mas">
         <h2 id="titulo-mas">Más carreras de {{ c.sigla }}</h2>
         <ul class="mas">
           @for (m of otras(); track m.carrera.id) {
-            <li><app-tarjeta-carrera sinUniversidad [medida]="m" /></li>
+            <li><app-tarjeta-carrera sinLogo [medida]="m" /></li>
           }
         </ul>
         <a class="boton boton-secundario" [routerLink]="['/carreras', universidadId()]">Ver todas las de {{ c.sigla }}</a>

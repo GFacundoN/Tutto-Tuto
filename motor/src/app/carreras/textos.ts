@@ -1,5 +1,5 @@
 // Cómo se escriben el precio, la duración y la cursada en la tarjeta y en el detalle.
-import { Carrera } from '../core/contenido/modelos';
+import { Carrera, DuracionReal, Sede } from '../core/contenido/modelos';
 
 export function anios(n: number): string {
   return n === 1 ? '1 año' : `${n.toLocaleString('es-AR')} años`;
@@ -14,7 +14,13 @@ export function precio({ costo }: Carrera): string {
 
 export const CURSADA = { presencial: 'Presencial', distancia: 'A distancia', ambas: 'Presencial o a distancia', consultar: 'A consultar' };
 
-export function ciudad({ sede }: Carrera): string {
+/** "Entre 7 y 10,7 años", o "Unos 11 años" si solo se publica el promedio. */
+export function tiempoReal({ desde, hasta, promedio }: DuracionReal): string {
+  if (!desde || !hasta) return `Unos ${anios(promedio)}`;
+  return `Entre ${desde.toLocaleString('es-AR')} y ${anios(hasta)}`;
+}
+
+export function ciudad(sede: Sede): string {
   const aparte = sede.provincia !== 'CABA' && sede.provincia !== sede.ciudad;
   return aparte ? `${sede.ciudad}, ${sede.provincia}` : sede.ciudad;
 }

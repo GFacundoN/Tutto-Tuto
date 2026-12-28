@@ -305,48 +305,51 @@ for (const p of preguntas) {
 }
 
 // Carreras: sin fuente oficial no se publica, y un costo sin dato se marca como tal.
-const { carreras = [], lugares = [], universidades = {}, fotos = {}, revisado } = leerJson(join(raiz, 'carreras.json')) ?? {};
+const { carreras = [], lugares = [], universidades = {}, fotos = {}, revisado, indice: indiceEntrevistas } = leerJson(join(raiz, 'carreras.json')) ?? {};
 if (!/^\d{4}-\d{2}-\d{2}$/.test(revisado ?? '')) error('carreras.json', 'falta la fecha de revisión');
 const enArgentina = ({ lat, lon }) => lat < -21 && lat > -56 && lon < -53 && lon > -74;
 for (const l of lugares) if (!enArgentina(l)) error('carreras.json', `el lugar "${l.nombre}" no cae en Argentina`);
 for (const [id, f] of Object.entries(fotos)) {
   if (!existsSync(join(raiz, f.archivo)) || !f.autor || !f.licencia || !f.fuente?.startsWith('https://')) error('carreras.json', `la foto "${id}" necesita archivo, autor, licencia y fuente`);
 }
-// Las carreras que no son de tecnología van aparte, en carreras/<universidad>.json.
-const otras = Object.entries(universidades).flatMap(([sigla, u]) => {
-  if (!u.otras) return [];
-  const archivo = `carreras/${sigla.toLowerCase().replace(/ /g, '-')}.json`;
-  const suyas = leerJson(join(raiz, archivo))?.carreras ?? [];
-  if (suyas.length !== u.otras || suyas.some((c) => c.sigla !== sigla)) error(archivo, `tiene que traer las ${u.otras} carreras que dice "otras", todas de ${sigla}`);
-  return suyas;
-});
-const todas = [...carreras, ...otras];
+if (!indiceEntrevistas?.nombre || !indiceEntrevistas.fuente?.startsWith('https://') || !/^\d{4}-\d{2}-\d{2}$/.test(indiceEntrevistas.actualizado ?? '')) {
+  error('carreras.json', 'el índice de entrevistas necesita nombre, fuente y fecha');
+}
 // El id sin la universidad es la dirección del detalle.
-if (new Set(todas.map((c) => c.id)).size !== todas.length) error('carreras.json', 'hay ids repetidos');
-if (new Set(todas.map((c) => c.sigla + c.id.slice(c.id.indexOf('-')))).size !== todas.length) error('carreras.json', 'dos carreras tienen la misma dirección');
+if (new Set(carreras.map((c) => c.id)).size !== carreras.length) error('carreras.json', 'hay ids repetidos');
+if (new Set(carreras.map((c) => c.sigla + c.id.slice(c.id.indexOf('-')))).size !== carreras.length) error('carreras.json', 'dos carreras tienen la misma dirección');
 for (const [sigla, u] of Object.entries(universidades)) {
   if (!u.nombre || !u.web?.startsWith('https://')) error('carreras.json', `a ${sigla} le falta el nombre o la página oficial`);
   if (!/^[a-z0-9 ]+$/i.test(sigla)) error('carreras.json', `la sigla "${sigla}" arma la dirección de su página: solo letras, números y espacios`);
+  // Sin logo se muestra la sigla: pasa cuando el sitio de la universidad no nos deja bajarlo.
+  if ((u.logo && !existsSync(join(raiz, u.logo))) || !/^#[0-9a-f]{6}$/.test(u.color ?? '')) error('carreras.json', `el logo de ${sigla} no existe o le falta el color`);
+  const e = u.entrevistas;
+  if (e && !(e.evaluados >= 10 && e.aprobados <= e.evaluados && e.desde <= e.hasta && e.hasta <= 100 && e.contratados >= 0)) {
+    error('carreras.json', `los datos de entrevistas de ${sigla} no cierran`);
+  }
   if (!carreras.some((c) => c.sigla === sigla)) error('carreras.json', `${sigla} no tiene ninguna carrera`);
 }
-for (const c of todas) {
+for (const c of carreras) {
   const donde = `carrera ${c.id}`;
   const posgrado = ['especializacion', 'maestria', 'doctorado', 'postitulo'].includes(c.tipo);
   if (!posgrado && !['tecnicatura', 'analista', 'corta', 'licenciatura', 'ingenieria', 'profesional'].includes(c.tipo)) error(donde, `tipo de título desconocido "${c.tipo}"`);
-  const { logo, color } = universidades[c.sigla] ?? {};
-  if (!logo || !existsSync(join(raiz, logo)) || !/^#[0-9a-f]{6}$/.test(color ?? '')) error(donde, `falta el logo o el color de ${c.sigla} en "universidades"`);
+  if (!universidades[c.sigla]) error(donde, `falta ${c.sigla} en "universidades"`);
   if (/^https:\/\/[^/]+\/?$/.test(c.web ?? '')) error(donde, 'el enlace tiene que ir a la carrera, no a la portada de la universidad');
   for (const campo of ['titulo', 'universidad', 'sigla', 'anios']) if (!c[campo]) error(donde, `falta ${campo}`);
   for (const url of [c.web, c.plan?.fuente]) if (!url?.startsWith('https://')) error(donde, 'falta la página oficial o el plan');
   if (!['publica', 'privada'].includes(c.gestion)) error(donde, 'gestion tiene que ser publica o privada');
   if (!['presencial', 'distancia', 'ambas', 'consultar'].includes(c.modalidad)) error(donde, 'modalidad desconocida');
-  if (!c.sede || !enArgentina(c.sede)) error(donde, 'la sede no cae en Argentina');
+  if (!c.sede || [c.sede, ...(c.otrasSedes ?? [])].some((s) => !s.ciudad || !enArgentina(s))) error(donde, 'una sede no cae en Argentina');
+  const r = c.real;
+  if (r && !(r.fuente?.startsWith('https://') && r.detalle && (r.desde ?? r.promedio) <= r.promedio && r.promedio <= (r.hasta ?? r.promedio))) {
+    error(donde, 'la duración real necesita fuente, detalle y un promedio dentro del rango');
+  }
   const { tipo, monto, vigencia, fuente, nota } = c.costo ?? {};
   if (tipo === 'consultar' ? !nota : !['gratuita', 'mensual'].includes(tipo) || !fuente?.startsWith('https://')) error(donde, 'el costo necesita fuente o, si no hay dato, una nota');
   if (tipo === 'mensual' && !(monto > 0 && vigencia)) error(donde, 'la cuota necesita monto y de cuándo es');
   const nombres = (c.materias ?? []).map(([nombre]) => nombre);
-  // Sin materias solo si la universidad no publica el plan, y lo decimos.
-  if (nombres.length ? nombres.length < (posgrado ? 3 : 5) : !c.nota) error(donde, 'faltan materias, o la nota que explica por qué no están');
+  // Sin materias, el detalle dice que todavía no las cargamos. Con unas pocas parecería que el plan es ese.
+  if (nombres.length && nombres.length < (posgrado ? 3 : 5)) error(donde, 'el plan está incompleto: van todas las materias o ninguna');
   if (!/^[a-z0-9]+-[a-z0-9-]+$/.test(c.id)) error(donde, 'el id arma la dirección: universidad-carrera, sin acentos ni espacios');
   if (c.foto && !fotos[c.foto]) error(donde, `la foto "${c.foto}" no está en "fotos"`);
   const etapas = c.plan?.etapas;

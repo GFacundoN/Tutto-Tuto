@@ -14,8 +14,8 @@ import { TarjetaCarrera } from './tarjeta-carrera';
       <section aria-labelledby="titulo-afines">
         <h2 id="titulo-afines">Si querés un título</h2>
         <p class="tinta-suave">
-          Para trabajar de esto no siempre lo piden, pero suma. De nuestra lista, estas son las carreras que más se
-          parecen a este camino.
+          Para trabajar de esto no siempre lo piden, pero suma. Estas son las carreras que más se parecen a este
+          camino. Solo sirve para Argentina: las universidades son todas de acá.
         </p>
         <ul>
           @for (m of primeras(); track m.carrera.id) {
@@ -52,7 +52,7 @@ export class CarrerasAfines {
 
   /** Sin posgrados: a esta página llega gente que recién elige qué estudiar, y para esos hace falta un título previo. */
   protected readonly primeras = computed(() => {
-    const paraEmpezar = this.datos.carreras().filter((c) => nivelDe(c.tipo).id !== 'posgrado');
+    const paraEmpezar = this.datos.carreras().filter((c) => nivelDe(c.tipo).id !== 'posgrado' && !c.ciclo);
     return masAfines(paraEmpezar, this.roadmap().temas, this.datos.lugar()).slice(0, 3);
   });
 }

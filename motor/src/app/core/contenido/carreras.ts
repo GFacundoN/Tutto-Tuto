@@ -1,5 +1,5 @@
 // Filtros y orden del buscador de carreras, como funciones puras y testeables.
-import type { Carrera, Lugar, Tema, TipoTitulo } from './modelos';
+import type { Carrera, Entrevistas, Lugar, Sede, Tema, TipoTitulo, Universidad } from './modelos';
 
 /** Todos los temas de tecnología: con esto se compara cuando no elegiste un roadmap. */
 export const TEMAS_TECNOLOGIA: Tema[] = ['web', 'programacion', 'datos', 'ia', 'infra', 'seguridad', 'software', 'diseno', 'movil', 'juegos'];
@@ -75,6 +75,8 @@ export function nivelDe(tipo: TipoTitulo) {
 }
 
 export interface Filtros {
+  /** Lo que escribiste: se busca en la carrera, la universidad y la ciudad. */
+  texto: string;
   /** Un nivel entero ("grado") o un solo tipo de título ("ingenieria"). */
   titulo: 'todos' | Nivel | TipoTitulo;
   gestion: 'todas' | 'publica' | 'privada';
@@ -82,16 +84,28 @@ export interface Filtros {
   /** Años como máximo. 0 = sin límite. */
   anios: number;
   soloGratis: boolean;
+  /** Solo las de universidades que están en el índice de entrevistas. */
+  conEntrevistas: boolean;
 }
 
-export const SIN_FILTROS: Filtros = { titulo: 'todos', gestion: 'todas', modalidad: 'todas', anios: 0, soloGratis: false };
+export const SIN_FILTROS: Filtros = {
+  texto: '',
+  titulo: 'todos',
+  gestion: 'todas',
+  modalidad: 'todas',
+  anios: 0,
+  soloGratis: false,
+  conEntrevistas: false,
+};
 
-export type Orden = 'relacion' | 'precio' | 'cercania' | 'duracion';
+export type Orden = 'relacion' | 'precio' | 'cercania' | 'duracion' | 'entrevistas';
 
 export interface CarreraMedida {
   carrera: Carrera;
   /** Las materias que tocan alguno de los temas del roadmap. */
   relacionadas: string[];
+  /** La que te queda más cerca, si se dicta en varias ciudades. */
+  sede: Sede;
   /** Kilómetros en línea recta, o null si falta el lugar o se cursa solo a distancia. */
   km: number | null;
 }
@@ -122,22 +136,61 @@ export function distanciaKm(a: { lat: number; lon: number }, b: { lat: number; l
 }
 
 export function medirCarrera(carrera: Carrera, temas: Tema[], lugar?: Lugar): CarreraMedida {
-  return {
-    carrera,
-    relacionadas: materiasRelacionadas(carrera, temas),
-    km: lugar && carrera.modalidad !== 'distancia' ? distanciaKm(lugar, carrera.sede) : null,
-  };
+  const relacionadas = materiasRelacionadas(carrera, temas);
+  if (!lugar || carrera.modalidad === 'distancia') return { carrera, relacionadas, sede: carrera.sede, km: null };
+  const [cerca] = [carrera.sede, ...(carrera.otrasSedes ?? [])]
+    .map((sede) => ({ sede, km: distanciaKm(lugar, sede) }))
+    .sort((a, b) => a.km - b.km);
+  return { carrera, relacionadas, ...cerca };
 }
 
-export function filtrar(carreras: Carrera[], f: Filtros): Carrera[] {
+/**
+ * Cuántas veces la duración del plan se tarda en promedio en el país, según un documento de las universidades
+ * nacionales con datos de la Secretaría de Políticas Universitarias (2022).
+ */
+export const DEMORA_NACIONAL = {
+  grado: 1.4,
+  pregrado: 1.8,
+  fuente: 'https://uner.edu.ar/public/uploads/349096240258.pdf',
+};
+
+/** Una estimación con el promedio nacional, redondeada a medio año. null si no hay con qué estimar. */
+export function duracionEstimada({ tipo, anios, ciclo }: Pick<Carrera, 'tipo' | 'anios' | 'ciclo'>): number | null {
+  const nivel = nivelDe(tipo).id;
+  if (nivel === 'posgrado' || ciclo) return null;
+  return Math.round(anios * DEMORA_NACIONAL[nivel] * 2) / 2;
+}
+
+/** De cada 100 evaluados, cuántos aprobaron. */
+export function porcentajeDeAprobados({ evaluados, aprobados }: Entrevistas): number {
+  return (aprobados / evaluados) * 100;
+}
+
+/** El mismo criterio que usa el índice: porcentaje de aprobados y, si empatan, cantidad de evaluados. */
+export function compararEntrevistas(a?: Entrevistas, b?: Entrevistas): number {
+  if (!a || !b) return comparar(a ? 0 : 1, b ? 0 : 1);
+  return comparar(porcentajeDeAprobados(b), porcentajeDeAprobados(a)) || comparar(b.evaluados, a.evaluados);
+}
+
+export function filtrar(carreras: Carrera[], f: Filtros, universidades: Record<string, Universidad> = {}): Carrera[] {
+  const palabras = sinAcentos(f.texto).split(/\s+/);
   return carreras.filter(
     (c) =>
+      (!f.texto || contiene(c, palabras)) &&
       (f.titulo === 'todos' || c.tipo === f.titulo || nivelDe(c.tipo).id === f.titulo) &&
       (f.gestion === 'todas' || c.gestion === f.gestion) &&
       (f.modalidad === 'todas' || c.modalidad === f.modalidad || c.modalidad === 'ambas') &&
       (!f.anios || c.anios <= f.anios) &&
-      (!f.soloGratis || c.costo.tipo === 'gratuita'),
+      (!f.soloGratis || c.costo.tipo === 'gratuita') &&
+      (!f.conEntrevistas || !!universidades[c.sigla]?.entrevistas),
   );
+}
+
+/** Tienen que estar todas las palabras, en cualquier orden: "datos rosario" encuentra la de Rosario. */
+function contiene(c: Carrera, palabras: string[]): boolean {
+  const lugares = [c.sede, ...(c.otrasSedes ?? [])].map((s) => `${s.ciudad} ${s.provincia}`);
+  const donde = sinAcentos([c.titulo, c.universidad, c.sigla, ...lugares].join(' '));
+  return palabras.every((p) => donde.includes(p));
 }
 
 /** Sin precio publicado no es barato ni caro: va al final, nunca como si costara cero. */
@@ -148,13 +201,19 @@ function precio({ costo }: Carrera): number {
 
 const comparar = (a: number, b: number) => (a === b ? 0 : a < b ? -1 : 1);
 
-export function ordenar(carreras: CarreraMedida[], orden: Orden): CarreraMedida[] {
+export function ordenar(
+  carreras: CarreraMedida[],
+  orden: Orden,
+  universidades: Record<string, Universidad> = {},
+): CarreraMedida[] {
   const porRelacion = (a: CarreraMedida, b: CarreraMedida) => comparar(b.relacionadas.length, a.relacionadas.length);
   const criterio: Record<Orden, (a: CarreraMedida, b: CarreraMedida) => number> = {
     relacion: porRelacion,
     precio: (a, b) => comparar(precio(a.carrera), precio(b.carrera)),
     cercania: (a, b) => comparar(a.km ?? Infinity, b.km ?? Infinity),
     duracion: (a, b) => comparar(a.carrera.anios, b.carrera.anios),
+    entrevistas: (a, b) =>
+      compararEntrevistas(universidades[a.carrera.sigla]?.entrevistas, universidades[b.carrera.sigla]?.entrevistas),
   };
   // A igual resultado, primero la que más tiene que ver.
   return [...carreras].sort((a, b) => criterio[orden](a, b) || porRelacion(a, b));

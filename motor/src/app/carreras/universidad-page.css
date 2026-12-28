@@ -35,6 +35,10 @@ header .contenedor {
   max-height: 150px;
   object-fit: contain;
 }
+.logo b {
+  color: var(--uni);
+  font-size: 2.6rem;
+}
 .logo.claro img {
   object-position: left;
 }

@@ -1,5 +1,5 @@
-import { distanciaKm, filtrar, Filtros, masAfines, materiasRelacionadas, medirCarrera, ordenar, planPorAnio, rutaDeCarrera, rutaDeUniversidad, SIN_FILTROS } from './carreras';
-import { Carrera } from './modelos';
+import { compararEntrevistas, distanciaKm, duracionEstimada, filtrar, Filtros, masAfines, materiasRelacionadas, medirCarrera, ordenar, planPorAnio, rutaDeCarrera, rutaDeUniversidad, SIN_FILTROS } from './carreras';
+import { Carrera, Entrevistas, Universidad } from './modelos';
 
 const CABA = { nombre: 'CABA', lat: -34.6, lon: -58.42 };
 
@@ -120,5 +120,48 @@ describe('filtrar', () => {
   });
   it('"solo gratuitas" deja afuera las que no publican el costo', () => {
     expect(filtrar([carrera('a', { costo: { tipo: 'consultar', nota: 'x' } })], { ...SIN_FILTROS, soloGratis: true })).toEqual([]);
+  });
+});
+
+describe('duracionEstimada', () => {
+  it('usa el promedio nacional de cada nivel y redondea a medio año', () => {
+    expect(duracionEstimada({ tipo: 'ingenieria', anios: 5 })).toBe(7);
+    expect(duracionEstimada({ tipo: 'tecnicatura', anios: 2.5 })).toBe(4.5);
+  });
+  it('no estima posgrados ni ciclos: el promedio no los cuenta', () => {
+    expect(duracionEstimada({ tipo: 'maestria', anios: 2 })).toBeNull();
+    expect(duracionEstimada({ tipo: 'licenciatura', anios: 2, ciclo: true })).toBeNull();
+  });
+});
+
+describe('las otras sedes', () => {
+  it('la distancia se mide hasta la sede más cercana', () => {
+    const c = carrera('varias', {
+      sede: { ciudad: 'Córdoba', provincia: 'Córdoba', lat: -31.42, lon: -64.18 },
+      otrasSedes: [{ ciudad: 'La Plata', provincia: 'Buenos Aires', lat: -34.92, lon: -57.95 }],
+    });
+    const medida = medirCarrera(c, [], CABA);
+    expect(medida.sede.ciudad).toBe('La Plata');
+    expect(medida.km).toBeLessThan(70);
+  });
+});
+
+describe('entrevistas y búsqueda', () => {
+  const datos = (evaluados: number, aprobados: number): Entrevistas => ({ evaluados, aprobados, desde: 0, hasta: 100, contratados: 0 });
+  const uni = (entrevistas?: Entrevistas): Universidad => ({ nombre: 'U', web: 'x', color: '#000000', entrevistas });
+  const universidades = { A: uni(datos(100, 50)), B: uni(datos(10, 5)), C: uni() };
+  const lista = [carrera('c', { sigla: 'C' }), carrera('b', { sigla: 'B' }), carrera('a', { sigla: 'A' })];
+
+  it('a igual porcentaje va primero la que tiene más evaluados, y la que no tiene datos va última', () => {
+    expect(ids(ordenar(lista.map((c) => medirCarrera(c, [])), 'entrevistas', universidades))).toEqual(['a', 'b', 'c']);
+    expect(compararEntrevistas(undefined, undefined)).toBe(0);
+  });
+  it('el filtro deja solo las universidades con datos', () => {
+    expect(filtrar(lista, { ...SIN_FILTROS, conEntrevistas: true }, universidades).map((c) => c.id)).toEqual(['b', 'a']);
+  });
+  it('busca sin acentos, en cualquier orden y en todas las sedes', () => {
+    const c = carrera('x', { titulo: 'Ingeniería en Computación', otrasSedes: [{ ciudad: 'Río Cuarto', provincia: 'Córdoba', lat: -33.1, lon: -64.3 }] });
+    expect(filtrar([c], { ...SIN_FILTROS, texto: 'rio computacion' })).toHaveLength(1);
+    expect(filtrar([c], { ...SIN_FILTROS, texto: 'computacion salta' })).toHaveLength(0);
   });
 });

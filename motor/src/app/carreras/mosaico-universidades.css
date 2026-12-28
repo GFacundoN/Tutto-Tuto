@@ -10,6 +10,9 @@ ul {
   padding: 0;
   list-style: none;
 }
+button {
+  margin-top: 16px;
+}
 a {
   display: flex;
   flex-direction: column;
@@ -35,6 +38,12 @@ img {
   max-width: 100%;
   max-height: 42px;
 }
+/* Sin logo oficial: la sigla en el color de la universidad. */
+b {
+  color: var(--uni);
+  font-size: 1.5rem;
+  line-height: 42px;
+}
 strong {
   display: block;
 }
@@ -47,7 +56,7 @@ strong {
     text-underline-offset: 3px;
   }
 }
-/* En el teléfono son dos filas que se deslizan: 27 logos apilados taparían el buscador. */
+/* En el teléfono son dos filas que se deslizan: 24 logos apilados taparían el buscador. */
 @media (max-width: 600px) {
   ul {
     grid-template-columns: none;
