@@ -161,7 +161,8 @@ h2 {
   text-underline-offset: 3px;
 }
 .creditos ul {
-  columns: 280px;
+  columns: 320px;
+  column-gap: 32px;
   margin: 0;
   padding-left: 18px;
 }
