@@ -1,7 +1,8 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling, withNavigationErrorHandler, withRouterConfig } from '@angular/router';
 import { routes } from './app.routes';
+import { contenidoAlDia } from './core/contenido/contenido-al-dia';
 import { Cuenta } from './core/cuenta/cuenta';
 
 // ApplicationConfig: la configuración global de la app (lo que antes iba en AppModule).
@@ -12,7 +13,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     // Habilita HttpClient e httpResource. En Angular 22 usa fetch() por defecto.
     // Además devuelve sola la cookie XSRF-TOKEN del servidor en cada pedido que cambia datos.
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([contenidoAlDia])),
     // Se espera antes de mostrar la primera pantalla: si hay sesión, trae el progreso de la cuenta.
     provideAppInitializer(() => inject(Cuenta).iniciar()),
     provideRouter(
