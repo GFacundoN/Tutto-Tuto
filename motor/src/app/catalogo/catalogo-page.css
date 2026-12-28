@@ -55,11 +55,10 @@ h2 {
   margin-bottom: 16px;
 }
 
-/* Roadmaps: Tuto parado en la esquina y todos los caminos a la vista. */
+/* Roadmaps: una tarjeta con foto por cada trabajo. */
 .caminos {
-  position: relative;
   display: grid;
-  gap: 28px 56px;
+  gap: 28px 40px;
   margin-bottom: 80px;
 }
 .caminos h2 {
@@ -67,7 +66,7 @@ h2 {
   font-size: clamp(1.6rem, 3.4vw, 2.1rem);
 }
 .caminos p {
-  max-width: 48ch;
+  max-width: 56ch;
   margin: 0 0 20px;
   color: var(--tinta-suave);
 }
@@ -76,50 +75,110 @@ h2 {
   width: 100%;
   max-width: 340px;
 }
-.caminos ul {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  gap: 10px;
+.caminos app-tuto {
+  display: none;
+}
+.caminos > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(46%, 210px), 1fr));
+  gap: 14px;
+  grid-column: 1 / -1;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.caminos li a {
+.caminos > ul a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-bottom: 16px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  color: var(--tinta);
+  text-decoration: none;
+  overflow: hidden;
+  transition: border-color var(--dur);
+}
+.caminos > ul a:hover,
+.caminos > ul a[aria-current] {
+  border-color: var(--luz);
+}
+.caminos > ul a[aria-current] {
+  box-shadow: 0 0 0 2px var(--luz);
+}
+.foto {
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: color-mix(in srgb, var(--luz) 30%, var(--superficie-2));
+  overflow: hidden;
+}
+.foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--ease-salida);
+}
+.caminos > ul a:hover img {
+  transform: scale(1.06);
+}
+/* El color de cada camino, montado sobre el borde de la foto. */
+.caminos app-icono-roadmap {
+  width: 48px;
+  margin: -24px 0 8px 14px;
+  padding: 10px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--luz) 24%, var(--superficie));
+  box-shadow: 0 0 0 3px var(--superficie);
+  z-index: 1;
+}
+.caminos > ul strong {
+  padding: 0 14px;
+  font-size: 1.1rem;
+  line-height: 1.25;
+}
+.gancho {
+  padding: 4px 14px 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--tinta-suave);
+}
+.creditos {
+  grid-column: 1 / -1;
+  margin-top: -16px;
+  font-size: 0.92rem;
+  color: var(--tinta-suave);
+}
+.creditos summary {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 52px;
-  padding: 8px 18px 8px 14px;
-  border: 1px solid var(--borde-control);
-  border-radius: 999px;
-  font-weight: 600;
-  text-decoration: none;
-  transition:
-    transform 220ms var(--ease-salida),
-    background 220ms;
+  min-height: 44px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--acento);
+  text-underline-offset: 3px;
 }
-.caminos li a:hover,
-.caminos li a[aria-current] {
-  background: color-mix(in srgb, var(--luz) 20%, var(--superficie));
-}
-.caminos li a:hover {
-  transform: translateY(-2px);
-}
-.caminos app-icono-roadmap {
-  width: 26px;
-}
-.caminos app-tuto {
-  display: none;
+.creditos ul {
+  columns: 280px;
+  margin: 0;
+  padding-left: 18px;
 }
 @media (min-width: 960px) {
   .caminos {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) auto;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
   }
   .caminos app-tuto {
     display: block;
     width: 130px;
+    margin-right: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caminos > ul a:hover img {
+    transform: none;
   }
 }
 

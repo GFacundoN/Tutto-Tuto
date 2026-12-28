@@ -74,17 +74,32 @@
           <a class="boton boton-principal" routerLink="/roadmaps">Encontrar mi camino</a>
         }
       </div>
+      <app-tuto [animo]="roadmaps.elegido() ? 'tranquilo' : 'piensa'" />
       <ul>
         @for (r of roadmaps.lista(); track r.id) {
           <li [style.--luz]="r.color">
             <a [routerLink]="['/roadmaps', r.id]" [attr.aria-current]="r === roadmaps.elegido() ? 'true' : null">
+              <!-- La foto acompaña: el nombre y la frase de abajo ya dicen de qué se trata. -->
+              <span class="foto"><img [src]="'contenido/' + r.foto.archivo" alt="" width="640" height="480" loading="lazy" /></span>
               <app-icono-roadmap [id]="r.id" />
-              {{ r.titulo }}
+              <strong>{{ r.titulo }}</strong>
+              <span class="gancho">{{ r.gancho }}</span>
             </a>
           </li>
         }
       </ul>
-      <app-tuto [animo]="roadmaps.elegido() ? 'tranquilo' : 'piensa'" />
+      <details class="creditos">
+        <summary>De quién son las fotos</summary>
+        <ul>
+          @for (r of roadmaps.lista(); track r.id) {
+            <li>
+              {{ r.titulo }}:
+              <a [href]="r.foto.fuente" target="_blank" rel="noopener noreferrer">{{ r.foto.autor }}<span class="solo-lectores"> (abre en otra pestaña)</span></a>,
+              {{ r.foto.licencia }}
+            </li>
+          }
+        </ul>
+      </details>
     </section>
   }
 

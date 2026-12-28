@@ -18,6 +18,8 @@ Si sumás un curso a un programa, se cambia en `contenido/programas.json`: `curs
 
 Los roadmaps están en `contenido/roadmaps.json`. Un paso que todavía no es un curso lleva `titulo` y `mientras` (un recurso oficial para ir avanzando). Si publicás un curso con el mismo `id`, el paso lo toma solo.
 
+Cada roadmap lleva una `foto` real, no generada con IA, de 640 × 480 y con una licencia que permita usarla (CC0 o dominio público). Guardala en `contenido/roadmaps/` y completá `autor`, `licencia` y `fuente`: se muestran en el inicio.
+
 En `contenido/carreras.json` cada dato sale de la página o del plan oficial de la universidad:
 
 - `materias` lleva todas las del plan. Después del nombre van las áreas que toca; con eso se cuenta cuántas tienen que ver con cada roadmap.

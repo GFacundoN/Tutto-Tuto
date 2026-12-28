@@ -67,6 +67,8 @@ export interface Roadmap {
   descripcion: string;
   /** Color de la luz de su página. */
   color: string;
+  /** Una foto real, de uso libre, con quién la sacó y de dónde salió. */
+  foto: { archivo: string; autor: string; licencia: string; fuente: string };
   /** Programa que se hace primero. Al terminarlo se ofrece elegir entre los roadmaps que lo comparten. */
   programa?: string;
   puestos: string[];

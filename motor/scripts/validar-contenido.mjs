@@ -282,6 +282,9 @@ const idsRoadmap = new Set(roadmaps.map((r) => r.id));
 if (idsRoadmap.size !== roadmaps.length) error('roadmaps.json', 'hay ids repetidos');
 for (const r of roadmaps) {
   const donde = `roadmap ${r.id}`;
+  const { archivo, autor, licencia, fuente } = r.foto ?? {};
+  if (!archivo || !existsSync(join(raiz, archivo))) error(donde, 'falta la foto en contenido/roadmaps/');
+  if (!autor || !licencia || !fuente?.startsWith('https://')) error(donde, 'la foto necesita autor, licencia y fuente');
   for (const campo of ['titulo', 'gancho', 'descripcion', 'color']) if (!r[campo]) error(donde, `falta ${campo}`);
   for (const campo of ['puestos', 'vaConVos', 'construis', 'dia', 'temas', 'etapas']) if (!r[campo]?.length) error(donde, `falta ${campo}`);
   if (r.programa && !idsPrograma.has(r.programa)) error(donde, `no existe el programa "${r.programa}"`);
