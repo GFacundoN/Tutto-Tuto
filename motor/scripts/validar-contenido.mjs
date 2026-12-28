@@ -305,20 +305,34 @@ for (const p of preguntas) {
 }
 
 // Carreras: sin fuente oficial no se publica, y un costo sin dato se marca como tal.
-const { carreras = [], lugares = [], universidades = {}, revisado } = leerJson(join(raiz, 'carreras.json')) ?? {};
+const { carreras = [], lugares = [], universidades = {}, fotos = {}, revisado } = leerJson(join(raiz, 'carreras.json')) ?? {};
 if (!/^\d{4}-\d{2}-\d{2}$/.test(revisado ?? '')) error('carreras.json', 'falta la fecha de revisión');
 const enArgentina = ({ lat, lon }) => lat < -21 && lat > -56 && lon < -53 && lon > -74;
 for (const l of lugares) if (!enArgentina(l)) error('carreras.json', `el lugar "${l.nombre}" no cae en Argentina`);
-if (new Set(carreras.map((c) => c.id)).size !== carreras.length) error('carreras.json', 'hay ids repetidos');
+for (const [id, f] of Object.entries(fotos)) {
+  if (!existsSync(join(raiz, f.archivo)) || !f.autor || !f.licencia || !f.fuente?.startsWith('https://')) error('carreras.json', `la foto "${id}" necesita archivo, autor, licencia y fuente`);
+}
+// Las carreras que no son de tecnología van aparte, en carreras/<universidad>.json.
+const otras = Object.entries(universidades).flatMap(([sigla, u]) => {
+  if (!u.otras) return [];
+  const archivo = `carreras/${sigla.toLowerCase().replace(/ /g, '-')}.json`;
+  const suyas = leerJson(join(raiz, archivo))?.carreras ?? [];
+  if (suyas.length !== u.otras || suyas.some((c) => c.sigla !== sigla)) error(archivo, `tiene que traer las ${u.otras} carreras que dice "otras", todas de ${sigla}`);
+  return suyas;
+});
+const todas = [...carreras, ...otras];
+// El id sin la universidad es la dirección del detalle.
+if (new Set(todas.map((c) => c.id)).size !== todas.length) error('carreras.json', 'hay ids repetidos');
+if (new Set(todas.map((c) => c.sigla + c.id.slice(c.id.indexOf('-')))).size !== todas.length) error('carreras.json', 'dos carreras tienen la misma dirección');
 for (const [sigla, u] of Object.entries(universidades)) {
   if (!u.nombre || !u.web?.startsWith('https://')) error('carreras.json', `a ${sigla} le falta el nombre o la página oficial`);
   if (!/^[a-z0-9 ]+$/i.test(sigla)) error('carreras.json', `la sigla "${sigla}" arma la dirección de su página: solo letras, números y espacios`);
   if (!carreras.some((c) => c.sigla === sigla)) error('carreras.json', `${sigla} no tiene ninguna carrera`);
 }
-for (const c of carreras) {
+for (const c of todas) {
   const donde = `carrera ${c.id}`;
   const posgrado = ['especializacion', 'maestria', 'doctorado', 'postitulo'].includes(c.tipo);
-  if (!posgrado && !['tecnicatura', 'analista', 'licenciatura', 'ingenieria'].includes(c.tipo)) error(donde, `tipo de título desconocido "${c.tipo}"`);
+  if (!posgrado && !['tecnicatura', 'analista', 'corta', 'licenciatura', 'ingenieria', 'profesional'].includes(c.tipo)) error(donde, `tipo de título desconocido "${c.tipo}"`);
   const { logo, color } = universidades[c.sigla] ?? {};
   if (!logo || !existsSync(join(raiz, logo)) || !/^#[0-9a-f]{6}$/.test(color ?? '')) error(donde, `falta el logo o el color de ${c.sigla} en "universidades"`);
   if (/^https:\/\/[^/]+\/?$/.test(c.web ?? '')) error(donde, 'el enlace tiene que ir a la carrera, no a la portada de la universidad');
@@ -331,7 +345,13 @@ for (const c of carreras) {
   if (tipo === 'consultar' ? !nota : !['gratuita', 'mensual'].includes(tipo) || !fuente?.startsWith('https://')) error(donde, 'el costo necesita fuente o, si no hay dato, una nota');
   if (tipo === 'mensual' && !(monto > 0 && vigencia)) error(donde, 'la cuota necesita monto y de cuándo es');
   const nombres = (c.materias ?? []).map(([nombre]) => nombre);
-  if (nombres.length < (posgrado ? 5 : 10)) error(donde, 'faltan materias');
+  // Sin materias solo si la universidad no publica el plan, y lo decimos.
+  if (nombres.length ? nombres.length < (posgrado ? 3 : 5) : !c.nota) error(donde, 'faltan materias, o la nota que explica por qué no están');
+  if (!/^[a-z0-9]+-[a-z0-9-]+$/.test(c.id)) error(donde, 'el id arma la dirección: universidad-carrera, sin acentos ni espacios');
+  if (c.foto && !fotos[c.foto]) error(donde, `la foto "${c.foto}" no está en "fotos"`);
+  const etapas = c.plan?.etapas;
+  if (etapas && etapas.reduce((n, e) => n + e[2], 0) !== nombres.length) error(donde, 'las etapas del plan no suman la cantidad de materias');
+  if (etapas?.some(([anio, cuatri], i) => anio < 1 || anio > 7 || cuatri < 0 || cuatri > 3 || (i && anio < etapas[i - 1][0]))) error(donde, 'las etapas del plan están desordenadas');
   if (new Set(nombres).size !== nombres.length) error(donde, 'hay materias repetidas');
   for (const t of (c.materias ?? []).flatMap(([, ...temas]) => temas)) if (!TEMAS.includes(t)) error(donde, `tema desconocido "${t}"`);
 }

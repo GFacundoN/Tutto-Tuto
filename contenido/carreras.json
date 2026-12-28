@@ -67,7 +67,8 @@
       "nombre": "Universidad Argentina de la Empresa",
       "web": "https://www.uade.edu.ar/",
       "logo": "universidades/uade.svg",
-      "color": "#0b4a63"
+      "color": "#0b4a63",
+      "otras": 79
     },
     "UP": {
       "nombre": "Universidad de Palermo",
@@ -80,7 +81,8 @@
       "web": "https://uai.edu.ar/",
       "logo": "universidades/uai.webp",
       "color": "#1c2340",
-      "logoClaro": true
+      "logoClaro": true,
+      "otras": 86
     },
     "UNSAM": {
       "nombre": "Universidad Nacional de San Martín",
@@ -205,11 +207,338 @@
     { "nombre": "Tierra del Fuego (Ushuaia)", "lat": -54.8, "lon": -68.3 },
     { "nombre": "Tucumán", "lat": -26.82, "lon": -65.22 }
   ],
+  "fotos": {
+    "frontend": {
+      "archivo": "roadmaps/frontend.webp",
+      "autor": "Matt Moloney",
+      "licencia": "CC0",
+      "fuente": "https://stocksnap.io/photo/laptop-typing-JXHUVN906T"
+    },
+    "backend": {
+      "archivo": "roadmaps/backend.webp",
+      "autor": "Christina Morillo",
+      "licencia": "CC0",
+      "fuente": "https://stocksnap.io/photo/woman-developer-64EKVZ4V2B"
+    },
+    "full-stack": {
+      "archivo": "roadmaps/full-stack.webp",
+      "autor": "LinkedIn Sales Navigator",
+      "licencia": "CC0",
+      "fuente": "https://stocksnap.io/photo/laptop-typing-YBKJ1G35EX"
+    },
+    "mobile": {
+      "archivo": "roadmaps/mobile.webp",
+      "autor": "Autor sin identificar, vía rawpixel",
+      "licencia": "CC0",
+      "fuente": "https://www.rawpixel.com/image/6113725/photo-image-iphone-phone-public-domain"
+    },
+    "qa": {
+      "archivo": "roadmaps/qa.webp",
+      "autor": "Autor sin identificar, vía rawpixel",
+      "licencia": "CC0",
+      "fuente": "https://www.rawpixel.com/image/6113567/photo-image-phone-public-domain-logo"
+    },
+    "datos": {
+      "archivo": "roadmaps/datos.webp",
+      "autor": "Carlos Muza",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Statistics_on_a_laptop_(Unsplash).jpg"
+    },
+    "ia": {
+      "archivo": "roadmaps/ia.webp",
+      "autor": "Departamento de Energía de EE. UU.",
+      "licencia": "CC0",
+      "fuente": "https://www.rawpixel.com/image/10993924/photo-image-face-person-public-domain"
+    },
+    "devops": {
+      "archivo": "roadmaps/devops.webp",
+      "autor": "Autor sin identificar, vía rawpixel",
+      "licencia": "CC0",
+      "fuente": "https://www.rawpixel.com/image/5906639/photo-image-light-desktop-wallpapers-public-domain"
+    },
+    "ciberseguridad": {
+      "archivo": "roadmaps/ciberseguridad.webp",
+      "autor": "Jason Blackeye",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Greece_padlocked_fence_(Unsplash).jpg"
+    },
+    "videojuegos": {
+      "archivo": "roadmaps/videojuegos.webp",
+      "autor": "Humphrey Muleba",
+      "licencia": "CC0",
+      "fuente": "https://stocksnap.io/photo/video-game-UXVE8KR1TN"
+    },
+    "codigo-1": {
+      "archivo": "fotos/codigo-1.webp",
+      "autor": "Markus Spiske",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Code_on_computer_monitor_(Unsplash).jpg"
+    },
+    "codigo-2": {
+      "archivo": "fotos/codigo-2.webp",
+      "autor": "Sai Kiran Anagani",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:CSS_code_on_a_screen_(Unsplash).jpg"
+    },
+    "codigo-3": {
+      "archivo": "fotos/codigo-3.webp",
+      "autor": "Tirza van Dijk",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Laptop_coding_programs_(Unsplash).jpg"
+    },
+    "codigo-4": {
+      "archivo": "fotos/codigo-4.webp",
+      "autor": "Artem Sapegin",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Lines_of_code_(Unsplash).jpg"
+    },
+    "codigo-5": {
+      "archivo": "fotos/codigo-5.webp",
+      "autor": "Markus Spiske",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Colorful_code_(Unsplash).jpg"
+    },
+    "codigo-6": {
+      "archivo": "fotos/codigo-6.webp",
+      "autor": "Farzad Nazifi",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Coding_workstation_(Unsplash).jpg"
+    },
+    "codigo-7": {
+      "archivo": "fotos/codigo-7.webp",
+      "autor": "Marc Mueller",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Macro_laptop_coding_(Unsplash).jpg"
+    },
+    "codigo-8": {
+      "archivo": "fotos/codigo-8.webp",
+      "autor": "Thomas Lefebvre",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Typing_on_a_mac_(Unsplash).jpg"
+    },
+    "chip": {
+      "archivo": "fotos/chip.webp",
+      "autor": "Brian Kostiuk",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Brian_Kostiuk_2017_(Unsplash).jpg"
+    },
+    "cables": {
+      "archivo": "fotos/cables.webp",
+      "autor": "Randall Bruder",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Wires_and_cables_(Unsplash).jpg"
+    },
+    "consola": {
+      "archivo": "fotos/consola.webp",
+      "autor": "Paweł Durczok",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:GameCube_(Unsplash).jpg"
+    },
+    "tableta": {
+      "archivo": "fotos/tableta.webp",
+      "autor": "rawpixel.com",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Finance_analytics_over_coffee_(Unsplash).jpg"
+    },
+    "reunion-1": {
+      "archivo": "fotos/reunion-1.webp",
+      "autor": "Alejandro Escamilla",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Two_people_meeting_with_iphone_and_ipad_(Unsplash).jpg"
+    },
+    "reunion-2": {
+      "archivo": "fotos/reunion-2.webp",
+      "autor": "rawpixel.com",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Rawpixel.com_2017-06-02_(Unsplash).jpg"
+    },
+    "reunion-3": {
+      "archivo": "fotos/reunion-3.webp",
+      "autor": "Benjamin Child",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Benjamin_Child_2015_(Unsplash).jpg"
+    },
+    "oficina": {
+      "archivo": "fotos/oficina.webp",
+      "autor": "Breather",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Quiet_meeting_room_(Unsplash).jpg"
+    },
+    "arquitectura-1": {
+      "archivo": "fotos/arquitectura-1.webp",
+      "autor": "Etienne Boulanger",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Curved_architecture_of_a_reflective_building_with_multiple_glass_windows_in_Paris.jpg"
+    },
+    "arquitectura-2": {
+      "archivo": "fotos/arquitectura-2.webp",
+      "autor": "Matt Briney",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Steel_architecture_(Unsplash).jpg"
+    },
+    "libros-1": {
+      "archivo": "fotos/libros-1.webp",
+      "autor": "Gabriel Ghnassia",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Chantilly_library_study_(Unsplash).jpg"
+    },
+    "libros-2": {
+      "archivo": "fotos/libros-2.webp",
+      "autor": "Clem Onojeghuo",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Old_books_on_bookshelf._(Unsplash).jpg"
+    },
+    "libros-3": {
+      "archivo": "fotos/libros-3.webp",
+      "autor": "Redd Angelo",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Redd_Angelo_2015-03-27_(Unsplash).jpg"
+    },
+    "cancha-1": {
+      "archivo": "fotos/cancha-1.webp",
+      "autor": "Mario Klassen",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Well_lit_soccer_stadium_(Unsplash).jpg"
+    },
+    "cancha-2": {
+      "archivo": "fotos/cancha-2.webp",
+      "autor": "Peter Glaser",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Adidas_soccer_ball_on_a_grass_pitch_(Unsplash).jpg"
+    },
+    "laboratorio": {
+      "archivo": "fotos/laboratorio.webp",
+      "autor": "chuttersnap",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Plants_in_beakers_(Unsplash).jpg"
+    },
+    "mesa": {
+      "archivo": "fotos/mesa.webp",
+      "autor": "Brooke Lark",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Game_Day_Eats_(Unsplash).jpg"
+    },
+    "camara-1": {
+      "archivo": "fotos/camara-1.webp",
+      "autor": "Hanson Lu",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Canon_Camera_(Unsplash).jpg"
+    },
+    "camara-2": {
+      "archivo": "fotos/camara-2.webp",
+      "autor": "Jakob Owens",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Jakob_Owens_2016-05-10_(Unsplash_EXf5DjXytZE).jpg"
+    },
+    "microfono-1": {
+      "archivo": "fotos/microfono-1.webp",
+      "autor": "Claus Grünstäudl",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Elegant_steel_microphone_(Unsplash).jpg"
+    },
+    "microfono-2": {
+      "archivo": "fotos/microfono-2.webp",
+      "autor": "Kane Reinholdtsen",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Microphone_on_a_karaoke_night_(Unsplash).jpg"
+    },
+    "hotel": {
+      "archivo": "fotos/hotel.webp",
+      "autor": "Jonathan Pielmayer",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Salzburg_hotel_(Unsplash).jpg"
+    },
+    "telas": {
+      "archivo": "fotos/telas.webp",
+      "autor": "Charisse Kenion",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Wedding_dress_fashion_(Unsplash).jpg"
+    },
+    "charla": {
+      "archivo": "fotos/charla.webp",
+      "autor": "Anna Vander Stel",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Men_talking_in_the_cold_(Unsplash).jpg"
+    },
+    "dibujo-1": {
+      "archivo": "fotos/dibujo-1.webp",
+      "autor": "Štefan Štefančík",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:%C5%A0tefan_%C5%A0tefan%C4%8D%C3%ADk_2017_(Unsplash).jpg"
+    },
+    "dibujo-2": {
+      "archivo": "fotos/dibujo-2.webp",
+      "autor": "JJ Ying",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Male_artist_drawing_(Unsplash).jpg"
+    },
+    "taller": {
+      "archivo": "fotos/taller.webp",
+      "autor": "Clark Young",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Clark_Young_2016_(Unsplash).jpg"
+    },
+    "obra-1": {
+      "archivo": "fotos/obra-1.webp",
+      "autor": "贝莉儿 NG",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:%E8%B4%9D%E8%8E%89%E5%84%BF_NG_2015-04-19_(Unsplash_8Gg2Ne_uTcM).jpg"
+    },
+    "obra-2": {
+      "archivo": "fotos/obra-2.webp",
+      "autor": "Clem Onojeghuo",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:At_a_Building_site_(Unsplash).jpg"
+    },
+    "campo": {
+      "archivo": "fotos/campo.webp",
+      "autor": "Luca Zanon",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Savannah_road_at_sunset_(Unsplash).jpg"
+    },
+    "frutas": {
+      "archivo": "fotos/frutas.webp",
+      "autor": "Tim Gouw",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Healthy_Fruit_(Unsplash).jpg"
+    },
+    "verduras": {
+      "archivo": "fotos/verduras.webp",
+      "autor": "leonie wise",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Healthy_Grocery_Shopping_(Unsplash).jpg"
+    },
+    "apuntes-1": {
+      "archivo": "fotos/apuntes-1.webp",
+      "autor": "JESHOOTS.COM",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:White_work_table_with_notes,_smartphone_and_laptop_(Unsplash).jpg"
+    },
+    "apuntes-2": {
+      "archivo": "fotos/apuntes-2.webp",
+      "autor": "Aleks Dorohovich",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Books,_pencils,_laptop,_and_iphone_on_a_desk_(Unsplash).jpg"
+    },
+    "escritorio": {
+      "archivo": "fotos/escritorio.webp",
+      "autor": "Ryan Riggins",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Laptop_and_a_mug_(Unsplash).jpg"
+    },
+    "apuntes-3": {
+      "archivo": "fotos/apuntes-3.webp",
+      "autor": "Tamarcus Brown",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Precise_drawing_(Unsplash).jpg"
+    }
+  },
   "carreras": [
     {
       "id": "unahur-informatica",
       "titulo": "Licenciatura en Informática",
       "tipo": "licenciatura",
+      "foto": "codigo-2",
       "universidad": "Universidad Nacional de Hurlingham",
       "sigla": "UNAHUR",
       "gestion": "publica",
@@ -287,6 +616,7 @@
       "id": "unahur-videojuegos",
       "titulo": "Licenciatura en Desarrollo de Videojuegos y Simulaciones",
       "tipo": "licenciatura",
+      "foto": "consola",
       "universidad": "Universidad Nacional de Hurlingham",
       "sigla": "UNAHUR",
       "gestion": "publica",
@@ -350,6 +680,7 @@
       "id": "unahur-ia",
       "titulo": "Tecnicatura Universitaria en Inteligencia Artificial",
       "tipo": "tecnicatura",
+      "foto": "chip",
       "universidad": "Universidad Nacional de Hurlingham",
       "sigla": "UNAHUR",
       "gestion": "publica",
@@ -398,6 +729,7 @@
       "id": "unahur-ciberseguridad",
       "titulo": "Licenciatura en Ciberseguridad",
       "tipo": "licenciatura",
+      "foto": "codigo-5",
       "universidad": "Universidad Nacional de Hurlingham",
       "sigla": "UNAHUR",
       "gestion": "publica",
@@ -461,6 +793,7 @@
       "id": "utn-programacion",
       "titulo": "Tecnicatura Universitaria en Programación",
       "tipo": "tecnicatura",
+      "foto": "codigo-2",
       "universidad": "Universidad Tecnológica Nacional, Regional Bahía Blanca",
       "sigla": "UTN",
       "gestion": "publica",
@@ -510,6 +843,7 @@
       "id": "uner-web",
       "titulo": "Tecnicatura Universitaria en Desarrollo Web",
       "tipo": "tecnicatura",
+      "foto": "frontend",
       "universidad": "Universidad Nacional de Entre Ríos",
       "sigla": "UNER",
       "gestion": "publica",
@@ -552,6 +886,7 @@
       "id": "unicen-tudai",
       "titulo": "Tecnicatura Universitaria en Desarrollo de Aplicaciones Informáticas",
       "tipo": "tecnicatura",
+      "foto": "frontend",
       "universidad": "Universidad Nacional del Centro de la Provincia de Buenos Aires",
       "sigla": "UNICEN",
       "gestion": "publica",
@@ -598,6 +933,7 @@
       "id": "unlp-analista",
       "titulo": "Analista Programador Universitario",
       "tipo": "analista",
+      "foto": "codigo-7",
       "universidad": "Universidad Nacional de La Plata",
       "sigla": "UNLP",
       "gestion": "publica",
@@ -649,6 +985,7 @@
       "id": "unlp-informatica",
       "titulo": "Licenciatura en Informática",
       "tipo": "licenciatura",
+      "foto": "codigo-8",
       "universidad": "Universidad Nacional de La Plata",
       "sigla": "UNLP",
       "gestion": "publica",
@@ -714,6 +1051,7 @@
       "id": "unc-computacion",
       "titulo": "Licenciatura en Ciencias de la Computación",
       "tipo": "licenciatura",
+      "foto": "codigo-8",
       "universidad": "Universidad Nacional de Córdoba",
       "sigla": "UNC",
       "gestion": "publica",
@@ -774,6 +1112,7 @@
       "id": "uba-ingenieria-informatica",
       "titulo": "Ingeniería en Informática",
       "tipo": "ingenieria",
+      "foto": "codigo-2",
       "universidad": "Universidad de Buenos Aires",
       "sigla": "UBA",
       "gestion": "publica",
@@ -834,6 +1173,7 @@
       "id": "unne-sistemas",
       "titulo": "Licenciatura en Sistemas de Información",
       "tipo": "licenciatura",
+      "foto": "tableta",
       "universidad": "Universidad Nacional del Nordeste",
       "sigla": "UNNE",
       "gestion": "publica",
@@ -897,6 +1237,7 @@
       "id": "unrn-sistemas",
       "titulo": "Licenciatura en Sistemas",
       "tipo": "licenciatura",
+      "foto": "backend",
       "universidad": "Universidad Nacional de Río Negro",
       "sigla": "UNRN",
       "gestion": "publica",
@@ -967,6 +1308,7 @@
       "id": "unq-programacion",
       "titulo": "Tecnicatura Universitaria en Programación Informática",
       "tipo": "tecnicatura",
+      "foto": "codigo-6",
       "universidad": "Universidad Nacional de Quilmes",
       "sigla": "UNQ",
       "gestion": "publica",
@@ -1014,60 +1356,10 @@
       ]
     },
     {
-      "id": "uade-software",
-      "titulo": "Tecnicatura Universitaria en Desarrollo de Software",
-      "tipo": "tecnicatura",
-      "universidad": "Universidad Argentina de la Empresa",
-      "sigla": "UADE",
-      "gestion": "privada",
-      "modalidad": "presencial",
-      "anios": 2.5,
-      "sede": {
-        "ciudad": "Buenos Aires",
-        "provincia": "CABA",
-        "lat": -34.6,
-        "lon": -58.42
-      },
-      "costo": {
-        "tipo": "mensual",
-        "monto": 456736,
-        "vigencia": "diciembre de 2026",
-        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/tecnicatura-universitaria-en-desarrollo-de-software/aranceles/",
-        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
-      },
-      "web": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/tecnicatura-universitaria-en-desarrollo-de-software/",
-      "plan": {
-        "anio": 2026,
-        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/tecnicatura-universitaria-en-desarrollo-de-software/plan-de-estudios/"
-      },
-      "nota": "También tiene una versión online.",
-      "materias": [
-        ["Introducción a la Algoritmia", "programacion"],
-        ["Sistemas de Información I", "software"],
-        ["Arquitectura de Computadores", "infra"],
-        ["Diseño y Desarrollo Web", "web", "diseno"],
-        ["Algoritmos y Estructuras de Datos I", "programacion"],
-        ["Sistemas de Información II", "software"],
-        ["Sistemas Operativos", "infra"],
-        ["Testing de Aplicaciones", "software"],
-        ["Algoritmos y Estructuras de Datos II", "programacion"],
-        ["Paradigma Orientado a Objetos", "programacion"],
-        ["Redes de Datos", "infra"],
-        ["Ingeniería de Datos I", "datos"],
-        ["Diseño y Análisis de Algoritmos", "programacion"],
-        ["Proceso de Desarrollo de Software", "software"],
-        ["Aplicaciones Interactivas", "web"],
-        ["Optativa 1"],
-        ["Desarrollo de Aplicaciones I", "programacion"],
-        ["Ingeniería de Datos II", "datos"],
-        ["Trabajo Integrador Final"],
-        ["Optativa 2"]
-      ]
-    },
-    {
       "id": "up-informatica",
       "titulo": "Licenciatura en Informática",
       "tipo": "licenciatura",
+      "foto": "backend",
       "universidad": "Universidad de Palermo",
       "sigla": "UP",
       "gestion": "privada",
@@ -1144,6 +1436,7 @@
       "id": "up-ciberseguridad",
       "titulo": "Licenciatura en Ciberseguridad",
       "tipo": "licenciatura",
+      "foto": "ciberseguridad",
       "universidad": "Universidad de Palermo",
       "sigla": "UP",
       "gestion": "privada",
@@ -1215,6 +1508,7 @@
       "id": "unlp-esp-ciberseguridad",
       "titulo": "Especialización en Ciberseguridad y Redes",
       "tipo": "especializacion",
+      "foto": "ciberseguridad",
       "universidad": "Universidad Nacional de La Plata",
       "sigla": "UNLP",
       "gestion": "publica",
@@ -1248,6 +1542,7 @@
       "id": "unlp-esp-software",
       "titulo": "Especialización en Ingeniería de Software",
       "tipo": "especializacion",
+      "foto": "full-stack",
       "universidad": "Universidad Nacional de La Plata",
       "sigla": "UNLP",
       "gestion": "publica",
@@ -1280,6 +1575,7 @@
       "id": "unlp-maestria-software",
       "titulo": "Maestría en Ingeniería de Software",
       "tipo": "maestria",
+      "foto": "codigo-3",
       "universidad": "Universidad Nacional de La Plata",
       "sigla": "UNLP",
       "gestion": "publica",
@@ -1314,6 +1610,7 @@
       "id": "unlp-esp-big-data",
       "titulo": "Especialización en Inteligencia de Datos orientada a Big Data",
       "tipo": "especializacion",
+      "foto": "oficina",
       "universidad": "Universidad Nacional de La Plata",
       "sigla": "UNLP",
       "gestion": "publica",
@@ -1352,6 +1649,7 @@
       "id": "uba-esp-seguridad",
       "titulo": "Especialización en Seguridad Informática",
       "tipo": "especializacion",
+      "foto": "codigo-5",
       "universidad": "Universidad de Buenos Aires",
       "sigla": "UBA",
       "gestion": "publica",
@@ -1388,6 +1686,7 @@
       "id": "uba-maestria-datos",
       "titulo": "Maestría en Explotación de Datos y Descubrimiento de Conocimiento",
       "tipo": "maestria",
+      "foto": "tableta",
       "universidad": "Universidad de Buenos Aires",
       "sigla": "UBA",
       "gestion": "publica",
@@ -1423,6 +1722,7 @@
       "id": "up-maestria-ciberseguridad",
       "titulo": "Maestría en Ciberseguridad",
       "tipo": "maestria",
+      "foto": "codigo-5",
       "universidad": "Universidad de Palermo",
       "sigla": "UP",
       "gestion": "privada",
@@ -1467,6 +1767,7 @@
       "id": "up-maestria-ia",
       "titulo": "Maestría en Inteligencia Artificial",
       "tipo": "maestria",
+      "foto": "chip",
       "universidad": "Universidad de Palermo",
       "sigla": "UP",
       "gestion": "privada",
@@ -1508,870 +1809,10 @@
       ]
     },
     {
-      "id": "uade-informatica",
-      "titulo": "Ingeniería en Informática",
-      "tipo": "ingenieria",
-      "universidad": "Universidad Argentina de la Empresa",
-      "sigla": "UADE",
-      "gestion": "privada",
-      "modalidad": "presencial",
-      "sede": {
-        "ciudad": "Buenos Aires",
-        "provincia": "CABA",
-        "lat": -34.6,
-        "lon": -58.42
-      },
-      "costo": {
-        "tipo": "mensual",
-        "monto": 573284,
-        "vigencia": "diciembre de 2026",
-        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/ingenieria-en-informatica/aranceles/",
-        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
-      },
-      "anios": 5,
-      "web": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/ingenieria-en-informatica/",
-      "plan": {
-        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/ingenieria-en-informatica/plan-de-estudios/"
-      },
-      "intermedio": {
-        "titulo": "Analista en Informática",
-        "anios": 3
-      },
-      "materias": [
-        ["Fundamentos de Informática"],
-        ["Sistemas de Información I", "software"],
-        ["Pensamiento Crítico y Comunicación"],
-        ["Teoría de Sistemas"],
-        ["Elementos de Álgebra y Geometría", "matematica"],
-        ["Programación I", "programacion"],
-        ["Sistemas de Representación"],
-        ["Fundamentos de Química"],
-        ["Arquitectura de Computadores", "infra"],
-        ["Matemática Discreta", "matematica"],
-        ["Álgebra", "matematica"],
-        ["Programación II", "programacion"],
-        ["Sistemas de Información II", "software"],
-        ["Sistemas Operativos", "infra"],
-        ["Física I"],
-        ["Cálculo I", "matematica"],
-        ["Programación III", "programacion"],
-        ["Paradigma Orientado a Objetos", "programacion"],
-        ["Fundamentos de Telecomunicaciones", "infra"],
-        ["Ingeniería de Datos I", "datos"],
-        ["Cálculo II", "matematica"],
-        ["Proceso de Desarrollo de Software", "software"],
-        ["Seminario de Integración Profesional"],
-        ["Teleinformática y Redes", "infra"],
-        ["Ingeniería de Datos II", "datos"],
-        ["Probabilidad y Estadística", "matematica"],
-        ["Aplicaciones Interactivas", "web"],
-        ["Ingeniería de Software", "software"],
-        ["Física II"],
-        ["Teoría de la Computación", "matematica"],
-        ["Estadística Avanzada", "matematica"],
-        ["Desarrollo de Aplicaciones I", "programacion"],
-        ["Dirección de Proyectos Informáticos", "software"],
-        ["Ciencia de Datos", "datos", "ia"],
-        ["Seguridad e Integridad de la Información", "seguridad"],
-        ["Modelado y Simulación", "matematica"],
-        ["Desarrollo de Aplicaciones II", "programacion"],
-        ["Evaluación de Proyectos Informáticos", "software"],
-        ["Inteligencia Artificial", "ia"],
-        ["Tecnología y Medio Ambiente"],
-        ["Práctica Profesional Supervisada"],
-        ["Arquitectura de Aplicaciones", "software"],
-        ["Tendencias Tecnológicas"],
-        ["Proyecto Final de Ingeniería en Informática"],
-        ["Calidad de Software", "software"],
-        ["Negocios Tecnológicos"],
-        ["Tecnología e Innovación"],
-        ["Derecho Informático"]
-      ]
-    },
-    {
-      "id": "uade-gestion-ti",
-      "titulo": "Licenciatura en Gestión de Tecnología de la Información",
-      "tipo": "licenciatura",
-      "universidad": "Universidad Argentina de la Empresa",
-      "sigla": "UADE",
-      "gestion": "privada",
-      "modalidad": "ambas",
-      "sede": {
-        "ciudad": "Buenos Aires",
-        "provincia": "CABA",
-        "lat": -34.6,
-        "lon": -58.42
-      },
-      "costo": {
-        "tipo": "mensual",
-        "monto": 573284,
-        "vigencia": "diciembre de 2026",
-        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-gestion-de-tecnologia-de-la-informacion/aranceles/",
-        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
-      },
-      "anios": 4,
-      "web": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-gestion-de-tecnologia-de-la-informacion/",
-      "plan": {
-        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-gestion-de-tecnologia-de-la-informacion/plan-de-estudios/"
-      },
-      "materias": [
-        ["Introducción a la Algoritmia", "programacion"],
-        ["Sistemas de Información I", "software"],
-        ["Arquitectura de Computadores", "infra"],
-        ["Marketing"],
-        ["Diseño y Desarrollo Web", "web", "diseno"],
-        ["Algoritmos y Estructuras de Datos I", "programacion"],
-        ["Sistemas de Información II", "software"],
-        ["Sistemas Operativos", "infra"],
-        ["Matemática Discreta", "matematica"],
-        ["Testing de Aplicaciones", "software"],
-        ["Algoritmos y Estructuras de Datos II", "programacion"],
-        ["Paradigma Orientado a Objetos", "programacion"],
-        ["Redes de Datos", "infra"],
-        ["Fundamentos de Economía"],
-        ["Gestión de Personas en Organizaciones de Tecnología"],
-        ["Diseño y Análisis de Algoritmos", "programacion"],
-        ["Dirección de Proyectos de Tecnología", "software"],
-        ["Ingeniería de Datos I", "datos"],
-        ["Ingeniería de Software", "software"],
-        ["Liderazgo y Negociación"],
-        ["Aplicaciones Interactivas", "web"],
-        ["Proceso de Desarrollo de Software", "software"],
-        ["Seguridad e Integridad de la Información", "seguridad"],
-        ["Probabilidad y Estadística", "matematica"],
-        ["Seminario de Gestión de Tecnología"],
-        ["Ingeniería de Datos II", "datos"],
-        ["Evaluación de Proyectos de Tecnología", "software"],
-        ["Estadística Avanzada", "matematica"],
-        ["Desarrollo de Aplicaciones I", "programacion"],
-        ["Seguridad de Procesos y Aplicaciones", "seguridad"],
-        ["Ciencia de Datos", "datos", "ia"],
-        ["Tendencias Tecnológicas"],
-        ["Desarrollo de Aplicaciones II", "programacion"],
-        ["Tecnología e Innovación"],
-        ["Negocios Tecnológicos"],
-        ["Derecho Informático"]
-      ]
-    },
-    {
-      "id": "uade-ia-datos",
-      "titulo": "Licenciatura en Inteligencia Artificial y Ciencia de Datos",
-      "tipo": "licenciatura",
-      "universidad": "Universidad Argentina de la Empresa",
-      "sigla": "UADE",
-      "gestion": "privada",
-      "modalidad": "presencial",
-      "sede": {
-        "ciudad": "Buenos Aires",
-        "provincia": "CABA",
-        "lat": -34.6,
-        "lon": -58.42
-      },
-      "costo": {
-        "tipo": "mensual",
-        "monto": 573287,
-        "vigencia": "diciembre de 2026",
-        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-inteligencia-artificial-y-ciencia-de-datos/aranceles/",
-        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
-      },
-      "anios": 4,
-      "web": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-inteligencia-artificial-y-ciencia-de-datos/",
-      "plan": {
-        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-inteligencia-artificial-y-ciencia-de-datos/plan-de-estudios/"
-      },
-      "intermedio": {
-        "titulo": "Técnico/a Universitario/a en Ciencia de Datos",
-        "anios": 2.5
-      },
-      "materias": [
-        ["Marketing"],
-        ["Pensamiento Computacional, Algoritmia y Programación", "programacion"],
-        ["Álgebra", "matematica"],
-        ["Introducción a la Ciencia de Datos", "datos", "ia"],
-        ["Estadística General", "matematica"],
-        ["Introducción a la Inteligencia Artificial", "ia"],
-        ["Python para Ciencia de Datos", "ia", "datos"],
-        ["Ética en la Inteligencia Artificial", "ia"],
-        ["Cálculo", "matematica"],
-        ["Inferencia y Estimación", "matematica"],
-        ["Orientación a Objetos con Python", "programacion"],
-        ["Bases de Datos Relacionales", "datos"],
-        ["Analíticas de Marketing Digital"],
-        ["Machine Learning I", "ia"],
-        ["Minería de Datos", "datos", "ia"],
-        ["Presentación y Comunicación de Resultados"],
-        ["Analíticas para Sistemas de Información Geográficos", "software"],
-        ["Bases de Datos Avanzadas", "datos"],
-        ["Machine Learning II", "ia"],
-        ["Deep Learning: Redes Neuronales Avanzadas", "ia"],
-        ["Seminario Integrador de Ciencia de Datos", "ia", "datos"],
-        ["Procesamiento del Lenguaje Natural", "ia"],
-        ["Gestión y Evaluación de Proyectos de IA y Datos", "ia", "datos", "software"],
-        ["Fundamentos de Visión Artificial", "ia"],
-        ["Automatización de Procesos Empresariales con IA", "ia"],
-        ["Consultoría en Proyectos de Datos e Inteligencia Artificial", "ia", "datos"],
-        ["Modelos de Lenguaje Amplio, Audio y Voz"],
-        ["Canalización e Integración de Servicios de Nube", "infra"],
-        ["Seminario de Tendencias en IA", "ia"],
-        ["Aprendizaje por Refuerzo", "ia"],
-        ["Proyecto Final de Inteligencia Artificial", "ia"],
-        ["Aplicaciones Industriales de Ciencia de Datos", "ia", "datos"],
-        ["Plataformas de Visión Artificial", "ia"],
-        ["IA Generativa Visual", "ia"],
-        ["Robótica y Sistemas Autónomos", "ia"]
-      ]
-    },
-    {
-      "id": "uade-videojuegos",
-      "titulo": "Licenciatura en Desarrollo de Videojuegos",
-      "tipo": "licenciatura",
-      "universidad": "Universidad Argentina de la Empresa",
-      "sigla": "UADE",
-      "gestion": "privada",
-      "modalidad": "presencial",
-      "sede": {
-        "ciudad": "Buenos Aires",
-        "provincia": "CABA",
-        "lat": -34.6,
-        "lon": -58.42
-      },
-      "costo": {
-        "tipo": "mensual",
-        "monto": 560678,
-        "vigencia": "diciembre de 2026",
-        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-desarrollo-de-videojuegos/aranceles/",
-        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
-      },
-      "anios": 4,
-      "web": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-desarrollo-de-videojuegos/",
-      "plan": {
-        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-desarrollo-de-videojuegos/plan-de-estudios/"
-      },
-      "materias": [
-        ["Introducción a la Programación", "programacion"],
-        ["Arte Digital 2D", "diseno"],
-        ["Arquitectura de Computadores y Sistemas Operativos", "infra"],
-        ["Introducción al Diseño de Videojuegos", "juegos"],
-        ["Culturas Lúdicas", "juegos"],
-        ["Desarrollo de Juegos en Tiempo Real", "juegos", "infra"],
-        ["Diseño de Videojuegos", "juegos"],
-        ["Diseño de Interfaces y UX", "diseno", "web"],
-        ["Física de Objetos y Personajes"],
-        ["Guión y Narrativa", "diseno"],
-        ["Control de Calidad en Juegos", "juegos", "software"],
-        ["Paradigmas de Programación", "programacion"],
-        ["Diseño de Niveles", "juegos"],
-        ["Producción de Videojuegos", "juegos"],
-        ["Arte Digital 3D", "diseno"],
-        ["Programación de Sistemas de Juego", "juegos", "programacion"],
-        ["Estructura de Datos", "programacion"],
-        ["Diseño de Sistemas de Juego", "juegos"],
-        ["Desarrollo Avanzado de Videojuegos", "juegos"],
-        ["Diseño de Niveles II", "juegos"],
-        ["Inteligencia Artificial", "ia"],
-        ["Optimización de Videojuegos", "juegos"],
-        ["Seminario de Integración"],
-        ["Programación Gráfica", "juegos", "programacion"],
-        ["Animación 2D y 3D", "diseno"],
-        ["Juegos en Red", "juegos"],
-        ["Métricas de Videojuegos", "juegos"],
-        ["Tecnologías Disruptivas"],
-        ["Desarrollo de Juegos Aplicados", "juegos"],
-        ["Emprendimientos de Videojuegos", "juegos"],
-        ["Trabajo Final"],
-        ["Programación Gráfica II", "juegos", "programacion"],
-        ["Sonido y Música para Videojuegos", "juegos", "diseno"],
-        ["Marketing para Videojuegos", "juegos"]
-      ]
-    },
-    {
-      "id": "uade-bioinformatica",
-      "titulo": "Licenciatura en Bioinformática",
-      "tipo": "licenciatura",
-      "universidad": "Universidad Argentina de la Empresa",
-      "sigla": "UADE",
-      "gestion": "privada",
-      "modalidad": "presencial",
-      "sede": {
-        "ciudad": "Buenos Aires",
-        "provincia": "CABA",
-        "lat": -34.6,
-        "lon": -58.42
-      },
-      "costo": {
-        "tipo": "mensual",
-        "monto": 593867,
-        "vigencia": "diciembre de 2026",
-        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-bioinformatica/aranceles/",
-        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
-      },
-      "anios": 4,
-      "web": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-bioinformatica/",
-      "plan": {
-        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-bioinformatica/plan-de-estudios/"
-      },
-      "intermedio": {
-        "titulo": "Técnico/a Universitario/a en Bioinformática",
-        "anios": 3
-      },
-      "materias": [
-        ["Elementos de Álgebra y Geometría", "matematica"],
-        ["Química General"],
-        ["Introducción a la Biología Molecular y Celular"],
-        ["Fundamentos de Informática"],
-        ["Cálculo I", "matematica"],
-        ["Programación I", "programacion"],
-        ["Cálculo II", "matematica"],
-        ["Química General e Inorgánica"],
-        ["Álgebra", "matematica"],
-        ["Biología y Fisiología Molecular"],
-        ["Matemática Discreta", "matematica"],
-        ["Programación II", "programacion"],
-        ["Química Orgánica"],
-        ["Probabilidad y Estadística", "matematica"],
-        ["Introducción a la Bioinformática", "datos"],
-        ["Introducción a la Física"],
-        ["Microbiología General"],
-        ["Programación III", "programacion"],
-        ["Física Aplicada a las Biociencias"],
-        ["Química Biológica I"],
-        ["Genética Molecular"],
-        ["Técnicas Biotecnológicas"],
-        ["Arquitectura y Sistemas Operativos", "infra"],
-        ["Bioestadística", "matematica"],
-        ["Química Biológica II"],
-        ["Inglés I"],
-        ["Inteligencia Artificial", "ia"],
-        ["Bases de Datos", "datos"],
-        ["Ingeniería Genética I"],
-        ["Bioestadística Avanzada", "matematica"],
-        ["Análisis Computacional de Secuencias"],
-        ["Minería de Datos", "datos", "ia"],
-        ["Cultivos Celulares"],
-        ["Ingeniería Genética II"],
-        ["Seminarios de Bioinformática", "datos"],
-        ["Biotecnología y Derecho"],
-        ["Biología de Sistemas e Ingeniería Metabólica"],
-        ["Desarrollo de Negocios Biotecnológicos"],
-        ["Genómica Funcional"],
-        ["Computación de Alto Rendimiento", "infra"],
-        ["Bioética"],
-        ["Proyecto Final de Bioinformática", "datos"]
-      ]
-    },
-    {
-      "id": "uade-tec-datos",
-      "titulo": "Tecnicatura en Ciencia de Datos",
-      "tipo": "tecnicatura",
-      "universidad": "Universidad Argentina de la Empresa",
-      "sigla": "UADE",
-      "gestion": "privada",
-      "modalidad": "presencial",
-      "sede": {
-        "ciudad": "Buenos Aires",
-        "provincia": "CABA",
-        "lat": -34.6,
-        "lon": -58.42
-      },
-      "costo": {
-        "tipo": "mensual",
-        "monto": 561101,
-        "vigencia": "diciembre de 2026",
-        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/tecnicatura-en-ciencia-de-datos/aranceles/",
-        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
-      },
-      "anios": 2.5,
-      "web": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/tecnicatura-en-ciencia-de-datos/",
-      "plan": {
-        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/tecnicatura-en-ciencia-de-datos/plan-de-estudios/"
-      },
-      "materias": [
-        ["Marketing"],
-        ["Pensamiento Computacional, Algoritmia y Programación", "programacion"],
-        ["Álgebra", "matematica"],
-        ["Introducción a la Ciencia de Datos", "datos", "ia"],
-        ["Estadística General", "matematica"],
-        ["Introducción a la Inteligencia Artificial", "ia"],
-        ["Python para Ciencia de Datos", "ia", "datos"],
-        ["Ética en la Inteligencia Artificial", "ia"],
-        ["Cálculo", "matematica"],
-        ["Inferencia y Estimación", "matematica"],
-        ["Orientación a Objetos con Python", "programacion"],
-        ["Bases de Datos Relacionales", "datos"],
-        ["Analíticas de Marketing Digital"],
-        ["Machine Learning I", "ia"],
-        ["Minería de Datos", "datos", "ia"],
-        ["Presentación y Comunicación de Resultados"],
-        ["Analíticas para Sistemas de Información Geográficos", "software"],
-        ["Bases de Datos Avanzadas", "datos"],
-        ["Machine Learning II", "ia"],
-        ["Deep Learning: Redes Neuronales Avanzadas", "ia"],
-        ["Seminario Integrador de Ciencia de Datos", "ia", "datos"]
-      ]
-    },
-    {
-      "id": "uade-tec-videojuegos",
-      "titulo": "Tecnicatura Universitaria en Desarrollo de Videojuegos",
-      "tipo": "tecnicatura",
-      "universidad": "Universidad Argentina de la Empresa",
-      "sigla": "UADE",
-      "gestion": "privada",
-      "modalidad": "presencial",
-      "sede": {
-        "ciudad": "Buenos Aires",
-        "provincia": "CABA",
-        "lat": -34.6,
-        "lon": -58.42
-      },
-      "costo": {
-        "tipo": "mensual",
-        "monto": 453074,
-        "vigencia": "diciembre de 2026",
-        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/tecnicatura-universitaria-en-desarrollo-de-videojuegos/aranceles/",
-        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
-      },
-      "anios": 3,
-      "web": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/tecnicatura-universitaria-en-desarrollo-de-videojuegos/",
-      "plan": {
-        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/tecnicatura-universitaria-en-desarrollo-de-videojuegos/plan-de-estudios/"
-      },
-      "materias": [
-        ["Introducción a la Programación", "programacion"],
-        ["Arte Digital 2D", "diseno"],
-        ["Arquitectura de Computadores y Sistemas Operativos", "infra"],
-        ["Introducción al Diseño de Videojuegos", "juegos"],
-        ["Desarrollo de Juegos en Tiempo Real", "juegos", "infra"],
-        ["Diseño de Videojuegos", "juegos"],
-        ["Diseño de Interfaces y UX", "diseno", "web"],
-        ["Física de Objetos y Personajes"],
-        ["Control de Calidad en Juegos", "juegos", "software"],
-        ["Paradigmas de Programación", "programacion"],
-        ["Diseño de Niveles", "juegos"],
-        ["Producción de Videojuegos", "juegos"],
-        ["Programación de Sistemas de Juego", "juegos", "programacion"],
-        ["Estructura de Datos", "programacion"],
-        ["Diseño de Sistemas de Juego", "juegos"],
-        ["Desarrollo Avanzado de Videojuegos", "juegos"],
-        ["Inteligencia Artificial", "ia"],
-        ["Optimización de Videojuegos", "juegos"],
-        ["Seminario de Integración"],
-        ["Programación Gráfica", "juegos", "programacion"],
-        ["Juegos en Red", "juegos"]
-      ]
-    },
-    {
-      "id": "uai-sistemas",
-      "titulo": "Ingeniería en Sistemas Informáticos",
-      "tipo": "ingenieria",
-      "universidad": "Universidad Abierta Interamericana",
-      "sigla": "UAI",
-      "gestion": "privada",
-      "modalidad": "presencial",
-      "sede": {
-        "ciudad": "Buenos Aires",
-        "provincia": "CABA",
-        "lat": -34.6,
-        "lon": -58.42
-      },
-      "costo": {
-        "tipo": "consultar",
-        "nota": "La universidad no publica el valor de la cuota en la página de la carrera."
-      },
-      "anios": 5,
-      "web": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/ingenier%C3%ADa-en-sistemas-inform%C3%A1ticos/",
-      "plan": {
-        "fuente": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/ingenier%C3%ADa-en-sistemas-inform%C3%A1ticos/"
-      },
-      "intermedio": {
-        "titulo": "Analista de Sistemas Informáticos",
-        "anios": 3
-      },
-      "nota": "También se dicta en Lomas de Zamora, Castelar, zona norte y Rosario.",
-      "materias": [
-        ["Introducción a los Algoritmos y la Programación", "programacion"],
-        ["Arquitectura de Computadoras I", "infra"],
-        ["Álgebra y Geometría Analítica", "matematica"],
-        ["Problemática del Mundo Actual"],
-        ["Inglés I"],
-        ["Arquitectura de Computadoras II", "infra"],
-        ["Cálculo Infinitesimal I", "matematica"],
-        ["Historia de la Ciencia y de la Técnica"],
-        ["Inglés II"],
-        ["Programación y Estructuras de Datos", "programacion"],
-        ["Programación Orientada a Objetos", "programacion"],
-        ["Análisis y Diseño de Sistemas I", "software"],
-        ["Cálculo Infinitesimal II", "matematica"],
-        ["Inglés III"],
-        ["Sistemas Operativos", "infra"],
-        ["Análisis de Procesos Administrativos"],
-        ["Análisis y Diseño de Sistemas II", "software"],
-        ["Física I"],
-        ["Probabilidad y Estadística", "matematica"],
-        ["Inglés IV"],
-        ["Ingeniería de Requerimientos", "software"],
-        ["Desarrollo y Arquitectura de Software", "software"],
-        ["Análisis y Diseño de Sistemas III", "software"],
-        ["Base de Datos", "datos"],
-        ["Tecnología de las Comunicaciones I", "infra"],
-        ["Física II"],
-        ["Ingeniería de Software", "software"],
-        ["Experiencias Formativas Obligatorias de Carácter Electivo 1"],
-        ["Tecnología de las Comunicaciones II", "infra"],
-        ["Matemática Discreta y Autómatas", "matematica"],
-        ["Bases de Datos Aplicada", "datos"],
-        ["Trabajo de Diploma"],
-        ["Metodologías Ágiles", "software"],
-        ["Organización y Gestión Empresaria"],
-        ["Bases de Datos Avanzada", "datos"],
-        ["Desarrollo y Arquitecturas Web", "web"],
-        ["Experiencias Formativas Obligatorias de Carácter Electivo 2"],
-        ["Administración de Proyectos", "software"],
-        ["Planificación Estratégica"],
-        ["Inteligencia Artificial", "ia"],
-        ["Metodologías y Desarrollos Web", "web"],
-        ["Electromagnetismo I"],
-        ["Sistema de Hardware", "infra"],
-        ["Modelización Numérica", "matematica"],
-        ["Electromagnetismo II"],
-        ["Práctica Profesional Supervisada"],
-        ["Seminario de Trabajo Final de Ingeniería"],
-        ["Auditoría de Sistemas", "seguridad"],
-        ["Redes y Teleprocesamiento", "infra"],
-        ["Seguridad Informática", "seguridad"],
-        ["Trabajo Final de Ingeniería"]
-      ]
-    },
-    {
-      "id": "uai-gestion-ti",
-      "titulo": "Licenciatura en Gestión de Tecnología Informática",
-      "tipo": "licenciatura",
-      "universidad": "Universidad Abierta Interamericana",
-      "sigla": "UAI",
-      "gestion": "privada",
-      "modalidad": "presencial",
-      "sede": {
-        "ciudad": "Buenos Aires",
-        "provincia": "CABA",
-        "lat": -34.6,
-        "lon": -58.42
-      },
-      "costo": {
-        "tipo": "consultar",
-        "nota": "La universidad no publica el valor de la cuota en la página de la carrera."
-      },
-      "anios": 4,
-      "web": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/licenciatura-en-gesti%C3%B3n-de-tecnolog%C3%ADa-inform%C3%A1tica/",
-      "plan": {
-        "fuente": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/licenciatura-en-gesti%C3%B3n-de-tecnolog%C3%ADa-inform%C3%A1tica/"
-      },
-      "intermedio": {
-        "titulo": "Analista Universitario/a en Gestión de Tecnología Informática",
-        "anios": 3
-      },
-      "nota": "También se dicta en Rosario.",
-      "materias": [
-        ["Análisis de Procesos Administrativos"],
-        ["Problemática del Mundo Actual"],
-        ["Inglés I"],
-        ["Lógica", "matematica"],
-        ["Programación Estructurada", "programacion"],
-        ["Programación I", "programacion"],
-        ["Metodología de Desarrollo de Sistemas I", "software"],
-        ["Inglés II"],
-        ["Sistemas de Computación I", "infra"],
-        ["Comercio Electrónico y Marketing Digital"],
-        ["Metodologías de Desarrollo de Sistemas II", "software"],
-        ["Administración de Comunidades Virtuales"],
-        ["Programación Orientada a Objetos", "programacion"],
-        ["Laboratorio de Cálculo", "matematica"],
-        ["Base de Datos", "datos"],
-        ["Arquitectura de Sistemas Operativos", "infra", "software"],
-        ["Lenguajes de Última Generación", "programacion"],
-        ["Introducción a la Programación Web", "web", "programacion"],
-        ["Diseño y Arquitectura de Software", "software"],
-        ["Metodología de Desarrollo de Sistemas III", "software"],
-        ["Probabilidad y Estadística", "matematica"],
-        ["Programación Web Avanzada", "web", "programacion"],
-        ["Gestión y Costos"],
-        ["Base de Datos Aplicada I", "datos"],
-        ["Base de Datos Aplicada II", "datos"],
-        ["Matemática Discreta y Autómatas", "matematica"],
-        ["Tecnología de las Comunicaciones", "infra"],
-        ["Gestión de Recursos Humanos TI"],
-        ["Bases de Datos para la Administración", "datos"],
-        ["Administración de Proyectos", "software"],
-        ["Organización y Gestión Empresaria"],
-        ["Optativa"],
-        ["Trabajo Final"],
-        ["Gestión de la Innovación y la Tecnología"],
-        ["Planificación Estratégica"],
-        ["Auditoría de Sistemas", "seguridad"]
-      ]
-    },
-    {
-      "id": "uai-videojuegos",
-      "titulo": "Licenciatura en Producción de Simuladores y Videojuegos",
-      "tipo": "licenciatura",
-      "universidad": "Universidad Abierta Interamericana",
-      "sigla": "UAI",
-      "gestion": "privada",
-      "modalidad": "presencial",
-      "sede": {
-        "ciudad": "Buenos Aires",
-        "provincia": "CABA",
-        "lat": -34.6,
-        "lon": -58.42
-      },
-      "costo": {
-        "tipo": "consultar",
-        "nota": "La universidad no publica el valor de la cuota en la página de la carrera."
-      },
-      "anios": 4,
-      "web": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/licenciatura-en-producci%C3%B3n-de-simuladores-y-videojuegos/",
-      "plan": {
-        "fuente": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/licenciatura-en-producci%C3%B3n-de-simuladores-y-videojuegos/"
-      },
-      "intermedio": {
-        "titulo": "Técnico/a Universitario/a en Desarrollo de Videojuegos",
-        "anios": 3
-      },
-      "nota": "También se dicta en Rosario.",
-      "materias": [
-        ["Introducción a los Videojuegos", "juegos"],
-        ["Tecnología del Entretenimiento"],
-        ["Guión y Narrativa de Videojuegos", "juegos", "diseno"],
-        ["Programación I", "programacion"],
-        ["Arte y Creatividad", "diseno"],
-        ["Programación II", "programacion"],
-        ["Motores Gráficos I", "juegos"],
-        ["Proceso Creador de Videojuegos", "juegos"],
-        ["Física Aplicada"],
-        ["Diseño y Animación 2D", "diseno"],
-        ["Producción de Audio y Sonido", "diseno"],
-        ["Paradigmas de Programación", "programacion"],
-        ["Matemática Aplicada", "matematica"],
-        ["Motores Gráficos II", "juegos"],
-        ["Diseño y Animación 3D I", "diseno"],
-        ["Modelo de Negocios"],
-        ["Simuladores", "juegos"],
-        ["Programación Avanzada", "programacion"],
-        ["Proyecto de Integración: Diseño de Videojuegos", "juegos"],
-        ["Inteligencia Artificial", "ia"],
-        ["Diseño y Animación 3D II", "diseno"],
-        ["Programación para Dispositivos Móviles", "movil", "programacion"],
-        ["Dirección y Administración de Proyectos", "software"],
-        ["Proyecto de Integración: Desarrollo e Implementación de Videojuegos", "juegos"],
-        ["Producción de Videojuegos", "juegos"],
-        ["Psicología de los Videojuegos", "juegos"],
-        ["Investigación de Mercados"],
-        ["Gestión de la Organización"],
-        ["Inglés"],
-        ["Videojuegos Aplicados a Contextos Formales", "juegos"],
-        ["Marketing Digital"],
-        ["Metodología de la Investigación"],
-        ["Optativa 1"],
-        ["Inglés Aplicado"],
-        ["Seminario de Tecnología e Innovación"],
-        ["Comercio Internacional"],
-        ["Legislación y Ética Profesional"],
-        ["Optativa 2"],
-        ["Taller de Trabajo Final"],
-        ["Trabajo Final"]
-      ]
-    },
-    {
-      "id": "uai-analista",
-      "titulo": "Analista Programador",
-      "tipo": "analista",
-      "universidad": "Universidad Abierta Interamericana",
-      "sigla": "UAI",
-      "gestion": "privada",
-      "modalidad": "distancia",
-      "sede": {
-        "ciudad": "Buenos Aires",
-        "provincia": "CABA",
-        "lat": -34.6,
-        "lon": -58.42
-      },
-      "costo": {
-        "tipo": "consultar",
-        "nota": "La universidad no publica el valor de la cuota en la página de la carrera."
-      },
-      "anios": 2.5,
-      "web": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/analista-programador-a-distancia/",
-      "plan": {
-        "fuente": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/analista-programador-a-distancia/"
-      },
-      "materias": [
-        ["Programación Estructurada", "programacion"],
-        ["Sistemas de Computación I", "infra"],
-        ["Laboratorio de Cálculo", "matematica"],
-        ["Inglés I"],
-        ["Sistemas de Computación II", "infra"],
-        ["Cálculo Infinitesimal", "matematica"],
-        ["Inglés II"],
-        ["Programación I", "programacion"],
-        ["Programación Orientada a Objetos", "programacion"],
-        ["Metodología de Desarrollo de Sistemas I", "software"],
-        ["Arquitectura de Sistemas Operativos", "infra", "software"],
-        ["Problemática del Mundo Actual"],
-        ["Tecnología de las Comunicaciones", "infra"],
-        ["Lenguajes de Última Generación", "programacion"],
-        ["Metodología de Desarrollo de Sistemas II", "software"],
-        ["Base de Datos", "datos"],
-        ["Probabilidad y Estadística", "matematica"],
-        ["Programación II", "programacion"],
-        ["Teleinformática y Comunicaciones", "infra"],
-        ["Trabajo Final"]
-      ]
-    },
-    {
-      "id": "uai-esp-ia",
-      "titulo": "Especialización en Inteligencia Artificial",
-      "tipo": "especializacion",
-      "universidad": "Universidad Abierta Interamericana",
-      "sigla": "UAI",
-      "gestion": "privada",
-      "modalidad": "distancia",
-      "sede": {
-        "ciudad": "Buenos Aires",
-        "provincia": "CABA",
-        "lat": -34.6,
-        "lon": -58.42
-      },
-      "costo": {
-        "tipo": "consultar",
-        "nota": "La universidad no publica el valor de la cuota en la página de la carrera."
-      },
-      "anios": 1.5,
-      "web": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/especializaci%C3%B3n-en-inteligencia-artificial-a-distancia/",
-      "plan": {
-        "fuente": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/especializaci%C3%B3n-en-inteligencia-artificial-a-distancia/"
-      },
-      "materias": [
-        ["Representación de Conocimiento y Razonamiento"],
-        ["Aprendizaje Automatizado", "ia"],
-        ["Agentes Inteligentes y Sistemas Multiagentes", "ia"],
-        ["Procesamiento de Lenguaje Natural", "ia"],
-        ["Taller de Trabajo Final I"],
-        ["Seminarios Electivos"],
-        ["Práctica Profesional"],
-        ["Taller de Trabajo Final II"],
-        ["Trabajo Final"]
-      ]
-    },
-    {
-      "id": "uai-esp-software",
-      "titulo": "Especialización en Ingeniería de Software",
-      "tipo": "especializacion",
-      "universidad": "Universidad Abierta Interamericana",
-      "sigla": "UAI",
-      "gestion": "privada",
-      "modalidad": "distancia",
-      "sede": {
-        "ciudad": "Buenos Aires",
-        "provincia": "CABA",
-        "lat": -34.6,
-        "lon": -58.42
-      },
-      "costo": {
-        "tipo": "consultar",
-        "nota": "La universidad no publica el valor de la cuota en la página de la carrera."
-      },
-      "anios": 1.5,
-      "web": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/especializaci%C3%B3n-en-ingenier%C3%ADa-de-software-a-distancia/",
-      "plan": {
-        "fuente": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/especializaci%C3%B3n-en-ingenier%C3%ADa-de-software-a-distancia/"
-      },
-      "materias": [
-        ["Métodos Formales en la Ingeniería de Software", "software", "matematica"],
-        ["Ingeniería de Requerimientos", "software"],
-        ["Diseño y Arquitectura de Software", "software"],
-        ["Elementos Avanzados de Bases de Datos", "datos"],
-        ["Optativa 1"],
-        ["Optativa 2"],
-        ["Taller de Trabajo Final"],
-        ["Práctica Profesional"],
-        ["Trabajo Final"]
-      ]
-    },
-    {
-      "id": "uai-esp-datos",
-      "titulo": "Especialización en Inteligencia de Datos",
-      "tipo": "especializacion",
-      "universidad": "Universidad Abierta Interamericana",
-      "sigla": "UAI",
-      "gestion": "privada",
-      "modalidad": "distancia",
-      "sede": {
-        "ciudad": "Buenos Aires",
-        "provincia": "CABA",
-        "lat": -34.6,
-        "lon": -58.42
-      },
-      "costo": {
-        "tipo": "consultar",
-        "nota": "La universidad no publica el valor de la cuota en la página de la carrera."
-      },
-      "anios": 1.5,
-      "web": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/especializaci%C3%B3n-en-inteligencia-de-datos-a-distancia/",
-      "plan": {
-        "fuente": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/especializaci%C3%B3n-en-inteligencia-de-datos-a-distancia/"
-      },
-      "materias": [
-        ["Análisis Inteligente de Datos", "datos", "ia"],
-        ["Gestión TI en Calidad de Datos", "datos", "software"],
-        ["Big Data", "datos"],
-        ["Minería de Datos", "datos", "ia"],
-        ["Taller de Trabajo Final I"],
-        ["Seminarios Electivos"],
-        ["Taller de Trabajo Final II"],
-        ["Práctica Profesional"],
-        ["Trabajo Final"]
-      ]
-    },
-    {
-      "id": "uai-maestria-ti",
-      "titulo": "Maestría en Tecnología Informática",
-      "tipo": "maestria",
-      "universidad": "Universidad Abierta Interamericana",
-      "sigla": "UAI",
-      "gestion": "privada",
-      "modalidad": "distancia",
-      "sede": {
-        "ciudad": "Buenos Aires",
-        "provincia": "CABA",
-        "lat": -34.6,
-        "lon": -58.42
-      },
-      "costo": {
-        "tipo": "consultar",
-        "nota": "La universidad no publica el valor de la cuota en la página de la carrera."
-      },
-      "anios": 2,
-      "web": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/maestr%C3%ADa-en-tecnolog%C3%ADa-inform%C3%A1tica-a-distancia/",
-      "plan": {
-        "fuente": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/maestr%C3%ADa-en-tecnolog%C3%ADa-inform%C3%A1tica-a-distancia/"
-      },
-      "materias": [
-        ["Elementos Avanzados de Base de Datos", "datos"],
-        ["Redes y Sistemas Distribuidos", "infra"],
-        ["Diseño y Arquitectura de Software", "software"],
-        ["Métodos Formales en la Ingeniería de Software", "software", "matematica"],
-        ["Metodología de la Investigación Científica"],
-        ["Seminario de Actualización Tecnológica"],
-        ["Ingeniería Web", "web"],
-        ["Optativa 1"],
-        ["Optativa 2"],
-        ["Pasantía Tecnológica"],
-        ["Trabajo Final de Maestría"],
-        ["Seminario de Trabajo Final"]
-      ]
-    },
-    {
       "id": "unsam-programacion",
       "titulo": "Tecnicatura Universitaria en Programación Informática",
       "tipo": "tecnicatura",
+      "foto": "codigo-8",
       "universidad": "Universidad Nacional de San Martín",
       "sigla": "UNSAM",
       "gestion": "publica",
@@ -2417,6 +1858,7 @@
       "id": "unsam-redes",
       "titulo": "Tecnicatura Universitaria en Redes Informáticas",
       "tipo": "tecnicatura",
+      "foto": "cables",
       "universidad": "Universidad Nacional de San Martín",
       "sigla": "UNSAM",
       "gestion": "publica",
@@ -2462,6 +1904,7 @@
       "id": "unsam-datos",
       "titulo": "Licenciatura en Ciencia de Datos",
       "tipo": "licenciatura",
+      "foto": "oficina",
       "universidad": "Universidad Nacional de San Martín",
       "sigla": "UNSAM",
       "gestion": "publica",
@@ -2507,6 +1950,7 @@
       "id": "unsam-software",
       "titulo": "Licenciatura en Desarrollo de Software",
       "tipo": "licenciatura",
+      "foto": "qa",
       "universidad": "Universidad Nacional de San Martín",
       "sigla": "UNSAM",
       "gestion": "publica",
@@ -2568,6 +2012,7 @@
       "id": "udesa-ia",
       "titulo": "Ingeniería en Inteligencia Artificial",
       "tipo": "ingenieria",
+      "foto": "ia",
       "universidad": "Universidad de San Andrés",
       "sigla": "UdeSA",
       "gestion": "privada",
@@ -2626,6 +2071,7 @@
       "id": "udesa-negocios",
       "titulo": "Licenciatura en Negocios Digitales",
       "tipo": "licenciatura",
+      "foto": "reunion-1",
       "universidad": "Universidad de San Andrés",
       "sigla": "UdeSA",
       "gestion": "privada",
@@ -2684,6 +2130,7 @@
       "id": "udesa-maestria-datos",
       "titulo": "Maestría en Ciencia de Datos",
       "tipo": "maestria",
+      "foto": "tableta",
       "universidad": "Universidad de San Andrés",
       "sigla": "UdeSA",
       "gestion": "privada",
@@ -2730,6 +2177,7 @@
       "id": "udesa-maestria-ia",
       "titulo": "Maestría en Inteligencia Artificial",
       "tipo": "maestria",
+      "foto": "codigo-1",
       "universidad": "Universidad de San Andrés",
       "sigla": "UdeSA",
       "gestion": "privada",
@@ -2772,6 +2220,7 @@
       "id": "ucema-informatica",
       "titulo": "Ingeniería en Informática",
       "tipo": "ingenieria",
+      "foto": "full-stack",
       "universidad": "Universidad del CEMA",
       "sigla": "UCEMA",
       "gestion": "privada",
@@ -2789,7 +2238,14 @@
       "anios": 5,
       "web": "https://ucema.edu.ar/grado/ingenieria-en-informatica",
       "plan": {
-        "fuente": "https://ucema.edu.ar/grado/ingenieria-en-informatica"
+        "fuente": "https://ucema.edu.ar/grado/ingenieria-en-informatica",
+        "etapas": [
+          [1, 0, 8],
+          [2, 0, 8],
+          [3, 0, 8],
+          [4, 0, 8],
+          [5, 0, 10]
+        ]
       },
       "intermedio": {
         "titulo": "Analista en Informática",
@@ -2845,6 +2301,7 @@
       "id": "ucema-analitica",
       "titulo": "Licenciatura en Analítica de Negocios",
       "tipo": "licenciatura",
+      "foto": "tableta",
       "universidad": "Universidad del CEMA",
       "sigla": "UCEMA",
       "gestion": "privada",
@@ -2862,7 +2319,13 @@
       "anios": 4,
       "web": "https://ucema.edu.ar/grado/licenciatura-en-analitica-de-negocios",
       "plan": {
-        "fuente": "https://ucema.edu.ar/grado/licenciatura-en-analitica-de-negocios"
+        "fuente": "https://ucema.edu.ar/grado/licenciatura-en-analitica-de-negocios",
+        "etapas": [
+          [1, 0, 11],
+          [2, 0, 9],
+          [3, 0, 10],
+          [4, 0, 10]
+        ]
       },
       "materias": [
         ["Análisis Matemático", "matematica"],
@@ -2911,6 +2374,7 @@
       "id": "ucema-negocios",
       "titulo": "Licenciatura en Negocios Digitales",
       "tipo": "licenciatura",
+      "foto": "mobile",
       "universidad": "Universidad del CEMA",
       "sigla": "UCEMA",
       "gestion": "privada",
@@ -2928,7 +2392,13 @@
       "anios": 4,
       "web": "https://ucema.edu.ar/grado/licenciatura-en-negocios-digitales",
       "plan": {
-        "fuente": "https://ucema.edu.ar/grado/licenciatura-en-negocios-digitales"
+        "fuente": "https://ucema.edu.ar/grado/licenciatura-en-negocios-digitales",
+        "etapas": [
+          [1, 0, 11],
+          [2, 0, 9],
+          [3, 0, 10],
+          [4, 0, 10]
+        ]
       },
       "materias": [
         ["Introducción al Pensamiento Computacional", "programacion"],
@@ -2977,6 +2447,7 @@
       "id": "itba-informatica",
       "titulo": "Ingeniería en Informática",
       "tipo": "ingenieria",
+      "foto": "codigo-4",
       "universidad": "Instituto Tecnológico de Buenos Aires",
       "sigla": "ITBA",
       "gestion": "privada",
@@ -2994,7 +2465,14 @@
       "anios": 5,
       "web": "https://www.itba.edu.ar/grado/ingenieria-informatica/",
       "plan": {
-        "fuente": "https://www.itba.edu.ar/grado/ingenieria-informatica/"
+        "fuente": "https://www.itba.edu.ar/grado/ingenieria-informatica/",
+        "etapas": [
+          [1, 0, 9],
+          [2, 0, 9],
+          [3, 0, 10],
+          [4, 0, 10],
+          [5, 0, 6]
+        ]
       },
       "materias": [
         ["Sistemas de Representación"],
@@ -3047,6 +2525,7 @@
       "id": "itba-analitica",
       "titulo": "Licenciatura en Analítica Empresarial y Social",
       "tipo": "licenciatura",
+      "foto": "oficina",
       "universidad": "Instituto Tecnológico de Buenos Aires",
       "sigla": "ITBA",
       "gestion": "privada",
@@ -3064,7 +2543,13 @@
       "anios": 4,
       "web": "https://www.itba.edu.ar/grado/analitica-empresarial-y-social/",
       "plan": {
-        "fuente": "https://www.itba.edu.ar/grado/analitica-empresarial-y-social/"
+        "fuente": "https://www.itba.edu.ar/grado/analitica-empresarial-y-social/",
+        "etapas": [
+          [1, 0, 9],
+          [2, 0, 9],
+          [3, 0, 7],
+          [4, 0, 3]
+        ]
       },
       "materias": [
         ["Utilitarios en Informática"],
@@ -3101,6 +2586,7 @@
       "id": "itba-maestria-datos",
       "titulo": "Maestría en Ciencia de Datos",
       "tipo": "maestria",
+      "foto": "datos",
       "universidad": "Instituto Tecnológico de Buenos Aires",
       "sigla": "ITBA",
       "gestion": "privada",
@@ -3140,6 +2626,7 @@
       "id": "itba-maestria-ia",
       "titulo": "Maestría en Inteligencia Artificial",
       "tipo": "maestria",
+      "foto": "ia",
       "universidad": "Instituto Tecnológico de Buenos Aires",
       "sigla": "ITBA",
       "gestion": "privada",
@@ -3180,6 +2667,7 @@
       "id": "utdt-digital",
       "titulo": "Licenciatura en Tecnología Digital",
       "tipo": "licenciatura",
+      "foto": "mobile",
       "universidad": "Universidad Torcuato Di Tella",
       "sigla": "UTDT",
       "gestion": "privada",
@@ -3197,7 +2685,13 @@
       "anios": 4,
       "web": "https://www.utdt.edu/listado_contenidos.php?id_item_menu=31534",
       "plan": {
-        "fuente": "https://www.utdt.edu/listado_contenidos.php?id_item_menu=31921"
+        "fuente": "https://www.utdt.edu/listado_contenidos.php?id_item_menu=31921",
+        "etapas": [
+          [1, 0, 8],
+          [2, 0, 8],
+          [3, 0, 8],
+          [4, 0, 10]
+        ]
       },
       "materias": [
         ["Economía I"],
@@ -3226,10 +2720,10 @@
         ["Diseño Interactivo", "diseno"],
         ["Taller de Emprendedorismo"],
         ["Tecnología Digital VII: Ingeniería de Datos", "datos"],
-        ["Tecnología Digital VIII: Proyecto Final"],
-        ["Inteligencia Artificial y Neurociencia", "ia"],
         ["Curso Electivo 1"],
         ["Curso Electivo 2"],
+        ["Tecnología Digital VIII: Proyecto Final"],
+        ["Inteligencia Artificial y Neurociencia", "ia"],
         ["Curso Electivo 3"],
         ["Curso Electivo 4"],
         ["Comprensión de Textos y Escritura"],
@@ -3240,6 +2734,7 @@
       "id": "uca-informatica",
       "titulo": "Ingeniería en Informática",
       "tipo": "ingenieria",
+      "foto": "codigo-5",
       "universidad": "Pontificia Universidad Católica Argentina",
       "sigla": "UCA",
       "gestion": "privada",
@@ -3325,6 +2820,7 @@
       "id": "uca-ia",
       "titulo": "Ingeniería en Inteligencia Artificial",
       "tipo": "ingenieria",
+      "foto": "chip",
       "universidad": "Pontificia Universidad Católica Argentina",
       "sigla": "UCA",
       "gestion": "privada",
@@ -3406,6 +2902,7 @@
       "id": "uca-datos",
       "titulo": "Licenciatura en Ciencia de Datos",
       "tipo": "licenciatura",
+      "foto": "datos",
       "universidad": "Pontificia Universidad Católica Argentina",
       "sigla": "UCA",
       "gestion": "privada",
@@ -3481,6 +2978,7 @@
       "id": "ub-informatica",
       "titulo": "Ingeniería en Informática",
       "tipo": "ingenieria",
+      "foto": "full-stack",
       "universidad": "Universidad de Belgrano",
       "sigla": "UB",
       "gestion": "privada",
@@ -3562,6 +3060,7 @@
       "id": "uces-programacion",
       "titulo": "Tecnicatura Universitaria en Programación de Sistemas",
       "tipo": "tecnicatura",
+      "foto": "codigo-4",
       "universidad": "Universidad de Ciencias Empresariales y Sociales",
       "sigla": "UCES",
       "gestion": "privada",
@@ -3608,6 +3107,7 @@
       "id": "usal-informatica",
       "titulo": "Ingeniería en Informática",
       "tipo": "ingenieria",
+      "foto": "codigo-3",
       "universidad": "Universidad del Salvador",
       "sigla": "USAL",
       "gestion": "privada",
@@ -3690,6 +3190,7 @@
       "id": "usal-sistemas",
       "titulo": "Licenciatura en Sistemas de Información",
       "tipo": "licenciatura",
+      "foto": "cables",
       "universidad": "Universidad del Salvador",
       "sigla": "USAL",
       "gestion": "privada",
@@ -3762,6 +3263,7 @@
       "id": "austral-informatica",
       "titulo": "Ingeniería en Informática",
       "tipo": "ingenieria",
+      "foto": "codigo-3",
       "universidad": "Universidad Austral",
       "sigla": "Austral",
       "gestion": "privada",
@@ -3841,6 +3343,7 @@
       "id": "austral-datos",
       "titulo": "Licenciatura en Ciencia de Datos",
       "tipo": "licenciatura",
+      "foto": "oficina",
       "universidad": "Universidad Austral",
       "sigla": "Austral",
       "gestion": "privada",
@@ -3907,6 +3410,7 @@
       "id": "siglo21-software",
       "titulo": "Ingeniería en Software",
       "tipo": "ingenieria",
+      "foto": "codigo-4",
       "universidad": "Universidad Siglo 21",
       "sigla": "Siglo 21",
       "gestion": "privada",
@@ -3924,7 +3428,14 @@
       "anios": 5,
       "web": "https://21.edu.ar/carreras-y-programas/ingenieria-en-software",
       "plan": {
-        "fuente": "https://21.edu.ar/carreras-y-programas/ingenieria-en-software"
+        "fuente": "https://21.edu.ar/carreras-y-programas/ingenieria-en-software",
+        "etapas": [
+          [1, 0, 11],
+          [2, 0, 11],
+          [3, 0, 11],
+          [4, 0, 8],
+          [5, 0, 5]
+        ]
       },
       "intermedio": {
         "titulo": "Analista de Software",
@@ -3935,27 +3446,33 @@
         ["Desarrollo Emprendedor"],
         ["Herramientas Matemáticas I: Álgebra", "matematica"],
         ["Herramientas Matemáticas II: Análisis", "matematica"],
+        ["Idioma Extranjero I"],
         ["Introducción a los Algoritmos", "programacion"],
         ["Sistemas de Información", "software"],
         ["Arquitectura del Computador", "infra"],
         ["Cálculo Avanzado", "matematica"],
+        ["Idioma Extranjero II"],
         ["Matemática Discreta", "matematica"],
         ["Programación Orientada a Objetos", "programacion"],
         ["Algoritmos y Estructuras de Datos I", "programacion"],
         ["Grupo y Liderazgo"],
         ["Herramientas Matemáticas III: Estadística I", "matematica"],
+        ["Idioma Extranjero III"],
         ["Lógica Simbólica", "matematica"],
         ["Taller de Algoritmos y Estructura de Datos I", "programacion"],
         ["Algoritmos y Estructura de Datos II", "programacion"],
+        ["Idioma Extranjero IV"],
         ["Paradigmas de Programación", "programacion"],
         ["Principios de Economía"],
         ["Taller de Algoritmos y Estructura de Datos II", "programacion"],
         ["Análisis y Diseño de Software", "software"],
         ["Herramientas Matemáticas V: Estadística II", "matematica"],
+        ["Idioma Extranjero V"],
         ["Sistemas Operativos", "infra"],
         ["Taller de Análisis y Diseño de Software", "software"],
         ["Ética y Deontología Profesional"],
         ["Bases de Datos I", "datos"],
+        ["Idioma Extranjero VI"],
         ["Ingeniería de Software", "software"],
         ["Seminario de Práctica de Analista en Software", "software"],
         ["Taller de Ingeniería de Software", "software"],
@@ -3971,19 +3488,14 @@
         ["Métodos Formales", "matematica"],
         ["Práctica Profesional de Ingeniería en Software", "software"],
         ["Práctica Solidaria"],
-        ["Seminario Final de Ingeniería en Software", "software"],
-        ["Idioma Extranjero I"],
-        ["Idioma Extranjero II"],
-        ["Idioma Extranjero III"],
-        ["Idioma Extranjero IV"],
-        ["Idioma Extranjero V"],
-        ["Idioma Extranjero VI"]
+        ["Seminario Final de Ingeniería en Software", "software"]
       ]
     },
     {
       "id": "siglo21-informatica",
       "titulo": "Licenciatura en Informática",
       "tipo": "licenciatura",
+      "foto": "codigo-6",
       "universidad": "Universidad Siglo 21",
       "sigla": "Siglo 21",
       "gestion": "privada",
@@ -4064,6 +3576,7 @@
       "id": "siglo21-seguridad",
       "titulo": "Licenciatura en Seguridad Informática",
       "tipo": "licenciatura",
+      "foto": "ciberseguridad",
       "universidad": "Universidad Siglo 21",
       "sigla": "Siglo 21",
       "gestion": "privada",
@@ -4081,41 +3594,53 @@
       "anios": 4,
       "web": "https://21.edu.ar/carreras-y-programas/licenciatura-en-seguridad-informatica",
       "plan": {
-        "fuente": "https://21.edu.ar/carreras-y-programas/licenciatura-en-seguridad-informatica"
+        "fuente": "https://21.edu.ar/carreras-y-programas/licenciatura-en-seguridad-informatica",
+        "etapas": [
+          [1, 0, 13],
+          [2, 0, 12],
+          [3, 0, 12],
+          [4, 0, 12]
+        ]
       },
       "materias": [
         ["Herramientas Matemáticas I: Álgebra", "matematica"],
         ["Física"],
         ["Introducción a la Seguridad Informática", "seguridad"],
+        ["Seguridad Informática", "seguridad"],
         ["Introducción a los Algoritmos", "programacion"],
         ["Paradigmas de Programación", "programacion"],
+        ["Idioma Extranjero I"],
         ["Herramientas Matemáticas II: Análisis", "matematica"],
         ["Auditoría de Seguridad Informática", "seguridad"],
         ["Arquitectura del Computador", "infra"],
         ["Introducción a Tecnologías de la Información y las Comunicaciones"],
         ["Sociología General"],
+        ["Idioma Extranjero II"],
         ["Herramientas Matemáticas III: Estadística I", "matematica"],
         ["Seguridad en Sistemas y Redes", "seguridad", "infra"],
         ["Algoritmos y Estructura de Datos I", "programacion"],
         ["Lenguajes Formales y Computabilidad", "matematica"],
         ["Sistemas de Información", "software"],
+        ["Idioma Extranjero III"],
         ["Conocimiento de Materiales"],
         ["Ciberdelitos", "seguridad"],
         ["Algoritmos y Estructura de Datos II", "programacion"],
         ["Ingeniería de Software", "software"],
         ["Lógica Simbólica", "matematica"],
+        ["Idioma Extranjero IV"],
         ["Criptografía", "seguridad"],
         ["Taller de Algoritmos y Estructura de Datos I", "programacion"],
         ["Análisis y Diseño de Software", "software"],
         ["Pruebas de Sistemas", "software"],
         ["Ética y Deontología Profesional"],
+        ["Idioma Extranjero V"],
         ["Gestión de la Seguridad Informática", "seguridad"],
         ["Taller de Algoritmos y Estructura de Datos II", "programacion"],
         ["Base de Datos I", "datos"],
         ["Grupo y Liderazgo"],
+        ["Idioma Extranjero VI"],
         ["Seminario de Práctica de Seguridad Informática", "seguridad"],
         ["Principios de Informática Forense", "seguridad"],
-        ["Seguridad Informática", "seguridad"],
         ["Auditoría de Sistemas", "seguridad"],
         ["Calidad de Software", "software"],
         ["Sistemas Operativos", "infra"],
@@ -4126,19 +3651,14 @@
         ["Introducción a la Innovación"],
         ["Emprendimientos Universitarios"],
         ["Seminario Final de Seguridad Informática", "seguridad"],
-        ["Práctica Solidaria"],
-        ["Idioma Extranjero I"],
-        ["Idioma Extranjero II"],
-        ["Idioma Extranjero III"],
-        ["Idioma Extranjero IV"],
-        ["Idioma Extranjero V"],
-        ["Idioma Extranjero VI"]
+        ["Práctica Solidaria"]
       ]
     },
     {
       "id": "siglo21-datos",
       "titulo": "Licenciatura en Ciencia de Datos",
       "tipo": "licenciatura",
+      "foto": "codigo-1",
       "universidad": "Universidad Siglo 21",
       "sigla": "Siglo 21",
       "gestion": "privada",
@@ -4156,7 +3676,13 @@
       "anios": 4,
       "web": "https://21.edu.ar/carreras-y-programas/licenciatura-en-ciencia-de-datos",
       "plan": {
-        "fuente": "https://21.edu.ar/carreras-y-programas/licenciatura-en-ciencia-de-datos"
+        "fuente": "https://21.edu.ar/carreras-y-programas/licenciatura-en-ciencia-de-datos",
+        "etapas": [
+          [1, 0, 12],
+          [2, 0, 12],
+          [3, 0, 12],
+          [4, 0, 13]
+        ]
       },
       "materias": [
         ["Álgebra y Geometría", "matematica"],
@@ -4164,30 +3690,36 @@
         ["Introducción a la Ciencia de Datos", "datos", "ia"],
         ["Sistemas de Información", "software"],
         ["Introducción a los Algoritmos", "programacion"],
+        ["Idioma Extranjero I"],
         ["Análisis Matemático", "matematica"],
         ["Programación Orientada a Objetos", "programacion"],
         ["Análisis de Datos", "datos"],
         ["Estadística y Probabilidad", "matematica"],
         ["Base de Datos I", "datos"],
+        ["Idioma Extranjero II"],
         ["Introducción a Tecnologías de Información y Comunicaciones"],
+        ["Comunicaciones", "infra"],
         ["Algoritmos y Estructuras de Datos I", "programacion"],
         ["Sistemas Operativos", "infra"],
         ["Base de Datos II", "datos"],
         ["Innovación Tecnológica"],
+        ["Idioma Extranjero III"],
         ["Sistemas Operativos Avanzados", "infra"],
         ["Algoritmos y Estructuras de Datos II", "programacion"],
-        ["Comunicaciones", "infra"],
         ["Programación para Ciencia de Datos", "ia", "datos", "programacion"],
         ["Metodología de Análisis de Datos Cuantitativos", "datos"],
+        ["Idioma Extranjero IV"],
         ["Inteligencia Artificial", "ia"],
         ["Legislación de Proyectos Tecnológicos"],
         ["Seguridad Informática", "seguridad"],
         ["Visualización de Datos", "datos"],
         ["Ética y Deontología Profesional"],
+        ["Idioma Extranjero V"],
         ["Herramientas Matemáticas VI: Modelos de Simulación", "matematica"],
         ["Estrategia"],
         ["Computación en la Nube", "infra"],
         ["Grupo y Liderazgo"],
+        ["Idioma Extranjero VI"],
         ["Seminario de Práctica en Ciencia de Datos", "ia", "datos"],
         ["Privacidad y Seguridad de los Datos", "datos", "seguridad"],
         ["Aprendizaje Automático", "ia"],
@@ -4201,19 +3733,14 @@
         ["Auditoría de Sistemas", "seguridad"],
         ["Emprendimientos Universitarios"],
         ["Seminario Final en Ciencia de Datos", "ia", "datos"],
-        ["Práctica Solidaria"],
-        ["Idioma Extranjero I"],
-        ["Idioma Extranjero II"],
-        ["Idioma Extranjero III"],
-        ["Idioma Extranjero IV"],
-        ["Idioma Extranjero V"],
-        ["Idioma Extranjero VI"]
+        ["Práctica Solidaria"]
       ]
     },
     {
       "id": "siglo21-ia",
       "titulo": "Licenciatura en Inteligencia Artificial y Robótica",
       "tipo": "licenciatura",
+      "foto": "ia",
       "universidad": "Universidad Siglo 21",
       "sigla": "Siglo 21",
       "gestion": "privada",
@@ -4231,7 +3758,13 @@
       "anios": 4,
       "web": "https://21.edu.ar/carreras-y-programas/licenciatura-en-inteligencia-artificial-y-robotica",
       "plan": {
-        "fuente": "https://21.edu.ar/carreras-y-programas/licenciatura-en-inteligencia-artificial-y-robotica"
+        "fuente": "https://21.edu.ar/carreras-y-programas/licenciatura-en-inteligencia-artificial-y-robotica",
+        "etapas": [
+          [1, 0, 13],
+          [2, 0, 12],
+          [3, 0, 11],
+          [4, 0, 13]
+        ]
       },
       "nota": "También tiene una opción híbrida en sus sedes.",
       "materias": [
@@ -4240,30 +3773,36 @@
         ["Programación Lógica", "programacion"],
         ["Sistemas de Información Organizacionales", "software"],
         ["Sociología General"],
+        ["Idioma Extranjero I"],
         ["Herramientas Matemáticas II: Análisis", "matematica"],
         ["Cálculo Avanzado", "matematica"],
         ["Matemática Discreta", "matematica"],
         ["Transferencia e Innovación Tecnológica"],
         ["Introducción a la Inteligencia Artificial", "ia"],
+        ["Inteligencia Artificial", "ia"],
+        ["Idioma Extranjero II"],
         ["Herramientas Matemáticas III: Estadística I", "matematica"],
         ["Lógica Simbólica", "matematica"],
         ["Algoritmos y Estructura de Datos I", "programacion"],
         ["Lenguajes Formales y Computabilidad", "matematica"],
         ["Automatización Industrial"],
+        ["Idioma Extranjero III"],
         ["Herramientas Matemáticas IV: Investigación Operativa", "matematica"],
         ["Paradigmas de Programación", "programacion"],
         ["Algoritmos y Estructura de Datos II", "programacion"],
         ["Gestión de Calidad"],
         ["Desarrollo Emprendedor"],
+        ["Idioma Extranjero IV"],
         ["Herramientas Matemáticas V: Estadística II", "matematica"],
         ["Análisis y Diseño de Software", "software"],
         ["Gestión de Manufactura Integrada por Computadora"],
         ["Mecatrónica", "ia"],
         ["Ética y Deontología Profesional"],
+        ["Idioma Extranjero V"],
         ["Base de Datos I", "datos"],
-        ["Inteligencia Artificial", "ia"],
         ["Modelado de Agentes y Entornos Virtuales"],
         ["Grupo y Liderazgo"],
+        ["Idioma Extranjero VI"],
         ["Seminario de Práctica de Inteligencia Artificial y Robótica", "ia"],
         ["Herramientas Matemáticas VI: Modelos y Simulación", "matematica"],
         ["Seguridad Informática", "seguridad"],
@@ -4277,19 +3816,14 @@
         ["Diseño de Interfaz Humano-Máquina", "diseno", "web"],
         ["Emprendimientos Universitarios"],
         ["Seminario Final de Inteligencia Artificial y Robótica", "ia"],
-        ["Práctica Solidaria"],
-        ["Idioma Extranjero I"],
-        ["Idioma Extranjero II"],
-        ["Idioma Extranjero III"],
-        ["Idioma Extranjero IV"],
-        ["Idioma Extranjero V"],
-        ["Idioma Extranjero VI"]
+        ["Práctica Solidaria"]
       ]
     },
     {
       "id": "untref-computacion",
       "titulo": "Ingeniería en Computación",
       "tipo": "ingenieria",
+      "foto": "backend",
       "universidad": "Universidad Nacional de Tres de Febrero",
       "sigla": "UNTREF",
       "gestion": "publica",
@@ -4308,7 +3842,14 @@
       "anios": 5,
       "web": "https://untref.edu.ar/carrera/ingenieria-en-computacion",
       "plan": {
-        "fuente": "https://untref.edu.ar/carrera/ingenieria-en-computacion"
+        "fuente": "https://untref.edu.ar/carrera/ingenieria-en-computacion",
+        "etapas": [
+          [1, 0, 10],
+          [2, 0, 10],
+          [3, 0, 8],
+          [4, 0, 8],
+          [5, 0, 7]
+        ]
       },
       "materias": [
         ["Introducción a la Ingeniería en Computación"],
@@ -4360,6 +3901,7 @@
       "id": "untref-datos",
       "titulo": "Licenciatura en Estadística y Ciencia de Datos",
       "tipo": "licenciatura",
+      "foto": "datos",
       "universidad": "Universidad Nacional de Tres de Febrero",
       "sigla": "UNTREF",
       "gestion": "publica",
@@ -4434,6 +3976,7 @@
       "id": "uno-informatica",
       "titulo": "Licenciatura en Informática",
       "tipo": "licenciatura",
+      "foto": "codigo-7",
       "universidad": "Universidad Nacional del Oeste",
       "sigla": "UNO",
       "gestion": "publica",
@@ -4512,6 +4055,7 @@
       "id": "uno-redes",
       "titulo": "Tecnicatura Universitaria en Redes Informáticas",
       "tipo": "tecnicatura",
+      "foto": "devops",
       "universidad": "Universidad Nacional del Oeste",
       "sigla": "UNO",
       "gestion": "publica",
@@ -4530,7 +4074,12 @@
       "anios": 2.5,
       "web": "https://www.uno.edu.ar/oferta-academica/tecnicaturas/tecnicatura-universitaria-en-redes-informaticas.html",
       "plan": {
-        "fuente": "https://www.uno.edu.ar/oferta-academica/tecnicaturas/tecnicatura-universitaria-en-redes-informaticas.html"
+        "fuente": "https://www.uno.edu.ar/oferta-academica/tecnicaturas/tecnicatura-universitaria-en-redes-informaticas.html",
+        "etapas": [
+          [1, 0, 8],
+          [2, 0, 8],
+          [3, 0, 6]
+        ]
       },
       "materias": [
         ["Álgebra y Geometría Analítica", "matematica"],
@@ -4561,6 +4110,7 @@
       "id": "ungs-informatica",
       "titulo": "Tecnicatura Universitaria en Informática",
       "tipo": "tecnicatura",
+      "foto": "backend",
       "universidad": "Universidad Nacional de General Sarmiento",
       "sigla": "UNGS",
       "gestion": "publica",
@@ -4607,6 +4157,7 @@
       "id": "up-ing-informatica",
       "titulo": "Ingeniería en Informática",
       "tipo": "ingenieria",
+      "foto": "codigo-7",
       "universidad": "Universidad de Palermo",
       "sigla": "UP",
       "gestion": "privada",
@@ -4624,7 +4175,14 @@
       "anios": 5,
       "web": "https://www.palermo.edu/ingenieria/ingenieria_informatica/ingenieria_informatica.html",
       "plan": {
-        "fuente": "https://www.palermo.edu/ingenieria/ingenieria_informatica/plan_estudio.html"
+        "fuente": "https://www.palermo.edu/ingenieria/ingenieria_informatica/plan_estudio.html",
+        "etapas": [
+          [1, 0, 10],
+          [2, 0, 9],
+          [3, 0, 9],
+          [4, 0, 10],
+          [5, 0, 6]
+        ]
       },
       "intermedio": {
         "titulo": "Analista Universitario/a en Sistemas",
@@ -4681,6 +4239,7 @@
       "id": "up-ing-ia",
       "titulo": "Ingeniería en Inteligencia Artificial",
       "tipo": "ingenieria",
+      "foto": "ia",
       "universidad": "Universidad de Palermo",
       "sigla": "UP",
       "gestion": "privada",
@@ -4755,6 +4314,7 @@
       "id": "up-ing-datos",
       "titulo": "Ingeniería en Ciencia de Datos",
       "tipo": "ingenieria",
+      "foto": "tableta",
       "universidad": "Universidad de Palermo",
       "sigla": "UP",
       "gestion": "privada",
@@ -4772,7 +4332,14 @@
       "anios": 5,
       "web": "https://www.palermo.edu/ingenieria/ingenieria-ciencia-de-datos/",
       "plan": {
-        "fuente": "https://www.palermo.edu/ingenieria/ingenieria-ciencia-de-datos/plan_estudio.html"
+        "fuente": "https://www.palermo.edu/ingenieria/ingenieria-ciencia-de-datos/plan_estudio.html",
+        "etapas": [
+          [1, 0, 10],
+          [2, 0, 10],
+          [3, 0, 9],
+          [4, 0, 8],
+          [5, 0, 7]
+        ]
       },
       "intermedio": {
         "titulo": "Analista Universitario/a en Ciencia de Datos",
@@ -4829,6 +4396,7 @@
       "id": "up-lic-ia",
       "titulo": "Licenciatura en Inteligencia Artificial",
       "tipo": "licenciatura",
+      "foto": "codigo-1",
       "universidad": "Universidad de Palermo",
       "sigla": "UP",
       "gestion": "privada",
@@ -4846,7 +4414,13 @@
       "anios": 4,
       "web": "https://www.palermo.edu/ingenieria/licenciatura-inteligencia-artificial/",
       "plan": {
-        "fuente": "https://www.palermo.edu/ingenieria/licenciatura-inteligencia-artificial/plan_estudio.html"
+        "fuente": "https://www.palermo.edu/ingenieria/licenciatura-inteligencia-artificial/plan_estudio.html",
+        "etapas": [
+          [1, 0, 10],
+          [2, 0, 10],
+          [3, 0, 7],
+          [4, 0, 8]
+        ]
       },
       "intermedio": {
         "titulo": "Analista Universitario/a en Inteligencia Artificial",
@@ -4894,6 +4468,7 @@
       "id": "up-redes",
       "titulo": "Licenciatura en Redes y Comunicación de Datos",
       "tipo": "licenciatura",
+      "foto": "devops",
       "universidad": "Universidad de Palermo",
       "sigla": "UP",
       "gestion": "privada",
@@ -4957,6 +4532,7 @@
       "id": "up-analista",
       "titulo": "Analista Universitario en Sistemas",
       "tipo": "analista",
+      "foto": "full-stack",
       "universidad": "Universidad de Palermo",
       "sigla": "UP",
       "gestion": "privada",
@@ -4974,7 +4550,12 @@
       "anios": 2.5,
       "web": "https://www.palermo.edu/ingenieria/analista-universitario-en-sistemas/",
       "plan": {
-        "fuente": "https://www.palermo.edu/ingenieria/analista-universitario-en-sistemas/plan_estudio.html"
+        "fuente": "https://www.palermo.edu/ingenieria/analista-universitario-en-sistemas/plan_estudio.html",
+        "etapas": [
+          [1, 0, 10],
+          [2, 0, 10],
+          [3, 0, 3]
+        ]
       },
       "materias": [
         ["Computación Aplicada"],
@@ -5006,6 +4587,7 @@
       "id": "uba-computacion",
       "titulo": "Licenciatura en Ciencias de la Computación",
       "tipo": "licenciatura",
+      "foto": "codigo-3",
       "universidad": "Universidad de Buenos Aires",
       "sigla": "UBA",
       "gestion": "publica",
@@ -5064,6 +4646,7 @@
       "id": "uba-datos",
       "titulo": "Licenciatura en Ciencias de Datos",
       "tipo": "licenciatura",
+      "foto": "datos",
       "universidad": "Universidad de Buenos Aires",
       "sigla": "UBA",
       "gestion": "publica",
@@ -5116,6 +4699,7 @@
       "id": "utn-sistemas",
       "titulo": "Ingeniería en Sistemas de Información",
       "tipo": "ingenieria",
+      "foto": "devops",
       "universidad": "Universidad Tecnológica Nacional",
       "sigla": "UTN",
       "gestion": "publica",
@@ -5177,6 +4761,1833 @@
         ["Proyecto Final"],
         ["Práctica Profesional Supervisada"]
       ]
+    },
+    {
+      "id": "uade-ingenieria-en-informatica",
+      "titulo": "Ingeniería en Informática",
+      "tipo": "ingenieria",
+      "foto": "qa",
+      "universidad": "Universidad Argentina de la Empresa",
+      "sigla": "UADE",
+      "gestion": "privada",
+      "modalidad": "presencial",
+      "anios": 5,
+      "intermedio": {
+        "titulo": "Analista en Informática",
+        "anios": 2.5
+      },
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "mensual",
+        "monto": 573284,
+        "vigencia": "diciembre de 2026",
+        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/ingenieria-en-informatica/aranceles/",
+        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
+      },
+      "web": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/ingenieria-en-informatica/",
+      "plan": {
+        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/ingenieria-en-informatica/plan-de-estudios/",
+        "etapas": [
+          [1, 1, 5],
+          [1, 2, 6],
+          [2, 1, 5],
+          [2, 2, 5],
+          [3, 1, 6],
+          [3, 2, 5],
+          [4, 1, 5],
+          [4, 2, 6],
+          [5, 1, 5],
+          [5, 2, 4]
+        ]
+      },
+      "nota": "Tiene materias que se pueden cursar online.",
+      "materias": [
+        ["Fundamentos de Informática"],
+        ["Sistemas de Información I", "software"],
+        ["Pensamiento Crítico y Comunicación"],
+        ["Teoría de Sistemas"],
+        ["Elementos de Álgebra y Geometría", "matematica"],
+        ["Programación I", "programacion"],
+        ["Sistemas de Representación"],
+        ["Fundamentos de Química"],
+        ["Arquitectura de Computadores", "infra"],
+        ["Matemática Discreta", "matematica"],
+        ["Álgebra", "matematica"],
+        ["Programación II", "programacion"],
+        ["Sistemas de Información II", "software"],
+        ["Sistemas Operativos", "infra"],
+        ["Física I"],
+        ["Cálculo I", "matematica"],
+        ["Programación III", "programacion"],
+        ["Paradigma Orientado a Objetos", "programacion"],
+        ["Fundamentos de Telecomunicaciones", "infra"],
+        ["Ingeniería de Datos I", "datos"],
+        ["Cálculo II", "matematica"],
+        ["Proceso de Desarrollo de Software", "software"],
+        ["Seminario de Integración Profesional"],
+        ["Teleinformática y Redes", "infra"],
+        ["Ingeniería de Datos II", "datos"],
+        ["Probabilidad y Estadística", "matematica"],
+        ["Examen de Inglés"],
+        ["Aplicaciones Interactivas", "web"],
+        ["Ingeniería de Software", "software"],
+        ["Física II"],
+        ["Teoría de la Computación", "matematica"],
+        ["Estadística Avanzada", "matematica"],
+        ["Desarrollo de Aplicaciones I", "programacion"],
+        ["Dirección de Proyectos Informáticos", "software"],
+        ["Ciencia de Datos", "datos", "ia"],
+        ["Seguridad e Integridad de la Información", "seguridad"],
+        ["Modelado y Simulación", "matematica"],
+        ["Desarrollo de Aplicaciones II", "programacion"],
+        ["Evaluación de Proyectos Informáticos", "software"],
+        ["Inteligencia Artificial", "ia"],
+        ["Tecnología y Medio Ambiente"],
+        ["Práctica Profesional Supervisada"],
+        ["Optativa 1"],
+        ["Arquitectura de Aplicaciones", "software"],
+        ["Tendencias Tecnológicas"],
+        ["Proyecto Final de Ingeniería en Informática"],
+        ["Calidad de Software", "software"],
+        ["Optativa 2"],
+        ["Negocios Tecnológicos"],
+        ["Tecnología e Innovación"],
+        ["Derecho Informático"],
+        ["Optativa 3"]
+      ],
+      "area": "Tecnología"
+    },
+    {
+      "id": "uade-licenciatura-en-bioinformatica",
+      "titulo": "Licenciatura en Bioinformática",
+      "tipo": "licenciatura",
+      "foto": "laboratorio",
+      "universidad": "Universidad Argentina de la Empresa",
+      "sigla": "UADE",
+      "gestion": "privada",
+      "modalidad": "presencial",
+      "anios": 4,
+      "intermedio": {
+        "titulo": "Técnico Universitario en Bioinformática",
+        "anios": 3
+      },
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "mensual",
+        "monto": 593867,
+        "vigencia": "diciembre de 2026",
+        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-bioinformatica/aranceles/",
+        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
+      },
+      "web": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-bioinformatica/",
+      "plan": {
+        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-bioinformatica/plan-de-estudios/",
+        "etapas": [
+          [1, 1, 5],
+          [1, 2, 5],
+          [2, 1, 6],
+          [2, 2, 5],
+          [3, 1, 5],
+          [3, 2, 5],
+          [4, 0, 11]
+        ]
+      },
+      "nota": "Tiene materias que se pueden cursar online.",
+      "materias": [
+        ["Elementos de Álgebra y Geometría", "matematica"],
+        ["Química General"],
+        ["Introducción a la Biología Molecular y Celular"],
+        ["Fundamentos de Informática"],
+        ["Cálculo I", "matematica"],
+        ["Programación I", "programacion"],
+        ["Cálculo II", "matematica"],
+        ["Química General e Inorgánica"],
+        ["Álgebra", "matematica"],
+        ["Biología y Fisiología Molecular"],
+        ["Matemática Discreta", "matematica"],
+        ["Programación II", "programacion"],
+        ["Química Orgánica"],
+        ["Probabilidad y Estadística", "matematica"],
+        ["Introducción a la Bioinformática", "datos"],
+        ["Introducción a la Física"],
+        ["Microbiología General"],
+        ["Programación III", "programacion"],
+        ["Física Aplicada a las Biociencias"],
+        ["Química Biológica I"],
+        ["Genética Molecular"],
+        ["Técnicas Biotecnológicas"],
+        ["Arquitectura y Sistemas Operativos", "infra"],
+        ["Bioestadística", "matematica"],
+        ["Química Biológica II"],
+        ["Inglés I"],
+        ["Inteligencia Artificial", "ia"],
+        ["Bases de Datos", "datos"],
+        ["Ingeniería Genética I"],
+        ["Bioestadística Avanzada", "matematica"],
+        ["Análisis Computacional de Secuencias"],
+        ["Minería de Datos", "datos", "ia"],
+        ["Cultivos Celulares"],
+        ["Ingeniería Genética II"],
+        ["Seminarios de Bioinformática", "datos"],
+        ["Biotecnología y Derecho"],
+        ["Biología de Sistemas e Ingeniería Metabólica"],
+        ["Desarrollo de Negocios Biotecnológicos"],
+        ["Genómica Funcional"],
+        ["Computación de Alto Rendimiento", "infra"],
+        ["Bioética"],
+        ["Proyecto Final de Bioinformática", "datos"]
+      ],
+      "area": "Alimentos y biociencias"
+    },
+    {
+      "id": "uade-licenciatura-en-desarrollo-de-videojuegos",
+      "titulo": "Licenciatura en Desarrollo de Videojuegos",
+      "tipo": "licenciatura",
+      "foto": "videojuegos",
+      "universidad": "Universidad Argentina de la Empresa",
+      "sigla": "UADE",
+      "gestion": "privada",
+      "modalidad": "presencial",
+      "anios": 4,
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "mensual",
+        "monto": 560678,
+        "vigencia": "diciembre de 2026",
+        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-desarrollo-de-videojuegos/aranceles/",
+        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
+      },
+      "web": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-desarrollo-de-videojuegos/",
+      "plan": {
+        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-desarrollo-de-videojuegos/plan-de-estudios/",
+        "etapas": [
+          [1, 1, 5],
+          [1, 2, 5],
+          [2, 1, 5],
+          [2, 2, 5],
+          [3, 1, 5],
+          [3, 2, 3],
+          [4, 1, 5],
+          [4, 2, 4]
+        ]
+      },
+      "nota": "Tiene materias que se pueden cursar online.",
+      "materias": [
+        ["Introducción a la Programación", "programacion"],
+        ["Arte Digital 2D", "diseno"],
+        ["Arquitectura de Computadores y Sistemas Operativos", "infra"],
+        ["Introducción al Diseño de Videojuegos", "juegos"],
+        ["Culturas Lúdicas", "juegos"],
+        ["Desarrollo de Juegos en Tiempo Real", "juegos", "infra"],
+        ["Diseño de Videojuegos", "juegos"],
+        ["Diseño de Interfaces y UX", "diseno", "web"],
+        ["Física de Objetos y Personajes"],
+        ["Guión y Narrativa", "diseno"],
+        ["Control de Calidad en Juegos", "juegos", "software"],
+        ["Paradigmas de Programación", "programacion"],
+        ["Diseño de Niveles", "juegos"],
+        ["Producción de Videojuegos", "juegos"],
+        ["Arte Digital 3D", "diseno"],
+        ["Programación de Sistemas de Juego", "juegos", "programacion"],
+        ["Estructura de Datos", "programacion"],
+        ["Diseño de Sistemas de Juego", "juegos"],
+        ["Desarrollo Avanzado de Videojuegos", "juegos"],
+        ["Diseño de Niveles II", "juegos"],
+        ["Inteligencia Artificial", "ia"],
+        ["Optimización de Videojuegos", "juegos"],
+        ["Seminario de Integración"],
+        ["Programación Gráfica", "juegos", "programacion"],
+        ["Animación 2D y 3D", "diseno"],
+        ["Juegos en Red", "juegos"],
+        ["Métricas de Videojuegos", "juegos"],
+        ["Optativa (2 materias)"],
+        ["Tecnologías Disruptivas"],
+        ["Desarrollo de Juegos Aplicados", "juegos"],
+        ["Emprendimientos de Videojuegos", "juegos"],
+        ["Trabajo Final"],
+        ["Optativa 1"],
+        ["Programación Gráfica II", "juegos", "programacion"],
+        ["Sonido y Música para Videojuegos", "juegos", "diseno"],
+        ["Marketing para Videojuegos", "juegos"],
+        ["Optativa 2"]
+      ],
+      "area": "Tecnología"
+    },
+    {
+      "id": "uade-licenciatura-en-gestion-de-tecnologia-de-la-informacion",
+      "titulo": "Licenciatura en Gestión de Tecnología de la Información",
+      "tipo": "licenciatura",
+      "foto": "codigo-6",
+      "universidad": "Universidad Argentina de la Empresa",
+      "sigla": "UADE",
+      "gestion": "privada",
+      "modalidad": "ambas",
+      "anios": 4,
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "mensual",
+        "monto": 573284,
+        "vigencia": "diciembre de 2026",
+        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-gestion-de-tecnologia-de-la-informacion/aranceles/",
+        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
+      },
+      "web": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-gestion-de-tecnologia-de-la-informacion/",
+      "plan": {
+        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-gestion-de-tecnologia-de-la-informacion/plan-de-estudios/",
+        "etapas": [
+          [1, 1, 5],
+          [1, 2, 5],
+          [2, 1, 5],
+          [2, 2, 5],
+          [3, 1, 6],
+          [3, 2, 5],
+          [4, 1, 5],
+          [4, 2, 5]
+        ]
+      },
+      "materias": [
+        ["Introducción a la Algoritmia", "programacion"],
+        ["Sistemas de Información I", "software"],
+        ["Arquitectura de Computadores", "infra"],
+        ["Marketing"],
+        ["Diseño y Desarrollo Web", "web", "diseno"],
+        ["Algoritmos y Estructuras de Datos I", "programacion"],
+        ["Sistemas de Información II", "software"],
+        ["Sistemas Operativos", "infra"],
+        ["Matemática Discreta", "matematica"],
+        ["Testing de Aplicaciones", "software"],
+        ["Algoritmos y Estructuras de Datos II", "programacion"],
+        ["Paradigma Orientado a Objetos", "programacion"],
+        ["Redes de Datos", "infra"],
+        ["Fundamentos de Economía"],
+        ["Gestión de Personas en Organizaciones de Tecnología"],
+        ["Diseño y Análisis de Algoritmos", "programacion"],
+        ["Dirección de Proyectos de Tecnología", "software"],
+        ["Ingeniería de Datos I", "datos"],
+        ["Ingeniería de Software", "software"],
+        ["Liderazgo y Negociación"],
+        ["Aplicaciones Interactivas", "web"],
+        ["Proceso de Desarrollo de Software", "software"],
+        ["Seguridad e Integridad de la Información", "seguridad"],
+        ["Probabilidad y Estadística", "matematica"],
+        ["Examen de Inglés"],
+        ["Optativa 1"],
+        ["Seminario de Gestión de Tecnología"],
+        ["Ingeniería de Datos II", "datos"],
+        ["Evaluación de Proyectos de Tecnología", "software"],
+        ["Estadística Avanzada", "matematica"],
+        ["Optativa 2"],
+        ["Desarrollo de Aplicaciones I", "programacion"],
+        ["Seguridad de Procesos y Aplicaciones", "seguridad"],
+        ["Ciencia de Datos", "datos", "ia"],
+        ["Tendencias Tecnológicas"],
+        ["Optativa 3"],
+        ["Desarrollo de Aplicaciones II", "programacion"],
+        ["Tecnología e Innovación"],
+        ["Negocios Tecnológicos"],
+        ["Derecho Informático"],
+        ["Optativa 4"]
+      ],
+      "area": "Tecnología"
+    },
+    {
+      "id": "uade-licenciatura-en-inteligencia-artificial-y-ciencia-de-datos",
+      "titulo": "Licenciatura en Inteligencia Artificial y Ciencia de Datos",
+      "tipo": "licenciatura",
+      "foto": "chip",
+      "universidad": "Universidad Argentina de la Empresa",
+      "sigla": "UADE",
+      "gestion": "privada",
+      "modalidad": "presencial",
+      "anios": 4,
+      "intermedio": {
+        "titulo": "Técnico Universitario en Ciencia de Datos",
+        "anios": 2.5
+      },
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "mensual",
+        "monto": 573287,
+        "vigencia": "diciembre de 2026",
+        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-inteligencia-artificial-y-ciencia-de-datos/aranceles/",
+        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
+      },
+      "web": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-inteligencia-artificial-y-ciencia-de-datos/",
+      "plan": {
+        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/licenciatura-en-inteligencia-artificial-y-ciencia-de-datos/plan-de-estudios/",
+        "etapas": [
+          [1, 1, 4],
+          [1, 2, 5],
+          [2, 1, 5],
+          [2, 2, 5],
+          [3, 1, 5],
+          [3, 2, 5],
+          [4, 1, 5],
+          [4, 2, 5]
+        ]
+      },
+      "materias": [
+        ["Marketing"],
+        ["Pensamiento Computacional, Algoritmia y Programación", "programacion"],
+        ["Álgebra", "matematica"],
+        ["Introducción a la Ciencia de Datos", "datos", "ia"],
+        ["Estadística General", "matematica"],
+        ["Introducción a la Inteligencia Artificial", "ia"],
+        ["Python para Ciencia de Datos", "ia", "datos"],
+        ["Ética en la Inteligencia Artificial", "ia"],
+        ["Cálculo", "matematica"],
+        ["Inferencia y Estimación", "matematica"],
+        ["Orientación a Objetos con Python", "programacion"],
+        ["Bases de Datos Relacionales", "datos"],
+        ["Analíticas de Marketing Digital"],
+        ["Optativa 1"],
+        ["Machine Learning I", "ia"],
+        ["Minería de Datos", "datos", "ia"],
+        ["Presentación y Comunicación de Resultados"],
+        ["Analíticas para Sistemas de Información Geográficos", "software"],
+        ["Optativa 2"],
+        ["Bases de Datos Avanzadas", "datos"],
+        ["Machine Learning II", "ia"],
+        ["Deep Learning: Redes Neuronales Avanzadas", "ia"],
+        ["Seminario Integrador de Ciencia de Datos", "ia", "datos"],
+        ["Optativa 3"],
+        ["Procesamiento del Lenguaje Natural", "ia"],
+        ["Gestión y Evaluación de Proyectos de IA y Datos", "ia", "datos", "software"],
+        ["Fundamentos de Visión Artificial", "ia"],
+        ["Automatización de Procesos Empresariales con IA", "ia"],
+        ["Consultoría en Proyectos de Datos e Inteligencia Artificial", "ia", "datos"],
+        ["Modelos de Lenguaje Amplio, Audio y Voz"],
+        ["Canalización e Integración de Servicios de Nube", "infra"],
+        ["Seminario de Tendencias en IA", "ia"],
+        ["Aprendizaje por Refuerzo", "ia"],
+        ["Proyecto Final de Inteligencia Artificial", "ia"],
+        ["Aplicaciones Industriales de Ciencia de Datos", "ia", "datos"],
+        ["Plataformas de Visión Artificial", "ia"],
+        ["IA Generativa Visual", "ia"],
+        ["Robótica y Sistemas Autónomos", "ia"],
+        ["Examen de Inglés"]
+      ],
+      "area": "Tecnología"
+    },
+    {
+      "id": "uade-tecnicatura-en-ciencia-de-datos-e-inteligencia-artificial",
+      "titulo": "Tecnicatura en Ciencia de Datos e Inteligencia Artificial",
+      "tipo": "tecnicatura",
+      "foto": "codigo-1",
+      "universidad": "Universidad Argentina de la Empresa",
+      "sigla": "UADE",
+      "gestion": "privada",
+      "modalidad": "presencial",
+      "anios": 2.5,
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "mensual",
+        "monto": 561101,
+        "vigencia": "diciembre de 2026",
+        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/tecnicatura-en-ciencia-de-datos/aranceles/",
+        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
+      },
+      "web": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/tecnicatura-en-ciencia-de-datos/",
+      "plan": {
+        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/tecnicatura-en-ciencia-de-datos/plan-de-estudios/",
+        "etapas": [
+          [1, 1, 4],
+          [1, 2, 5],
+          [2, 1, 5],
+          [2, 2, 5],
+          [3, 1, 5]
+        ]
+      },
+      "materias": [
+        ["Marketing"],
+        ["Pensamiento Computacional, Algoritmia y Programación", "programacion"],
+        ["Álgebra", "matematica"],
+        ["Introducción a la Ciencia de Datos", "datos", "ia"],
+        ["Estadística General", "matematica"],
+        ["Introducción a la Inteligencia Artificial", "ia"],
+        ["Python para Ciencia de Datos", "ia", "datos"],
+        ["Ética en la Inteligencia Artificial", "ia"],
+        ["Cálculo", "matematica"],
+        ["Inferencia y Estimación", "matematica"],
+        ["Orientación a Objetos con Python", "programacion"],
+        ["Bases de Datos Relacionales", "datos"],
+        ["Analíticas de Marketing Digital"],
+        ["Optativa 1"],
+        ["Machine Learning I", "ia"],
+        ["Minería de Datos", "datos", "ia"],
+        ["Presentación y Comunicación de Resultados"],
+        ["Analíticas para Sistemas de Información Geográficos", "software"],
+        ["Optativa 2"],
+        ["Bases de Datos Avanzadas", "datos"],
+        ["Machine Learning II", "ia"],
+        ["Deep Learning: Redes Neuronales Avanzadas", "ia"],
+        ["Seminario Integrador de Ciencia de Datos", "ia", "datos"],
+        ["Optativa 3"]
+      ],
+      "area": "Tecnología"
+    },
+    {
+      "id": "uade-tecnicatura-universitaria-en-desarrollo-de-software",
+      "titulo": "Tecnicatura Universitaria en Desarrollo de Software",
+      "tipo": "tecnicatura",
+      "foto": "codigo-5",
+      "universidad": "Universidad Argentina de la Empresa",
+      "sigla": "UADE",
+      "gestion": "privada",
+      "modalidad": "ambas",
+      "anios": 2.5,
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "mensual",
+        "monto": 456736,
+        "vigencia": "diciembre de 2026",
+        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/tecnicatura-universitaria-en-desarrollo-de-software/aranceles/",
+        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
+      },
+      "web": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/tecnicatura-universitaria-en-desarrollo-de-software/",
+      "plan": {
+        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/tecnicatura-universitaria-en-desarrollo-de-software/plan-de-estudios/",
+        "etapas": [
+          [1, 1, 4],
+          [1, 2, 4],
+          [2, 1, 4],
+          [2, 2, 4],
+          [3, 1, 4]
+        ]
+      },
+      "materias": [
+        ["Introducción a la Algoritmia", "programacion"],
+        ["Sistemas de Información I", "software"],
+        ["Arquitectura de Computadores", "infra"],
+        ["Diseño y Desarrollo Web", "web", "diseno"],
+        ["Algoritmos y Estructuras de Datos I", "programacion"],
+        ["Sistemas de Información II", "software"],
+        ["Sistemas Operativos", "infra"],
+        ["Testing de Aplicaciones", "software"],
+        ["Algoritmos y Estructuras de Datos II", "programacion"],
+        ["Paradigma Orientado a Objetos", "programacion"],
+        ["Redes de Datos", "infra"],
+        ["Ingeniería de Datos I", "datos"],
+        ["Diseño y Análisis de Algoritmos", "programacion"],
+        ["Proceso de Desarrollo de Software", "software"],
+        ["Aplicaciones Interactivas", "web"],
+        ["Optativa 1"],
+        ["Desarrollo de Aplicaciones I", "programacion"],
+        ["Ingeniería de Datos II", "datos"],
+        ["Trabajo Integrador Final"],
+        ["Optativa 2"]
+      ],
+      "area": "Tecnología"
+    },
+    {
+      "id": "uade-tecnicatura-universitaria-en-desarrollo-de-videojuegos",
+      "titulo": "Tecnicatura Universitaria en Desarrollo de Videojuegos",
+      "tipo": "tecnicatura",
+      "foto": "consola",
+      "universidad": "Universidad Argentina de la Empresa",
+      "sigla": "UADE",
+      "gestion": "privada",
+      "modalidad": "presencial",
+      "anios": 3,
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "mensual",
+        "monto": 453074,
+        "vigencia": "diciembre de 2026",
+        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/tecnicatura-universitaria-en-desarrollo-de-videojuegos/aranceles/",
+        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
+      },
+      "web": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/tecnicatura-universitaria-en-desarrollo-de-videojuegos/",
+      "plan": {
+        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/tecnicatura-universitaria-en-desarrollo-de-videojuegos/plan-de-estudios/",
+        "etapas": [
+          [1, 1, 4],
+          [1, 2, 4],
+          [2, 1, 4],
+          [2, 2, 4],
+          [3, 1, 4],
+          [3, 2, 2]
+        ]
+      },
+      "nota": "Tiene materias que se pueden cursar online.",
+      "materias": [
+        ["Introducción a la Programación", "programacion"],
+        ["Arte Digital 2D", "diseno"],
+        ["Arquitectura de Computadores y Sistemas Operativos", "infra"],
+        ["Introducción al Diseño de Videojuegos", "juegos"],
+        ["Desarrollo de Juegos en Tiempo Real", "juegos", "infra"],
+        ["Diseño de Videojuegos", "juegos"],
+        ["Diseño de Interfaces y UX", "diseno", "web"],
+        ["Física de Objetos y Personajes"],
+        ["Control de Calidad en Juegos", "juegos", "software"],
+        ["Paradigmas de Programación", "programacion"],
+        ["Diseño de Niveles", "juegos"],
+        ["Producción de Videojuegos", "juegos"],
+        ["Programación de Sistemas de Juego", "juegos", "programacion"],
+        ["Estructura de Datos", "programacion"],
+        ["Diseño de Sistemas de Juego", "juegos"],
+        ["Desarrollo Avanzado de Videojuegos", "juegos"],
+        ["Inteligencia Artificial", "ia"],
+        ["Optimización de Videojuegos", "juegos"],
+        ["Seminario de Integración"],
+        ["Programación Gráfica", "juegos", "programacion"],
+        ["Juegos en Red", "juegos"],
+        ["2 Materias Optativas"]
+      ],
+      "area": "Tecnología"
+    },
+    {
+      "id": "uade-ingenieria-electronica",
+      "titulo": "Ingeniería Electrónica",
+      "tipo": "ingenieria",
+      "foto": "taller",
+      "universidad": "Universidad Argentina de la Empresa",
+      "sigla": "UADE",
+      "gestion": "privada",
+      "modalidad": "presencial",
+      "anios": 5,
+      "intermedio": {
+        "titulo": "Técnico Universitario en Electrónica",
+        "anios": 3
+      },
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "mensual",
+        "monto": 554370,
+        "vigencia": "diciembre de 2026",
+        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/ingenieria-electronica/aranceles/",
+        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
+      },
+      "web": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/ingenieria-electronica/",
+      "plan": {
+        "fuente": "https://www.uade.edu.ar/facultad-de-ingenieria-y-ciencias-exactas/ingenieria-electronica/plan-de-estudios/",
+        "etapas": [
+          [1, 1, 5],
+          [1, 2, 5],
+          [2, 1, 6],
+          [2, 2, 5],
+          [3, 1, 5],
+          [3, 2, 5],
+          [4, 1, 5],
+          [4, 2, 4],
+          [5, 0, 11]
+        ]
+      },
+      "materias": [
+        ["Cálculo I", "matematica"],
+        ["Química General"],
+        ["Pensamiento Científico"],
+        ["Elementos de Álgebra y Geometría", "matematica"],
+        ["Introducción a la Programación", "programacion"],
+        ["Cálculo II", "matematica"],
+        ["Física General"],
+        ["Álgebra", "matematica"],
+        ["Probabilidad y Estadística", "matematica"],
+        ["Programación Avanzada", "programacion"],
+        ["Cálculo Numérico", "matematica"],
+        ["Electricidad y Magnetismo"],
+        ["Cálculo de Variable Compleja", "matematica"],
+        ["Óptica y Calor"],
+        ["Estadística Avanzada", "matematica"],
+        ["Sistemas de Representación Gráfica"],
+        ["Física Moderna"],
+        ["Electrotecnia"],
+        ["Campos y Ondas Electromagnéticas"],
+        ["Diseño Asistido y Manufactura Aditiva"],
+        ["Economía General y Finanzas"],
+        ["Fundamentos de Electrónica"],
+        ["Teoría de Redes", "infra"],
+        ["Máquinas Eléctricas"],
+        ["Sistemas Mecatrónicos y Robóticos", "ia"],
+        ["Higiene, Seguridad y Medio Ambiente"],
+        ["Electrónica"],
+        ["Sistemas de Control"],
+        ["Laboratorio de Robótica y Automatización", "ia"],
+        ["Aspectos Éticos y Legales de la Ingeniería"],
+        ["Laboratorio de Mediciones Eléctricas y Electrónicas"],
+        ["Sistemas Digitales I", "infra"],
+        ["Señales y Sistemas"],
+        ["Organización Industrial"],
+        ["Tecnologías Avanzadas para Sistemas Automatizados"],
+        ["Electrónica Aplicada"],
+        ["Sistemas Digitales II", "infra"],
+        ["Seminario I: Tendencias Tecnológicas y sus Aplicaciones"],
+        ["Procesamiento de Señales"],
+        ["Fundamentos de Telecomunicaciones", "infra"],
+        ["Diseño de Circuitos y Aplicaciones I"],
+        ["Electrónica de Potencia"],
+        ["Tecnologías de las Telecomunicaciones", "infra"],
+        ["Sistemas Embebidos", "infra"],
+        ["Diseño de Circuitos y Aplicaciones II"],
+        ["Procesamiento de Imágenes y Video", "ia"],
+        ["Seminario II: Tópicos Avanzados"],
+        ["Dirección de Proyectos", "software"],
+        ["Práctica Profesional Supervisada"],
+        ["Examen de Inglés"],
+        ["Proyecto Final de Ingeniería Electrónica"]
+      ],
+      "area": "Ingeniería"
+    },
+    {
+      "id": "uade-licenciatura-en-criminologia-y-ciberdelitos",
+      "titulo": "Licenciatura en Criminología y Ciberdelitos",
+      "tipo": "licenciatura",
+      "foto": "ciberseguridad",
+      "universidad": "Universidad Argentina de la Empresa",
+      "sigla": "UADE",
+      "gestion": "privada",
+      "modalidad": "presencial",
+      "anios": 4,
+      "intermedio": {
+        "titulo": "Técnico Universitario en Ciberdelitos y Evidencia Digital",
+        "anios": 3
+      },
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "mensual",
+        "monto": 597732,
+        "vigencia": "diciembre de 2026",
+        "fuente": "https://www.uade.edu.ar/facultad-de-ciencias-juridicas-y-de-la-comunicacion/licenciatura-en-criminologia-y-ciberdelitos/aranceles/",
+        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
+      },
+      "web": "https://www.uade.edu.ar/facultad-de-ciencias-juridicas-y-de-la-comunicacion/licenciatura-en-criminologia-y-ciberdelitos/",
+      "plan": {
+        "fuente": "https://www.uade.edu.ar/facultad-de-ciencias-juridicas-y-de-la-comunicacion/licenciatura-en-criminologia-y-ciberdelitos/plan-de-estudios/",
+        "etapas": [
+          [1, 1, 5],
+          [1, 2, 5],
+          [2, 1, 5],
+          [2, 2, 5],
+          [3, 1, 5],
+          [3, 2, 5],
+          [4, 1, 5],
+          [4, 2, 5]
+        ]
+      },
+      "nota": "Tiene materias que se pueden cursar online.",
+      "materias": [
+        ["Historia del Derecho"],
+        ["Introducción a las Políticas Públicas de Seguridad", "seguridad"],
+        ["Teoría General del Derecho"],
+        ["Estado y Sociedad"],
+        ["Lenguaje, Lógica y Argumentación", "matematica"],
+        ["Sociología"],
+        ["Psicología Social"],
+        ["Derecho Constitucional"],
+        ["Criminología I"],
+        ["Derecho Penal I"],
+        ["Metodología de la Investigación"],
+        ["Derechos Humanos"],
+        ["Liderazgo y Negociación"],
+        ["Derecho Penal II"],
+        ["Criminología II"],
+        ["Ciberdelitos I", "seguridad"],
+        ["Investigación Social Cuantitativa"],
+        ["Psicopatología y Criminalidad"],
+        ["Derecho Procesal Penal"],
+        ["Optativa 1"],
+        ["Victimología"],
+        ["Ciberdelitos II", "seguridad"],
+        ["Narcocriminalidad"],
+        ["Seminario de Práctica de Criminología y Seguridad", "seguridad"],
+        ["Optativa 2"],
+        ["Estudios de Género"],
+        ["Seguridad Privada", "seguridad"],
+        ["Análisis Criminal"],
+        ["Antropología Forense", "seguridad"],
+        ["Aspectos Legales del Peritaje"],
+        ["Criminalística y Casos Complejos"],
+        ["Reconstrucción del Caso"],
+        ["Bioseguridad", "seguridad"],
+        ["Evidencia Digital e Informática Forense", "seguridad"],
+        ["Optativa 3"],
+        ["Política Criminal"],
+        ["Ética y Deontología Profesional"],
+        ["Seguridad Pública y Penitenciaria", "seguridad"],
+        ["Trabajo Integrador Final"],
+        ["Optativa 4"]
+      ],
+      "area": "Derecho y política"
+    },
+    {
+      "id": "uade-licenciatura-en-diseno-de-productos-interactivos-y-realidad-virtual-diseno-xr",
+      "titulo": "Licenciatura en Diseño de Productos Interactivos y Realidad Virtual (Diseño XR)",
+      "tipo": "licenciatura",
+      "foto": "consola",
+      "universidad": "Universidad Argentina de la Empresa",
+      "sigla": "UADE",
+      "gestion": "privada",
+      "modalidad": "presencial",
+      "anios": 4,
+      "intermedio": {
+        "titulo": "Técnico Universitario en Diseño de Productos Interactivos y Realidad Virtual",
+        "anios": 2.5
+      },
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "mensual",
+        "monto": 625359,
+        "vigencia": "diciembre de 2026",
+        "fuente": "https://www.uade.edu.ar/facultad-de-diseno/licenciatura-en-diseno-de-productos-interactivos-y-realidad-virtual-diseno-xr/aranceles/",
+        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
+      },
+      "web": "https://www.uade.edu.ar/facultad-de-diseno/licenciatura-en-diseno-de-productos-interactivos-y-realidad-virtual-diseno-xr/",
+      "plan": {
+        "fuente": "https://www.uade.edu.ar/facultad-de-diseno/licenciatura-en-diseno-de-productos-interactivos-y-realidad-virtual-diseno-xr/plan-de-estudios/",
+        "etapas": [
+          [1, 1, 5],
+          [1, 2, 5],
+          [2, 1, 5],
+          [2, 2, 5],
+          [3, 1, 5],
+          [3, 2, 5],
+          [4, 1, 4],
+          [4, 2, 4]
+        ]
+      },
+      "materias": [
+        ["Fundamentos de la Práctica Proyectual"],
+        ["Representación Técnica"],
+        ["Historia del Arte y del Diseño", "diseno"],
+        ["Modelado y Representación"],
+        ["Tecnología Digital para el Diseño"],
+        ["Diseño de Productos Interactivos: Fundamentos del Diseño de Servicios", "diseno"],
+        ["Formas y Espacio Tridimensional"],
+        ["Modelado y Representación Digital I"],
+        ["Tecnología de Desarrollo I"],
+        ["Modelos y Maquetas"],
+        ["Diseño y Ergonomía"],
+        ["Sistemas Interactivos", "diseno"],
+        ["Laboratorio de Formas Básicas"],
+        ["Introducción al Marketing"],
+        ["Diseño de Productos Interactivos: Objetos Inteligentes", "diseno", "programacion"],
+        ["Diseño de Interfaces", "diseno", "web"],
+        ["Diseño de Productos Interactivos: Realidades Extendidas", "diseno"],
+        ["Laboratorio de Formas Avanzadas"],
+        ["Modelado y Representación Digital II"],
+        ["Tecnología de Desarrollo II"],
+        ["Manufactura Digital"],
+        ["Diseño de Productos Interactivos: Desarrollos de Objetos y Espacios Inteligentes", "diseno", "programacion"],
+        ["Laboratorio de Formas Especiales"],
+        ["Psicología del Diseño y Procesos Cognitivos"],
+        ["Gestión de Empresas de Diseño"],
+        ["Robótica Básica y Mecatrónica Aplicada al Diseño", "ia"],
+        ["Diseño de Productos Interactivos: Instalaciones y Entornos Virtuales", "diseno"],
+        ["Dirección de Proyectos", "software"],
+        ["Experiencias Narrativas para Entornos Interactivos", "diseno"],
+        ["Modelado y Representación Digital III"],
+        ["Optativa (2 materias)"],
+        ["Diseño de Productos Interactivos: Bien Social", "diseno"],
+        ["Laboratorio de Formas Complejas"],
+        ["Principios Jurídicos Aplicados al Diseño"],
+        ["Optativa"],
+        ["Diseño de Portfolio"],
+        ["Tecnología de Desarrollo III"],
+        ["Trabajo Final de Diseño de Productos Interactivos y Realidad Virtual", "diseno"]
+      ],
+      "area": "Diseño"
+    },
+    {
+      "id": "uade-licenciatura-en-diseno-multimedia-y-de-interaccion",
+      "titulo": "Licenciatura en Diseño Multimedia y de Interacción",
+      "tipo": "licenciatura",
+      "foto": "frontend",
+      "universidad": "Universidad Argentina de la Empresa",
+      "sigla": "UADE",
+      "gestion": "privada",
+      "modalidad": "presencial",
+      "anios": 4,
+      "intermedio": {
+        "titulo": "Técnico Universitario en Diseño Multimedia y de Interacción",
+        "anios": 3
+      },
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "mensual",
+        "monto": 625346,
+        "vigencia": "diciembre de 2026",
+        "fuente": "https://www.uade.edu.ar/facultad-de-diseno/licenciatura-en-diseno-multimedia-y-de-interaccion/aranceles/",
+        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
+      },
+      "web": "https://www.uade.edu.ar/facultad-de-diseno/licenciatura-en-diseno-multimedia-y-de-interaccion/",
+      "plan": {
+        "fuente": "https://www.uade.edu.ar/facultad-de-diseno/licenciatura-en-diseno-multimedia-y-de-interaccion/plan-de-estudios/",
+        "etapas": [
+          [1, 1, 5],
+          [1, 2, 5],
+          [2, 1, 5],
+          [2, 2, 5],
+          [3, 1, 5],
+          [3, 2, 4],
+          [4, 1, 5],
+          [4, 2, 4]
+        ]
+      },
+      "materias": [
+        ["Problemáticas del Diseño"],
+        ["Diseño de Interacción I", "diseno"],
+        ["Tipografía I"],
+        ["Morfología I"],
+        ["Tecnología Digital para el Diseño"],
+        ["Diseño Multimedia I"],
+        ["Desarrollo Frontend I"],
+        ["Historia del Arte y del Diseño", "diseno"],
+        ["Laboratorio de Técnicas Visuales"],
+        ["Fotografía Digital"],
+        ["Diseño de Interacción II", "diseno"],
+        ["Tipografía II"],
+        ["Audio Digital"],
+        ["Psicología del Diseño y Procesos Cognitivos"],
+        ["Introducción al Marketing"],
+        ["Diseño Multimedia II"],
+        ["Desarrollo Frontend II"],
+        ["Contenidos Audiovisuales"],
+        ["Animación 2D", "diseno"],
+        ["Semiótica del Diseño"],
+        ["Diseño de Interacción III", "diseno"],
+        ["Narrativa Interactiva", "diseno"],
+        ["Modelado 3D", "diseno"],
+        ["Arte Contemporáneo, Estética y Lenguajes Combinados", "diseno", "programacion"],
+        ["Optativa"],
+        ["Diseño Multimedia III"],
+        ["Animación Gráfica", "diseno"],
+        ["Seminario de Tópicos de Avanzada I"],
+        ["Optativa (2 materias)"],
+        ["Proyecto Emprendedor de Diseño"],
+        ["Diseño de Porfolio"],
+        ["Sistemas Interactivos", "diseno"],
+        ["Diseño y Pensamiento Complejo"],
+        ["Seminario de Tópicos de Avanzada II"],
+        ["Trabajo Integrador Final de Diseño Multimedia y de Interacción", "diseno"],
+        ["Diseño de Videojuegos", "juegos"],
+        ["Tecnologías Electrónicas y Nuevos Medios para el Arte"],
+        ["Principios Jurídicos Aplicados al Diseño"]
+      ],
+      "area": "Diseño"
+    },
+    {
+      "id": "uade-licenciatura-en-tecnologia-de-datos-con-orientacion-en-salud-digital",
+      "titulo": "Licenciatura en Tecnología de Datos con Orientación en Salud Digital",
+      "tipo": "licenciatura",
+      "foto": "datos",
+      "universidad": "Universidad Argentina de la Empresa",
+      "sigla": "UADE",
+      "gestion": "privada",
+      "modalidad": "distancia",
+      "anios": 4,
+      "intermedio": {
+        "titulo": "Técnico Universitario en Tecnología de Datos con Orientación en Salud Digital",
+        "anios": 2.5
+      },
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "mensual",
+        "monto": 739369,
+        "vigencia": "diciembre de 2026",
+        "fuente": "https://www.uade.edu.ar/facultad-de-ciencias-de-la-salud/licenciatura-en-tecnologia-de-datos-con-orientacion-en-salud-digital-online/aranceles/",
+        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
+      },
+      "web": "https://www.uade.edu.ar/facultad-de-ciencias-de-la-salud/licenciatura-en-tecnologia-de-datos-con-orientacion-en-salud-digital-online/",
+      "plan": {
+        "fuente": "https://www.uade.edu.ar/facultad-de-ciencias-de-la-salud/licenciatura-en-tecnologia-de-datos-con-orientacion-en-salud-digital-online/plan-de-estudios/",
+        "etapas": [
+          [1, 1, 5],
+          [1, 2, 5],
+          [2, 1, 5],
+          [2, 2, 5],
+          [3, 1, 5],
+          [3, 2, 5],
+          [4, 1, 5],
+          [4, 2, 5]
+        ]
+      },
+      "materias": [
+        ["Introducción a los Sistemas de Salud y Epidemiología"],
+        ["Alfabetización Digital y Buenas Prácticas"],
+        ["Programación en Salud", "programacion"],
+        ["Modelos de Atención y Rol de las Tecnologías"],
+        ["Práctica en Entornos de Salud I: Estructura y Procesos Hospitalarios"],
+        ["Principios de Salud Pública"],
+        ["Herramientas Informáticas para la Gestión Hospitalaria y Sanatorial"],
+        ["Interfaz Humano-digital en Salud", "diseno", "web"],
+        ["Inteligencia Artificial en Salud", "ia"],
+        ["Práctica en Entornos de Salud II: Tecnología Hospitalaria"],
+        ["Arquitectura Tecnológica en Salud Digital"],
+        ["Operación en Servicios de Salud"],
+        ["Transformación Digital y Gestión del Cambio en Salud"],
+        ["Aspectos Éticos y Legales en Salud Digital"],
+        ["Práctica en Entornos de Salud III: el Entorno Clínico Digital"],
+        ["Arquitectura de Datos en Salud Digital", "datos"],
+        ["Procesamiento de Datos en Salud", "datos"],
+        ["Metodología de la Investigación en Salud"],
+        ["Gestión de Personas en Organizaciones de Salud"],
+        ["Práctica en Entornos de Salud IV: Implementación de Sistemas de Información y Herramientas de Apoyo Clínico", "software"],
+        ["Seminario Integrador en Salud Digital I"],
+        ["Seguridad e Integridad de los Datos en Salud", "datos", "seguridad"],
+        ["Antropología de la Salud Digital"],
+        ["Desarrollo de Aplicaciones para Salud", "programacion"],
+        ["Práctica en Entornos de Salud V: Sistemas de Monitoreo y Detección Temprana"],
+        ["Gestión y Evaluación de Proyectos de IA en Salud", "ia", "software"],
+        ["Procesamiento del Lenguaje Natural en Salud", "ia"],
+        ["Liderazgo y Negociación"],
+        ["Calidad y Seguridad en Salud Digital", "seguridad", "software"],
+        ["Práctica en Entornos de Salud VI: Análisis y Mejora de Procesos"],
+        ["Automatización de Procesos con IA en Salud", "ia"],
+        ["Innovación Tecnológica en Salud Digital"],
+        ["Telemedicina"],
+        ["Seminario Integrador en Salud Digital II"],
+        ["Práctica en Entornos de Salud VII: Integración de Soluciones Tecnológicas"],
+        ["Sistemas de Calidad y Seguridad en Servicios de Salud", "seguridad", "software"],
+        ["Consultoría en Proyectos de Datos e IA en Salud", "ia", "datos"],
+        ["Simulación y Gamificación en Salud", "matematica"],
+        ["Práctica en Entornos de Salud VIII: Gestión de Proyectos", "software"],
+        ["Trabajo Final de Licenciatura en Tecnología de Datos con Orientación en Salud Digital", "datos"]
+      ],
+      "area": "Salud"
+    },
+    {
+      "id": "uade-licenciatura-en-negocios-digitales",
+      "titulo": "Licenciatura en Negocios Digitales",
+      "tipo": "licenciatura",
+      "foto": "reunion-2",
+      "universidad": "Universidad Argentina de la Empresa",
+      "sigla": "UADE",
+      "gestion": "privada",
+      "modalidad": "presencial",
+      "anios": 4,
+      "intermedio": {
+        "titulo": "Técnico Universitario en Negocios Digitales",
+        "anios": 2.5
+      },
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "mensual",
+        "monto": 512555,
+        "vigencia": "diciembre de 2026",
+        "fuente": "https://www.uade.edu.ar/facultad-de-ciencias-economicas/licenciatura-en-negocios-digitales/aranceles/",
+        "nota": "Cursando 5 materias por cuatrimestre. La matrícula no figura en su página."
+      },
+      "web": "https://www.uade.edu.ar/facultad-de-ciencias-economicas/licenciatura-en-negocios-digitales/",
+      "plan": {
+        "fuente": "https://www.uade.edu.ar/facultad-de-ciencias-economicas/licenciatura-en-negocios-digitales/plan-de-estudios/",
+        "etapas": [
+          [1, 1, 5],
+          [1, 2, 5],
+          [2, 1, 5],
+          [2, 2, 5],
+          [3, 1, 4],
+          [3, 2, 4],
+          [4, 1, 5],
+          [4, 2, 4]
+        ]
+      },
+      "nota": "Tiene materias que se pueden cursar online.",
+      "materias": [
+        ["Administración Empresarial I"],
+        ["Marketing"],
+        ["Taller de Diseño Digital", "diseno"],
+        ["Introducción al Derecho"],
+        ["Matemática Empresarial I", "matematica"],
+        ["Administración Empresarial II"],
+        ["Estadística Empresarial I", "matematica"],
+        ["Contabilidad I"],
+        ["Plataformas y Negocios Web", "web"],
+        ["Taller de Programación I", "programacion"],
+        ["Gestión de las Personas en las Organizaciones"],
+        ["Microeconomía"],
+        ["Matemática Empresarial II", "matematica"],
+        ["Comunicación Multimedial"],
+        ["Obligaciones y Contratos"],
+        ["Contabilidad Gerencial"],
+        ["Estadística Empresarial II", "matematica"],
+        ["Diseño y Desarrollo UX"],
+        ["Inteligencia de Negocios y Analítica Digital", "datos"],
+        ["Taller de Programación II", "programacion"],
+        ["Cálculo Financiero", "matematica"],
+        ["Gestión de Productos Digitales"],
+        ["Estrategias de Precios"],
+        ["Optativa (2 materias) 1"],
+        ["Impuestos"],
+        ["Liderazgo y Negociación"],
+        ["Logística Aplicada a Negocios Digitales"],
+        ["Optativa (2 materias) 2"],
+        ["Finanzas Corporativas I"],
+        ["Dirección Estratégica"],
+        ["Ciencia de Datos para Negocios", "ia", "datos"],
+        ["Consultoría"],
+        ["Optativa"],
+        ["Desarrollo Empresarial"],
+        ["Tópicos Avanzados en Negocios Digitales"],
+        ["Trabajo Integrador Final en Negocios Digitales"],
+        ["Optativa (2 materias) 3"]
+      ],
+      "area": "Economía y negocios"
+    },
+    {
+      "id": "uai-ingenieria-en-sistemas-informaticos",
+      "titulo": "Ingeniería en Sistemas Informáticos",
+      "tipo": "ingenieria",
+      "foto": "codigo-2",
+      "universidad": "Universidad Abierta Interamericana",
+      "sigla": "UAI",
+      "gestion": "privada",
+      "modalidad": "presencial",
+      "anios": 5,
+      "intermedio": {
+        "titulo": "Analista en Sistemas Informáticos",
+        "anios": 3
+      },
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "consultar",
+        "nota": "La universidad no publica el valor de la cuota en la página de la carrera."
+      },
+      "web": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/ingenier%C3%ADa-en-sistemas-inform%C3%A1ticos/",
+      "plan": {
+        "fuente": "https://nbapi.uai.edu.ar/tpl/planestudio?anioc=&carrera=T1&db=UAI",
+        "etapas": [
+          [1, 1, 5],
+          [1, 2, 5],
+          [2, 1, 6],
+          [2, 2, 6],
+          [3, 1, 5],
+          [3, 2, 5],
+          [4, 1, 5],
+          [4, 2, 5],
+          [5, 1, 5],
+          [5, 2, 4]
+        ]
+      },
+      "materias": [
+        ["Introducción a los Algoritmos y la Programación", "programacion"],
+        ["Arquitectura de Computadoras I", "infra"],
+        ["Álgebra y Geometría Analítica", "matematica"],
+        ["Problemática del Mundo Actual"],
+        ["Inglés I"],
+        ["Arquitectura de Computadoras II", "infra"],
+        ["Cálculo Infinitesimal I", "matematica"],
+        ["Historia de la Ciencia y de la Técnica"],
+        ["Inglés II"],
+        ["Programación y Estructuras de Datos", "programacion"],
+        ["Programación Orientada a Objetos", "programacion"],
+        ["Análisis y Diseño de Sistemas I", "software"],
+        ["Cálculo Infinitesimal II", "matematica"],
+        ["Inglés III"],
+        ["Sistemas Operativos", "infra"],
+        ["Análisis de Procesos Administrativos"],
+        ["Análisis y Diseño de Sistemas II", "software"],
+        ["Física I"],
+        ["Probabilidad y Estadística", "matematica"],
+        ["Inglés IV"],
+        ["Ingeniería de Requerimientos", "software"],
+        ["Desarrollo y Arquitectura de Software", "software"],
+        ["Análisis y Diseño de Sistemas III", "software"],
+        ["Base de Datos", "datos"],
+        ["Tecnología de las Comunicaciones I", "infra"],
+        ["Física II"],
+        ["Ingeniería de Software", "software"],
+        ["Experiencias Formativas Obligatorias de Carácter Electivo 1"],
+        ["Tecnología de las Comunicaciones II", "infra"],
+        ["Matemática Discreta y Autómatas", "matematica"],
+        ["Bases de Datos Aplicada", "datos"],
+        ["Trabajo de Diploma"],
+        ["Metodologías Ágiles", "software"],
+        ["Organización y Gestión Empresaria"],
+        ["Bases de Datos Avanzada", "datos"],
+        ["Desarrollo y Arquitecturas Web", "web"],
+        ["Experiencias Formativas Obligatorias de Carácter Electivo 2"],
+        ["Administración de Proyectos", "software"],
+        ["Planificación Estratégica"],
+        ["Inteligencia Artificial", "ia"],
+        ["Metodologías y Desarrollos Web", "web"],
+        ["Electromagnetismo I"],
+        ["Sistema de Hardware", "infra"],
+        ["Modelización Numérica", "matematica"],
+        ["Electromagnetismo II"],
+        ["Práctica Profesional Supervisada"],
+        ["Seminario de Trabajo Final de Ingeniería"],
+        ["Auditoría de Sistemas", "seguridad"],
+        ["Redes y Teleprocesamiento", "infra"],
+        ["Seguridad Informática", "seguridad"],
+        ["Trabajo Final de Ingeniería"]
+      ],
+      "nota": "También se dicta en Lomas de Zamora, Castelar, zona norte y Rosario.",
+      "area": "Tecnología"
+    },
+    {
+      "id": "uai-licenciatura-en-gestion-de-tecnologia-informatica",
+      "titulo": "Licenciatura en Gestión de Tecnología Informática",
+      "tipo": "licenciatura",
+      "foto": "cables",
+      "universidad": "Universidad Abierta Interamericana",
+      "sigla": "UAI",
+      "gestion": "privada",
+      "modalidad": "presencial",
+      "anios": 4,
+      "intermedio": {
+        "titulo": "Analista Universitario en Gestión de Tecnología Informática",
+        "anios": null
+      },
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "consultar",
+        "nota": "La universidad no publica el valor de la cuota en la página de la carrera."
+      },
+      "web": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/licenciatura-en-gesti%C3%B3n-de-tecnolog%C3%ADa-inform%C3%A1tica/",
+      "plan": {
+        "fuente": "https://nbapi.uai.edu.ar/tpl/planestudio?anioc=&carrera=T7&db=UAI",
+        "etapas": [
+          [1, 1, 5],
+          [1, 2, 4],
+          [2, 1, 5],
+          [2, 2, 4],
+          [3, 1, 4],
+          [3, 2, 6],
+          [4, 1, 4],
+          [4, 2, 4]
+        ]
+      },
+      "materias": [
+        ["Análisis de Procesos Administrativos"],
+        ["Problemática del Mundo Actual"],
+        ["Inglés I"],
+        ["Lógica", "matematica"],
+        ["Programación Estructurada", "programacion"],
+        ["Programación I", "programacion"],
+        ["Metodología de Desarrollo de Sistemas I", "software"],
+        ["Inglés II"],
+        ["Sistemas de Computación I", "infra"],
+        ["Comercio Electrónico y Marketing Digital"],
+        ["Metodologías de Desarrollo de Sistemas II", "software"],
+        ["Administración de Comunidades Virtuales"],
+        ["Programación Orientada a Objetos", "programacion"],
+        ["Laboratorio de Cálculo", "matematica"],
+        ["Base de Datos", "datos"],
+        ["Arquitectura de Sistemas Operativos", "infra", "software"],
+        ["Lenguajes de Última Generación", "programacion"],
+        ["Introducción a la Programación Web", "web", "programacion"],
+        ["Diseño y Arquitectura de Software", "software"],
+        ["Metodología de Desarrollo de Sistemas III", "software"],
+        ["Probabilidad y Estadística", "matematica"],
+        ["Programación Web Avanzada", "web", "programacion"],
+        ["Gestión y Costos"],
+        ["Base de Datos Aplicada I", "datos"],
+        ["Base de Datos Aplicada II", "datos"],
+        ["Matemática Discreta y Autómatas", "matematica"],
+        ["Tecnología de las Comunicaciones", "infra"],
+        ["Gestión de Recursos Humanos TI"],
+        ["Bases de Datos para la Administración", "datos"],
+        ["Administración de Proyectos", "software"],
+        ["Organización y Gestión Empresaria"],
+        ["Optativa"],
+        ["Trabajo Final"],
+        ["Gestión de la Innovación y la Tecnología"],
+        ["Planificación Estratégica"],
+        ["Auditoría de Sistemas", "seguridad"]
+      ],
+      "area": "Tecnología"
+    },
+    {
+      "id": "uai-licenciatura-en-produccion-de-simuladores-y-videojuegos",
+      "titulo": "Licenciatura en Producción de Simuladores y Videojuegos",
+      "tipo": "licenciatura",
+      "foto": "videojuegos",
+      "universidad": "Universidad Abierta Interamericana",
+      "sigla": "UAI",
+      "gestion": "privada",
+      "modalidad": "presencial",
+      "anios": 4,
+      "intermedio": {
+        "titulo": "Tec. Universitario en Desarrollo de Videojuegos",
+        "anios": null
+      },
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "consultar",
+        "nota": "La universidad no publica el valor de la cuota en la página de la carrera."
+      },
+      "web": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/licenciatura-en-producci%C3%B3n-de-simuladores-y-videojuegos/",
+      "plan": {
+        "fuente": "https://nbapi.uai.edu.ar/tpl/planestudio?anioc=&carrera=T8&db=UAI",
+        "etapas": [
+          [1, 1, 4],
+          [1, 2, 5],
+          [2, 1, 5],
+          [2, 2, 5],
+          [3, 1, 5],
+          [3, 2, 5],
+          [4, 1, 5],
+          [4, 2, 6]
+        ]
+      },
+      "materias": [
+        ["Introducción a los Videojuegos", "juegos"],
+        ["Tecnología del Entretenimiento"],
+        ["Guión y Narrativa de Videojuegos", "juegos", "diseno"],
+        ["Programación I", "programacion"],
+        ["Arte y Creatividad", "diseno"],
+        ["Programación II", "programacion"],
+        ["Motores Gráficos I", "juegos"],
+        ["Proceso Creador de Videojuegos", "juegos"],
+        ["Física Aplicada"],
+        ["Diseño y Animación 2D", "diseno"],
+        ["Producción de Audio y Sonido", "diseno"],
+        ["Paradigmas de Programación", "programacion"],
+        ["Matemática Aplicada", "matematica"],
+        ["Motores Gráficos II", "juegos"],
+        ["Diseño y Animación 3D I", "diseno"],
+        ["Modelo de Negocios"],
+        ["Simuladores", "juegos"],
+        ["Programación Avanzada", "programacion"],
+        ["Proyecto de Integración: Diseño de Videojuegos", "juegos"],
+        ["Inteligencia Artificial", "ia"],
+        ["Diseño y Animación 3D II", "diseno"],
+        ["Programación para Dispositivos Móviles", "movil", "programacion"],
+        ["Dirección y Administración de Proyectos", "software"],
+        ["Proyecto de Integración: Desarrollo e Implementación de Videojuegos", "juegos"],
+        ["Producción de Videojuegos", "juegos"],
+        ["Psicología de los Videojuegos", "juegos"],
+        ["Investigación de Mercados"],
+        ["Gestión de la Organización"],
+        ["Inglés"],
+        ["Videojuegos Aplicados a Contextos Formales", "juegos"],
+        ["Marketing Digital"],
+        ["Metodología de la Investigación"],
+        ["Optativa 1"],
+        ["Inglés Aplicado"],
+        ["Seminario de Tecnología e Innovación"],
+        ["Comercio Internacional"],
+        ["Legislación y Ética Profesional"],
+        ["Optativa 2"],
+        ["Taller de Trabajo Final"],
+        ["Trabajo Final"]
+      ],
+      "area": "Tecnología"
+    },
+    {
+      "id": "uai-licenciatura-en-produccion-de-simuladores-y-videojuegos-a-distancia",
+      "titulo": "Licenciatura en Producción de Simuladores y Videojuegos a distancia",
+      "tipo": "licenciatura",
+      "foto": "consola",
+      "universidad": "Universidad Abierta Interamericana",
+      "sigla": "UAI",
+      "gestion": "privada",
+      "modalidad": "distancia",
+      "anios": 4,
+      "intermedio": {
+        "titulo": "Técnico Universitario en Desarrollo de Videojuegos",
+        "anios": null
+      },
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "consultar",
+        "nota": "La universidad no publica el valor de la cuota en la página de la carrera."
+      },
+      "web": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/licenciatura-en-producci%C3%B3n-de-simuladores-y-videojuegos-a-distancia/",
+      "plan": {
+        "fuente": "https://nbapi.uai.edu.ar/tpl/planestudio?anioc=&carrera=T11&db=UAI",
+        "etapas": [
+          [1, 1, 4],
+          [1, 2, 5],
+          [2, 1, 5],
+          [2, 2, 5],
+          [3, 1, 5],
+          [3, 2, 5],
+          [4, 1, 5],
+          [4, 2, 6]
+        ]
+      },
+      "materias": [
+        ["Introducción a los Videojuegos", "juegos"],
+        ["Tecnología del Entretenimiento"],
+        ["Guión y Narrativa de Videojuegos", "juegos", "diseno"],
+        ["Programación I", "programacion"],
+        ["Arte y Creatividad", "diseno"],
+        ["Programación II", "programacion"],
+        ["Motores Gráficos I", "juegos"],
+        ["Proceso Creador de Videojuegos", "juegos"],
+        ["Física Aplicada"],
+        ["Diseño y Animación 2D", "diseno"],
+        ["Producción de Audio y Sonido", "diseno"],
+        ["Paradigmas de Programación", "programacion"],
+        ["Matemática Aplicada", "matematica"],
+        ["Motores Gráficos II", "juegos"],
+        ["Diseño y Animación 3D I", "diseno"],
+        ["Modelo de Negocios"],
+        ["Simuladores", "juegos"],
+        ["Programación Avanzada", "programacion"],
+        ["Proyecto de Integración: Diseño de Videojuegos", "juegos"],
+        ["Inteligencia Artificial", "ia"],
+        ["Diseño y Animación 3D II", "diseno"],
+        ["Programación para Dispositivos Móviles", "movil", "programacion"],
+        ["Dirección y Administración de Proyectos", "software"],
+        ["Proyecto de Integración: Desarrollo e Implementación de Videojuegos", "juegos"],
+        ["Producción de Videojuegos", "juegos"],
+        ["Psicología de los Videojuegos", "juegos"],
+        ["Investigación de Mercados"],
+        ["Gestión de la Organización"],
+        ["Inglés"],
+        ["Videojuegos Aplicados a Contextos Formales", "juegos"],
+        ["Marketing Digital"],
+        ["Metodología de la Investigación"],
+        ["Optativa 1"],
+        ["Inglés Aplicado"],
+        ["Seminario de Tecnología e Innovación"],
+        ["Comercio Internacional"],
+        ["Optativa 2"],
+        ["Legislación y Ética Profesional"],
+        ["Taller de Trabajo Final"],
+        ["Trabajo Final"]
+      ],
+      "area": "Tecnología"
+    },
+    {
+      "id": "uai-analista-programador-a-distancia",
+      "titulo": "Analista Programador a distancia",
+      "tipo": "analista",
+      "foto": "qa",
+      "universidad": "Universidad Abierta Interamericana",
+      "sigla": "UAI",
+      "gestion": "privada",
+      "modalidad": "distancia",
+      "anios": 2.5,
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "consultar",
+        "nota": "La universidad no publica el valor de la cuota en la página de la carrera."
+      },
+      "web": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/analista-programador-a-distancia/",
+      "plan": {
+        "fuente": "https://nbapi.uai.edu.ar/tpl/planestudio?anioc=&carrera=T4&db=UAI",
+        "etapas": [
+          [1, 1, 4],
+          [1, 2, 4],
+          [2, 1, 4],
+          [2, 2, 4],
+          [3, 1, 4]
+        ]
+      },
+      "materias": [
+        ["Programación Estructurada", "programacion"],
+        ["Sistemas de Computación I", "infra"],
+        ["Laboratorio de Cálculo", "matematica"],
+        ["Inglés I"],
+        ["Sistemas de Computación II", "infra"],
+        ["Cálculo Infinitesimal", "matematica"],
+        ["Inglés II"],
+        ["Programación I", "programacion"],
+        ["Programación Orientada a Objetos", "programacion"],
+        ["Metodología de Desarrollo de Sistemas I", "software"],
+        ["Arquitectura de Sistemas Operativos", "infra", "software"],
+        ["Problemática del Mundo Actual"],
+        ["Tecnología de las Comunicaciones", "infra"],
+        ["Lenguajes de Última Generación", "programacion"],
+        ["Metodología de Desarrollo de Sistemas II", "software"],
+        ["Base de Datos", "datos"],
+        ["Probabilidad y Estadística", "matematica"],
+        ["Programación II", "programacion"],
+        ["Teleinformática y Comunicaciones", "infra"],
+        ["Trabajo Final"]
+      ],
+      "area": "Tecnología"
+    },
+    {
+      "id": "uai-doctorado-en-informatica",
+      "titulo": "Doctorado en Informática",
+      "tipo": "doctorado",
+      "foto": "codigo-8",
+      "universidad": "Universidad Abierta Interamericana",
+      "sigla": "UAI",
+      "gestion": "privada",
+      "modalidad": "presencial",
+      "anios": 2,
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "consultar",
+        "nota": "La universidad no publica el valor de la cuota en la página de la carrera."
+      },
+      "web": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/doctorado-en-inform%C3%A1tica/",
+      "plan": {
+        "fuente": "https://nbapi.uai.edu.ar/tpl/planestudio?anioc=&carrera=TP5&db=UAI",
+        "etapas": [
+          [1, 1, 2],
+          [1, 2, 1],
+          [2, 0, 2],
+          [2, 2, 1]
+        ]
+      },
+      "nota": "Duración completa según la universidad: 2 años + 2 años para la presentación de la Tesis Doctoral.",
+      "materias": [
+        ["Lógica y Métodos Formales en la Ingeniería de Software", "software", "matematica"],
+        ["Metodología de la Investigación Científica"],
+        ["Seminarios Electivos"],
+        ["Actividades de Investigación"],
+        ["Taller de Tesis"],
+        ["Tesis Doctoral"]
+      ],
+      "area": "Tecnología"
+    },
+    {
+      "id": "uai-maestria-en-tecnologia-informatica-a-distancia",
+      "titulo": "Maestría en Tecnología Informática a distancia",
+      "tipo": "maestria",
+      "foto": "codigo-7",
+      "universidad": "Universidad Abierta Interamericana",
+      "sigla": "UAI",
+      "gestion": "privada",
+      "modalidad": "distancia",
+      "anios": 2,
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "consultar",
+        "nota": "La universidad no publica el valor de la cuota en la página de la carrera."
+      },
+      "web": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/maestr%C3%ADa-en-tecnolog%C3%ADa-inform%C3%A1tica-a-distancia/",
+      "plan": {
+        "fuente": "https://nbapi.uai.edu.ar/tpl/planestudio?anioc=&carrera=TP7&db=UAI",
+        "etapas": [
+          [1, 1, 2],
+          [1, 2, 2],
+          [2, 1, 3],
+          [2, 2, 5]
+        ]
+      },
+      "nota": "Duración completa según la universidad: 2 años y 2 años para la presentación del Trabajo Final de Maestría.",
+      "materias": [
+        ["Elementos Avanzados de Base de Datos", "datos"],
+        ["Redes y Sistemas Distribuidos", "infra"],
+        ["Diseño y Arquitectura de Software", "software"],
+        ["Métodos Formales en la Ingeniería de Software", "software", "matematica"],
+        ["Metodología de la Investigación Científica"],
+        ["Seminario de Actualización Tecnológica"],
+        ["Ingeniería Web", "web"],
+        ["Optativa 1"],
+        ["Optativa 2"],
+        ["Pasantía Tecnológica"],
+        ["Trabajo Final de Maestría"],
+        ["Seminario de Trabajo Final"]
+      ],
+      "area": "Tecnología"
+    },
+    {
+      "id": "uai-especializacion-en-direccion-de-proyectos-de-tecnologia-informatica-a-distancia",
+      "titulo": "Especialización en Dirección de Proyectos de Tecnología Informática a distancia",
+      "tipo": "especializacion",
+      "foto": "codigo-6",
+      "universidad": "Universidad Abierta Interamericana",
+      "sigla": "UAI",
+      "gestion": "privada",
+      "modalidad": "distancia",
+      "anios": 1.5,
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "consultar",
+        "nota": "La universidad no publica el valor de la cuota en la página de la carrera."
+      },
+      "web": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/especializaci%C3%B3n-en-direcci%C3%B3n-de-proyectos-de-tecnolog%C3%ADa-inform%C3%A1tica-a-distancia/",
+      "plan": {
+        "fuente": "https://nbapi.uai.edu.ar/tpl/planestudio?anioc=&carrera=TP10&db=UAI",
+        "etapas": [
+          [1, 1, 3],
+          [1, 2, 2],
+          [2, 1, 4]
+        ]
+      },
+      "nota": "Duración completa según la universidad: 1 año y 1/2 + Trabajo Final.",
+      "materias": [
+        ["Planificación, Administración y Control de Proyectos"],
+        ["Ingeniería de Requerimientos", "software"],
+        ["Métricas y Calidad de Software", "software"],
+        ["Gestión Ágil de Proyectos y del Capital Humano"],
+        ["Taller de Trabajo Final I"],
+        ["Seminarios Electivos"],
+        ["Práctica Profesional"],
+        ["Taller de Trabajo Final II"],
+        ["Trabajo Final"]
+      ],
+      "area": "Tecnología"
+    },
+    {
+      "id": "uai-especializacion-en-ingenieria-de-software-a-distancia",
+      "titulo": "Especialización en Ingeniería de Software a distancia",
+      "tipo": "especializacion",
+      "foto": "codigo-4",
+      "universidad": "Universidad Abierta Interamericana",
+      "sigla": "UAI",
+      "gestion": "privada",
+      "modalidad": "distancia",
+      "anios": 1.5,
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "consultar",
+        "nota": "La universidad no publica el valor de la cuota en la página de la carrera."
+      },
+      "web": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/especializaci%C3%B3n-en-ingenier%C3%ADa-de-software-a-distancia/",
+      "plan": {
+        "fuente": "https://nbapi.uai.edu.ar/tpl/planestudio?anioc=&carrera=TP8&db=UAI",
+        "etapas": [
+          [1, 1, 3],
+          [1, 2, 2],
+          [2, 1, 4]
+        ]
+      },
+      "nota": "Duración completa según la universidad: 1 año y 1/2 + Trabajo Final.",
+      "materias": [
+        ["Métodos Formales en la Ingeniería de Software", "software", "matematica"],
+        ["Ingeniería de Requerimientos", "software"],
+        ["Diseño y Arquitectura de Software", "software"],
+        ["Elementos Avanzados de Bases de Datos", "datos"],
+        ["Optativa 1"],
+        ["Optativa 2"],
+        ["Taller de Trabajo Final"],
+        ["Práctica Profesional"],
+        ["Trabajo Final"]
+      ],
+      "area": "Tecnología"
+    },
+    {
+      "id": "uai-especializacion-en-inteligencia-artificial-a-distancia",
+      "titulo": "Especialización en Inteligencia Artificial a distancia",
+      "tipo": "especializacion",
+      "foto": "ia",
+      "universidad": "Universidad Abierta Interamericana",
+      "sigla": "UAI",
+      "gestion": "privada",
+      "modalidad": "distancia",
+      "anios": 1.5,
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "consultar",
+        "nota": "La universidad no publica el valor de la cuota en la página de la carrera."
+      },
+      "web": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/especializaci%C3%B3n-en-inteligencia-artificial-a-distancia/",
+      "plan": {
+        "fuente": "https://nbapi.uai.edu.ar/tpl/planestudio?anioc=&carrera=TP9&db=UAI",
+        "etapas": [
+          [1, 1, 3],
+          [1, 2, 2],
+          [2, 1, 4]
+        ]
+      },
+      "nota": "Duración completa según la universidad: 1 año y 1/2 + Trabajo Final.",
+      "materias": [
+        ["Representación de Conocimiento y Razonamiento"],
+        ["Aprendizaje Automatizado", "ia"],
+        ["Agentes Inteligentes y Sistemas Multiagentes", "ia"],
+        ["Procesamiento de Lenguaje Natural", "ia"],
+        ["Taller de Trabajo Final I"],
+        ["Seminarios Electivos"],
+        ["Práctica Profesional"],
+        ["Taller de Trabajo Final II"],
+        ["Trabajo Final"]
+      ],
+      "area": "Tecnología"
+    },
+    {
+      "id": "uai-especializacion-en-inteligencia-de-datos-a-distancia",
+      "titulo": "Especialización en Inteligencia de Datos a distancia",
+      "tipo": "especializacion",
+      "foto": "codigo-1",
+      "universidad": "Universidad Abierta Interamericana",
+      "sigla": "UAI",
+      "gestion": "privada",
+      "modalidad": "distancia",
+      "anios": 1.5,
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "consultar",
+        "nota": "La universidad no publica el valor de la cuota en la página de la carrera."
+      },
+      "web": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/especializaci%C3%B3n-en-inteligencia-de-datos-a-distancia/",
+      "plan": {
+        "fuente": "https://nbapi.uai.edu.ar/tpl/planestudio?anioc=&carrera=TP11&db=UAI",
+        "etapas": [
+          [1, 1, 3],
+          [1, 2, 2],
+          [2, 1, 4]
+        ]
+      },
+      "nota": "Duración completa según la universidad: 1 año y 1/2 + Trabajo Final.",
+      "materias": [
+        ["Análisis Inteligente de Datos", "datos", "ia"],
+        ["Gestión TI en Calidad de Datos", "datos", "software"],
+        ["Big Data", "datos"],
+        ["Minería de Datos", "datos", "ia"],
+        ["Taller de Trabajo Final I"],
+        ["Seminarios Electivos"],
+        ["Taller de Trabajo Final II"],
+        ["Práctica Profesional"],
+        ["Trabajo Final"]
+      ],
+      "area": "Tecnología"
+    },
+    {
+      "id": "uai-especializacion-en-prevencion-de-delitos-informaticos-y-cibercriminologia-a-distancia",
+      "titulo": "Especialización en Prevención de Delitos Informáticos y Cibercriminología a distancia",
+      "tipo": "especializacion",
+      "foto": "ciberseguridad",
+      "universidad": "Universidad Abierta Interamericana",
+      "sigla": "UAI",
+      "gestion": "privada",
+      "modalidad": "distancia",
+      "anios": 1.5,
+      "sede": {
+        "ciudad": "Buenos Aires",
+        "provincia": "CABA",
+        "lat": -34.6,
+        "lon": -58.42
+      },
+      "costo": {
+        "tipo": "consultar",
+        "nota": "La universidad no publica el valor de la cuota en la página de la carrera."
+      },
+      "web": "https://uai.edu.ar/facultades/tecnolog%C3%ADa-inform%C3%A1tica/especializaci%C3%B3n-en-prevenci%C3%B3n-de-delitos-inform%C3%A1ticos-y-cibercriminolog%C3%ADa-a-distancia/",
+      "plan": {
+        "fuente": "https://nbapi.uai.edu.ar/tpl/planestudio?anioc=&carrera=TP12&db=UAI",
+        "etapas": [
+          [1, 1, 3],
+          [1, 2, 2],
+          [2, 1, 4]
+        ]
+      },
+      "nota": "Duración completa según la universidad: 1 año y medio + 1 año para la elaboración del Trabajo Final de Especialización.",
+      "materias": [
+        ["Derecho Informático"],
+        ["Cibercriminología"],
+        ["Evidencia Digital"],
+        ["Seguridad Informática", "seguridad"],
+        ["Taller de Trabajo Final I"],
+        ["Seminarios Optativos"],
+        ["Práctica Profesional"],
+        ["Taller de Trabajo Final II"],
+        ["Trabajo Final"]
+      ],
+      "area": "Tecnología"
     }
   ]
 }
