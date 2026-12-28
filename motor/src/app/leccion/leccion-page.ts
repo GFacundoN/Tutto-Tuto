@@ -1,5 +1,5 @@
 import { httpResource } from '@angular/common/http';
-import { Component, computed, effect, inject, input, linkedSignal } from '@angular/core';
+import { afterNextRender, Component, computed, effect, inject, Injector, input, linkedSignal, untracked } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { aplicarVariante, urlLeccion } from '../core/contenido/contenido-cursos';
@@ -19,7 +19,13 @@ import { Pregunta } from '../quiz/pregunta/pregunta';
 import { Bloques } from '../shared/bloques/bloques';
 import { VideoYoutube } from '../shared/video-youtube/video-youtube';
 import { TitulosLecciones } from '../core/contenido/titulos-lecciones';
+import { Programas } from '../core/contenido/programas';
+import { logrosNuevos } from '../core/progreso/avance';
+import { AvanceGeneral } from '../core/progreso/avance-general';
 import { Confeti } from '../shared/confeti/confeti';
+import { ElegirCamino } from '../shared/elegir-camino/elegir-camino';
+import { Medalla } from '../shared/medalla/medalla';
+import { Tuto } from '../shared/tuto/tuto';
 import { IconoPaso } from '../shared/ilustraciones/icono-paso';
 
 /** Los pasos de toda lección, en orden. */
@@ -32,7 +38,7 @@ export const PASOS = [
 
 @Component({
   selector: 'app-leccion-page',
-  imports: [RouterLink, Bloques, VideoYoutube, CompletarCodigo, OrdenarLineas, PracticaProyecto, TerminalSimulada, EjercicioSqlComponente, EjercicioGitComponente, EjercicioWebComponente, Pregunta, Confeti, IconoPaso],
+  imports: [RouterLink, Bloques, VideoYoutube, CompletarCodigo, OrdenarLineas, PracticaProyecto, TerminalSimulada, EjercicioSqlComponente, EjercicioGitComponente, EjercicioWebComponente, Pregunta, Confeti, IconoPaso, ElegirCamino, Medalla, Tuto],
   templateUrl: './leccion-page.html',
   styleUrl: './leccion-page.css',
 })
@@ -43,6 +49,7 @@ export class LeccionPage {
 
   protected readonly cursoActual = inject(CursoActual);
   private readonly progreso = inject(Progreso);
+  private readonly injector = inject(Injector);
   protected readonly pasos = PASOS;
 
   private readonly recurso = httpResource<Leccion>(() => urlLeccion(this.cursoId(), this.leccionId()));
@@ -109,6 +116,49 @@ export class LeccionPage {
   protected readonly aciertos = linkedSignal({ source: this.leccionId, computation: () => 0 });
   protected readonly xpGanada = linkedSignal({ source: this.leccionId, computation: () => 0 });
 
+  // Qué se festeja al terminar. Se compara todo tu avance de antes de la lección con el de ahora: así el
+  // festejo sale una sola vez, y también si terminás los cursos en otro orden.
+  private readonly general = inject(AvanceGeneral);
+  private readonly programas = inject(Programas);
+  // untracked(): lee sin quedar suscripto. Se calcula la primera vez que se lee y queda fijo hasta cambiar de lección.
+  private readonly alEmpezar = linkedSignal({ source: this.leccionId, computation: () => untracked(this.general.foto) });
+  private readonly recienCompletada = linkedSignal({ source: this.leccionId, computation: () => false });
+
+  protected readonly festejo = computed(() => {
+    if (!this.recienCompletada()) return null;
+    const antes = this.alEmpezar();
+    const ahora = this.general.foto();
+    const modulo = this.modulo();
+    return {
+      modulo: modulo?.lecciones.every((l) => l.hecha) ? modulo : null,
+      curso: !this.general.curso(this.cursoId(), antes).terminado && this.general.curso(this.cursoId(), ahora).terminado,
+      programa: this.programas
+        .lista()
+        .find((p) => !this.general.programaTerminado(p.cursos, antes) && this.general.programaTerminado(p.cursos, ahora)),
+      logros: logrosNuevos(this.general.medir(antes), this.general.medir(ahora)),
+    };
+  });
+
+  /** Cuanto más grande el logro, más confeti. */
+  protected readonly confeti = computed(() => {
+    const f = this.festejo();
+    if (f?.programa) return { cantidad: 110, alcance: 2.4 };
+    if (f?.curso) return { cantidad: 80, alcance: 2 };
+    if (f?.modulo) return { cantidad: 48, alcance: 1.4 };
+    return { cantidad: 28, alcance: 1 };
+  });
+
+  /** Una frase corta con lo que sigue o lo que lograste. */
+  protected readonly animo = computed(() => {
+    const f = this.festejo();
+    const modulo = this.modulo();
+    if (!f || !modulo) return '';
+    if (f.programa || f.curso) return '';
+    if (f.modulo) return `Ya sabés lo de «${modulo.titulo}».`;
+    const faltan = modulo.lecciones.filter((l) => !l.hecha).length;
+    return faltan === 1 ? 'Te falta una lección para cerrar el módulo.' : `Te faltan ${faltan} lecciones para cerrar el módulo.`;
+  });
+
   protected readonly puedeAvanzar = computed(() => {
     switch (PASOS[this.paso()].id) {
       case 'practicar':
@@ -132,7 +182,7 @@ export class LeccionPage {
   protected irAPaso(indice: number): void {
     this.paso.set(indice);
     // Mover el foco al título del paso para que teclado y lectores de pantalla sigan el cambio.
-    queueMicrotask(() => document.getElementById('titulo-paso')?.focus());
+    this.enfocar('titulo-paso');
   }
 
   protected alResolverEjercicio(resultado: ResultadoEjercicio): void {
@@ -161,14 +211,22 @@ export class LeccionPage {
       return;
     }
     if (!this.yaCompletada()) {
+      this.alEmpezar();
       this.progreso.completarLeccion(leccion.id);
+      this.recienCompletada.set(true);
       this.xpGanada.update((x) => x + XP.leccion);
     }
     this.terminada.set(true);
-    queueMicrotask(() => document.getElementById('titulo-fin')?.focus());
+    this.enfocar('titulo-fin');
+  }
+
+  /** afterNextRender(): espera a que Angular dibuje el cambio; antes de eso el título todavía no existe. */
+  private enfocar(id: string): void {
+    afterNextRender(() => document.getElementById(id)?.focus(), { injector: this.injector });
   }
 
   private sumar(xp: number): void {
+    this.alEmpezar();
     this.progreso.sumarXp(xp);
     this.xpGanada.update((x) => x + xp);
   }

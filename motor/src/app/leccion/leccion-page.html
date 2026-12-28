@@ -59,9 +59,19 @@
         <div class="principal">
           @if (terminada()) {
             <section class="fin" aria-labelledby="titulo-fin">
-              <app-confeti />
-              <div class="sello" aria-hidden="true"></div>
-              <h1 id="titulo-fin" tabindex="-1">Lección completa</h1>
+              <app-confeti [cantidad]="confeti().cantidad" [alcance]="confeti().alcance" />
+              <app-tuto class="tuto-fin" animo="festeja" [gorro]="!!festejo()?.curso || !!festejo()?.programa" />
+              <h1 id="titulo-fin" tabindex="-1">
+                @if (festejo()?.programa; as p) {
+                  ¡Terminaste {{ p.titulo }}!
+                } @else if (festejo()?.curso) {
+                  ¡Terminaste {{ cursoActual.datos()?.titulo }}!
+                } @else if (festejo()?.modulo; as m) {
+                  ¡Módulo {{ m.numero }} completo!
+                } @else {
+                  Lección completa
+                }
+              </h1>
               <p class="resumen">
                 {{ leccion.titulo }}: acertaste {{ aciertos() }} de {{ leccion.quiz.length }} en el quiz
                 @if (xpGanada() > 0) {
@@ -70,6 +80,16 @@
                   <strong><span class="solo-lectores">{{ xpGanada() }}</span><span class="contador" aria-hidden="true" [style.--xp]="xpGanada()"></span>&nbsp;XP</strong>
                 }.
               </p>
+              @if (animo(); as texto) {
+                <p class="tinta-suave">{{ texto }}</p>
+              }
+              @if (festejo()?.logros?.length) {
+                <ul class="logros-nuevos" aria-label="Logros que ganaste">
+                  @for (l of festejo()!.logros; track l.id) {
+                    <li [style.--i]="$index"><app-medalla [logro]="l" /></li>
+                  }
+                </ul>
+              }
               <div class="fila">
                 @if (suelta()) {
                   <a class="boton boton-principal" [routerLink]="['/', cursoId(), 'empezar']">Empezar el curso</a>
@@ -80,6 +100,13 @@
                 }
                 <a class="boton boton-secundario" [routerLink]="['/', cursoId()]">Ver el temario</a>
               </div>
+              @if (festejo()?.programa; as p) {
+                <div class="elegir">
+                  <h2>Ahora elegís vos: ¿qué querés ser?</h2>
+                  <p class="tinta-suave">Ya tenés la base que comparten estos trabajos. Mirá cómo es cada uno y elegí por dónde seguir.</p>
+                  <app-elegir-camino [programa]="p.id" />
+                </div>
+              }
             </section>
           } @else {
             <header class="cabecera">

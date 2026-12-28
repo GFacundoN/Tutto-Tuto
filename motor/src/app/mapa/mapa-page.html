@@ -35,7 +35,13 @@
             </a>
           } @else {
             <a class="boton boton-principal" [routerLink]="['/', cursoId(), 'proyecto']">Ir al proyecto final</a>
-            @if (lugar()?.siguiente; as s) {
+            @if (programaTerminado()) {
+              @if (roadmaps.elegido(); as r) {
+                <a class="boton boton-secundario" [routerLink]="['/roadmaps', r.id]">Seguir tu camino: {{ r.titulo }}</a>
+              } @else {
+                <a class="boton boton-secundario" [routerLink]="['/programa', lugar()?.programa?.id]">Elegir qué camino seguir</a>
+              }
+            } @else if (lugar()?.siguiente; as s) {
               <a class="boton boton-secundario" [routerLink]="['/', s.id]">Seguir con {{ s.titulo }}</a>
             }
           }

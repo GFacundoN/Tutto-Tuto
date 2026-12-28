@@ -241,31 +241,38 @@
 .fin h1:focus {
   outline: none;
 }
-.sello {
-  width: 72px;
-  height: 72px;
-  margin: 0 auto 16px;
-  border-radius: 50%;
-  background: var(--exito);
-  position: relative;
-  animation: sello 420ms var(--ease-salida) both;
+.tuto-fin {
+  width: 150px;
+  margin: 0 auto 12px;
+  animation: aparecer 420ms var(--ease-salida) both;
 }
-.sello::after {
-  content: '';
-  position: absolute;
-  left: 25px;
-  top: 16px;
-  width: 16px;
-  height: 30px;
-  border-right: 5px solid var(--fondo);
-  border-bottom: 5px solid var(--fondo);
-  rotate: 45deg;
-}
-@keyframes sello {
+@keyframes aparecer {
   from {
     scale: 0.6;
     opacity: 0;
   }
+}
+.logros-nuevos {
+  display: grid;
+  gap: 16px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 28px auto;
+  padding: 0;
+  list-style: none;
+}
+.logros-nuevos li {
+  animation: aparecer 480ms calc(700ms + var(--i) * 160ms) var(--ease-salida) both;
+}
+.elegir {
+  margin-top: 56px;
+  text-align: left;
+}
+.elegir h2 {
+  margin: 0 0 6px;
+}
+.elegir p {
+  margin: 0 0 18px;
 }
 .resumen {
   font-size: var(--t-2);
@@ -308,16 +315,6 @@
 /* Celebración */
 .fin {
   position: relative;
-}
-.sello {
-  animation:
-    sello 420ms var(--ease-salida) both,
-    latido 600ms 450ms ease-out;
-}
-@keyframes latido {
-  40% {
-    scale: 1.12;
-  }
 }
 @property --xp-animado {
   syntax: '<integer>';
