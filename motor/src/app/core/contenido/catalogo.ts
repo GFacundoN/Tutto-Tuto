@@ -20,6 +20,24 @@ export class Catalogo {
     );
   }
 
+  /** El índice con el curso.json de cada uno (null si no está publicado o no se pudo leer). */
+  cursos(): Observable<{ resumen: CursoResumen; curso: Curso | null }[]> {
+    return this.http.get<CursoResumen[]>('contenido/cursos.json').pipe(
+      switchMap((todos) =>
+        forkJoin(
+          todos.map((resumen) =>
+            resumen.estado === 'proximamente'
+              ? of({ resumen, curso: null })
+              : this.http.get<Curso>(`contenido/${resumen.id}/curso.json`).pipe(
+                  map((curso) => ({ resumen, curso })),
+                  catchError(() => of({ resumen, curso: null })),
+                ),
+          ),
+        ),
+      ),
+    );
+  }
+
   private tarjeta(resumen: CursoResumen): Observable<TarjetaCurso> {
     if (resumen.estado === 'proximamente') return of(armarTarjeta(resumen, null));
     return this.http.get<Curso>(`contenido/${resumen.id}/curso.json`).pipe(

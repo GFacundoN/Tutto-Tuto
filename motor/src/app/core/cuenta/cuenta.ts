@@ -161,6 +161,8 @@ export class Cuenta {
       borrar(claveDe(cursoId, 'preferencias'));
     }
     borrar(claveDe('ultimo-curso'));
+    borrar(claveDe('roadmap'));
+    borrar(claveDe('lugar'));
     borrar(CLAVE_DUENO);
   }
 
