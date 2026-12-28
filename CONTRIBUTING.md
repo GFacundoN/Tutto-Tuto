@@ -22,14 +22,17 @@ Cada roadmap lleva una `foto` real, no generada con IA, de 640 × 480 y con una 
 
 En `contenido/carreras.json` cada dato sale de la página o del plan oficial de la universidad:
 
-- `materias` lleva todas las del plan. Después del nombre van las áreas que toca; con eso se cuenta cuántas tienen que ver con cada roadmap.
+- Entran solo carreras de Argentina que tengan algo de sistemas o informática: por el título o porque al menos el 15 % de las materias son del tema.
+- `materias` lleva todas las del plan, o ninguna si todavía no las cargaste. Después del nombre van las áreas que toca; con eso se cuenta cuántas tienen que ver con cada roadmap.
 - `tipo` es el título que da (`tecnicatura`, `licenciatura`, `maestria`…). De ahí sale el nivel del filtro: pregrado, grado o posgrado.
-- El `id` es la universidad y la carrera (`uade-abogacia`): lo que va después del primer guion arma la dirección de su detalle.
+- El `id` es la universidad y la carrera (`uba-computacion`): lo que va después del primer guion arma la dirección de su detalle.
 - `plan.etapas` reparte las materias por año: `[año, cuatrimestre, cuántas]`, con cuatrimestre 0 si es anual o no se aclara. Si la universidad no lo publica así, no se pone.
 - `foto` es una clave de `fotos`: tienen que ser reales y de uso libre, con autor y fuente.
-- Las carreras que no son de tecnología van en `contenido/carreras/<universidad>.json`, y `otras` dice cuántas son.
+- `anios` es lo que dice el plan. `real` es cuánto tardaron de verdad quienes se recibieron, solo si lo publica la universidad o un estudio, con su enlace. Si no está, el detalle muestra una estimación con el promedio nacional y lo aclara.
+- `ciclo` marca los ciclos de complementación, que piden un título previo. `otrasSedes` son las otras ciudades donde se cursa: la cercanía se mide con la más próxima.
+- `entrevistas`, en cada universidad, son los datos del índice de Silver.dev. Al actualizarlos, cambiá también la fecha de `indice`.
 - `web` va directo a la página de esa carrera, no a la portada de la universidad.
-- El nombre, la web, el logo y el color de cada universidad están una sola vez, en `universidades`. Con su sigla se arma sola su página, `/carreras/uade`. El logo es el oficial y se guarda en `contenido/universidades/`; si es blanco, va con `logoClaro`. El color lo elegimos nosotros y tiene que leerse con texto blanco encima.
+- El nombre, la web, el logo y el color de cada universidad están una sola vez, en `universidades`. Con su sigla se arma sola su página, `/carreras/uade`. El logo es el oficial y se guarda en `contenido/universidades/`; si es blanco, va con `logoClaro`. Si no lo conseguís, no lo pongas: se muestra la sigla. El color lo elegimos nosotros y tiene que leerse con texto blanco encima.
 - `costo` es `gratuita` o `mensual` solo con un enlace que lo confirme. Si no lo encontrás, va `consultar`: no se supone. En la tarjeta la cuota se muestra redondeada, como "Desde $ 144.000".
 - Al revisar los datos, actualizá la fecha de `revisado`.
 
