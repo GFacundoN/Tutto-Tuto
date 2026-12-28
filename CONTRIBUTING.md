@@ -16,6 +16,14 @@ Cada lección es un archivo JSON en `contenido/<curso>/lecciones/`. El orden y l
 
 Si sumás un curso a un programa, se cambia en `contenido/programas.json`: `cursos` va en orden y lleva un texto en `pasos` por cada uno.
 
+Los roadmaps están en `contenido/roadmaps.json`. Un paso que todavía no es un curso lleva `titulo` y `mientras` (un recurso oficial para ir avanzando). Si publicás un curso con el mismo `id`, el paso lo toma solo.
+
+En `contenido/carreras.json` cada dato sale de la página o del plan oficial de la universidad:
+
+- `materias` lleva todas las del plan. Después del nombre van las áreas que toca; con eso se cuenta cuántas tienen que ver con cada roadmap.
+- `costo` es `gratuita` o `mensual` solo con un enlace que lo confirme. Si no lo encontrás, va `consultar`: no se supone.
+- Al revisar los datos, actualizá la fecha de `revisado`.
+
 Los campos de una lección están en `motor/src/app/core/contenido/modelos.ts`. Los obligatorios son `titulo`, `minutos`, `objetivo`, `explicacion`, `recursos`, `ejercicio` y `quiz`.
 
 ## Cómo escribimos
