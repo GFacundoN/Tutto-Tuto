@@ -1,190 +1,109 @@
 :host {
   display: block;
   height: 100%;
-  /* El color de la universidad con la luminosidad justa para leerse sobre el fondo, claro u oscuro. */
-  --uni-tinta: oklch(from var(--uni, var(--acento)) var(--luz-uni) c h);
 }
-/* Un afiche de cartelera: membrete, título a todo color y la letra chica abajo. Sin esquinas redondeadas. */
+/* La misma línea que las tarjetas de caminos del inicio: foto arriba y el logo montado sobre el borde. */
 article {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
   background: var(--superficie);
+  overflow: hidden;
+  transition: border-color var(--dur);
 }
-.membrete {
-  display: flex;
-  align-items: center;
-  height: 84px;
-  padding: 16px 20px;
-  border: solid var(--borde);
-  border-width: 1px 1px 0;
+.foto {
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: var(--uni, var(--superficie-2));
+  overflow: hidden;
+}
+.foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--ease-salida);
+}
+.logo {
+  display: grid;
+  place-items: center;
+  align-self: flex-start;
+  height: 52px;
+  max-width: 170px;
+  margin: -32px 0 0 14px;
+  padding: 9px 12px;
+  border-radius: 12px;
   background: #fff;
+  box-shadow: 0 0 0 3px var(--superficie);
+  z-index: 1;
 }
-.membrete.claro {
-  border-color: var(--uni);
+.logo.claro {
   background: var(--uni);
 }
-.membrete img {
-  max-width: 190px;
-  max-height: 52px;
-  transition: transform var(--dur) var(--ease-salida);
-}
-@media (hover: hover) {
-  .membrete:hover img {
-    transform: translateX(6px);
-  }
-}
-header {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  min-height: 196px;
-  padding: 18px 20px 20px;
-  background: var(--uni, var(--primario-fondo));
-  color: #fff;
-}
-.claro + header {
-  /* Se pisan un píxel: con zoom quedaba una línea clara entre los dos. */
-  margin-top: -1px;
-  padding-top: 4px;
+.logo img {
+  /* Alto fijo: algunos SVG no traen medidas y sin esto quedan en cero. */
+  height: 34px;
+  max-width: 100%;
+  object-fit: contain;
 }
 h3 {
-  margin: 0;
-  font-size: 1.7rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
-  overflow-wrap: break-word;
+  margin: 14px 0 6px;
+  padding: 0 16px;
+  font-size: 1.2rem;
+  line-height: 1.25;
   text-wrap: balance;
 }
-h3 span {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: 0;
+h3 a {
+  color: var(--tinta);
+  text-decoration: none;
 }
-header p {
-  margin-top: auto;
+/* El enlace ocupa toda la tarjeta: se puede tocar en cualquier lado y sigue siendo un solo enlace. */
+h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+h3 a:focus-visible {
+  outline: none;
+}
+article:has(a:focus-visible) {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
 }
 p {
-  margin: 0;
-}
-.cuerpo {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 14px;
-  padding: 18px 20px 10px;
-  border: solid var(--borde);
-  border-width: 0 1px 1px;
-}
-.costo strong {
-  font-size: 1.2rem;
-  letter-spacing: -0.01em;
-}
-.costo small {
-  display: block;
-  font-size: 0.88rem;
+  margin: 0 0 6px;
+  padding: 0 16px;
+  font-size: 0.95rem;
+  line-height: 1.45;
   color: var(--tinta-suave);
 }
-.plan {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px;
-  margin-bottom: 8px;
-}
-.plan i {
-  width: 11px;
-  height: 11px;
-  border: 1px solid var(--borde-control);
-}
-.plan .si {
-  border-color: var(--uni-tinta);
-  background: var(--uni-tinta);
-}
-.relacion p,
-.nota {
-  font-size: 0.95rem;
-  color: var(--tinta-suave);
-}
-.relacion strong {
-  color: var(--tinta);
-}
-summary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  cursor: pointer;
-  text-decoration: underline;
-  text-decoration-color: var(--uni-tinta);
-  text-underline-offset: 3px;
-}
-details ul {
-  margin: 0 0 12px;
-  padding-left: 20px;
-  font-size: 0.95rem;
-}
-details .nota {
-  margin-bottom: 10px;
-}
-footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 20px;
+strong {
   margin-top: auto;
-  border-top: 1px solid var(--borde);
+  padding: 8px 16px 16px;
+  font-size: 1.05rem;
 }
-footer a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
+@media (hover: hover) {
+  article:hover {
+    border-color: var(--borde-control);
+  }
+  article:hover .foto img {
+    transform: scale(1.06);
+  }
+  article:hover h3 a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
 }
-footer a:first-child {
-  font-weight: 700;
-}
-
-/* En la página de su universidad el color ya está arriba: acá es un renglón del programa. */
-:host(.renglon) article {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 16px 48px;
-  height: auto;
-  padding: 28px 0 16px;
-  border-top: 2px solid var(--uni-tinta);
-  background: none;
-}
-:host(.renglon) header {
-  gap: 14px;
-  min-height: 0;
-  padding: 0;
-  background: none;
-  color: inherit;
-}
-:host(.renglon) header p {
-  margin: 0;
-  color: var(--tinta-suave);
-}
-:host(.renglon) h3 {
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
-  color: var(--uni-tinta);
-}
-:host(.renglon) h3 span {
-  color: var(--tinta);
-}
-:host(.renglon) .cuerpo {
-  padding: 0;
-  border: 0;
-}
-:host(.renglon) .plan i {
-  width: 14px;
-  height: 14px;
-}
-:host(.renglon) footer {
-  border: 0;
-}
-@media (max-width: 760px) {
-  :host(.renglon) article {
-    grid-template-columns: minmax(0, 1fr);
+@media (prefers-reduced-motion: reduce) {
+  .foto img {
+    transition: none;
+  }
+  article:hover .foto img {
+    transform: none;
   }
 }

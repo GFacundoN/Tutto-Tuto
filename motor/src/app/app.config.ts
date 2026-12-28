@@ -20,8 +20,8 @@ export const appConfig: ApplicationConfig = {
       routes,
       // Los parámetros de la URL (:cursoId, :leccionId) llegan como input() del componente.
       withComponentInputBinding(),
-      // Al navegar, vuelve arriba de la página (como un sitio normal).
-      withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
+      // Al entrar a una página arranca arriba; con "atrás" vuelve a donde estabas (como un sitio normal).
+      withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
       // Las rutas hijas también reciben los parámetros del padre (el :cursoId).
       withRouterConfig({ paramsInheritanceStrategy: 'always' }),
       // Después de publicar una versión nueva, una pestaña abierta puede pedir un archivo

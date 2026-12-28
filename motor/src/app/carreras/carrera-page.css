@@ -1,0 +1,187 @@
+:host {
+  display: block;
+  padding-bottom: 64px;
+}
+.suelto {
+  padding-top: 48px;
+}
+.suelto app-tuto {
+  width: 110px;
+}
+header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: 48px;
+  align-items: center;
+  padding: 40px 0;
+}
+.uni {
+  display: inline-grid;
+  place-items: center;
+  height: 64px;
+  max-width: 230px;
+  padding: 11px 16px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: #fff;
+}
+.uni.claro {
+  border-color: transparent;
+  background: var(--uni);
+}
+.uni img {
+  height: 42px;
+  max-width: 100%;
+  object-fit: contain;
+}
+h1 {
+  margin: 20px 0 10px;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.titulo > p {
+  margin: 0 0 24px;
+  font-size: 1.1rem;
+  color: var(--tinta-suave);
+}
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.foto {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radio);
+  object-fit: cover;
+}
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 24px 40px;
+  margin: 0;
+  padding: 24px 0;
+  border: solid var(--borde);
+  border-width: 1px 0;
+}
+dt {
+  color: var(--tinta-suave);
+}
+dd {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.chico {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--tinta-suave);
+}
+.chico a,
+.credito a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.nota {
+  max-width: 75ch;
+  margin: 20px 0 0;
+}
+section {
+  margin-top: 56px;
+  scroll-margin-top: 88px;
+}
+h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+}
+section > p {
+  max-width: 75ch;
+  margin: 0 0 24px;
+}
+.anio {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 12px 32px;
+  padding: 24px 0;
+  border-top: 1px solid var(--borde);
+}
+h3 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+.cuatrimestres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 24px 40px;
+}
+h4 {
+  margin: 4px 0 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--tinta-suave);
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.columnas {
+  columns: 280px;
+  column-gap: 40px;
+}
+#plan li {
+  padding: 6px 0;
+  line-height: 1.4;
+  break-inside: avoid;
+}
+/* La marca no es solo color: también va en negrita. */
+.marca {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: oklch(from var(--uni, var(--acento)) var(--luz-uni) c h);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+.fuente {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 20px;
+  margin: 24px 0 0;
+}
+.fuente a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+.mas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 20px;
+  margin: 16px 0 24px;
+}
+.credito {
+  margin: 48px 0 0;
+  font-size: 0.92rem;
+}
+@media (max-width: 760px) {
+  header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px 0;
+  }
+  .foto {
+    order: -1;
+    aspect-ratio: 16 / 9;
+  }
+  .anio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

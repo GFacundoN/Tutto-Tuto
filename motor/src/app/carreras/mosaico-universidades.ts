@@ -33,7 +33,7 @@ export class MosaicoUniversidades {
         ...u,
         sigla,
         ruta: rutaDeUniversidad(sigla),
-        cuantas: this.datos.carreras().filter((c) => c.sigla === sigla).length,
+        cuantas: this.datos.carreras().filter((c) => c.sigla === sigla).length + (u.otras ?? 0),
       }))
       .sort((a, b) => a.sigla.localeCompare(b.sigla, 'es', { sensitivity: 'base' })),
   );

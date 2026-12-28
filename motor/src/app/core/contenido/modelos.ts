@@ -99,8 +99,10 @@ export interface Lugar {
 export type TipoTitulo =
   | 'tecnicatura'
   | 'analista'
+  | 'corta'
   | 'licenciatura'
   | 'ingenieria'
+  | 'profesional'
   | 'especializacion'
   | 'maestria'
   | 'doctorado'
@@ -116,6 +118,8 @@ export interface Universidad {
   color: string;
   /** El logo es blanco: va directo sobre el color, sin placa. */
   logoClaro?: boolean;
+  /** Cuántas carreras más tiene en contenido/carreras/<universidad>.json: las que no son de tecnología. */
+  otras?: number;
 }
 
 /** Entrada de contenido/carreras.json. Todo sale de la página oficial de cada universidad. */
@@ -123,6 +127,10 @@ export interface Carrera {
   id: string;
   titulo: string;
   tipo: TipoTitulo;
+  /** Clave de "fotos" en carreras.json. */
+  foto?: string;
+  /** "Diseño", "Salud"…: agrupa la página de las universidades con muchas carreras. */
+  area?: string;
   universidad: string;
   sigla: string;
   gestion: 'publica' | 'privada';
@@ -133,7 +141,8 @@ export interface Carrera {
   costo: Costo;
   /** La página de esta carrera, no la portada de la universidad. */
   web: string;
-  plan: { anio?: number; fuente: string };
+  /** etapas: [año, cuatrimestre (0 si es anual o no se aclara), cuántas materias], en el orden de "materias". */
+  plan: { anio?: number; fuente: string; etapas?: [number, number, number][] };
   nota?: string;
   /** Todas las materias del plan: el nombre y, después, las áreas que toca. */
   materias: [string, ...Tema[]][];

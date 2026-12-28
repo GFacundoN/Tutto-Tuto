@@ -1,21 +1,17 @@
-@if (datos.error()) {
+@if (error()) {
   <p class="contenedor suelto" role="alert">No pude cargar las carreras. Revisá tu conexión y recargá la página.</p>
-} @else if (!datos.carreras().length) {
+} @else if (cargando()) {
   <div class="contenedor suelto esqueleto" role="status" aria-label="Cargando"><span class="alto"></span><span class="bloque"></span></div>
 } @else if (uni(); as u) {
   <header [style.--uni]="u.color">
     <div class="contenedor">
       <div class="logo" [class.claro]="u.logoClaro"><img [src]="'contenido/' + u.logo" alt="" /></div>
       <div class="texto">
-        <a routerLink="/carreras">Todas las carreras</a>
+        <a routerLink="/carreras">Todas las universidades</a>
         <h1>{{ u.nombre }}</h1>
         <p>
-          Universidad {{ carreras()[0].gestion === 'publica' ? 'pública' : 'privada' }}.
-          @if (carreras().length === 1) {
-            Tenemos cargada una carrera de tecnología.
-          } @else {
-            Tenemos cargadas {{ carreras().length }} carreras de tecnología.
-          }
+          Universidad {{ carreras()[0].gestion === 'publica' ? 'pública' : 'privada' }} con {{ carreras().length }}
+          {{ carreras().length === 1 ? 'carrera cargada' : 'carreras cargadas' }}.
         </p>
         <a [href]="u.web" target="_blank" rel="noopener noreferrer">Ir al sitio de {{ u.sigla }}<span class="solo-lectores"> (abre en otra pestaña)</span></a>
       </div>
@@ -23,24 +19,49 @@
   </header>
 
   <div class="contenedor">
-    @for (g of grupos(); track g.id) {
-      <section [attr.aria-labelledby]="'nivel-' + g.id">
-        <h2 [id]="'nivel-' + g.id">{{ g.nombre }}</h2>
-        @if (g.id === 'posgrado') {
-          <p class="tinta-suave">Para un posgrado necesitás un título previo.</p>
+    @if (carreras().length > 12) {
+      <form class="buscar" role="search" (submit)="$event.preventDefault()">
+        <label>
+          Buscá una carrera
+          <input #campo type="search" [value]="texto()" (input)="texto.set(campo.value)" placeholder="Psicología, diseño, datos…" />
+        </label>
+        @if (niveles().length > 1) {
+          <label>
+            Nivel
+            <select #cual [value]="nivel()" (change)="nivel.set(cual.value)">
+              <option value="todos">Todos</option>
+              @for (n of niveles(); track n.id) {
+                <option [value]="n.id">{{ n.nombre }}</option>
+              }
+            </select>
+          </label>
         }
+      </form>
+    }
+    <p class="solo-lectores" role="status">{{ encontradas().length }} carreras</p>
+
+    @for (g of grupos(); track g.nombre) {
+      <section>
+        <h2>{{ g.nombre }}</h2>
         <ul>
           @for (m of g.lista; track m.carrera.id) {
-            <li><app-tarjeta-carrera renglon [medida]="m" [con]="roadmap()?.titulo" /></li>
+            <li><app-tarjeta-carrera sinUniversidad [medida]="m" /></li>
           }
         </ul>
       </section>
+    } @empty {
+      <p class="nada">No hay ninguna carrera de {{ u.sigla }} con esa búsqueda. Probá con otra palabra o con todos los niveles.</p>
     }
 
     <p class="aviso tinta-suave">
-      Son las carreras de tecnología que revisamos, no toda la oferta de la universidad. Los datos salen de sus páginas y
-      planes oficiales, revisados el {{ datos.revisado() }}. Confirmá precios, sedes y planes con la universidad: no
-      tenemos ningún acuerdo con ella.
+      @if (u.otras) {
+        Es la oferta de grado, pregrado y posgrado que encontramos en su sitio. No están los cursos, las diplomaturas ni
+        las tecnicaturas de sus institutos terciarios.
+      } @else {
+        Son las carreras de tecnología que revisamos, no toda la oferta de la universidad.
+      }
+      Los datos salen de sus páginas y planes oficiales, revisados el {{ datos.revisado() }}. Confirmá precios, sedes y
+      planes con la universidad: no tenemos ningún acuerdo con ella.
     </p>
 
     <section class="otras" aria-labelledby="titulo-otras">

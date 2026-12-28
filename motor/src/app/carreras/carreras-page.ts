@@ -1,15 +1,12 @@
-import { ApplicationRef, Component, computed, inject, input, signal } from '@angular/core';
+import { ApplicationRef, Component, computed, inject, input } from '@angular/core';
 import { Router } from '@angular/router';
 import { Filtros, filtrar, medirCarrera, NIVELES, nivelDe, Orden, ordenar, SIN_FILTROS, TEMAS_TECNOLOGIA } from '../core/contenido/carreras';
 import { Roadmaps } from '../core/contenido/roadmaps';
 import { CursoActual } from '../core/curso-actual';
 import { Tuto } from '../shared/tuto/tuto';
-import { DatosCarreras } from './datos-carreras';
+import { DatosCarreras, TANDA } from './datos-carreras';
 import { MosaicoUniversidades } from './mosaico-universidades';
 import { TarjetaCarrera } from './tarjeta-carrera';
-
-/** Cuántas se muestran de entrada y cuántas suma cada "Ver más". */
-const TANDA = 24;
 
 /** Buscador de carreras universitarias: filtros, orden y cuántas materias tienen que ver con un roadmap. */
 @Component({
@@ -27,10 +24,10 @@ export class CarrerasPage {
   private readonly router = inject(Router);
   private readonly app = inject(ApplicationRef);
 
-  protected readonly filtros = signal<Filtros>(SIN_FILTROS);
-  protected readonly orden = signal<Orden>('relacion');
+  protected readonly filtros = this.datos.filtros;
+  protected readonly orden = this.datos.orden;
   protected readonly tanda = TANDA;
-  protected readonly tope = signal(TANDA);
+  protected readonly tope = this.datos.tope;
 
   /** El de la dirección; si no hay, el camino que elegiste. "todos" es la opción explícita de no elegir. */
   protected readonly elegido = computed(() => {

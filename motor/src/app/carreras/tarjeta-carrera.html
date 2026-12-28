@@ -1,74 +1,22 @@
 <article>
-  @if (!renglon()) {
-    <!-- Membrete: los logos blancos van sobre el color de la universidad y el resto sobre blanco, como los usa cada una. -->
-    <a class="membrete" [class.claro]="uni()?.logoClaro" [routerLink]="ruta()">
-      <img [src]="'contenido/' + uni()?.logo" alt="" loading="lazy" />
-      <span class="solo-lectores">Todas las carreras de {{ c().universidad }}</span>
-    </a>
-  }
-
-  <header>
-    <h3>
-      @if (titulo().antes) {
-        <span>{{ titulo().antes }}</span>
-      }
-      {{ titulo().tema }}
-    </h3>
-    <p>
-      {{ anios(c().anios) }}@if (modalidad()) {, {{ modalidad() }}}@if (c().modalidad !== 'distancia') {<br />{{ c().sede.ciudad }}@if (c().sede.provincia !== 'CABA' && c().sede.provincia !== c().sede.ciudad) {, {{ c().sede.provincia }}}@if (km()) {, {{ km() }}}}
-    </p>
-  </header>
-
-  <div class="cuerpo">
-    <p class="costo">
-      <strong>{{ costo().valor }}</strong>
-      @if (costo().cuando) {
-        <small>{{ costo().cuando }}</small>
-      }
-    </p>
-
-    <div class="relacion">
-      <!-- Un cuadradito por materia, en el orden del plan. El texto de abajo dice lo mismo para un lector de pantalla. -->
-      <span class="plan" aria-hidden="true">
-        @for (si of plan(); track $index) {
-          <i [class.si]="si"></i>
-        }
-      </span>
-      <p>
-        <strong>{{ medida().relacionadas.length }} de {{ c().materias.length }} materias</strong>
-        tienen que ver con {{ con() ?? 'programación y tecnología' }}
-      </p>
-    </div>
-
-    @if (c().intermedio; as i) {
-      <p class="nota">@if (i.anios) {A los {{ anios(i.anios) }} ya sos {{ i.titulo }}.} @else {Título intermedio: {{ i.titulo }}.}</p>
+  <!-- La foto acompaña: el título ya dice de qué se trata. -->
+  <span class="foto">
+    @if (foto(); as f) {
+      <img [src]="'contenido/' + f.archivo" alt="" width="640" height="480" loading="lazy" />
     }
-
-    <details>
-      <summary>Materias y detalles</summary>
-      @if (medida().relacionadas.length) {
-        <ul>
-          @for (m of medida().relacionadas; track m) {
-            <li>{{ m }}</li>
-          }
-        </ul>
-      }
-      @if (costo().nota) {
-        <p class="nota">
-          {{ costo().nota }}
-          @if (costo().fuente; as f) {
-            <a [href]="f" target="_blank" rel="noopener noreferrer">Fuente<span class="solo-lectores"> del costo (abre en otra pestaña)</span></a>
-          }
-        </p>
-      }
-      @if (c().nota) {
-        <p class="nota">{{ c().nota }}</p>
-      }
-    </details>
-
-    <footer>
-      <a [href]="c().web" target="_blank" rel="noopener noreferrer">Ver la carrera<span class="solo-lectores"> de {{ c().titulo }}, {{ c().sigla }} (abre en otra pestaña)</span></a>
-      <a [href]="c().plan.fuente" target="_blank" rel="noopener noreferrer">Plan de estudios<span class="solo-lectores"> de {{ c().titulo }}, {{ c().sigla }} (abre en otra pestaña)</span></a>
-    </footer>
-  </div>
+  </span>
+  @if (!sinUniversidad()) {
+    <span class="logo" [class.claro]="uni()?.logoClaro"><img [src]="'contenido/' + uni()?.logo" alt="" loading="lazy" /></span>
+  }
+  <h3><a [routerLink]="ruta()">{{ c().titulo }}<span class="solo-lectores">, {{ c().universidad }}</span></a></h3>
+  <p>
+    {{ cursada() }}
+    @if (donde()) {
+      <br />{{ donde() }}
+    }
+  </p>
+  @if (medida().relacionadas.length && !sinUniversidad()) {
+    <p>{{ medida().relacionadas.length }} de {{ c().materias.length }} materias de {{ con() ?? 'tecnología' }}</p>
+  }
+  <strong>{{ precio(c()) }}</strong>
 </article>

@@ -9,6 +9,34 @@ export function rutaDeUniversidad(sigla: string): string {
   return sigla.toLowerCase().replace(/ /g, '-');
 }
 
+/** "uade-licenciatura-en-marketing" → "licenciatura-en-marketing": la dirección ya dice la universidad. */
+export function rutaDeCarrera(carrera: Pick<Carrera, 'id'>): string {
+  return carrera.id.slice(carrera.id.indexOf('-') + 1);
+}
+
+export interface AnioDelPlan {
+  anio: number;
+  cuatrimestres: { numero: number; materias: string[] }[];
+}
+
+/** Reparte las materias en años y cuatrimestres. Vacío si la universidad no lo publica así. */
+export function planPorAnio({ plan, materias }: Pick<Carrera, 'plan' | 'materias'>): AnioDelPlan[] {
+  const anios: AnioDelPlan[] = [];
+  let desde = 0;
+  for (const [anio, numero, cuantas] of plan.etapas ?? []) {
+    let actual = anios.find((a) => a.anio === anio);
+    if (!actual) anios.push((actual = { anio, cuatrimestres: [] }));
+    actual.cuatrimestres.push({ numero, materias: materias.slice(desde, desde + cuantas).map(([nombre]) => nombre) });
+    desde += cuantas;
+  }
+  return anios;
+}
+
+/** Sin acentos ni mayúsculas, para que "diseno" encuentre "Diseño". */
+export function sinAcentos(texto: string): string {
+  return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
 export type Nivel = 'pregrado' | 'grado' | 'posgrado';
 
 export const NIVELES: { id: Nivel; nombre: string; tipos: { id: TipoTitulo; nombre: string; plural: string }[] }[] = [
@@ -18,6 +46,7 @@ export const NIVELES: { id: Nivel; nombre: string; tipos: { id: TipoTitulo; nomb
     tipos: [
       { id: 'tecnicatura', nombre: 'Tecnicatura', plural: 'Tecnicaturas' },
       { id: 'analista', nombre: 'Analista', plural: 'Analistas' },
+      { id: 'corta', nombre: 'Otro título de pregrado', plural: 'Otros títulos de pregrado' },
     ],
   },
   {
@@ -26,6 +55,7 @@ export const NIVELES: { id: Nivel; nombre: string; tipos: { id: TipoTitulo; nomb
     tipos: [
       { id: 'licenciatura', nombre: 'Licenciatura', plural: 'Licenciaturas' },
       { id: 'ingenieria', nombre: 'Ingeniería', plural: 'Ingenierías' },
+      { id: 'profesional', nombre: 'Otro título de grado', plural: 'Otros títulos de grado' },
     ],
   },
   {

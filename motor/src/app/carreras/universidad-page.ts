@@ -1,11 +1,10 @@
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { medirCarrera, NIVELES, nivelDe, ordenar, rutaDeUniversidad, TEMAS_TECNOLOGIA } from '../core/contenido/carreras';
-import { Roadmaps } from '../core/contenido/roadmaps';
+import { CarreraMedida, medirCarrera, NIVELES, nivelDe, ordenar, sinAcentos, TEMAS_TECNOLOGIA } from '../core/contenido/carreras';
 import { CursoActual } from '../core/curso-actual';
 import { Tuto } from '../shared/tuto/tuto';
-import { DatosCarreras } from './datos-carreras';
+import { DatosCarreras, universidadCompleta } from './datos-carreras';
 import { MosaicoUniversidades } from './mosaico-universidades';
 import { TarjetaCarrera } from './tarjeta-carrera';
 
@@ -21,23 +20,37 @@ export class UniversidadPage {
   readonly universidadId = input.required<string>();
 
   protected readonly datos = inject(DatosCarreras);
-  protected readonly roadmap = inject(Roadmaps).elegido;
+  private readonly completa = universidadCompleta(this.universidadId);
+  protected readonly uni = this.completa.uni;
+  protected readonly cargando = this.completa.cargando;
+  protected readonly error = this.completa.error;
+  protected readonly carreras = this.completa.carreras;
 
-  protected readonly uni = computed(() => {
-    const buscada = Object.entries(this.datos.universidades()).find(
-      ([sigla]) => rutaDeUniversidad(sigla) === this.universidadId().toLowerCase(),
-    );
-    return buscada && { sigla: buscada[0], ...buscada[1] };
+  protected readonly texto = this.datos.texto;
+  protected readonly nivel = this.datos.nivel;
+
+  protected readonly niveles = computed(() =>
+    NIVELES.filter((n) => this.carreras().some((c) => nivelDe(c.tipo).id === n.id)),
+  );
+  protected readonly encontradas = computed(() => {
+    const palabras = sinAcentos(this.texto()).split(/\s+/);
+    return this.carreras().filter((c) => {
+      const donde = sinAcentos(`${c.titulo} ${c.area ?? ''}`);
+      return (this.nivel() === 'todos' || nivelDe(c.tipo).id === this.nivel()) && palabras.every((p) => donde.includes(p));
+    });
   });
-  protected readonly carreras = computed(() => this.datos.carreras().filter((c) => c.sigla === this.uni()?.sigla));
 
+  /** Por área si la universidad tiene muchas; si no, por nivel. Lo de tecnología va primero. */
   protected readonly grupos = computed(() => {
-    const temas = this.roadmap()?.temas ?? TEMAS_TECNOLOGIA;
-    const medidas = ordenar(this.carreras().map((c) => medirCarrera(c, temas, this.datos.lugar())), 'relacion');
-    return NIVELES.map((n) => ({ ...n, lista: medidas.filter((m) => nivelDe(m.carrera.tipo).id === n.id) }))
-      .filter((n) => n.lista.length)
-      // Primero grado, que es lo que busca la mayoría; el posgrado pide un título previo.
-      .sort((a, b) => ORDEN.indexOf(a.id) - ORDEN.indexOf(b.id));
+    const medidas = ordenar(this.encontradas().map((c) => medirCarrera(c, TEMAS_TECNOLOGIA, this.datos.lugar())), 'relacion');
+    const grupos = new Map<string, CarreraMedida[]>();
+    for (const m of medidas) {
+      const nombre = m.carrera.area ?? nivelDe(m.carrera.tipo).nombre;
+      grupos.set(nombre, [...(grupos.get(nombre) ?? []), m]);
+    }
+    return [...grupos]
+      .map(([nombre, lista]) => ({ nombre, lista }))
+      .sort((a, b) => lugarDe(a.nombre) - lugarDe(b.nombre) || a.nombre.localeCompare(b.nombre, 'es'));
   });
 
   constructor() {
@@ -46,9 +59,13 @@ export class UniversidadPage {
     effect(() => {
       const u = this.uni();
       // "Universidad Siglo 21" ya dice su sigla: no hace falta repetirla.
-      if (u) titulo.setTitle(`Carreras de tecnología en ${u.nombre}${u.nombre.includes(u.sigla) ? '' : ` (${u.sigla})`} | Tutto-Tuto`);
+      if (u) titulo.setTitle(`Carreras de ${u.nombre}${u.nombre.includes(u.sigla) ? '' : ` (${u.sigla})`} | Tutto-Tuto`);
     });
   }
 }
 
-const ORDEN = ['grado', 'pregrado', 'posgrado'];
+const PRIMERO = ['Tecnología', 'Grado', 'Pregrado', 'Posgrado'];
+function lugarDe(grupo: string): number {
+  const i = PRIMERO.indexOf(grupo);
+  return i < 0 ? PRIMERO.length : i;
+}

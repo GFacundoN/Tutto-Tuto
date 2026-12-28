@@ -1,4 +1,4 @@
-import { distanciaKm, filtrar, Filtros, masAfines, materiasRelacionadas, medirCarrera, ordenar, rutaDeUniversidad, SIN_FILTROS } from './carreras';
+import { distanciaKm, filtrar, Filtros, masAfines, materiasRelacionadas, medirCarrera, ordenar, planPorAnio, rutaDeCarrera, rutaDeUniversidad, SIN_FILTROS } from './carreras';
 import { Carrera } from './modelos';
 
 const CABA = { nombre: 'CABA', lat: -34.6, lon: -58.42 };
@@ -36,6 +36,27 @@ describe('rutaDeUniversidad', () => {
   it('pasa a minúsculas y cambia los espacios, para que sirva de dirección', () => {
     expect(rutaDeUniversidad('UADE')).toBe('uade');
     expect(rutaDeUniversidad('Siglo 21')).toBe('siglo-21');
+  });
+});
+
+describe('rutaDeCarrera', () => {
+  it('saca la universidad, que ya está en la dirección', () => {
+    expect(rutaDeCarrera({ id: 'siglo21-software' })).toBe('software');
+    expect(rutaDeCarrera({ id: 'uade-contador-publico' })).toBe('contador-publico');
+  });
+});
+
+describe('planPorAnio', () => {
+  const materias: Carrera['materias'] = [['A'], ['B'], ['C'], ['D']];
+  it('reparte las materias en su año y cuatrimestre, sin perder ninguna', () => {
+    const plan = planPorAnio({ materias, plan: { fuente: 'x', etapas: [[1, 1, 2], [1, 2, 1], [2, 0, 1]] } });
+    expect(plan).toEqual([
+      { anio: 1, cuatrimestres: [{ numero: 1, materias: ['A', 'B'] }, { numero: 2, materias: ['C'] }] },
+      { anio: 2, cuatrimestres: [{ numero: 0, materias: ['D'] }] },
+    ]);
+  });
+  it('si la universidad no publica los años, no inventa ninguno', () => {
+    expect(planPorAnio({ materias, plan: { fuente: 'x' } })).toEqual([]);
   });
 });
 

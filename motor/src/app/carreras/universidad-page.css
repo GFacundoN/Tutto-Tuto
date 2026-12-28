@@ -73,12 +73,42 @@ h2 {
   margin: 0 0 20px;
   font-size: var(--t-3);
 }
-h2 + p {
-  margin: -12px 0 20px;
+.buscar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
+  gap: 16px;
+  max-width: 760px;
+  margin: 32px 0 -16px;
+}
+.buscar label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.95rem;
+}
+.buscar input,
+.buscar select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--borde-control);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 1rem;
+}
+.nada {
+  margin: 48px 0;
+}
+@media (max-width: 480px) {
+  .buscar {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 section > ul {
   display: grid;
-  gap: 32px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 24px 20px;
   margin: 0;
   padding: 0;
   list-style: none;
