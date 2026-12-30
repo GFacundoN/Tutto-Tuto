@@ -55,6 +55,10 @@ describe('planPorAnio', () => {
       { anio: 2, cuatrimestres: [{ numero: 0, materias: ['D'] }] },
     ]);
   });
+  it('deja aparte lo que el plan pide sin decir en qué año', () => {
+    const plan = planPorAnio({ materias, plan: { fuente: 'x', etapas: [[1, 0, 3], [0, 0, 1]] } });
+    expect(plan.at(-1)).toEqual({ anio: 0, cuatrimestres: [{ numero: 0, materias: ['D'] }] });
+  });
   it('si la universidad no publica los años, no inventa ninguno', () => {
     expect(planPorAnio({ materias, plan: { fuente: 'x' } })).toEqual([]);
   });

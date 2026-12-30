@@ -354,7 +354,9 @@ for (const c of carreras) {
   if (c.foto && !fotos[c.foto]) error(donde, `la foto "${c.foto}" no está en "fotos"`);
   const etapas = c.plan?.etapas;
   if (etapas && etapas.reduce((n, e) => n + e[2], 0) !== nombres.length) error(donde, 'las etapas del plan no suman la cantidad de materias');
-  if (etapas?.some(([anio, cuatri], i) => anio < 1 || anio > 7 || cuatri < 0 || cuatri > 3 || (i && anio < etapas[i - 1][0]))) error(donde, 'las etapas del plan están desordenadas');
+  // El año 0 junta lo que el plan pide sin ubicarlo en un año (inglés, práctica, tesis): va último y nunca solo.
+  const orden = etapas?.map(([anio]) => anio || 8);
+  if (etapas?.some(([anio, cuatri], i) => anio < 0 || anio > 7 || cuatri < 0 || cuatri > 3 || (i ? orden[i] < orden[i - 1] : !anio))) error(donde, 'las etapas del plan están desordenadas');
   if (new Set(nombres).size !== nombres.length) error(donde, 'hay materias repetidas');
   for (const t of (c.materias ?? []).flatMap(([, ...temas]) => temas)) if (!TEMAS.includes(t)) error(donde, `tema desconocido "${t}"`);
 }

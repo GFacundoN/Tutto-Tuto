@@ -96,7 +96,7 @@
         </p>
         @for (a of plan(); track a.anio) {
           <div class="anio">
-            <h3>{{ ordinales[a.anio] }} año</h3>
+            <h3>{{ a.anio ? ordinales[a.anio] + ' año' : 'Además, sin año fijo' }}</h3>
             <div class="cuatrimestres">
               @for (q of a.cuatrimestres; track $index) {
                 <div>

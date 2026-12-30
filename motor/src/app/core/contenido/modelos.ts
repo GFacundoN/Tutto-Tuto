@@ -179,7 +179,7 @@ export interface Carrera {
   costo: Costo;
   /** La página de esta carrera, no la portada de la universidad. */
   web: string;
-  /** etapas: [año, cuatrimestre (0 si es anual o no se aclara), cuántas materias], en el orden de "materias". */
+  /** etapas: [año, cuatrimestre (0 si es anual o no se aclara), cuántas materias], en el orden de "materias". El año 0 va al final: requisitos que el plan no ubica en ninguno. */
   plan: { anio?: number; fuente: string; etapas?: [number, number, number][] };
   nota?: string;
   /** Todas las materias del plan: el nombre y, después, las áreas que toca. Vacío si todavía no lo cargamos. */

@@ -26,7 +26,7 @@ En `contenido/carreras.json` cada dato sale de la página o del plan oficial de 
 - `materias` lleva todas las del plan, o ninguna si todavía no las cargaste. Después del nombre van las áreas que toca; con eso se cuenta cuántas tienen que ver con cada roadmap.
 - `tipo` es el título que da (`tecnicatura`, `licenciatura`, `maestria`…). De ahí sale el nivel del filtro: pregrado, grado o posgrado.
 - El `id` es la universidad y la carrera (`uba-computacion`): lo que va después del primer guion arma la dirección de su detalle.
-- `plan.etapas` reparte las materias por año: `[año, cuatrimestre, cuántas]`, con cuatrimestre 0 si es anual o no se aclara. Si la universidad no lo publica así, no se pone.
+- `plan.etapas` reparte las materias por año: `[año, cuatrimestre, cuántas]`, con cuatrimestre 0 si es anual o no se aclara. Lo que el plan pide sin decir en qué año (inglés, práctica, tesis) va al final con año 0. Si la universidad no publica los años, no se pone.
 - `foto` es una clave de `fotos`: tienen que ser reales y de uso libre, con autor y fuente.
 - `anios` es lo que dice el plan. `real` es cuánto tardaron de verdad quienes se recibieron, solo si lo publica la universidad o un estudio, con su enlace. Si no está, el detalle muestra una estimación con el promedio nacional y lo aclara.
 - `ciclo` marca los ciclos de complementación, que piden un título previo. `otrasSedes` son las otras ciudades donde se cursa: la cercanía se mide con la más próxima.
